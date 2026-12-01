@@ -27,7 +27,7 @@ class CatalogTests(unittest.TestCase):
 
     def test_batch_resource_updates_merge_and_remove(self):
         _,records,_,_=read_catalog(ROOT);ids={x['paper']['id'] for x in records}
-        merged=prepare_resources(ROOT,ids,{'p064':{'project':'https://example.com/openvla-project'},'p001':{'project':None}})
+        merged=prepare_resources(ROOT,ids,{'p064':{'project':'https://example.com/openvla-project'},'p001':{'project':None,'code':None}})
         self.assertEqual(merged['papers']['p064']['project'],'https://example.com/openvla-project')
         self.assertEqual(merged['papers']['p064']['code'],'https://github.com/openvla/openvla')
         self.assertNotIn('p001',merged['papers'])
