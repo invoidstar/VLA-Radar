@@ -5,7 +5,7 @@ import subprocess
 import tempfile
 import urllib.request
 
-papers = [["p145","2610.29866","v3"],["p140","2610.31613","v2"],["p010","2608.05369","v2"],["p099","2609.05588","v3"],["p124","2610.04607","v2"],["p142","2610.00575","v2"],["p104","2609.23863","v2"]]
+papers = [["p159","2610.18867","v2"],["p157","2611.41634","v1"],["p158","2611.41666","v1"]]
 with tempfile.TemporaryDirectory() as temporary:
     for paper_id, arxiv_id, version in papers:
         path = pathlib.Path(temporary, paper_id + ".pdf")
