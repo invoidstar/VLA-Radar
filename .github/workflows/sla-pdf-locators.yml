@@ -13,6 +13,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Download original paper and check locators
         run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
           curl --fail --location --retry 2 --max-time 90 https://arxiv.org/pdf/2611.08373v1 -o "$RUNNER_TEMP/sla.pdf"
           sha256sum "$RUNNER_TEMP/sla.pdf"
           python scripts/maintenance/verify_sla_pdf_locators.py "$RUNNER_TEMP/sla.pdf"
