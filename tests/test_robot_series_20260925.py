@@ -15,7 +15,10 @@ def test_robot_series_inventory_and_depth():
         p=j(f'catalog/papers/{pid}.json')
         assert p['note']['status']=='expanded' or (p['note']['status']=='needs_review' and p['publication']['latestArxivAt']>p['note']['verifiedAt'])
         assert p['note']['coverage']['level']=='deep'
-        assert p['note']['verifiedAt']=='2026-09-25'
+        assert p['note']['verifiedAt'] >= '2026-09-25'
+        if p['note']['verifiedAt'] > '2026-09-25':
+            assert any(p['note']['coverage']['source'] == source['url']
+                       for section in p['note']['sections'] for source in section['sources'])
         assert len(p['note']['sections']) >= 8
         assert sum(len(s['body']) for s in p['note']['sections']) >= 2000
         assert all(s['sources'] for s in p['note']['sections'])
