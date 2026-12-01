@@ -34,7 +34,8 @@ def test_default_unknown_is_not_invented_unavailable():
     assert views["p116"]["items"]["weights"]["status"]=="unknown"
     assert views["p116"]["items"]["code"]["status"]=="unknown"
     assert views["p116"]["items"]["project"]["status"]=="available"
-    assert views["p001"]["items"]["weights"]["status"]=="unknown"
+    assert views["p001"]["items"]["weights"]["status"]=="available"
+    assert "github.com/starVLA/VLAct" in views["p001"]["items"]["weights"]["source"]
 
 def test_code_link_can_be_partial_when_repo_is_information_only():
     manifest,_,ids,resources=catalog_context()
