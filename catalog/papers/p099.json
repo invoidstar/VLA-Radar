@@ -81,10 +81,10 @@
     "alerts": []
   },
   "note": {
-    "status": "needs_review",
-    "updatedAt": "2026-09-24",
-    "verifiedAt": "2026-09-24",
-    "version": "arXiv:2609.05588v1（2026-09-04），方法、规模实验、OOD评测与附录；2026-09-24复核",
+    "status": "expanded",
+    "updatedAt": "2026-12-02",
+    "verifiedAt": "2026-12-02",
+    "version": "arXiv 2609.05588v3，表 1–2，PDF 第 7 与 15 页",
     "sections": [
       {
         "id": "problem",
@@ -206,12 +206,23 @@
             "url": "https://arxiv.org/html/2609.05588v1"
           }
         ]
+      },
+      {
+        "id": "revision-dec-2026",
+        "title": "跟对物体与拿起物体怎样区分",
+        "body": "表 2 固定预训练组件和 300 小时连接训练数据，未使用专为该评测准备的 SFT。四物体场景每个目标 10 次；保留预训练损失的 E2E+PT 与 KASO 的目标跟随均值同为 95%，但完成抓起的均值分别为 22.5% 与 37.5%。应以抓起结果评估动作执行，跟随分仅反映其中一环。单物体场景 25 次的结果须单列。",
+        "sources": [
+          {
+            "label": "表 1–2，PDF 第 7 与 15 页",
+            "url": "https://arxiv.org/pdf/2609.05588v3"
+          }
+        ]
       }
     ],
     "coverage": {
       "level": "deep",
       "scope": "primary-methods-experiments",
-      "source": "https://arxiv.org/html/2609.05588v1"
+      "source": "https://arxiv.org/pdf/2609.05588v3"
     },
     "figures": [],
     "tables": [

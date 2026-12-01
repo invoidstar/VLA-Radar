@@ -1,0 +1,1263 @@
+{
+  "id": "2026-12-02-seven-pdf-revisions",
+  "date": "2026-12-02",
+  "summary": "直接下载并读取七份原始 PDF 的固定版本，以真实页码复核实验表与协议。",
+  "notes": [
+    {
+      "paperId": "p145",
+      "expectedVersion": "arXiv 2610.29866v1 / 2026-10-27 original HTML Tables 1–4 & official repository",
+      "note": {
+        "status": "expanded",
+        "updatedAt": "2026-12-02",
+        "verifiedAt": "2026-12-02",
+        "version": "arXiv 2610.29866v3，表 1–4，PDF 第 7–8 页",
+        "sections": [
+          {
+            "id": "motivation",
+            "title": "几何特征若每帧独立产生，就难以积累操作历史",
+            "body": "传统VLA多依靠二维图像与语言预测连续动作；即使引入深度或点云，相关表示也常仅用于当前帧，无法持续保存被遮挡、转移过的对象关系。GeoMem-VLA认为机器人的动作决策不必每步构建可渲染的完整3D世界，却需要能跨时间保留、按任务选择的几何摘要。其核心是将从冻结三维教师学到的紧凑GeoPlan tokens存入情节内记忆，与普通视觉观测记忆并行维护。这个问题与长程任务阶段有关，但不能仅因加入几何标记就推断模型具有物理接触推理。",
+            "sources": [
+              {
+                "label": "arXiv v1 original §3–4 and appendices",
+                "url": "https://arxiv.org/html/2610.29866v1"
+              }
+            ]
+          },
+          {
+            "id": "architecture",
+            "title": "输入、GeoPlan与动作专家的接口",
+            "body": "作者将视觉观测、语言指令以及K个可学习GeoPlan查询拼入Qwen3-VL-4B的多模态序列，提取GeoPlan位置的末层表示并映射到较小几何工作维度。原有视觉语义token仍保留给动作专家，不被VGGT教师特征直接替换。动作头是条件流匹配DiT，以当前图文表征、本体状态和取出的观测/几何历史为条件，一次生成连续动作chunk。LIBERO采用7维末端增量动作和H=8；RoboTwin使用14维关节目标和H=50，两者不能共享同一动作空间或解释为相同控制周期。",
+            "sources": [
+              {
+                "label": "arXiv v1 original §3–4 and appendices",
+                "url": "https://arxiv.org/html/2610.29866v1"
+              }
+            ]
+          },
+          {
+            "id": "geometry",
+            "title": "训练时使用VGGT点图与未来EEF轨迹，测试时不用教师",
+            "body": "冻结VGGT产生当前场景point map伪标签，并带有点置信度；示范未来末端轨迹被变换进同一当前几何坐标系，二者拼接成目标，通过几何flow-matching辅助头监督GeoPlan编码。未来轨迹属于训练期可用的示范标签，不能在部署推理时读取未来真实位置。部署阶段跳过VGGT和显式三维重建，使用编码器产生的潜在GeoPlan表征，这种教师—学生蒸馏可减少在线视觉几何计算，但辅助目标对教师质量、相机标定和外参变换敏感，不能把低几何损失直接等同操作完成。",
+            "sources": [
+              {
+                "label": "arXiv v1 original §3–4 and appendices",
+                "url": "https://arxiv.org/html/2610.29866v1"
+              }
+            ]
+          },
+          {
+            "id": "memory",
+            "title": "双观测库加几何记忆：情节因果检索和压缩",
+            "body": "记忆不是简单串接历史所有帧。当前图文与GeoPlan分别查询对应历史bank，通过跨注意力读取，再由自适应门决定历史信息进入当前动作条件的程度；相邻相似条目在容量满时整合，以优先保留较不冗余的事件帧。研究中的可视化显示观测bank与geometry bank的保留位置不完全重合，若只展示并集会误判所有关键帧均被共同记住。模型在episode内因果更新而非读取之后的观测，并需在任务回合边界重置。记忆容量、分组采样和事件合并都会影响运行开销与长时表现。",
+            "sources": [
+              {
+                "label": "arXiv v1 original §3–4 and appendices",
+                "url": "https://arxiv.org/html/2610.29866v1"
+              }
+            ]
+          },
+          {
+            "id": "training",
+            "title": "同一骨干的基准适配与训练预算",
+            "body": "论文附录列出的LIBERO训练300k步、RoboTwin训练200k步，Qwen3-VL-4B和VGGT几何教师分别充当预训练语义底座和冻结辅助监督；采用不同的梯度累计、预测步长、内存容量与动作接口。训练时对当前场景point map和未来EEF位置设置独立损失权重，与动作流匹配损失共同优化。公开GitHub的20k步单任务快速示例不是论文完整300k/200k复现；RoboTwin quick-start配置说明其中EEF监督可能关闭，不能仅用默认仓库命令声称达到文章主表。该差异需要在复现实验manifest中明确固定。",
+            "sources": [
+              {
+                "label": "arXiv v1 original §3–4 and appendices",
+                "url": "https://arxiv.org/html/2610.29866v1"
+              }
+            ]
+          },
+          {
+            "id": "benchmarks",
+            "title": "论文主实验协议：LIBERO与RoboTwin两套独立Setting",
+            "body": "标准LIBERO分Spatial、Object、Goal、Long共40任务，各50次测试，动作空间为7维末端增量；RoboTwin 2.0为50个双臂任务，Clean和Randomized每任务各100次，动作输出为14维关节目标，结果分别给出Clean/Randomized/Average。不同模型的公开基线虽然同列在论文Table1/2，预训练、训练配方、检查点选择未必完全一致，不能据高分判断在统一训练预算上必然公平。两组论文内SR应分别保留而不是与真机任务或世界模型重建误差混为一个Benchmark。",
+            "sources": [
+              {
+                "label": "arXiv v1 original §3–4 and appendices",
+                "url": "https://arxiv.org/html/2610.29866v1"
+              }
+            ]
+          },
+          {
+            "id": "results",
+            "title": "主结果：98.9与91.10/91.24均是作者报告",
+            "body": "在LIBERO Table1，GeoMem-VLA的Spatial99.6%、Object99.8%、Goal99.6%、Long96.6%，四套件Average98.9%。在RoboTwin Table2，Clean91.10%、Randomized91.24%，两设置均值91.17%。作者引用的一些基线来自外部论文且数据和部署假设可能不同，本站将完整模型和同论文的Matched Ablation只放进paper-table轨道，绝不替换官方模型榜单。真实世界方面作者设计五项Astribot S1/AgileX任务，共50次尝试得到78.0%平均成功；每个任务仅10次、60条示范，统计方差和泛化边界与大型仿真不同。",
+            "sources": [
+              {
+                "label": "arXiv v1 original §3–4 and appendices",
+                "url": "https://arxiv.org/html/2610.29866v1"
+              }
+            ]
+          },
+          {
+            "id": "ablations",
+            "title": "模块消融：几何分支和时间记忆都有可辨别贡献",
+            "body": "原文Table3/4的同协议消融显示：LIBERO full98.9%、w/o Geo97.9%、w/o Memory98.2%；RoboTwin full91.17%、w/o Geo89.71%、w/o Memory90.18%。在LIBERO的Long子集，拿掉记忆从96.6%跌至94.2%，其它三个套件仅约0.2个百分点变化，说明时间历史更直接影响长程相关任务。注意w/o Geometry同时移除GeoPlan辅助监督、几何token、几何memory和融合机制，而非只关掉单项损失；因此它是完整几何分支的组合消融，不能把1.0个百分点增益纯归因于单个VGGT几何监督目标。",
+            "sources": [
+              {
+                "label": "arXiv v1 original §3–4 and appendices",
+                "url": "https://arxiv.org/html/2610.29866v1"
+              }
+            ]
+          },
+          {
+            "id": "diagnostics",
+            "title": "几何重建与记忆选择的诊断不是在线任务成绩",
+            "body": "作者对RoboTwin open_microwave和stack_blocks_three的特定轨迹进行了离线回放，用200k步checkpoint和16个因果样本绘制GeoPlan重建、未来EEF路径与两类记忆保留位置。在少量案例中，点图RMSE为0.064–0.094归一化单位，EEF预测误差为3.07–3.74毫米，不能把这些数字传播到所有任务。教师的预测点图不等于真实三维地面真值，案例也不证明端到端闭环动作增益只来自几何重建精度；需要更系统的干扰、遮挡、错误记忆与长回合测试。",
+            "sources": [
+              {
+                "label": "arXiv v1 original §3–4 and appendices",
+                "url": "https://arxiv.org/html/2610.29866v1"
+              }
+            ]
+          },
+          {
+            "id": "repro",
+            "title": "可复现资源与开放边界",
+            "body": "作者链接了项目页、GeoMem-VLA GitHub、模型托管页。2026-10-27检查GitHub README存在LIBERO/RoboTwin数据准备、训练、评测server与外部依赖说明；作者明确说默认20k步/单任务演示并非论文完整配置，而且真实机器人部署包未包含。当前公开源中权重、数据及仿真器分别由不同渠道提供，其许可证与版本需要逐一核对。官网仍显示一些Coming soon按钮，但不能因为官网延迟更新便宣称GitHub代码不存在；反过来也不能因为有仓库就判定论文完整实验被第三方成功复现。",
+            "sources": [
+              {
+                "label": "arXiv v1 original §3–4 and appendices",
+                "url": "https://arxiv.org/html/2610.29866v1"
+              }
+            ]
+          },
+          {
+            "id": "revision-dec-2026",
+            "title": "时间记忆对哪种任务影响最大",
+            "body": "LIBERO 消融中，完整模型的四套件均值为 98.9%，移除时序记忆后为 98.2%；同一对照的 Long 列从 96.6% 降到 94.2%。同时移除几何分支与记忆时，Long 进一步降至 92.0%。因此总体均值会掩盖长程任务的差异；这张表适合比较同一训练设置下的组件，RoboTwin 清洁和随机条件需要另用该基准的表格。",
+            "sources": [
+              {
+                "label": "表 1–4，PDF 第 7–8 页",
+                "url": "https://arxiv.org/pdf/2610.29866v3"
+              }
+            ]
+          }
+        ],
+        "coverage": {
+          "level": "deep",
+          "scope": "primary-methods-experiments",
+          "source": "https://arxiv.org/pdf/2610.29866v3"
+        },
+        "figures": [
+          {
+            "title": "Figure 2/3 — geometry teacher, memory banks and action expert",
+            "url": "https://arxiv.org/html/2610.29866v1",
+            "caption": "训练期点图监督与测试期潜表示、两类记忆保持不同信息；诊断图不是闭环评价。"
+          }
+        ],
+        "tables": [
+          {
+            "title": "GeoMem-VLA original source results",
+            "columns": [
+              "Setting",
+              "Full",
+              "w/o geometry",
+              "w/o memory"
+            ],
+            "rows": [
+              [
+                "LIBERO four-suite Avg",
+                "98.9%",
+                "97.9%",
+                "98.2%"
+              ],
+              [
+                "RoboTwin Clean/Randomized Avg",
+                "91.17%",
+                "89.71%",
+                "90.18%"
+              ]
+            ],
+            "locator": "Original Table 1/3 and Table 2/4",
+            "caption": "两类Benchmark分别评估。消融是组合模块移除，所有数据由作者报告。"
+          }
+        ],
+        "benchmarkReview": {
+          "status": "extracted",
+          "checkedAt": "2026-10-27",
+          "note": "Extracted Table 3/4 matched same-author full vs w/o geometry vs w/o temporal memory, plus complete primary suite/split values. LIBERO and RoboTwin separate paper-table tracks; real-world 5-task evidence only in note due 10 trials/task."
+        }
+      }
+    },
+    {
+      "paperId": "p140",
+      "expectedVersion": "arXiv:2610.31613v1 · 2026-10-26",
+      "note": {
+        "status": "expanded",
+        "updatedAt": "2026-12-02",
+        "verifiedAt": "2026-12-02",
+        "version": "arXiv 2610.31613v2，表 I–III，PDF 第 5–6 页",
+        "sections": [
+          {
+            "id": "motivation",
+            "title": "核心问题：VLA需要轻量在线故障识别，而不是又运行一个大型监控模型",
+            "body": "视觉语言动作策略可以连续输出动作片段，但任务失误并不总会以终止信号反馈，机器人可能在任务已经偏离后仍机械地继续执行。外部VLM监控通常需再次编码图像/语言、增加部署成本；另一类失败检测器虽然利用动作分布或内层特征，却往往需要故障轨迹标注。P²的研究假设是：为预测动作而训练的VLA内部已经包含与任务推进相关的表征，能否只读取当前激活、用很小的线性头预测进度，再将偏离正常推进轨迹视为故障。它没有修改VLA动作生成本身，不是训练新的VLA政策，贡献是监控而非直接提升操控任务成功率。",
+            "sources": [
+              {
+                "label": "arXiv 2610.31613v1，对应§III–VIII与Table I–V",
+                "url": "https://arxiv.org/html/2610.31613v1"
+              }
+            ]
+          },
+          {
+            "id": "representations",
+            "title": "怎样提取π₀.₅中间层信息",
+            "body": "作者用π₀.₅与PaliGemma视觉语言骨干，将各层Transformer的中间激活按token做均值池化得到固定维度向量，在不同层和不同训练目标上比较能否线性预测任务进度。对每层单独拟合线性函数w^T z+b，而不是训练另一套数十亿参数VLM；大部分运行时运算本来就是执行策略推理时的中间产物。作者也比较了同来源但未经动作后训练的纯VLM特征，从而检验额外机器人动作监督是否让失败相关的表征更容易线性读取。线性可解码性不等于神经元有可解释的因果功能，更不能说探针已经证明VLA理解所有物理失败原因。",
+            "sources": [
+              {
+                "label": "arXiv 2610.31613v1，对应§III–VIII与Table I–V",
+                "url": "https://arxiv.org/html/2610.31613v1"
+              }
+            ]
+          },
+          {
+            "id": "progress",
+            "title": "归一化任务进度与在线偏离阈值",
+            "body": "在成功示范上，根据已执行时间位置定义连续任务进度标签；作者将越靠近开始的位置赋予越大的剩余任务量，随任务推进逐渐降低。训练后的探针从当前VLA激活读出估计值，与同任务成功轨迹平均持续时间推导出的名义进度比较，只有明显落后时才给出告警。这样不要求失败数据参与探针训练，但必须有成功示范时长、当前时刻、任务相关阈值和运行时间统计；时间归一化并非真实物理进度的完美传感器。比成功示范快的轨迹不被简单惩罚，过慢但最终可恢复的执行则仍可能被误报；检测阈值由验证集校准。",
+            "sources": [
+              {
+                "label": "arXiv 2610.31613v1，对应§III–VIII与Table I–V",
+                "url": "https://arxiv.org/html/2610.31613v1"
+              }
+            ]
+          },
+          {
+            "id": "training",
+            "title": "仿真数据划分以及无失败训练的严格含义",
+            "body": "在VLABench，作者先用5000条轨迹、10项操控任务微调π₀.₅，再为进度探针收集其中六个有一定成功率的任务，共300条成功示范轨迹、每任务50条，并按80/20划分训练和校准。故障检测的独立评测使用600条policy rollout、每任务100条，成功与失败各占一半；失败时刻由人工标注，用于监督评估AUROC而非探针训练。此处“不需要失败标签”指探针优化阶段未使用，而不是研究者没有获取失败轨迹或人工真值做评价。训练VLA本身已消耗大量动作数据和算力，也不能把2K探针参数视作完整部署系统总参数。",
+            "sources": [
+              {
+                "label": "arXiv 2610.31613v1，对应§III–VIII与Table I–V",
+                "url": "https://arxiv.org/html/2610.31613v1"
+              }
+            ]
+          },
+          {
+            "id": "metrics",
+            "title": "AUROC、FPR、监控延迟与任务完成不是同一种量",
+            "body": "主要指标Episode AUROC衡量整段是否成功的可分性，State AUROC衡量失败发生后的逐时刻告警区分；TPR@5%FPR衡量低误报条件下随执行进展能检出多少失败，Detection Time表示在整段轨迹中何时检出。AUROC接近1是监控判别性能，而非“机器人有90.9%任务成功率”。作者在RTX A6000报告P²监控头约0.026毫秒、SAFE-MLP约0.12毫秒、SAFE-LSTM约0.18毫秒；这是探针额外调用的延迟，不含π₀.₅主干图像与动作计算，也不能把0.026毫秒当作一整个机器人闭环周期。",
+            "sources": [
+              {
+                "label": "arXiv 2610.31613v1，对应§III–VIII与Table I–V",
+                "url": "https://arxiv.org/html/2610.31613v1"
+              }
+            ]
+          },
+          {
+            "id": "sim-results",
+            "title": "Table I：快速探针仍有监控准确率代价",
+            "body": "原文仿真Table I显示P²在全部任务Episode AUROC为0.909、State AUROC为0.788，在未见任务Episode为0.900、State为0.794。SAFE-MLP（使用失败标签）对应0.930、0.894、0.896、0.866；因此P²并非每一列都最高，尤其有状态级检测差距。SAFE-LSTM分别为0.923、0.851、0.859、0.803，FIPER(ACE)为0.793、0.790、0.843、0.800。表中部分方法使用外部输出分布、图像或失败标签，不能把这些不同训练条件视作同预算消融。作者的核心结论是探针在检测能力与推理成本之间有竞争力，而不是所有指标上无条件胜出。",
+            "sources": [
+              {
+                "label": "arXiv 2610.31613v1，对应§III–VIII与Table I–V",
+                "url": "https://arxiv.org/html/2610.31613v1"
+              }
+            ]
+          },
+          {
+            "id": "timing",
+            "title": "Table III：故障识别时机比最终AUROC更有部署价值",
+            "body": "以5%假阳率运行时，P²在失败episode进度达到25%、50%、75%、100%时的TPR分别为0、0.19、0.54、0.64，平均检测时间为episode的0.60；对比SAFE-LSTM平均检测0.53，说明更快的线性探针不一定更早发现故障。如果机器人在跌落、碰撞或误抓后还长时间继续动作，即便Episode AUROC较高，恢复成本也可能很大。阈值选择同时决定灵敏度与误报代价，不能拿各论文在不同FPR下的单一检出率声称公平比较。",
+            "sources": [
+              {
+                "label": "arXiv 2610.31613v1，对应§III–VIII与Table I–V",
+                "url": "https://arxiv.org/html/2610.31613v1"
+              }
+            ]
+          },
+          {
+            "id": "hardware",
+            "title": "真实硬件六任务：不能把仿真表直接推广到真机",
+            "body": "真实机器人试验在Block Stack、Knife Put、Stacked Utensil、Candy Bag、Coffee Bag、Coffee Bean等任务比较逐时刻故障监控。Table IV全部任务平均AUROC中P²为0.78，SAFE-MLP为0.73，Robometer-FT(progress)为0.75，但Coffee Bean上P²只有0.26，表明同一线性表示的跨任务薄弱点可能显著。未见任务Table V的均值另为0.81；两张表的任务拆分与训练划分不同于VLABench仿真，应分开解读。真实数据需先收集演示、部署统一动作VLA和标注失败发生时间，不是零配置即插即用的安全系统。",
+            "sources": [
+              {
+                "label": "arXiv 2610.31613v1，对应§III–VIII与Table I–V",
+                "url": "https://arxiv.org/html/2610.31613v1"
+              }
+            ]
+          },
+          {
+            "id": "causality",
+            "title": "动作数据究竟贡献了什么：VLA激活与纯VLM特征对照",
+            "body": "作者比较动作后训练的π₀.₅内部特征、没有机器人动作后训练的视觉语言表征以及另一个视觉基模型，并在一致探针目标与下游故障监控设置下测得不同性能。报告的示例AUROC为π₀.₅特征0.93，对照另三组约0.61、0.81、0.88。该结果支持机器人动作目标会改变可线性读出的任务推进信息，但因训练数据、特征分布、层选择可能不同，不能推断“动作数据是唯一原因”，更不能推断探针对未见机器人本体和完全不同控制频率已充分泛化。",
+            "sources": [
+              {
+                "label": "arXiv 2610.31613v1，对应§III–VIII与Table I–V",
+                "url": "https://arxiv.org/html/2610.31613v1"
+              }
+            ]
+          },
+          {
+            "id": "limitations",
+            "title": "局限：进度与时间假设、少量任务、没有闭环恢复证明",
+            "body": "以成功平均耗时为名义进度基准可能把高效率策略、等待场景、移动机器人和长程任务错误判断为偏离；缓慢但可成功的恢复过程也可能触发告警。固定阈值校准在新场景、摄像机和任务上会遇到分布漂移。论文主要评价监控器的故障检测和成本，未在所有场景中验证由探针自动停止、重规划或恢复的完整部署收益，故不能直接转述为机器人安全性已得到改善。没有看到作者在原文中提供明确可确认的官方代码仓库，资源维度保持unknown，日后来源出现后再更新。",
+            "sources": [
+              {
+                "label": "arXiv 2610.31613v1，对应§III–VIII与Table I–V",
+                "url": "https://arxiv.org/html/2610.31613v1"
+              }
+            ]
+          },
+          {
+            "id": "revision-dec-2026",
+            "title": "失败监测应分别报告什么",
+            "body": "作者将仿真的失败区分能力与何时检测到失败分为两张表。表 II 按回合经过 25%、50%、75% 和 100% 展示检测结果，同一监测器在不同截止点的值差异明显。表 I 的低推理开销与表 III 的真机状态级检测又各有测量条件。用这个方法做在线中止或恢复时，需要分别保留检测时点、误报代价和实际策略完成率。",
+            "sources": [
+              {
+                "label": "表 I–III，PDF 第 5–6 页",
+                "url": "https://arxiv.org/pdf/2610.31613v2"
+              }
+            ]
+          }
+        ],
+        "coverage": {
+          "level": "deep",
+          "scope": "primary-methods-experiments",
+          "source": "https://arxiv.org/pdf/2610.31613v2"
+        },
+        "figures": [],
+        "tables": [
+          {
+            "title": "VLABench failure monitoring · Table I",
+            "columns": [
+              "监控器",
+              "全任务Episode AUROC",
+              "全任务State AUROC",
+              "未见任务Episode AUROC",
+              "监控延迟"
+            ],
+            "rows": [
+              [
+                "P²",
+                "0.909",
+                "0.788",
+                "0.900",
+                "0.026ms"
+              ],
+              [
+                "SAFE-MLP",
+                "0.930",
+                "0.894",
+                "0.896",
+                "0.12ms"
+              ],
+              [
+                "SAFE-LSTM",
+                "0.923",
+                "0.851",
+                "0.859",
+                "0.18ms"
+              ]
+            ],
+            "locator": "§VI-A Table I; 600 policy rollouts, RTX A6000",
+            "caption": "AUROC不是动作成功率；部分对照使用失败标签。"
+          }
+        ],
+        "benchmarkReview": {
+          "status": "extracted",
+          "checkedAt": "2026-10-26",
+          "note": "只在VLABench论文限定track提取原Table I仿真监控AUROC（含unseen及latency文字）；真实机器人检测AUROC留笔记，绝不混成策略任务SR。"
+        }
+      }
+    },
+    {
+      "paperId": "p010",
+      "expectedVersion": "arXiv 2608.05369 v1；§3–4、附录B与D.3",
+      "note": {
+        "status": "expanded",
+        "updatedAt": "2026-12-02",
+        "verifiedAt": "2026-12-02",
+        "version": "arXiv 2608.05369v2，表 3–5，PDF 第 8–10 页",
+        "sections": [
+          {
+            "id": "problem",
+            "title": "研究问题：全局任务怎样约束腕部即将发生的接触？",
+            "body": "主视角更擅长表达任务目标、对象关系与整体进度，腕部视角更接近接触和精细对齐。World-to-Wrist认为，把二者作为平行图像简单拼接，未充分利用这类角色差异，因此让全局任务条件引导未来腕部latent的预测。\n与只在训练中蒸馏未来信息的方法不同，该系统在推理时仍运行轻量腕部预测器，把预测结果交给动作头。它不读取真实未来帧，但确实额外计算未来相关的上下文；理解其速度时必须计入这条在线分支。",
+            "sources": [
+              {
+                "label": "§1；§3.1–3.2 · 指定版本原文",
+                "url": "https://arxiv.org/html/2608.05369v1"
+              }
+            ]
+          },
+          {
+            "id": "novelty",
+            "title": "贡献：固定长度任务接口加结构化辅助语言",
+            "body": "VLM用当前多视角观察和指令更新16个latent modeling token，构成全局到局部的紧凑接口；冻结V-JEPA2.1编码腕部历史，预测器在该接口条件下预测未来腕部表示，再压缩为32个动作上下文token。\n另一个贡献是W²-CoT标注，分Subtask、Reasoning和Wrist三栏，分别描述阶段、物理转移及局部证据。语言的作用是训练接口关注有用信息，而非要求机器人每次动作前先完整写出一段CoT。两条辅助任务分别约束未来动态与语义结构。",
+            "sources": [
+              {
+                "label": "§3.1–3.3；§4.1 · 指定版本原文",
+                "url": "https://arxiv.org/html/2608.05369v1"
+              }
+            ]
+          },
+          {
+            "id": "information",
+            "title": "梯度隔离：动作损失不直接改写未来预测器",
+            "body": "未来真实腕部片段只用于冻结编码器生成训练目标，停止梯度后监督预测器。预测出的dense latent又经Q-Former式adapter汇聚为紧凑上下文；进入adapter之前再次停止梯度，因此动作损失可以训练adapter，却不通过这一路直接修改未来预测器。\nVLM接口仍通过未来预测、辅助语言及其直接动作条件路径接受不同学习信号。这个细节很重要：系统不是简单让全部损失无约束地反传到所有模块，而是刻意分隔预测目标和控制目标的部分梯度路径。",
+            "sources": [
+              {
+                "label": "§3.2；§3.4 · 指定版本原文",
+                "url": "https://arxiv.org/html/2608.05369v1"
+              }
+            ]
+          },
+          {
+            "id": "annotations",
+            "title": "标注从哪里来，怎样避免把真实标签泄露给动作头",
+            "body": "离线流程先依据夹爪开合、末端运动和动作变化找到候选阶段，再由VLM结合主视角、腕部和状态动作证据生成结构化说明，并检查时间顺序、释放前提、夹爪状态及左右腕局部性。短暂抖动或重试不应凭空生成新子任务。\n训练中的动作条件只选图像、指令和latent modeling隐藏状态，不选真实辅助注释对应的隐藏状态；推理也使用相同选择。因此结构化语言是监督而非部署可见答案。标注仍依赖规则和模型质量，不应被当作经过人工全面验证的物理真值。",
+            "sources": [
+              {
+                "label": "§3.3–3.4；附录A、B.2 · 指定版本原文",
+                "url": "https://arxiv.org/html/2608.05369v1"
+              }
+            ]
+          },
+          {
+            "id": "protocol",
+            "title": "训练与测试：多任务、相机和历史预算都要保留",
+            "body": "骨干为Qwen3-VL-4B，腕部分支为冻结V-JEPA2.1 ViT-L/384、四层预测器和轻量adapter，完整模型约4.97B。LIBERO用1693条轨迹训练一个覆盖40任务的多任务策略，每任务评测50次；动作片段长度8。\nRoboTwin用clean训练集2500条轨迹、每任务50条，不混入大量随机化训练数据，动作长度16；真实实验为三种CoBoT Magic任务，每任务100条示范。因此RoboTwin Hard 18.21%不能与使用27,500条混合示范的高分直接拼成同预算排名。",
+            "sources": [
+              {
+                "label": "§4.1；附录B–C · 指定版本原文",
+                "url": "https://arxiv.org/html/2608.05369v1"
+              }
+            ]
+          },
+          {
+            "id": "results",
+            "title": "关键结果与消融：腕部预测和语言监督各贡献什么",
+            "body": "LIBERO平均98.5%，移除腕部预测器降到97.5%，移除W²-CoT降到98.0%。预测主视角、同时预测主视角和腕部，分别得到97.7%和98.0%，支持在所测精细操作中专注腕部目标的选择，而非证明多视角未来预测普遍更差。\nRoboTwin Easy/Hard分别为60.71%和18.21%。真实任务标准条件平均70.00%，对照VLA-JEPA为54.44%、π0为42.22%。成功率、各子任务完成进度和轨迹样例是不同证据，应一起看，不能仅凭一次成功视频说明闭环稳定性。",
+            "sources": [
+              {
+                "label": "Tables 1–4；附录D.3 · 指定版本原文",
+                "url": "https://arxiv.org/html/2608.05369v1"
+              }
+            ]
+          },
+          {
+            "id": "speed",
+            "title": "速度口径：87Hz不是每秒87次重新观察并决策",
+            "body": "附录明确按动作片段长度除以整段生成时间计算吞吐：16个动作用183毫秒，得到87.43个动作/秒。若每次都重新生成一段，其策略调用频率约为1/0.183，即5.46次/秒；两种数字回答的是不同问题。\n模型不自回归解码CoT，显著减少这类语言开销，但仍需要腕部历史编码和预测。LIBERO表中的110.58毫秒与真实配置183毫秒属于不同片段与设置，也不能混用。高动作吞吐支持控制供给能力，却不等于相同频率的视觉反馈更新。",
+            "sources": [
+              {
+                "label": "Table 4(b)；附录D.3 · 指定版本原文",
+                "url": "https://arxiv.org/html/2608.05369v1"
+              }
+            ]
+          },
+          {
+            "id": "reading",
+            "title": "读图路线：全局条件—历史—预测—控制",
+            "body": "沿Figure 2依次检查：当前VLM接口如何进入预测器、腕部历史如何提供动态证据、预测latent怎样压缩、动作头最终读取哪些token。尤其查看两处停止梯度和辅助注释隐藏状态被排除的位置。\n再用Table 4比较有无腕部预测、是否生成CoT、latent数量以及预测视角。读完应能同时解释性能与成本：这个方法不是无成本的未来知识蒸馏，而是在不生成自然语言推理的前提下，保留了一条在线的局部未来预测路径。",
+            "sources": [
+              {
+                "label": "Figure 2；Table 4；附录B.2 · 指定版本原文",
+                "url": "https://arxiv.org/html/2608.05369v1"
+              }
+            ]
+          },
+          {
+            "id": "revision-dec-2026",
+            "title": "腕部预测的收益怎样拆开",
+            "body": "表 5 的 LIBERO 对照中，完整模型四套件均值为 98.5%，移除腕部预测器得到 97.5%，移除 W²-CoT 得到 98.0%。前者在长程套件从 95.2% 降至 93.6%。表 4 另为真机子步骤规定进度计分，同一次未完整成功的 rollout 仍可能取得部分分。两种结果应分别登记，腕部模块的一点均值收益也不应套用到真机。",
+            "sources": [
+              {
+                "label": "表 3–5，PDF 第 8–10 页",
+                "url": "https://arxiv.org/pdf/2608.05369v2"
+              }
+            ]
+          }
+        ],
+        "coverage": {
+          "level": "deep",
+          "scope": "primary-methods-experiments",
+          "source": "https://arxiv.org/pdf/2608.05369v2"
+        },
+        "figures": [
+          {
+            "title": "Figure 2：任务条件下的腕部未来预测",
+            "url": "https://arxiv.org/html/2608.05369v1#S2.F2",
+            "caption": "读图时区分当前观察、历史腕部、训练未来目标和在线预测结果；预测器在部署时仍然存在，辅助CoT解码则不存在。"
+          }
+        ],
+        "tables": [
+          {
+            "title": "速度数字的正确含义",
+            "columns": [
+              "真实配置",
+              "片段长度",
+              "片段生成时间",
+              "摊销动作吞吐"
+            ],
+            "rows": [
+              [
+                "W²-VLA",
+                "16",
+                "183 ms",
+                "87.43 动作/秒"
+              ],
+              [
+                "π0",
+                "50",
+                "417.55 ms",
+                "119.75 动作/秒"
+              ],
+              [
+                "VLA-JEPA",
+                "7",
+                "68.55 ms",
+                "102.12 动作/秒"
+              ]
+            ],
+            "locator": "附录D.3",
+            "caption": "吞吐不是视觉闭环重新规划频率；不同片段长度还会改变对新观察的反应方式。"
+          }
+        ],
+        "benchmarkReview": {
+          "status": "extracted",
+          "checkedAt": "2026-09-20",
+          "note": "最终24篇清理：提取7条源定位记录；无精确表格时只记录正文可确认的定量上界/任务计数，不从曲线估值。"
+        }
+      }
+    },
+    {
+      "paperId": "p099",
+      "expectedVersion": "arXiv:2609.05588v1（2026-09-04），方法、规模实验、OOD评测与附录；2026-09-24复核",
+      "note": {
+        "status": "expanded",
+        "updatedAt": "2026-12-02",
+        "verifiedAt": "2026-12-02",
+        "version": "arXiv 2609.05588v3，表 1–2，PDF 第 7 与 15 页",
+        "sections": [
+          {
+            "id": "problem",
+            "title": "问题：把WAM从“视频模型适配”改成“机器人预训练问题”",
+            "body": "论文把研究问题从如何把现成视频生成器接到动作头，转向能否从操控数据本身预训练并规模化整个世界—动作系统。作者强调，多数WAM继承自然视频生成器，使潜空间、生成速度和动作接口都带着非控制目标的先验；GE-Act 2.0因此把可训练的生成与动作部件重新初始化，把零样本OOD能力作为预训练质量的主要检验，而不是先对目标任务做SFT再看最终分数。",
+            "sources": [
+              {
+                "label": "arXiv 正文",
+                "url": "https://arxiv.org/html/2609.05588v1"
+              }
+            ]
+          },
+          {
+            "id": "representation",
+            "title": "CoAE：为控制而不是只为重建设计潜空间",
+            "body": "CoAE把256×384图像压到4×6的512维潜网格，即每帧24个token，空间轴压缩达到64×。训练同时使用像素/感知/对抗重建损失和SigLIP2、V-JEPA2.1、DINOv3多教师表征对齐。这里的关键不是单纯追求高压缩率，而是要求压缩后的视觉状态仍能支持动作恢复、时空结构和语言相关语义，减少未来生成进入控制环时的token成本。",
+            "sources": [
+              {
+                "label": "arXiv 正文",
+                "url": "https://arxiv.org/html/2609.05588v1"
+              }
+            ]
+          },
+          {
+            "id": "planner",
+            "title": "SVP：一次前向完成未来视觉规划",
+            "body": "单步视觉规划器以当前多视角潜变量和语言为条件，在一次flow-generator前向中直接得到完整未来视觉状态，同时预测近端稠密与更远期稀疏未来。这样做的研究意义是把视觉生成和IDM拆成可独立预训练模块：视觉规划可以吸收无动作视频，IDM可以吸收缺语言或失败的机器人轨迹，而不必先要求两类数据同时具备完整标签。",
+            "sources": [
+              {
+                "label": "arXiv 正文",
+                "url": "https://arxiv.org/html/2609.05588v1"
+              }
+            ]
+          },
+          {
+            "id": "alignment",
+            "title": "KASO：显式处理“未来合理但动作标签不匹配”",
+            "body": "同一场景和指令可能有多种正确完成方式。若生成器预测的是另一条合理未来，却仍用记录示范的动作监督IDM，就形成作者所称validity gap。KASO从多个候选未来中，用当前IDM判断哪些与记录动作模式兼容，只对兼容候选施加生成未来上的动作监督。它处理的是多模态行为配对错误，而不是通常意义上的生成质量不足。",
+            "sources": [
+              {
+                "label": "arXiv 正文",
+                "url": "https://arxiv.org/html/2609.05588v1"
+              }
+            ]
+          },
+          {
+            "id": "data",
+            "title": "训练数据：规模和技能覆盖同时被当作变量",
+            "body": "论文把操控数据从300小时逐步扩展到30,000小时，并跟踪两种机器人形态的零样本OOD表现。G2-90D在整体混合中占比不到2%，却随更大共享语料获得17.7个百分点提升，因此作者将其解释为跨形态迁移证据。更重要的是，技能级数据覆盖与成功率之间Pearson r=0.80、Spearman ρ=0.85，说明“总小时数”并不能完全替代技能分布覆盖。",
+            "sources": [
+              {
+                "label": "arXiv 正文",
+                "url": "https://arxiv.org/html/2609.05588v1"
+              }
+            ]
+          },
+          {
+            "id": "protocol",
+            "title": "协议：主要问题是预训练能力，而不是目标域适配能力",
+            "body": "真实机器人主评测覆盖100个任务、20类操控技能，并持出场景、背景、光照和物体实例；模型直接使用预训练checkpoint，不做任务或形态特定SFT。附录中的RoboTwin、GenieSim-Instruction与LIBERO-Plus则属于不同的标准化模拟协议，其中LIBERO-Plus先在标准LIBERO上适配。两类结果回答的问题不同，不能用一个平均值合并。",
+            "sources": [
+              {
+                "label": "arXiv 正文",
+                "url": "https://arxiv.org/html/2609.05588v1"
+              }
+            ]
+          },
+          {
+            "id": "results",
+            "title": "结果：规模收益显著，但鲁棒性不是各轴均匀提高",
+            "body": "300→30,000小时把G1-OP从17.1%提高到44.1%，G2-90D从13.4%提高到31.1%；语言压力测试中，对对象、颜色、形状和位置的grounding至少达到90%。LIBERO-Plus上总体80.4%，但相机94.1%、噪声95.5%，机器人状态50.7%、背景60.5%，显示“总体鲁棒”并不意味着对不同扰动来源同样稳健。",
+            "sources": [
+              {
+                "label": "arXiv 正文",
+                "url": "https://arxiv.org/html/2609.05588v1"
+              }
+            ]
+          },
+          {
+            "id": "limits",
+            "title": "边界：规模定律仍依赖作者定义的数据分布和系统设计",
+            "body": "这项工作支持“机器人数据上的WAM预训练可以随规模增长”这一结论，但尚不能推出任意WAM都遵循相同斜率，也不能把G2提升全部归于跨形态迁移，因为共享技能、训练配方和表示均同时变化。KASO依赖IDM对动作兼容性的判断，单步未来也可能牺牲复杂多模态预测。阅读时应把数据规模、技能覆盖、表示设计和联合训练分别记账。",
+            "sources": [
+              {
+                "label": "arXiv 正文",
+                "url": "https://arxiv.org/html/2609.05588v1"
+              }
+            ]
+          },
+          {
+            "id": "comparison-notes",
+            "title": "对照归因：规模、表示与联合训练不能混成单因素",
+            "body": "GE-Act 2.0 的 scaling 表最适合支持“在同一系统设计下增加机器人预训练覆盖会提高零样本 OOD 成功率”，而不是证明 CoAE、SVP 或 KASO 中某一个组件单独产生全部提升。300、1200、5000、30000 小时阶段同时改变了可见技能和数据来源覆盖；组件价值应回到对应消融，规模价值则看同配方曲线。尤其真实 100-task OOD 与 LIBERO-Plus 先适配后鲁棒评测回答不同问题，不能把二者平均后称为统一泛化分。",
+            "sources": [
+              {
+                "label": "正文复核 · 证据解释",
+                "url": "https://arxiv.org/html/2609.05588v1"
+              }
+            ]
+          },
+          {
+            "id": "evidence-boundary",
+            "title": "证据边界：训练阶段小时数和技能覆盖要避免重复记账",
+            "body": "论文列出的 39K 小时 SVP、32K 小时 IDM、30K 小时 co-training 描述的是不同训练阶段/可用数据池，并不意味着存在 101K 小时互不重叠的独立机器人轨迹。站点在描述规模时应优先采用作者明确的阶段语义，不把阶段小时数相加制造更大的“总数据量”。技能覆盖与成功率的 Pearson/Spearman 相关也只能说明在作者数据构成下覆盖度具有解释力，不能自动证明增加任意新技能数据都会带来同样边际收益。",
+            "sources": [
+              {
+                "label": "正文复核 · 证据解释",
+                "url": "https://arxiv.org/html/2609.05588v1"
+              }
+            ]
+          },
+          {
+            "id": "radar-reading",
+            "title": "在 Radar 中的用法：预训练证据与下游鲁棒结果分层",
+            "body": "这篇论文同时是 WAM 预训练研究和 LIBERO-Plus 结果来源。Radar 因此应把 30K 小时扩展、跨 embodiment 迁移和 KASO 作为方法/训练层证据，而把 LIBERO-Plus 七扰动轴保留在 Result Report；真实 100-task OOD 则维持作者自定义协议，不因都叫“泛化”就与 LIBERO-Plus 合并。这样读者可以分别回答“规模是否有效”“标准鲁棒协议上表现如何”“真实零样本任务覆盖如何”，避免一个总体数字遮住三类结论。",
+            "sources": [
+              {
+                "label": "正文复核 · 证据解释",
+                "url": "https://arxiv.org/html/2609.05588v1"
+              }
+            ]
+          },
+          {
+            "id": "revision-dec-2026",
+            "title": "跟对物体与拿起物体怎样区分",
+            "body": "表 2 固定预训练组件和 300 小时连接训练数据，未使用专为该评测准备的 SFT。四物体场景每个目标 10 次；保留预训练损失的 E2E+PT 与 KASO 的目标跟随均值同为 95%，但完成抓起的均值分别为 22.5% 与 37.5%。应以抓起结果评估动作执行，跟随分仅反映其中一环。单物体场景 25 次的结果须单列。",
+            "sources": [
+              {
+                "label": "表 1–2，PDF 第 7 与 15 页",
+                "url": "https://arxiv.org/pdf/2609.05588v3"
+              }
+            ]
+          }
+        ],
+        "coverage": {
+          "level": "deep",
+          "scope": "primary-methods-experiments",
+          "source": "https://arxiv.org/pdf/2609.05588v3"
+        },
+        "figures": [],
+        "tables": [
+          {
+            "title": "GE-Act 2.0 关键规模与鲁棒性结果",
+            "columns": [
+              "设置",
+              "较小配置",
+              "较大/最终配置"
+            ],
+            "rows": [
+              [
+                "G1-OP零样本OOD",
+                "300h: 17.1%",
+                "30,000h: 44.1%"
+              ],
+              [
+                "G2-90D零样本OOD",
+                "300h: 13.4%",
+                "30,000h: 31.1%"
+              ],
+              [
+                "LIBERO-Plus",
+                "StarVLA 74.1%; π0.5 84.4%",
+                "GE-Act 2.0 80.4%"
+              ]
+            ],
+            "locator": "§5；Appendix A.3 Table 5",
+            "caption": "作者报告；真实机器人规模实验与LIBERO-Plus属于不同协议，不跨表合成。"
+          }
+        ],
+        "benchmarkReview": {
+          "status": "extracted",
+          "checkedAt": "2026-09-24",
+          "note": "本批结构化其 LIBERO-Plus Table 5 原表；真实机器人100任务和其他模拟结果保留在笔记，不与目标域SFT结果混排。"
+        }
+      }
+    },
+    {
+      "paperId": "p124",
+      "expectedVersion": "arXiv:2610.04607v1（2026-10-03），semantic 3D future、physical closure、action conditioning、LIBERO/CALVIN、future geometry 与三项真机任务；2026-10-06复核",
+      "note": {
+        "status": "expanded",
+        "updatedAt": "2026-12-02",
+        "verifiedAt": "2026-12-02",
+        "version": "arXiv 2610.04607v2，表 1–5，PDF 第 5–8 页",
+        "sections": [
+          {
+            "id": "problem",
+            "title": "问题：共享未来 feature 并不保证预测的是“这个动作”会造成的物理未来",
+            "body": "VLA 中加入未来图像或 latent feature 监督，可以迫使 representation 包含一些动态信息，但两个缺口仍然存在：第一，视觉上合理的当前/未来预测可能在3D几何上互相矛盾，例如背景漂移或物体形状变化；第二，如果未来分支只读共享视觉 feature，它并不知道 policy 最终准备执行哪一段动作，同一场景对应的多种可能未来会被混在一起。ForeAct3D 因而把未来定义成 action-chunk endpoint 的 semantic 3D state，并显式把物理约束与 planned action 接入训练。",
+            "sources": [
+              {
+                "label": "arXiv v1 正文",
+                "url": "https://arxiv.org/html/2610.04607v1"
+              }
+            ]
+          },
+          {
+            "id": "state",
+            "title": "Semantic 3D state：depth + 三类语义 + camera pose，而不是生成整段视频",
+            "body": "每个时刻的状态由外部相机与腕相机两视角组成，预测 depth、background/robot/object 三类 semantic mask 和 camera pose，再利用已知 intrinsics 回投到共同世界坐标。模型只预测 action horizon 终点 t+T，而不是为中间每个动作生成 RGB frame。这样 supervision 聚焦于“动作执行完后空间关系应该怎样”，同时保留 metric geometry。限制也很明确：所有物体被合成一个 object 类，预测本身不建立 instance identity 或跨时刻 object correspondence。",
+            "sources": [
+              {
+                "label": "arXiv v1 正文",
+                "url": "https://arxiv.org/html/2610.04607v1"
+              }
+            ]
+          },
+          {
+            "id": "queries",
+            "title": "Geometric queries：从 policy backbone 直接解码当前和未来结构",
+            "body": "ForeAct3D 在用于动作生成的共享 backbone representation 上引入 learnable geometric queries；当前与未来分别有 depth、semantic、pose 查询。它们先从场景 feature 读取信息，再由专门 decoder 输出几何与语义。因为这些 query 直接依赖 policy backbone，几何监督不是独立 world model 的旁路损失，而会反向塑造动作 representation。论文的设计目标不是在测试时调用一个昂贵未来生成器，而是训练阶段让 action policy 学会包含可解释的3D世界变化结构。",
+            "sources": [
+              {
+                "label": "arXiv v1 正文",
+                "url": "https://arxiv.org/html/2610.04607v1"
+              }
+            ]
+          },
+          {
+            "id": "closure",
+            "title": "Physical-consistency closure：用三个约束把当前与未来真正连起来",
+            "body": "作者设置三类 closure。Background staticity 假设固定环境在世界坐标中应保持不变；instance-level rigidity 约束移动物体在变换前后维持近似刚体形状；wrist-camera kinematics 则把预测相机位姿与 end-effector 运动学绑定。三个 loss 联合正则 current/future state，避免各自独立预测虽然单帧好看但跨时刻不一致。这个 closure 也暴露适用边界：可变形物体、运动背景或非刚性接触不一定满足现有约束。",
+            "sources": [
+              {
+                "label": "arXiv v1 正文",
+                "url": "https://arxiv.org/html/2610.04607v1"
+              }
+            ]
+          },
+          {
+            "id": "action-conditioning",
+            "title": "Action conditioning：未来 query 只对 policy 真正输出的 action chunk 做条件化",
+            "body": "当前场景无法唯一确定未来，因为不同动作会导致不同接触结果。ForeAct3D 将 policy-generated action chunk 投影到 query feature space，并让三个 future queries 额外 cross-attend action feature；current queries 保持 scene-only。未来预测时刻与 action horizon 共用 T，因此监督直接对应 policy 当前准备执行的整段动作。这个接口比把 action 和视觉简单拼接更有针对性：只有未来分支需要知道 planned interaction，而当前 state estimation 不应被未来动作污染。",
+            "sources": [
+              {
+                "label": "arXiv v1 正文",
+                "url": "https://arxiv.org/html/2610.04607v1"
+              }
+            ]
+          },
+          {
+            "id": "libero",
+            "title": "LIBERO：单一模型覆盖四套件时平均98.3%，但应和同训练协议比较",
+            "body": "Table 1 明确分成 one-model-per-suite 与 one-model-for-all-suites 两组。ForeAct3D 属于后者，Spatial 99.2、Object 99.2、Goal 98.4、Long 96.2、平均98.3%；同组 base StarVLA-OFT 为97.8/98.6/96.2/93.8，平均96.6。平均提升1.7个百分点，Goal/Long 增益更明显。Radar 因此只在“单一模型覆盖四套件”协议下结构化这两行，不把它与每套单独训练的 Spatial Forcing 98.5%直接当作公平总榜。",
+            "sources": [
+              {
+                "label": "arXiv v1 正文",
+                "url": "https://arxiv.org/html/2610.04607v1"
+              }
+            ]
+          },
+          {
+            "id": "calvin",
+            "title": "CALVIN：没有 robot pretraining 的 ABC→D 组中，长程链长从2.94升至3.73",
+            "body": "CALVIN 实验强调 ABC 训练、未见 D 环境评测，并把有/无 robot pretraining 分组。ForeAct3D 与 StarVLA-OFT 共享训练配置，主要差异就是提出的 geometric modeling 模块；平均 task length 从2.94提升到3.73，五级任务完成率为94.2/85.3/74.4/64.4/54.8。这个分组很重要：DreamVLA 等带机器人预训练方法数值更高，但训练前提不同，不能用单一链长数字忽略 pretraining boundary。",
+            "sources": [
+              {
+                "label": "arXiv v1 正文",
+                "url": "https://arxiv.org/html/2610.04607v1"
+              }
+            ]
+          },
+          {
+            "id": "prediction",
+            "title": "预测质量：GT-mask 指标和 predicted-mask 指标必须分开解释",
+            "body": "在 CALVIN future geometry 上 ForeAct3D 的 instance Chamfer distance约0.0137m、Recall@2cm 92.8%，但这些 object geometry 指标使用 GT instance masks，不能当作系统已经完整解决 instance discovery。使用 predicted semantic support 后，CALVIN translation error 从1.25cm变为3.49cm、Recall 从92.8%降到65.9%，清楚暴露 segmentation error。LIBERO predicted-mask 反而出现0.87cm优于GT mask 1.06cm，作者提醒这是选择进入 centroid 的像素集合变化，不能解释成场景恢复更准确。",
+            "sources": [
+              {
+                "label": "arXiv v1 正文",
+                "url": "https://arxiv.org/html/2610.04607v1"
+              }
+            ]
+          },
+          {
+            "id": "real",
+            "title": "真机累计消融：最终37.8%来自三项任务共45次试验，而非单任务平均幻觉",
+            "body": "真机使用 AgileX 平台，三项 tabletop 任务各50 demonstrations、每配置每任务15 trials，总共45次。StarVLA-OFT 最终完整成功合计3/45，对应平均6.7%；加入 semantic 3D 后22.2%，再加 physical consistency为26.7%，最终 action conditioning 后17/45即37.8%。其中 yellow-area 任务区分“曾经进入目标区”的 reach 与“结束时仍留在目标区”的 success，防止短暂触达被当成任务完成；长任务也单列第一阶段进度。",
+            "sources": [
+              {
+                "label": "arXiv v1 正文",
+                "url": "https://arxiv.org/html/2610.04607v1"
+              }
+            ]
+          },
+          {
+            "id": "ablation",
+            "title": "消融把三类贡献分开：3D监督、物理closure、action conditioning 都有独立作用",
+            "body": "LIBERO 累计消融从 base 96.6→semantic 3D 97.3→physical closure 97.9→action conditioning 98.3；CALVIN 保留 semantic 3D 与 action conditioning 后，去掉 kinematics/background/rigidity 分别从3.73降至3.68/3.65/3.55，全部 closure 去掉为3.45。未来定位中去 action conditioning 后，LIBERO Inst-CD 从0.0088变0.0124、translation error 从1.06cm变2.59cm；这比只看最终成功率更直接支持“planned action 对未来结构预测有实质信息”。",
+            "sources": [
+              {
+                "label": "arXiv v1 正文",
+                "url": "https://arxiv.org/html/2610.04607v1"
+              }
+            ]
+          },
+          {
+            "id": "limits",
+            "title": "边界：训练期世界监督很强，但测试时并没有显式 look-ahead 或恢复机制",
+            "body": "ForeAct3D 的 future prediction 在 inference 时完全关闭，动作仍由 policy 一次产生；因此它证明的是“未来3D/物理监督能改善 representation”，而不是测试时 world model planning。若实际执行偏离预测，它没有显式比较 predicted future 与新观测再 replanning。物理closure依赖静态背景和近似刚体假设，三类语义也忽略对象身份。未来若要处理柔性物体、动态环境或多对象 correspondence，需要扩展状态表示与约束；作者也把利用预测未来直接 refine action 留作后续方向。",
+            "sources": [
+              {
+                "label": "arXiv v1 正文",
+                "url": "https://arxiv.org/html/2610.04607v1"
+              }
+            ]
+          },
+          {
+            "id": "revision-dec-2026",
+            "title": "比较长程成功时如何选择分母",
+            "body": "表 2 的 CALVIN ABC→D 同时给出平均完成长度 3.73 和完成五步的比例 54.8%，分别描述部分进展与完整链成功。真机累积消融另用每任务 15 次这一较小分母，表 4 加入动作条件后的一列 60.0% 对应 9/15，另一列 20.0% 对应 3/15。单次试验约占 6.7 个百分点，复核该消融时保留原始分子分母。",
+            "sources": [
+              {
+                "label": "表 1–5，PDF 第 5–8 页",
+                "url": "https://arxiv.org/pdf/2610.04607v2"
+              }
+            ]
+          }
+        ],
+        "coverage": {
+          "level": "deep",
+          "scope": "primary-methods-experiments",
+          "source": "https://arxiv.org/pdf/2610.04607v2"
+        },
+        "figures": [],
+        "tables": [
+          {
+            "title": "ForeAct3D · LIBERO / CALVIN 主结果",
+            "columns": [
+              "Benchmark",
+              "Base",
+              "ForeAct3D"
+            ],
+            "rows": [
+              [
+                "LIBERO · one model for all suites",
+                "96.6%",
+                "98.3%"
+              ],
+              [
+                "CALVIN ABC→D · no robot pretraining",
+                "2.94",
+                "3.73"
+              ]
+            ],
+            "locator": "Tables 1–2",
+            "caption": "作者报告；两行指标单位不同，分别为 LIBERO 成功率和 CALVIN 平均任务链长，不合成为统一排名。"
+          }
+        ],
+        "benchmarkReview": {
+          "status": "extracted",
+          "checkedAt": "2026-10-06",
+          "note": "LIBERO one-model-for-all 与 CALVIN ABC→D/no-pretraining 主表可明确定位；本轮分别建立 track 并保留指标单位/训练前提。"
+        }
+      }
+    },
+    {
+      "paperId": "p142",
+      "expectedVersion": "arXiv:2610.00575v1 · 2026-10-26",
+      "note": {
+        "status": "expanded",
+        "updatedAt": "2026-12-02",
+        "verifiedAt": "2026-12-02",
+        "version": "arXiv 2610.00575v2，表 I–IV，PDF 第 5–7 页",
+        "sections": [
+          {
+            "id": "problem",
+            "title": "研究问题：RGB世界模型的间接接口和策略视角信息损失",
+            "body": "用于机器人策略评估的世界模型通常先预测未来RGB帧，再把生成的帧输入冻结视觉语言模型，以取得策略能够消费的表示。这个往返路径既承担画面生成的昂贵计算，也可能把动作决策真正关心的物体关系混在大量外观细节中。Token-World提出直接在冻结VLM的视觉token空间建模动作条件的未来状态，从而把世界模拟器的输出接口和下游策略输入对齐。关键问题不只是让特征重建得更接近原像素，而是让同一个固定策略在预测表示和真实表示下输出一致动作。它不是直接生成机器人动作的VLA，闭环评测指的是将世界模型作为策略模拟环境，不能将仿真器质量误写为真实机器人成功率。",
+            "sources": [
+              {
+                "label": "arXiv 2610.00575v1 章节与原表",
+                "url": "https://arxiv.org/html/2610.00575v1"
+              }
+            ]
+          },
+          {
+            "id": "svae",
+            "title": "特征压缩：保留空间token布局，只压缩每个token的通道",
+            "body": "原文冻结视觉语言模型提取每帧N个高维视觉token，并单独训练语义VAE把它们映射到紧凑高斯潜空间。主设置的token数为108，原通道2560维，压缩后每个token只有16维；空间位置数量保持不变，不在图像token间做池化或聚类。训练时损失同时包含原特征的均方误差、余弦方向差异与KL正则；导出供动力学学习使用的状态时采用后验均值，之后编码器和解码器被冻结。这个设计减少了连续未来预测的每步维度，但不能说没有信息损失，消融指出极低维度会牺牲语义保真，过高维度则使动力学建模困难。",
+            "sources": [
+              {
+                "label": "arXiv 2610.00575v1 章节与原表",
+                "url": "https://arxiv.org/html/2610.00575v1"
+              }
+            ]
+          },
+          {
+            "id": "state",
+            "title": "动作条件状态：紧凑视觉token与机器人本体状态同时演化",
+            "body": "模型的世界状态不是单个图像潜变量，而是紧凑视觉表示与proprioception的有序组合。机器人动作通过独立投影进入时间转移模型，预测的是给定此前状态和当前动作之后的下一状态分布。空间注意力负责一帧内部token的相互作用，时间维采用因果注意力以免在预测时偷看未来观测。时空两个轴分解计算；当时间窗口有限时，另有固定大小的GRU记忆从一个窗口传到下一窗口。这个GRU并非独立的高层任务规划模块，而是转换模型内部历史摘要，真实机器人状态能否完整观测、相机标定质量以及训练动作的尺度仍限制预测。",
+            "sources": [
+              {
+                "label": "arXiv 2610.00575v1 章节与原表",
+                "url": "https://arxiv.org/html/2610.00575v1"
+              }
+            ]
+          },
+          {
+            "id": "objective",
+            "title": "训练目标：x0参数化流匹配与shortcut forcing，不是像素扩散",
+            "body": "紧凑动力学网络采用条件流模型，在给定动作和过去紧凑状态时预测未来压缩状态。作者选择x0参数化的流目标并结合shortcut forcing，将自身生成的中间状态回送用于学习，以减少测试时多步滚动的分布偏移；这与语义VAE的压缩训练分开进行。实际世界模型保持因果历史，不能在推理使用未来真值特征。用额外RGB解码器渲染图像只是供可视化及人工检查，正文明确它不参与在线状态递推，也不作为策略输入前置步骤。因此评测必须分清语义VAE重建误差、模型预测误差、独立RGB渲染误差及策略动作一致性。",
+            "sources": [
+              {
+                "label": "arXiv 2610.00575v1 章节与原表",
+                "url": "https://arxiv.org/html/2610.00575v1"
+              }
+            ]
+          },
+          {
+            "id": "autoregressive",
+            "title": "自回归预测：逐步生成世界状态，而非逐关节预测动作",
+            "body": "推理先用观测编码得到当前紧凑状态，接着对动作序列依次生成后续状态；每次预测又加入历史，并在窗口滑动时保留循环记忆。下一状态分布依赖已经预测的状态与相应动作，属于时间维自回归world rollout。它并不意味着语言模型逐token生成动作，也不表示每个自由度单独自回归。论文比较了长距离chunk 0/5/10/15的偏移趋势，16个动作组成一个评测chunk；随着递推变长，误差传播仍然存在，只是紧凑语义状态相较RGB重建路径表现出更慢的退化。不能拿开环每帧余弦分数替代长序列闭环结果。",
+            "sources": [
+              {
+                "label": "arXiv 2610.00575v1 章节与原表",
+                "url": "https://arxiv.org/html/2610.00575v1"
+              }
+            ]
+          },
+          {
+            "id": "protocol",
+            "title": "评测协议：RoboTwin与真实Franka的数据不是同一成功率排行榜",
+            "body": "作者在RoboTwin 50个操作任务采集每任务100条轨迹，其中50条成功、50条失败，总计5000条；真实Franka六类任务另采集600条成功轨迹。两个数据分别按9:1拆分训练与验证，比较IRASim、Ctrl-World和WorldGym时使用相同数据，但真实数据成功/失败构成和RoboTwin不同。开环任务固定回放真实动作，计算VLM特征余弦与NMSE、同一冻结策略输出动作的余弦与NMSE。这些是连续相似度，不是通常RoboTwin的任务成功百分比。闭环另比较模拟策略成功率与参照环境的相关程度，因此定义了不同的评价问题。",
+            "sources": [
+              {
+                "label": "arXiv 2610.00575v1 章节与原表",
+                "url": "https://arxiv.org/html/2610.00575v1"
+              }
+            ]
+          },
+          {
+            "id": "openloop",
+            "title": "Table I：特征相似与策略动作一致性不可合并成一个分数",
+            "body": "原表在RoboTwin50任务中，Token-World的VLM feature cosine为0.7714、NMSE 0.4892；Ctrl-World对应0.7097和0.6437。固定策略动作cosine为0.9439、NMSE 0.1145；Ctrl-World对应0.9265与0.1463。在Franka六任务，Token-World feature cosine为0.7506、action cosine为0.9402。四种指标的物理意义和方向不相同，不能将0.94的动作余弦当作94%成功率，也不能直接和RoboTwin官方Clean/Randomized排行叠在一起。网站仅记录原表一致性数值并标记paper-table，所有结果是作者报告，没有现场复现。",
+            "sources": [
+              {
+                "label": "arXiv 2610.00575v1 章节与原表",
+                "url": "https://arxiv.org/html/2610.00575v1"
+              }
+            ]
+          },
+          {
+            "id": "closedloop",
+            "title": "闭环模拟精度和效率：Pearson相关与每步模拟秒数",
+            "body": "作者在不同策略—任务组合上把模拟得到的任务成功率与参考环境成功率比较。Token-World报告Pearson r=0.794，Ctrl-World为0.583，说明预测世界模型对这组控制策略的成功率排序更接近参考值；但相关强不等于成功率绝对误差小，也不保证在全新策略或真实硬件上具有同样可靠度。每步世界模拟耗时报告0.359秒，并称比IRASim、Ctrl-World与WorldGym分别快约2.0、5.3和6.1倍。耗时针对模拟一步，不是机器人闭环控制频率；另外不能将这一GPU环境数值转为跨设备无条件速度比较。",
+            "sources": [
+              {
+                "label": "arXiv 2610.00575v1 章节与原表",
+                "url": "https://arxiv.org/html/2610.00575v1"
+              }
+            ]
+          },
+          {
+            "id": "ablation",
+            "title": "消融和限制：压缩率的可建模性—重建保真折中",
+            "body": "作者分别比较RGB-VAE表示与VLM紧凑表示、直接在原始VLM视觉token上建模与先压缩后建模，以及每token 8、16、32、48维的表现。16维在这组模型、数据和训练设置中取得相对稳定的动作一致性与重建质量折中，不能推广为所有冻结视觉编码器的最优维度。潜空间预测仍可能累积长期接触和遮挡错误，真实Franka训练轨迹构成相对单一；空间token保持位置并不自动获得显式几何一致性，任务相关性依赖冻结VLM和下游策略。复现时应确认Qwen3-VL视觉token定义、原始特征归一化、状态/动作维数、训练预算和冻结边界。",
+            "sources": [
+              {
+                "label": "arXiv 2610.00575v1 章节与原表",
+                "url": "https://arxiv.org/html/2610.00575v1"
+              }
+            ]
+          },
+          {
+            "id": "resources",
+            "title": "公开资源状态：作者代码链接当前指向说明占位仓库",
+            "body": "论文给出作者项目页，也有GitHub链接；但该仓库README明确当前正在整理准备公开实现，main只有占位信息而没有训练、推理和验证代码。因此目前只能把项目主页记为已核验资源入口，不能把链接显示成已公开可执行代码，不能推断权重、数据集、完整训练、许可证与评估工具已开放。网站只保存一手论文和作者页用于阅读，报告中的仿真速度与性能来自作者论文。后续如仓库实际公开源码，需要另行验证具体commit、可执行性与许可证，再更新Reproducibility Card，不应提前标available。",
+            "sources": [
+              {
+                "label": "arXiv 2610.00575v1 章节与原表",
+                "url": "https://arxiv.org/html/2610.00575v1"
+              }
+            ]
+          },
+          {
+            "id": "revision-dec-2026",
+            "title": "开放环误差能回答什么",
+            "body": "表 I 用 RoboTwin 的 50 个任务以及真实 Franka 的 6 个任务评估开放环预测。RoboTwin 中作者行的特征误差 NMSE 为 0.4892，动作误差 NMSE 为 0.1145；两个量的预测目标不同。表 II、III 又检验 S-VAE 表示压缩带来的重构与可预测性变化。使用这些结果选表示维度时，仍需要独立的闭环 rollout 来判断任务是否完成。",
+            "sources": [
+              {
+                "label": "表 I–IV，PDF 第 5–7 页",
+                "url": "https://arxiv.org/pdf/2610.00575v2"
+              }
+            ]
+          }
+        ],
+        "coverage": {
+          "level": "deep",
+          "scope": "primary-methods-experiments",
+          "source": "https://arxiv.org/pdf/2610.00575v2"
+        },
+        "figures": [
+          {
+            "title": "Token-World原文方法总览及闭环仿真图",
+            "url": "https://arxiv.org/html/2610.00575v1",
+            "caption": "特征空间的压缩预测与策略评估是两条不同的证据链；可视化RGB只用于展示。"
+          }
+        ],
+        "tables": [
+          {
+            "title": "Table I · RoboTwin 50任务与Franka特征/动作一致性",
+            "columns": [
+              "来源方法",
+              "RoboTwin Feature Cosine",
+              "RoboTwin Policy Action Cosine",
+              "Franka Feature Cosine"
+            ],
+            "rows": [
+              [
+                "IRASim",
+                "0.7372",
+                "0.9260",
+                "0.7061"
+              ],
+              [
+                "Ctrl-World",
+                "0.7097",
+                "0.9265",
+                "0.7213"
+              ],
+              [
+                "Token-World",
+                "0.7714",
+                "0.9439",
+                "0.7506"
+              ]
+            ],
+            "locator": "arXiv 2610.00575v1 Table I",
+            "caption": "连续余弦相似度，非任务成功率；数值归属于作者实验。"
+          }
+        ],
+        "benchmarkReview": {
+          "status": "extracted",
+          "checkedAt": "2026-10-26",
+          "note": "只提取Table I的RoboTwin 50任务冻结VLM特征与固定策略action cosine两个不同结果track；真实Franka与Pearson correlation/效率在深读说明，不转换成功率排名。"
+        }
+      }
+    },
+    {
+      "paperId": "p104",
+      "expectedVersion": "arXiv:2609.23863v1（2026-09-20），GAM、RoboTwin 2.0、LIBERO-PRO与真机；2026-09-24复核",
+      "note": {
+        "status": "expanded",
+        "updatedAt": "2026-12-02",
+        "verifiedAt": "2026-12-02",
+        "version": "arXiv 2609.23863v2，表 I–IV，PDF 第 5–7 页",
+        "sections": [
+          {
+            "id": "problem",
+            "title": "问题：VLA/WAM的预训练目标并不保证metric grounding",
+            "body": "语言预训练强调语义、视频生成强调视觉动态，但机器人动作往往首先需要知道目标对象是哪一个、其三维位置和尺度在哪里。传统policy把这些几何关系隐式留给机器人示范学习，容易在固定布局上形成视觉/轨迹捷径。GAM提出不同的foundation入口：先由通用3D grounding模型产生对象级、可度量表示，再让动作policy学习如何控制。",
+            "sources": [
+              {
+                "label": "arXiv 正文",
+                "url": "https://arxiv.org/html/2609.23863v1"
+              }
+            ]
+          },
+          {
+            "id": "prompts",
+            "title": "统一prompt接口：语言、点和框都落到同一种对象表示",
+            "body": "GAM接受language、point或box prompt，并先把它们转换为选中对象的detections。这样高层planner可以用语言描述目标，也可以直接给图像位置/框；低层action model看到的是统一的目标对象表示，而不是为每种prompt训练不同policy。这个接口也允许部署时由跟踪器维持目标，减少每帧重新语言定位的成本。",
+            "sources": [
+              {
+                "label": "arXiv 正文",
+                "url": "https://arxiv.org/html/2609.23863v1"
+              }
+            ]
+          },
+          {
+            "id": "geometry",
+            "title": "对象表示同时包含视觉特征和度量3D几何",
+            "body": "检测结果不仅有target-focused visual features，还包含由点云/3D检测得到的中心、尺寸和朝向等度量信息。作者使用冻结的WildDet3D作为grounding backbone，动作训练主要更新action head。这使‘看懂任务对象’与‘学会机器人动作’在参数上相对解耦，并让测试时背景、干扰物或外观变化更少直接进入动作表示。",
+            "sources": [
+              {
+                "label": "arXiv 正文",
+                "url": "https://arxiv.org/html/2609.23863v1"
+              }
+            ]
+          },
+          {
+            "id": "action",
+            "title": "多流Transformer把对象、状态历史和动作生成结合",
+            "body": "对象视觉/几何token与机器人state history经过multi-stream transformer融合，动作端用flow matching预测绝对关节位置action chunk。GAM不需要为了控制而生成未来视频，核心world knowledge被表达为当前对象的三维grounding；同时它保留状态历史，因此并非纯单帧policy。对于长程任务，GAM还可作为低层controller接受高层planner动态重选目标。",
+            "sources": [
+              {
+                "label": "arXiv 正文",
+                "url": "https://arxiv.org/html/2609.23863v1"
+              }
+            ]
+          },
+          {
+            "id": "robotwin",
+            "title": "RoboTwin：clean示范训练后测试scene randomization",
+            "body": "RoboTwin 2.0实验覆盖50任务，GAM动作policy只用clean-scene demonstrations训练，再在Clean和scene-randomized条件测试。GAM分别为62.96%和47.62%，平均55.29%；Spatial Forcing平均52.00，Abot-M0在random为30.4%左右。由于本站已有不同训练预算的RoboTwin报告，新增track必须保留‘clean-only训练’这一recipe，不能和27.5K mixed training当成公平同预算比较。",
+            "sources": [
+              {
+                "label": "arXiv 正文",
+                "url": "https://arxiv.org/html/2609.23863v1"
+              }
+            ]
+          },
+          {
+            "id": "liberopro",
+            "title": "LIBERO-PRO：位置和新目标最能检验是否真正grounding",
+            "body": "LIBERO-PRO在四套件上分别施加Obj、Pos、Sem、Task四类扰动，共16个设置。多数基线在只改变外观或语言措辞时仍较高，但位置变化和新目标会明显崩溃；GAM平均0.61，高于π0.5的0.53，尤其在Pos/Task轴收益更大。这与作者的核心假设一致：显式对象定位能降低固定布局轨迹记忆。",
+            "sources": [
+              {
+                "label": "arXiv 正文",
+                "url": "https://arxiv.org/html/2609.23863v1"
+              }
+            ]
+          },
+          {
+            "id": "real",
+            "title": "真机：视觉shift与高层planner组合提供不同类型证据",
+            "body": "双臂YAM上，ID条件GAM和π0.5都是19/20；视觉shift后GAM保持17/20，而π0.5降为4/20。Franka长程实验则把GAM作为Molmo2高层planner的低层控制器，step completion为ID 64.7%、OOD 49.8%。前者检验视觉鲁棒性，后者检验可提示controller组合性，二者不能合成一个‘真机平均’。",
+            "sources": [
+              {
+                "label": "arXiv 正文",
+                "url": "https://arxiv.org/html/2609.23863v1"
+              }
+            ]
+          },
+          {
+            "id": "limits",
+            "title": "边界：显式3D grounding把失败模式前移到了检测/跟踪",
+            "body": "GAM的优势依赖grounding backbone能在目标域可靠定位对象；若点云质量、遮挡、检测类别或跟踪失败，动作模型不会自动补回丢失的对象信息。冻结backbone有助于归因，但也限制了对机器人域特定几何的适配。当前结果支持‘显式metric grounding减少固定布局捷径’，尚不能证明它替代世界动态、接触感知或长时记忆。",
+            "sources": [
+              {
+                "label": "arXiv 正文",
+                "url": "https://arxiv.org/html/2609.23863v1"
+              }
+            ]
+          },
+          {
+            "id": "comparison-notes",
+            "title": "对照归因：显式 3D grounding 与训练预算要同时看",
+            "body": "GAM 冻结 grounding backbone、主要训练 action head，有利于把“对象级 metric geometry”与动作学习相对分开；但 RoboTwin 主实验又采用 clean-only demonstrations，而一些外部模型可能使用不同预训练或 mixed random 数据。最干净的机制证据来自 GAM 自身的 2D/no-3D/grounding 等受控变体与位置扰动，而不是只看它与大模型的最终平均差。YAM 上 ID 19/20 持平、视觉 shift 17/20 对 4/20，则更直接支持显式 grounding 对外观变化的帮助。",
+            "sources": [
+              {
+                "label": "正文复核 · 证据解释",
+                "url": "https://arxiv.org/html/2609.23863v1"
+              }
+            ]
+          },
+          {
+            "id": "evidence-boundary",
+            "title": "证据边界：LIBERO-PRO 平均与真机结果属于不同层次",
+            "body": "LIBERO-PRO 把四套件上的 Obj/Pos/Sem/Task 扰动合成 16 个设置，GAM 平均约 61%、π0.5 约 53%；这个平均适合总结同 benchmark 的扰动 profile，但不能与 RoboTwin 55.29% 或 YAM 17/20 再求总平均。Franka planner+GAM 又加入高层模型，反映的是可提示低层 controller 的系统组合性，而不是单独 GAM 的同协议 success。Radar 因此只结构化可明确对齐的 RoboTwin 与 LIBERO-PRO 行。",
+            "sources": [
+              {
+                "label": "正文复核 · 证据解释",
+                "url": "https://arxiv.org/html/2609.23863v1"
+              }
+            ]
+          },
+          {
+            "id": "radar-reading",
+            "title": "在 Radar 中的用法：3D grounding 是观测接口，不能替代 dynamics 与 memory",
+            "body": "GAM 把“哪个对象、在哪里”显式化，这和 world model 学“动作之后会发生什么”、memory 学“之前发生了什么”是互补而非互斥。它在固定布局捷径明显的评测上很有价值，但遮挡、接触动力学或长时任务仍可能需要其他模块。Radar 将其归到 Spatial & Geometry，并在结果层注明 frozen WildDet3D、clean-only RoboTwin action training 等 recipe，避免读者把几何 backbone 带来的鲁棒性解释成所有物理泛化问题已经解决。",
+            "sources": [
+              {
+                "label": "正文复核 · 证据解释",
+                "url": "https://arxiv.org/html/2609.23863v1"
+              }
+            ]
+          },
+          {
+            "id": "revision-dec-2026",
+            "title": "真机结果中输入接口也发生了变化",
+            "body": "表 III 报告双臂 YAM 的 20 次试验，每种配置 5 次。GAM 行两列分别是 19/20 与 17/20；正文指出两个系统保留各自的输入接口，GAM 可以使用点击点或二维框。因此这组对照能检验整个系统完成任务的能力，单凭这些计数无法把差异完全归因于 3D 表示。表 II 则按物体、位置等扰动分别给出 LIBERO-PRO 结果。",
+            "sources": [
+              {
+                "label": "表 I–IV，PDF 第 5–7 页",
+                "url": "https://arxiv.org/pdf/2609.23863v2"
+              }
+            ]
+          }
+        ],
+        "coverage": {
+          "level": "deep",
+          "scope": "primary-methods-experiments",
+          "source": "https://arxiv.org/pdf/2609.23863v2"
+        },
+        "figures": [],
+        "tables": [
+          {
+            "title": "GAM关键评测",
+            "columns": [
+              "评测",
+              "GAM",
+              "代表对照"
+            ],
+            "rows": [
+              [
+                "RoboTwin Clean / Random / Avg",
+                "62.96 / 47.62 / 55.29%",
+                "Spatial Forcing Avg 52.00%"
+              ],
+              [
+                "LIBERO-PRO 16 settings",
+                "61%",
+                "π0.5 53%"
+              ],
+              [
+                "YAM visual shift",
+                "17/20",
+                "π0.5 4/20"
+              ],
+              [
+                "Franka planner OOD step completion",
+                "49.8%",
+                "π0.5 24.0%"
+              ]
+            ],
+            "locator": "Tables I–II；§IV-C",
+            "caption": "作者报告；四行属于不同协议，不做跨行平均。"
+          }
+        ],
+        "benchmarkReview": {
+          "status": "extracted",
+          "checkedAt": "2026-09-24",
+          "note": "本批结构化RoboTwin 50-task Clean/Random主结果和LIBERO-PRO 16-setting平均；真机结果保留在笔记。"
+        }
+      }
+    }
+  ],
+  "tracks": [],
+  "results": []
+}
