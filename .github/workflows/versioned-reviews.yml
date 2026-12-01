@@ -11,4 +11,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
-      - run: python scripts/maintenance/read_editorial_tables.py
+      - run: python scripts/maintenance/check_editorial_dois.py
