@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 2,
+  "paper": {
+    "id": "p156",
+    "name": "CogACT2",
+    "title": "CogACT2: Pretraining Simple Vision-Language-Action Models for Strong and Generalizable Robotic Manipulation",
+    "team": "Yaobo Liang, Lin Luo, Chengtang Yao et al.",
+    "venue": "arXiv",
+    "publicationType": "preprint",
+    "publicationStatus": "arXiv v1 预印本",
+    "firstPublished": "2026-11-27",
+    "dateNote": "论文日期取 arXiv v1。作者仓库另记载 11 月 26 日的软件发布。",
+    "collectionMonth": "2026-12",
+    "versionNote": "核对 v1 正文、原表与实验附录。",
+    "topics": [
+      "pretraining",
+      "action"
+    ],
+    "tags": [
+      "camera-space actions",
+      "ImageAct",
+      "flow matching",
+      "RoboTwin-Instr"
+    ],
+    "priority": "deep",
+    "contribution": "以相机标定统一异构机器人动作，用实景演示、静态图像合成的几何目标与人类运动共同训练连续动作模型。",
+    "findings": "RoboTwin 2.0：Clean-only 后训练的 Clean/Random 为 90.4/74.0，混合示范后训练为 95.9/94.8；模型此前使用具身预训练。",
+    "limitations": "随机示范改变训练分布并增加样本量；ImageAct 几何目标无法单独验证接触和动力学。",
+    "insight": "把预训练、目标域后训练和评估划分分别登记，才能分辨增加数据规模和改善跨域泛化的贡献。",
+    "readingFocus": "§3–6、表 4–6、9–12 与附录表 A4。",
+    "evidence": "checked",
+    "evidenceNote": "作者论文 v1 正文与表格，未独立复现。",
+    "hasCautionaryResult": true,
+    "sources": [
+      {
+        "label": "arXiv v1",
+        "url": "https://arxiv.org/abs/2611.37948v1"
+      },
+      {
+        "label": "完整原文",
+        "url": "https://arxiv.org/html/2611.37948v1"
+      },
+      {
+        "label": "作者代码及发布范围",
+        "url": "https://github.com/microsoft/CogACT2"
+      }
+    ],
+    "paperUrl": "https://arxiv.org/abs/2611.37948v1",
+    "arxiv": "2611.37948",
+    "doi": ""
+  },
+  "publication": {
+    "firstArxivAt": "2026-11-27",
+    "firstArxivSource": "https://arxiv.org/abs/2611.37948v1",
+    "latestArxivVersion": "v1",
+    "latestArxivAt": "2026-11-27",
+    "status": "preprint",
+    "venue": "arXiv",
+    "doi": "",
+    "acceptedAt": null,
+    "publishedAt": null,
+    "lastCheckedAt": "2026-12-02",
+    "history": [
+      {
+        "kind": "arxiv_first",
+        "date": "2026-11-27",
+        "observedAt": "2026-12-02",
+        "venue": "arXiv",
+        "source": "https://arxiv.org/abs/2611.37948v1",
+        "note": "v1 技术报告公开。"
+      }
+    ],
+    "alerts": []
+  },
+  "note": {
+    "status": "expanded",
+    "updatedAt": "2026-12-02",
+    "verifiedAt": "2026-12-02",
+    "version": "arXiv 2611.37948v1，§3–6、附录 A–C",
+    "sections": [
+      {
+        "id": "cog-1",
+        "title": "研究问题与对照对象",
+        "body": "机器人演示同时记录了控制输入和环境变化，却很难覆盖所有物体、视角和动作。普通照片更容易取得，但一张照片不能告诉策略接触是否成功。CogACT2 试图在同一个动作学习目标下利用这两种证据：由机器人演示约束可执行动作，由照片几何补充指令、目标与运动方向之间的对应。衡量这一设计时，应比较同一骨干在不同监督组合下的变化。不同模型的榜单差值还受到参数规模、数据质量和目标任务后训练的影响。报告中的“简单”描述了执行路径，不能据此推断预训练的数据准备或标定也很简单。",
+        "sources": [
+          {
+            "label": "CogACT2 v1 · §1–2",
+            "url": "https://arxiv.org/html/2611.37948v1"
+          }
+        ]
+      },
+      {
+        "id": "cog-2",
+        "title": "观测如何进入动作生成器",
+        "body": "当前相机图像和语言指令先由预训练的 RynnBrain1.1-2B 联合编码。作者保留最后一层的完整令牌序列，通过学习得到的投影送入动作 Transformer。理解该接口的关键在于令牌的粒度：模型无需先将所有视觉信息压成一个全局向量，因此动作位置可以读取不同图像区域与指令词。投影后的视觉语言令牌也会在后续层更新。部署时这条路径直接服务于动作生成；模型无需先生成未来视频，再从生成的帧中解码控制。架构比较应计入对整段序列重复计算的成本。",
+        "sources": [
+          {
+            "label": "CogACT2 v1 · §3.1",
+            "url": "https://arxiv.org/html/2611.37948v1"
+          }
+        ]
+      },
+      {
+        "id": "cog-3",
+        "title": "不同平台如何共享监督",
+        "body": "同一批数据可能同时包含单臂、双臂以及不同形式的手部控制。把所有通道填入统一个数值张量只解决尺寸问题，仍需区别确实为零的动作和根本没有观测的通道。论文用可用性掩码决定哪些数值参与监督，并让状态与相机信息参与条件化。这个机制也给复现提出具体要求：数据导出时若丢掉通道有效性，填充零会被误当作训练目标；换机器人时还须保持相机顺序、手臂选择和坐标解释一致。作者的开源推理说明同样要求按检查点配置传入相机和机械臂。",
+        "sources": [
+          {
+            "label": "CogACT2 v1 · §3.2–3.3",
+            "url": "https://arxiv.org/html/2611.37948v1"
+          }
+        ]
+      },
+      {
+        "id": "cog-4",
+        "title": "从噪声到一段可执行动作",
+        "body": "动作位置承载带噪动作，训练时通过流匹配学习连续动作块，监督梯度能回到前端视觉语言表示。推理时逐步修正初始噪声。作者使用十次流匹配更新，在单张 RTX 5090 上配合 FlashAttention 与 CUDA Graph 测得每块中位推理时延 93 毫秒。这个数值没有给出机械臂传输、相机采集、控制器执行及完整任务耗时。比较部署方案需要同时记录每块覆盖的控制时间、执行步数、是否重规划和所用精度；仅取该时延的倒数会把策略调用率误作物理控制频率。",
+        "sources": [
+          {
+            "label": "CogACT2 v1 · §3.3、§5.2",
+            "url": "https://arxiv.org/html/2611.37948v1"
+          }
+        ]
+      },
+      {
+        "id": "cog-5",
+        "title": "机器人数据与相机标定",
+        "body": "清洗后保留的机器人数据约 250 万回合、9,800 小时。数据处理包含修正指令与视频元数据、剔除损坏帧和突变运动、统一坐标系。对缺少外参的片段，作者先构造相机位姿候选，再结合时空一致性细化，并用图像中的机器人区域核验；部分未通过的回合可利用同一硬件布置中已确认的标定候选。作用在于减少同一种视觉运动对应互相冲突的动作坐标。表 11 的混合坐标消融涉及约两千小时机器人数据，它支持坐标一致性的价值，未单独测出每个清洗步骤各贡献多少。",
+        "sources": [
+          {
+            "label": "CogACT2 v1 · §4.1–4.2、表 1",
+            "url": "https://arxiv.org/html/2611.37948v1"
+          }
+        ]
+      },
+      {
+        "id": "cog-6",
+        "title": "ImageAct 的合成动作意味着什么",
+        "body": "ImageAct 利用静态场景的深度、相机参数、物体框与指令，在虚拟放置的机器人和场景之间构造几何运动目标。一张图可以产生多个指令与目标组合，采样时在线生成，因此不能把这些样本逐一计作真实机器人轨迹。边界框可以为具备标注的样本提供辅助监督，常规推理不需要输出这些框。把一个视觉目标和可达方向配对有机会改善空间定位，但照片本身并未观测摩擦、施力、滑落或关节误差。解释接触任务表现仍需结合真实演示训练和闭环试验。",
+        "sources": [
+          {
+            "label": "CogACT2 v1 · §4.3、附录 A",
+            "url": "https://arxiv.org/html/2611.37948v1"
+          }
+        ]
+      },
+      {
+        "id": "cog-7",
+        "title": "预训练与目标域后训练",
+        "body": "作者以 15∶3∶1 的比例采样机器人、ImageAct 和人类数据。这个比例描述优化器看到的样本混合，不能和表 1 的机器人小时数直接换算。不同来源负责不同监督，机器人轨迹包含实际执行，人类数据补充手部运动，静态场景提供几何合成目标。仿真指标来自随后在各目标基准上的微调；真机对照采用相同视频、指令和语言增强，并匹配所见训练样本数。比较 Clean-only 结果尤其要记录这一层次：Clean-only 限定 RoboTwin 后训练示范，模型在此之前已接受具身动作预训练。",
+        "sources": [
+          {
+            "label": "CogACT2 v1 · §4.4、§5.1",
+            "url": "https://arxiv.org/html/2611.37948v1"
+          }
+        ]
+      },
+      {
+        "id": "cog-8",
+        "title": "RoboTwin 两种示范预算",
+        "body": "表 4 分开报告每任务 50 条干净示范，以及在此基础上另加 500 条随机示范两种后训练条件。前者在干净与随机测试上分别为 90.4% 和 74.0%，后者为 95.9% 和 94.8%。从第一组可以直接读取只在干净目标域后训练后的跨域表现。比较两组随机测试成功率时，训练分布与轨迹数量同时发生变化，20.8 个百分点的差值无法独立归因给域随机化本身。原表的平均栏按作者所列精度保留；仓库里的结果应各自附上训练预算，避免把两个设置拼出一个方法成绩。",
+        "sources": [
+          {
+            "label": "CogACT2 v1 · §5.3、表 4、附录 C",
+            "url": "https://arxiv.org/html/2611.37948v1"
+          }
+        ]
+      },
+      {
+        "id": "cog-9",
+        "title": "指令反事实与操作进度",
+        "body": "RoboTwin-Instr 固定非语言初始条件并改变指令，分动词、名词、属性、手臂、顺序和空间关系六类。CogACT2 在混合示范训练下平均 61.2%，其中动词为 100.0%，顺序为 10.8%。这种差距说明成功选择一个动作类别与按要求执行多个有序步骤有不同难度。另一张 RoboDojo 表给出成功率 26.53% 和进度分 32.24：完成部分步骤仍可能得到进度分。这两项评价回答不同问题，记录时必须保留指标单位、协议与作者报告身份。",
+        "sources": [
+          {
+            "label": "CogACT2 v1 · §5.3、表 5–6",
+            "url": "https://arxiv.org/html/2611.37948v1"
+          }
+        ]
+      },
+      {
+        "id": "cog-10",
+        "title": "真实机器人与消融解释",
+        "body": "G1 的分阶段表格按已经到达该阶段的试次计算条件成功率。靠后的阶段即使达到 100%，也可能只有少量试次进入该阶段，应与端到端栏一起阅读。G2 和灵巧手任务另列，不能合并成一项跨平台成功率。对语言引导的消融，Clean-only 策略在随机测试中由无引导的 70.7% 升至语言引导的 74.0%，而干净测试从 90.5% 变为 90.4%。同一个设置对两种测试分布影响不同。官方已提供部分微调权重与评测入口，完整预训练、ImageAct 工具和数据的开放状态需单独核查。",
+        "sources": [
+          {
+            "label": "CogACT2 v1 · §5.4、§6、表 9–12",
+            "url": "https://arxiv.org/html/2611.37948v1"
+          }
+        ]
+      }
+    ],
+    "coverage": {
+      "level": "deep",
+      "scope": "primary-methods-experiments",
+      "source": "https://arxiv.org/html/2611.37948v1"
+    },
+    "figures": [],
+    "tables": [],
+    "benchmarkReview": {
+      "status": "extracted",
+      "checkedAt": "2026-12-02",
+      "note": "表 4 两组 RoboTwin 50 任务预算逐行提取；其余评测保留原文定位与口径，未宣称穷尽原表。"
+    }
+  }
+}
