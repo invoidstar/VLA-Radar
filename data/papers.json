@@ -64,6 +64,55 @@
   ],
   "papers": [
     {
+      "id": "p156",
+      "name": "CogACT2",
+      "title": "CogACT2: Pretraining Simple Vision-Language-Action Models for Strong and Generalizable Robotic Manipulation",
+      "team": "Yaobo Liang, Lin Luo, Chengtang Yao et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-11-27",
+      "dateNote": "论文日期取 arXiv v1。作者仓库另记载 11 月 26 日的软件发布。",
+      "collectionMonth": "2026-12",
+      "versionNote": "核对 v1 正文、原表与实验附录。",
+      "topics": [
+        "pretraining",
+        "action"
+      ],
+      "tags": [
+        "camera-space actions",
+        "ImageAct",
+        "flow matching",
+        "RoboTwin-Instr"
+      ],
+      "priority": "deep",
+      "contribution": "以相机标定统一异构机器人动作，用实景演示、静态图像合成的几何目标与人类运动共同训练连续动作模型。",
+      "findings": "RoboTwin 2.0：Clean-only 后训练的 Clean/Random 为 90.4/74.0，混合示范后训练为 95.9/94.8；模型此前使用具身预训练。",
+      "limitations": "随机示范改变训练分布并增加样本量；ImageAct 几何目标无法单独验证接触和动力学。",
+      "insight": "把预训练、目标域后训练和评估划分分别登记，才能分辨增加数据规模和改善跨域泛化的贡献。",
+      "readingFocus": "§3–6、表 4–6、9–12 与附录表 A4。",
+      "evidence": "checked",
+      "evidenceNote": "作者论文 v1 正文与表格，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2611.37948v1"
+        },
+        {
+          "label": "完整原文",
+          "url": "https://arxiv.org/html/2611.37948v1"
+        },
+        {
+          "label": "作者代码及发布范围",
+          "url": "https://github.com/microsoft/CogACT2"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2611.37948v1",
+      "arxiv": "2611.37948",
+      "doi": ""
+    },
+    {
       "id": "p155",
       "name": "LeanWAM",
       "title": "LeanWAM: Learning Latent World Action Models from Frozen Video Models",
@@ -6356,7 +6405,7 @@
       ],
       "paperUrl": "https://arxiv.org/abs/2501.15830",
       "arxiv": "2501.15830",
-      "doi": ""
+      "doi": "10.15607/RSS.2025.XXI.011"
     },
     {
       "id": "p069",
