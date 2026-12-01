@@ -1,3 +1,7 @@
+## 2026-12-02 — 2026-12-02-six-repro-audits
+
+对 CALVIN、Octo、FAST、SmolVLA、RoboCasa365 和 RoboMimic 固定官方提交核对复现资源。
+
 ## 2026-12-02 — 2026-12-02-six-version-reviews
 
 逐篇复核六份新版原文的消融、实验预算与成功条件。 保留各论文原有的历史版本证据。
