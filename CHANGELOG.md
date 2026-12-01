@@ -1,3 +1,7 @@
+## 2026-12-02 — 2026-12-02-cogact2-intake
+
+收录 CogACT2 完整原文解读，分别保存表4的 Clean-only、Clean+Random 两个后训练配方及对应测试成绩。链接既有新闻，核对作者开源范围。补充 WALL-OSS-1.0 新闻、SpatialVLA DOI 和跨历史候选归并。
+
 ## 2026-12-02 — 2026-12-02-source-linked-readings
 
 LeanWAM 与 TurboVLA 精选段落与原表增加 PDF 页码、原文 HTML 定位与中文批注；保留 SLA 本地双语模式。

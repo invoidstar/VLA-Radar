@@ -17968,6 +17968,51 @@
         "Randomized": "percent",
         "Average": "percent"
       }
+    },
+    {
+      "id": "cogact2-robotwin-50",
+      "dataset": "RoboTwin",
+      "name": "RoboTwin 2.0 · 50 tasks, Clean / Randomized",
+      "version": "2.0",
+      "tasks": "50 tasks; 100 episodes per task per condition",
+      "split": "Clean and Randomized",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "50 个任务分别在两种测试场景运行，各任务每条件 100 回合。按条件报告成功率及原表平均值。",
+      "trainingRegime": "训练数据见各结果记录。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Clean",
+        "Randomized",
+        "Average"
+      ],
+      "source": "https://arxiv.org/html/2611.37948v1",
+      "qualityKind": "benchmark",
+      "columnSpecs": {
+        "Clean": {
+          "unit": "percent",
+          "direction": "higher"
+        },
+        "Randomized": {
+          "unit": "percent",
+          "direction": "higher"
+        },
+        "Average": {
+          "unit": "percent",
+          "direction": "higher"
+        }
+      },
+      "columnDirections": {
+        "Clean": "higher",
+        "Randomized": "higher",
+        "Average": "higher"
+      },
+      "columnUnits": {
+        "Clean": "percent",
+        "Randomized": "percent",
+        "Average": "percent"
+      }
     }
   ],
   "settings": [
@@ -33322,23 +33367,39 @@
       "protocol": "同一 Evaluation Setting；来源论文的回合数、种子或报告细节可能不同，详见各行 Evidence。",
       "trackIds": [
         "turbovla-v3-robotwin50-mixed",
-        "geomem-v1-robotwin2-clean-random"
+        "geomem-v1-robotwin2-clean-random",
+        "cogact2-robotwin-50"
       ],
       "resultIds": [
+        "r-cogact2-robotwin-clean",
+        "r-cogact2-robotwin-mixed",
         "r-geomem-v1-robotwin-full",
         "r-geomem-v1-robotwin-no-geo",
         "r-geomem-v1-robotwin-no-memory",
         "r-turbovla-v3-robotwin-mixed-ours"
       ],
-      "resultCount": 4,
-      "paperCount": 2,
+      "resultCount": 6,
+      "paperCount": 3,
       "paperIds": [
+        "p156",
         "p145",
         "p027"
       ],
-      "methodCount": 4,
+      "methodCount": 6,
       "primaryTrackId": "turbovla-v3-robotwin50-mixed",
       "trainingOptions": [
+        {
+          "id": "data-b432b8c36eec",
+          "label": "50 clean demonstrations per task",
+          "known": true,
+          "count": 1
+        },
+        {
+          "id": "data-77b967a8d734",
+          "label": "50 clean + 500 randomized demonstrations per task",
+          "known": true,
+          "count": 1
+        },
         {
           "id": "unknown-p145",
           "label": "训练数据未完整披露 · p145",
@@ -33353,6 +33414,8 @@
         }
       ],
       "trainingByResult": {
+        "r-cogact2-robotwin-clean": "data-b432b8c36eec",
+        "r-cogact2-robotwin-mixed": "data-77b967a8d734",
         "r-geomem-v1-robotwin-full": "unknown-p145",
         "r-geomem-v1-robotwin-no-geo": "unknown-p145",
         "r-geomem-v1-robotwin-no-memory": "unknown-p145",
@@ -33373,10 +33436,12 @@
         }
       },
       "qualityKind": "benchmark",
-      "primaryResultCount": 1,
-      "primaryPaperCount": 1,
-      "latestReportVerifiedAt": "2026-10-27",
+      "primaryResultCount": 3,
+      "primaryPaperCount": 2,
+      "latestReportVerifiedAt": "2026-12-02",
       "methodNames": [
+        "CogACT2 (clean fine-tuning)",
+        "CogACT2 (mixed fine-tuning)",
         "GeoMem-VLA",
         "GeoMem-VLA w/o geometry",
         "GeoMem-VLA w/o temporal memory",
@@ -36367,7 +36432,7 @@
     "legacySettingTracks": {
       "setting-libero-plus-d7a11d009077": "libero-plus-rldx-v2"
     },
-    "primaryResultCount": 749,
+    "primaryResultCount": 751,
     "archivedResultCount": 356
   },
   "officialBoards": {
@@ -39659,6 +39724,52 @@
       "supersedes": "",
       "methodId": "codeonlyaspolicycoap",
       "displayTier": "paper",
+      "sourceClass": "paper-reported"
+    },
+    {
+      "id": "r-cogact2-robotwin-clean",
+      "paperId": "p156",
+      "method": "CogACT2 (clean fine-tuning)",
+      "trackId": "cogact2-robotwin-50",
+      "values": {
+        "Clean": 90.4,
+        "Randomized": 74,
+        "Average": 82.2
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-02",
+      "source": "https://arxiv.org/html/2611.37948v1",
+      "sourceVersion": "arXiv 2611.37948v1",
+      "locator": "Table 4; Appendix C, Table A4",
+      "attribution": "author-reported",
+      "trainingData": "Embodied pretraining; 50 clean demonstrations per task",
+      "evaluationNotes": "50 tasks; 100 episodes per task and condition. Average as printed in Table 4.",
+      "supersedes": "",
+      "methodId": "cogact2cleanfinetuning",
+      "displayTier": "primary",
+      "sourceClass": "paper-reported"
+    },
+    {
+      "id": "r-cogact2-robotwin-mixed",
+      "paperId": "p156",
+      "method": "CogACT2 (mixed fine-tuning)",
+      "trackId": "cogact2-robotwin-50",
+      "values": {
+        "Clean": 95.9,
+        "Randomized": 94.8,
+        "Average": 95.3
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-02",
+      "source": "https://arxiv.org/html/2611.37948v1",
+      "sourceVersion": "arXiv 2611.37948v1",
+      "locator": "Table 4; Appendix C, Table A4",
+      "attribution": "author-reported",
+      "trainingData": "Embodied pretraining; 50 clean + 500 randomized demonstrations per task",
+      "evaluationNotes": "50 tasks; 100 episodes per task and condition. Average as printed in Table 4.",
+      "supersedes": "",
+      "methodId": "cogact2mixedfinetuning",
+      "displayTier": "primary",
       "sourceClass": "paper-reported"
     },
     {
