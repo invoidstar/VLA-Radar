@@ -43,9 +43,10 @@ class CloseReadingTests(unittest.TestCase):
 
     def test_builder_returns_lazy_shards(self):
         files,index=outputs(ROOT,self.records,self.tracks)
-        self.assertEqual(len(index),1)
-        self.assertEqual(index[0]["units"],123)
-        self.assertEqual(index[0]["href"],"close-reading/p148/")
+        self.assertEqual({x["paperId"] for x in index}, {p.stem for p in (ROOT/"catalog/close-readings").glob("p*.json")})
+        sla=next(x for x in index if x["paperId"]=="p148")
+        self.assertEqual(sla["units"],123)
+        self.assertEqual(sla["href"],"close-reading/p148/")
         self.assertIn("data/close-readings/p148.json",files)
         self.assertIn("data/close-readings/index.json",files)
         self.assertNotIn("base64,",files["data/close-readings/p148.json"])

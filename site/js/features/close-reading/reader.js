@@ -38,7 +38,7 @@
     if(url==='#')return;
     const section=doc.sections.find(s=>s.units.some(x=>x.id===unit.id));
     // arXiv section anchors are approximate when the user has not loaded exact P-ID source.
-    const anchor=sectionAnchors[section?.id]||'';
+    const anchor=unit.htmlAnchor||sectionAnchors[section?.id]||'';
     const target=url+(anchor?'#'+anchor:'');
     const frame=$('#original-html');
     $('#source-page').textContent=section ? section.englishTitle : '原文网页';
@@ -162,6 +162,13 @@
     requestProgress();
   }
   function renderOutline(d) {
+    const localEdition=d.origin?.kind==='user-provided-bilingual-annotation-HTML';
+    if(!localEdition){
+      $('.source-import').style.display='none';
+      $('#notice').textContent='逐段核对所选原文。点击单元的来源按钮可定位官方网页，PDF 链接保留印刷页位置。';
+      $('.original-fallback').textContent='若官方 HTML 无法嵌入，请在新标签查看原文。';
+      $('.column-heading span').textContent='原文定位与阅读线索';
+    }
     $('#paper-title').textContent=d.title;
     $('#paper-subtitle').textContent=d.subtitle;
     $('#paper-id').textContent=d.paperId;
@@ -177,7 +184,7 @@
       '<div><strong>'+d.totals.paragraphs+'</strong><span>段落</span></div>'+
       '<div><strong>'+d.totals.tables+'</strong><span>表格</span></div>'+
       '<div><strong>'+d.totals.figures+'</strong><span>图片</span></div></div>'+
-      '<p>原稿 HTML 来自 arXiv；如导入此前的个人双语精读 HTML，完整英文与意译在对应批注左侧逐行显示，不上传原稿。</p></section>';
+      (localEdition?'<p>支持导入原有双语 HTML，逐行对照。</p>':'<p>精选段落、图表均链接官方原文及 PDF 页码。</p>')+'</section>';
     $('#chapter-nav').innerHTML=d.sections.map((section,i)=>
       '<a href="#chapter-'+esc(section.id)+'"><span aria-hidden="true">'+String(i+1).padStart(2,'0')+' </span>'+esc(section.title)+'</a>'
     ).join('')+'<a href="#argument-map">论证总览</a>';

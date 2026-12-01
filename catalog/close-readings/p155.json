@@ -1,0 +1,255 @@
+{
+  "schemaVersion": 1,
+  "paperId": "p155",
+  "title": "LeanWAM · 关键段落与原表精读",
+  "subtitle": "从未来表征探针、教师监督到部署策略",
+  "sourceVersion": "arXiv 2611.31740v1",
+  "sourceUrl": "https://arxiv.org/abs/2611.31740v1",
+  "pdfUrl": "https://arxiv.org/pdf/2611.31740v1",
+  "curatedAt": "2026-12-02",
+  "readingKind": "argument-annotation",
+  "origin": {
+    "kind": "editorial-primary-source",
+    "source": "https://arxiv.org/pdf/2611.31740v1"
+  },
+  "copyright": {
+    "mode": "commentary-and-reference",
+    "originalFullTextRepublished": false,
+    "fullTranslationRepublished": false,
+    "figuresMirrored": false,
+    "notes": "公开页面提供独立撰写的中文批注与原稿页码，读者可通过各单元链接核查作者原文。"
+  },
+  "argument": {
+    "claim": "作者先问动作预测需要保留多少未来信息。若压缩后仍能从示范恢复动作，才值得花算力把这一表示交给部署策略。离线可解码性本身不能证明闭环控制成功。",
+    "strength": "Clean 93.9%、Randomized 92.3% 来自十个选定任务。训练已经使用两种分布的示范，随机场景结果不能直接用于估计只用干净示范训练的策略泛化。",
+    "weakness": "表注标出一部分配置连带移除世界令牌。遇到这种组合消融，只能归因给整个变体；将单行降幅全部解释为某一个监督项的贡献会高估证据。",
+    "chain": [
+      {
+        "step": "研究问题",
+        "detail": "作者先问动作预测需要保留多少未来信息。若压缩后仍能从示范恢复动作，才值得花算力把这一表示交给部署策略。离线可解码性本身不能证明闭环控制成功。"
+      },
+      {
+        "step": "探针设计",
+        "detail": "三组横轴改变不同因素。少量查询能保留动作信息，并不保证任意池化都能提取该信息；特征的选取与被测动作的时间跨度共同影响比较。"
+      },
+      {
+        "step": "标准 LIBERO",
+        "detail": "平均 98.4% 来自四套标准任务。Long 的 98.0% 是一个子项；该表所用示范、任务集合与后续双臂评测不同。"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "question",
+      "title": "问题与假设",
+      "englishTitle": "Research question",
+      "units": [
+        {
+          "id": "P001",
+          "kind": "paragraph",
+          "dimension": "thesis",
+          "title": "研究问题",
+          "sourcePageLabel": "PDF p.1",
+          "pdfPage": 1,
+          "sourceUrl": "https://arxiv.org/pdf/2611.31740v1#page=1",
+          "argumentRole": "未来观测包含哪些可以转移动作的信息",
+          "function": "研究问题",
+          "criticalNote": "作者先问动作预测需要保留多少未来信息。若压缩后仍能从示范恢复动作，才值得花算力把这一表示交给部署策略。离线可解码性本身不能证明闭环控制成功。",
+          "englishKeywords": [],
+          "evidenceTracks": [],
+          "htmlAnchor": "abstract1.1"
+        },
+        {
+          "id": "FIG2",
+          "kind": "figure",
+          "dimension": "method",
+          "title": "监督路径",
+          "sourcePageLabel": "PDF p.2",
+          "pdfPage": 2,
+          "sourceUrl": "https://arxiv.org/pdf/2611.31740v1#page=2",
+          "argumentRole": "顺着两阶段的箭头区分输入与标签",
+          "function": "监督路径",
+          "criticalNote": "第一阶段用实际转移塑造紧凑码，第二阶段学习由当前观测预测该码。图中未来帧属于教师路径；评估部署成本时应查看第二阶段保留下来的计算。",
+          "englishKeywords": [],
+          "evidenceTracks": [],
+          "htmlAnchor": "S1.F2"
+        }
+      ]
+    },
+    {
+      "id": "method",
+      "title": "机制与信息流",
+      "englishTitle": "Method",
+      "units": [
+        {
+          "id": "P002",
+          "kind": "paragraph",
+          "dimension": "evidence",
+          "title": "动作探针",
+          "sourcePageLabel": "PDF p.3",
+          "pdfPage": 3,
+          "sourceUrl": "https://arxiv.org/pdf/2611.31740v1#page=3",
+          "argumentRole": "同一批轨迹上控制探针容量",
+          "function": "动作探针",
+          "criticalNote": "作者固定回合切分和训练安排，再改变特征与查询数量。比较的是从冻结特征恢复示范动作的难度，探针分数还受到解码器容量约束。",
+          "englishKeywords": [],
+          "evidenceTracks": [],
+          "htmlAnchor": "S3.SS0.SSS0.Px1.p1.1"
+        },
+        {
+          "id": "FIG3",
+          "kind": "figure",
+          "dimension": "evidence",
+          "title": "探针设计",
+          "sourcePageLabel": "PDF p.3",
+          "pdfPage": 3,
+          "sourceUrl": "https://arxiv.org/pdf/2611.31740v1#page=3",
+          "argumentRole": "分开读特征来源、查询数与时间采样",
+          "function": "探针设计",
+          "criticalNote": "三组横轴改变不同因素。少量查询能保留动作信息，并不保证任意池化都能提取该信息；特征的选取与被测动作的时间跨度共同影响比较。",
+          "englishKeywords": [],
+          "evidenceTracks": [],
+          "htmlAnchor": "S2.F3"
+        },
+        {
+          "id": "P003",
+          "kind": "paragraph",
+          "dimension": "method",
+          "title": "转移编码",
+          "sourcePageLabel": "PDF p.4",
+          "pdfPage": 4,
+          "sourceUrl": "https://arxiv.org/pdf/2611.31740v1#page=4",
+          "argumentRole": "跟踪紧凑码如何影响冻结的视频模型",
+          "function": "转移编码",
+          "criticalNote": "未来提取器汇聚运动和语义特征，输出 32 个 32 维查询表示。作者用投影后的码调节视频生成器。冻结生成器仍允许梯度经其计算传回提取器。",
+          "englishKeywords": [],
+          "evidenceTracks": [],
+          "htmlAnchor": "S4.SS1.SSS0.Px1.p1.1"
+        },
+        {
+          "id": "P004",
+          "kind": "paragraph",
+          "dimension": "method",
+          "title": "世界令牌",
+          "sourcePageLabel": "PDF p.5",
+          "pdfPage": 5,
+          "sourceUrl": "https://arxiv.org/pdf/2611.31740v1#page=5",
+          "argumentRole": "区分两类被蒸馏的表征",
+          "function": "世界令牌",
+          "criticalNote": "注意力池化把视频模型中与未来位置相关的隐藏状态压成世界令牌。动作分支同时接收紧凑码和世界令牌，两者的监督来源和在动作解码中的作用可以分开检验。",
+          "englishKeywords": [],
+          "evidenceTracks": [],
+          "htmlAnchor": "S4.SS1.SSS0.Px4.p1.1"
+        }
+      ]
+    },
+    {
+      "id": "evaluation",
+      "title": "实验与证据范围",
+      "englishTitle": "Evaluation",
+      "units": [
+        {
+          "id": "P005",
+          "kind": "paragraph",
+          "dimension": "method",
+          "title": "推理过程",
+          "sourcePageLabel": "PDF p.6",
+          "pdfPage": 6,
+          "sourceUrl": "https://arxiv.org/pdf/2611.31740v1#page=6",
+          "argumentRole": "确定哪些计算随动作采样重复",
+          "function": "推理过程",
+          "criticalNote": "推理时骨干与世界专家各运行一次，动作生成使用其条件表征；部署策略无需渲染未来视频。解释延迟时仍需给出生成动作块的长度及测量硬件。",
+          "englishKeywords": [],
+          "evidenceTracks": [],
+          "htmlAnchor": "S4.SS2.SSS0.Px5.p1.1"
+        },
+        {
+          "id": "TAB1",
+          "kind": "table",
+          "dimension": "evidence",
+          "title": "标准 LIBERO",
+          "sourcePageLabel": "PDF p.6",
+          "pdfPage": 6,
+          "sourceUrl": "https://arxiv.org/pdf/2611.31740v1#page=6",
+          "argumentRole": "核对四套件与平均成功率",
+          "function": "标准 LIBERO",
+          "criticalNote": "平均 98.4% 来自四套标准任务。Long 的 98.0% 是一个子项；该表所用示范、任务集合与后续双臂评测不同。",
+          "englishKeywords": [],
+          "evidenceTracks": [
+            "leanwam-libero"
+          ],
+          "htmlAnchor": "S5.T1"
+        },
+        {
+          "id": "TAB2",
+          "kind": "table",
+          "dimension": "evidence",
+          "title": "扰动与时延",
+          "sourcePageLabel": "PDF p.7",
+          "pdfPage": 7,
+          "sourceUrl": "https://arxiv.org/pdf/2611.31740v1#page=7",
+          "argumentRole": "沿同一检查点查看泛化",
+          "function": "扰动与时延",
+          "criticalNote": "同一 LIBERO 策略在 10,030 个扰动回合上测试，整体为 84.6%。时延列的 25.1 ms 对应 A100 单样本动作块预测，扰动类别与速度各有自己的分母。",
+          "englishKeywords": [],
+          "evidenceTracks": [
+            "leanwam-libero-plus"
+          ],
+          "htmlAnchor": "S5.T2"
+        },
+        {
+          "id": "TAB3",
+          "kind": "table",
+          "dimension": "evidence",
+          "title": "双臂泛化",
+          "sourcePageLabel": "PDF p.7",
+          "pdfPage": 7,
+          "sourceUrl": "https://arxiv.org/pdf/2611.31740v1#page=7",
+          "argumentRole": "先核对训练分布和十任务范围",
+          "function": "双臂泛化",
+          "criticalNote": "Clean 93.9%、Randomized 92.3% 来自十个选定任务。训练已经使用两种分布的示范，随机场景结果不能直接用于估计只用干净示范训练的策略泛化。",
+          "englishKeywords": [],
+          "evidenceTracks": [
+            "leanwam-robotwin10"
+          ],
+          "htmlAnchor": "S5.T3"
+        },
+        {
+          "id": "TAB4",
+          "kind": "table",
+          "dimension": "evidence",
+          "title": "表示探针",
+          "sourcePageLabel": "PDF p.7",
+          "pdfPage": 7,
+          "sourceUrl": "https://arxiv.org/pdf/2611.31740v1#page=7",
+          "argumentRole": "把闭环表现与离线动作回归分开",
+          "function": "表示探针",
+          "criticalNote": "在独立探针上评估紧凑码、世界令牌和它们的组合，有助于判断动作信息保存在何处；闭环偏移与错误恢复仍需另外的策略执行实验。",
+          "englishKeywords": [],
+          "evidenceTracks": [],
+          "htmlAnchor": "S5.T4"
+        },
+        {
+          "id": "TAB5",
+          "kind": "table",
+          "dimension": "concession",
+          "title": "消融归因",
+          "sourcePageLabel": "PDF p.8",
+          "pdfPage": 8,
+          "sourceUrl": "https://arxiv.org/pdf/2611.31740v1#page=8",
+          "argumentRole": "留意同一行同时移除的组件",
+          "function": "消融归因",
+          "criticalNote": "表注标出一部分配置连带移除世界令牌。遇到这种组合消融，只能归因给整个变体；将单行降幅全部解释为某一个监督项的贡献会高估证据。",
+          "englishKeywords": [],
+          "evidenceTracks": [],
+          "htmlAnchor": "S5.T5"
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "paragraphs": 5,
+    "tables": 5,
+    "figures": 2
+  }
+}
