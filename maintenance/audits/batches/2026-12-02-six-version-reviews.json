@@ -1,0 +1,1028 @@
+{
+  "id": "2026-12-02-six-version-reviews",
+  "date": "2026-12-02",
+  "summary": "逐篇复核六份新版原文的消融、实验预算与成功条件。",
+  "notes": [
+    {
+      "paperId": "p106",
+      "expectedVersion": "arXiv:2609.24682v2（2026-09-22），方法、LIBERO、RoboCasa-GR1、真机与消融；2026-09-24复核",
+      "note": {
+        "status": "expanded",
+        "updatedAt": "2026-12-02",
+        "verifiedAt": "2026-12-02",
+        "version": "arXiv 2609.24682v3，表 V–VI",
+        "sections": [
+          {
+            "id": "problem",
+            "title": "问题：想要world model表征，但不想把生成器带进控制环",
+            "body": "VLA直接学动作，缺少显式世界响应目标；WAM通过预测未来获得更物理化的表示，但测试时生成未来常需多步采样。THAW的核心假设是：真正需要迁移的是world model内部表征，而不是生成过程本身。如果能在训练期让VLA视觉特征靠近world model feature，就可能保留物理先验而保持原VLA部署图不变。",
+            "sources": [
+              {
+                "label": "arXiv 正文",
+                "url": "https://arxiv.org/html/2609.24682v2"
+              }
+            ]
+          },
+          {
+            "id": "teacher",
+            "title": "Teacher只做一次离线特征提取",
+            "body": "训练开始前，冻结world model对训练帧计算中间representation并缓存。作者默认使用Cosmos3-Nano类teacher；真正的VLA优化阶段不加载teacher，只从cache读取目标feature。这样避免每个训练step都运行大型生成模型，也把student的梯度路径与teacher完全断开，减少联合训练中因teacher更新造成的非平稳目标。",
+            "sources": [
+              {
+                "label": "arXiv 正文",
+                "url": "https://arxiv.org/html/2609.24682v2"
+              }
+            ]
+          },
+          {
+            "id": "alignment",
+            "title": "一个feature-alignment项连接world model与VLA",
+            "body": "Student在正常动作监督之外增加表征对齐目标，通过小projector把自身视觉特征映射到teacher feature空间。训练完成后projector被丢弃，因此动作网络的参数规模和执行计算图与未蒸馏baseline一致。这个设计让性能变化更容易归因于训练表征，而不是额外参数、推理阶段future generation或更长action chunk。",
+            "sources": [
+              {
+                "label": "arXiv 正文",
+                "url": "https://arxiv.org/html/2609.24682v2"
+              }
+            ]
+          },
+          {
+            "id": "student",
+            "title": "Student是小型QwenGR00T，而不是缩小版world model",
+            "body": "主student约0.8B，由Qwen3-VL视觉语言部分与GR00T风格flow action expert组成。论文把world model看作训练teacher，而不是要求student继承其生成架构；因此distillation跨越的是representation interface。该目标在不同student scale、backbone、alignment layer和teacher上仍有收益，是作者用来支持‘通用表征先验’而非特定网络配对的主要消融。",
+            "sources": [
+              {
+                "label": "arXiv 正文",
+                "url": "https://arxiv.org/html/2609.24682v2"
+              }
+            ]
+          },
+          {
+            "id": "libero",
+            "title": "LIBERO：最干净的证据是同一student前后比较",
+            "body": "四套件中未蒸馏0.8B student为Spatial 96.6、Object 96.4、Goal 95.6、Long 92.6，平均95.3；蒸馏后为99.3、99.2、99.4、93.8，平均97.9。由于student规模和动作架构相同，这2.6个百分点比跨论文模型比较更能直接支持representation distillation本身的贡献。",
+            "sources": [
+              {
+                "label": "arXiv 正文",
+                "url": "https://arxiv.org/html/2609.24682v2"
+              }
+            ]
+          },
+          {
+            "id": "other",
+            "title": "RoboCasa与真机说明收益不只出现在LIBERO",
+            "body": "RoboCasa-GR1人形操控上，0.8B student从48.2%提升到50.5%，距离同架构4B模型缩小；真实单臂pick-and-place中，0.8B student达到28/30，与论文所比4B π-style policy相当，并另有双臂硬件验证。由于这些协议与LIBERO不同，Radar保留它们作迁移证据而不合成总分。",
+            "sources": [
+              {
+                "label": "arXiv 正文",
+                "url": "https://arxiv.org/html/2609.24682v2"
+              }
+            ]
+          },
+          {
+            "id": "deployment",
+            "title": "部署零额外图，不等于整个训练过程零额外成本",
+            "body": "作者报告RTX5090上32ms延迟、1.86GB部署内存，且与undistilled baseline计算图一致；teacher和projector都不在部署时存在。需要区分的是，teacher feature仍需离线预计算和存储，因此该方案优化的是训练主循环与推理成本，而不是宣称获取world-model supervision完全免费。",
+            "sources": [
+              {
+                "label": "arXiv 正文",
+                "url": "https://arxiv.org/html/2609.24682v2"
+              }
+            ]
+          },
+          {
+            "id": "limits",
+            "title": "边界：蒸馏的是teacher所编码的世界先验，也继承其盲点",
+            "body": "对齐目标假设teacher feature包含与动作有用的物理信息；若teacher对接触、遮挡或目标域本身建模不佳，student可能学到无关偏置。LIBERO平均接近饱和也会压缩可见差异。当前证据最稳健地支持‘世界模型可作为VLA训练期表征teacher’，还不能说明任何world model或任意layer都同样有效。",
+            "sources": [
+              {
+                "label": "arXiv 正文",
+                "url": "https://arxiv.org/html/2609.24682v2"
+              }
+            ]
+          },
+          {
+            "id": "comparison-notes",
+            "title": "对照归因：同一0.8B student前后才是蒸馏贡献的核心证据",
+            "body": "跨 OpenVLA-OFT、π0.5 或更大模型比较会同时改变参数量、动作头和预训练，因此 THAW 最可信的因果对照是 undistilled 与 distilled 的同一 0.8B QwenGR00T：LIBERO 95.3→97.9、RoboCasa-GR1 48.2→50.5，同时部署结构不变。教师替换、alignment layer 和 student scale 消融进一步说明效果不是某一层偶然匹配。外部大模型行更适合定位绝对水平，不应承担 feature alignment 单因素归因。",
+            "sources": [
+              {
+                "label": "正文复核 · 证据解释",
+                "url": "https://arxiv.org/html/2609.24682v2"
+              }
+            ]
+          },
+          {
+            "id": "evidence-boundary",
+            "title": "证据边界：zero added inference cost 不等于 world-model supervision 免费",
+            "body": "教师 feature 需要先由 frozen world model 对训练帧离线提取并缓存，作者用 memory-mapped cache 避免在每个 student step 重跑教师。部署时 teacher/projector 确实都被移除，所以相对同 student 的在线推理没有新增计算；但训练前处理仍有 GPU 时间、存储和数据管理成本。RoboCasa 还使用多次 seed/GPU 重复评测来估计波动，因而 2.3 点增益应连同方差一起阅读，而不是只保留平均数。",
+            "sources": [
+              {
+                "label": "正文复核 · 证据解释",
+                "url": "https://arxiv.org/html/2609.24682v2"
+              }
+            ]
+          },
+          {
+            "id": "radar-reading",
+            "title": "在 Radar 中的用法：把世界模型写成训练期教师，而不是部署 WAM",
+            "body": "THAW 的 world model 不在动作执行路径里，所以它与 Fast-WAM、MoWAM 等“策略本身包含世界建模路径”的系统应分开描述。方法层应记录 teacher、cache layer、alignment loss 和 projector 生命周期；Result Report 则只比较匹配 student 的性能变化。这样可以回答“预测训练塑造的表征能否迁移给轻量 VLA”，而不会因为论文标题含 world model 就误判为需要测试时 future imagination 的 WAM。",
+            "sources": [
+              {
+                "label": "正文复核 · 证据解释",
+                "url": "https://arxiv.org/html/2609.24682v2"
+              }
+            ]
+          },
+          {
+            "id": "revision-dec-2026",
+            "title": "蒸馏该对齐哪一层",
+            "body": "RoboCasa-GR1 的层位置消融只用了完整训练步数的四分之一，每个变体评测一次。第 24 层成功率 49.8%，第 12 层 49.4%，第 16 层 45.9%。这些结果支持优先尝试实现成本低的末层，但 0.4 个百分点不足以确立末层优势。另一个 LIBERO 实验固定学生和未蒸馏对照 95.3%，三种教师分别提升 1.2、1.6、2.6 个百分点。两张表回答的是不同问题。",
+            "sources": [
+              {
+                "label": "表 V–VI",
+                "url": "https://arxiv.org/html/2609.24682v3"
+              }
+            ]
+          }
+        ],
+        "coverage": {
+          "level": "deep",
+          "scope": "primary-methods-experiments",
+          "source": "https://arxiv.org/html/2609.24682v3"
+        },
+        "figures": [],
+        "tables": [
+          {
+            "title": "THAW同规模student LIBERO对照",
+            "columns": [
+              "配置",
+              "Spatial",
+              "Object",
+              "Goal",
+              "Long",
+              "Average"
+            ],
+            "rows": [
+              [
+                "0.8B no distillation",
+                "96.6",
+                "96.4",
+                "95.6",
+                "92.6",
+                "95.3"
+              ],
+              [
+                "0.8B distilled",
+                "99.3",
+                "99.2",
+                "99.4",
+                "93.8",
+                "97.9"
+              ]
+            ],
+            "locator": "Table I",
+            "caption": "作者报告；同一student规模和动作架构，适合观察representation distillation增益。"
+          }
+        ],
+        "benchmarkReview": {
+          "status": "extracted",
+          "checkedAt": "2026-09-24",
+          "note": "本批结构化同一0.8B student在LIBERO四套件的undistilled/distilled主结果；RoboCasa-GR1和真机保留在笔记。"
+        }
+      }
+    },
+    {
+      "paperId": "p111",
+      "expectedVersion": "arXiv:2606.15768v1（2026-06-14），方法、LIBERO、RoboTwin、真机与延迟；2026-09-25复核",
+      "note": {
+        "status": "expanded",
+        "updatedAt": "2026-12-02",
+        "verifiedAt": "2026-12-02",
+        "version": "arXiv 2606.15768v2，附录真机评测与表 8",
+        "sections": [
+          {
+            "id": "problem",
+            "title": "问题：像素级未来生成让 WAM 的“预见”代价过高",
+            "body": "LaWAM 针对的是 VLA 与像素空间 WAM 之间的效率矛盾：普通 VLA 可以直接输出动作，但缺少显式的动作后果建模；像素级 WAM 虽能生成未来帧，却把大量容量花在纹理、背景和逐像素重建上。论文因此不再要求策略先生成可观看的视频，而是只预测对动作决策有用的未来视觉特征，把“世界会怎样变化”压缩成潜在子目标后再驱动动作。",
+            "sources": [
+              {
+                "label": "arXiv v1 正文",
+                "url": "https://arxiv.org/html/2606.15768v1"
+              }
+            ]
+          },
+          {
+            "id": "latent-action",
+            "title": "Latent Action：从视觉变化中学习紧凑的动作变量",
+            "body": "第一阶段先在预训练视觉表征空间中学习 latent action。模型观察当前与未来的视觉特征，通过后验分支提取能够解释两帧变化的潜变量，并用前向解码器从当前特征和该潜变量预测未来特征。这个变量并不等价于机器人控制向量，而是表示“造成可见状态变化的行为因素”；论文还加入末端执行器状态辅助目标，使潜变量不只依赖纯外观差异。",
+            "sources": [
+              {
+                "label": "arXiv v1 正文",
+                "url": "https://arxiv.org/html/2606.15768v1"
+              }
+            ]
+          },
+          {
+            "id": "world-model",
+            "title": "LaWM：复用潜动作解码器形成紧凑世界模型",
+            "body": "训练好的 latent-action forward decoder 被进一步作为 Latent World Model 使用：给定当前视觉特征与潜动作，它直接预测未来观察特征而不是 RGB 视频。这样策略可以获得显式 future subgoal，同时避免视频 VAE、逐帧去噪和高分辨率解码的成本。核心思想不是删除世界模型，而是把世界模型的输出空间从“可视化像素”改成“对控制有用的视觉语义特征”。",
+            "sources": [
+              {
+                "label": "arXiv v1 正文",
+                "url": "https://arxiv.org/html/2606.15768v1"
+              }
+            ]
+          },
+          {
+            "id": "policy",
+            "title": "策略阶段：先预测潜动作，再用潜在未来条件化真实动作",
+            "body": "第二阶段由 policy prior 根据当前观测和语言预测 latent action，LaWM 随后产生 latent visual subgoal，动作专家再结合当前特征、状态和未来子目标生成 action chunk。论文用 Alternate-DiT 组织信息交互，并通过 Knowledge Insulation 限制不恰当的信息捷径，让动作专家利用预测未来而不是简单复制中间表示。物理时间编码进一步把真实时间间隔显式注入序列。",
+            "sources": [
+              {
+                "label": "arXiv v1 正文",
+                "url": "https://arxiv.org/html/2606.15768v1"
+              }
+            ]
+          },
+          {
+            "id": "data",
+            "title": "数据尺度：世界动态预训练与下游动作学习分开理解",
+            "body": "论文报告的世界/潜动作预训练使用约 3,000 小时机器人视频，并加入约 1,500 小时人类第一视角视频学习更广泛的动态先验；最终策略规模约 2.3B，而 LaWM 本身约 230M。这里的人类视频主要提供视觉变化与交互动态，不应被解释成直接可执行机器人动作。下游 LIBERO、RoboTwin 与真机仍需要相应动作数据进行策略学习。",
+            "sources": [
+              {
+                "label": "arXiv v1 正文",
+                "url": "https://arxiv.org/html/2606.15768v1"
+              }
+            ]
+          },
+          {
+            "id": "libero",
+            "title": "LIBERO：四套件平均 98.6%，Long 仍是最难一项",
+            "body": "在标准 LIBERO 四套件中，作者按每任务 50 次 rollout 报告 Spatial 99.4%、Object 99.6%、Goal 98.4%、Long 97.0%，平均 98.6%。高分说明 latent future conditioning 并没有因为放弃像素重建而损失标准操作性能；Long 相对更低也符合长程链式执行更依赖正确未来预测和误差控制。本站只把这一协议与同口径 LIBERO 记录并列，不和 OOD 扰动榜混算。",
+            "sources": [
+              {
+                "label": "arXiv v1 正文",
+                "url": "https://arxiv.org/html/2606.15768v1"
+              }
+            ]
+          },
+          {
+            "id": "robotwin",
+            "title": "RoboTwin：Clean 92.64%、Random 89.80%",
+            "body": "RoboTwin 2.0 主表覆盖 50 个任务，并在 Clean 与 Random 条件下各进行每任务 100 次评测。LaWAM 报告 Clean 92.64%、Random 89.80%，两者平均 91.22%。这个结果与论文的核心叙事更相关：如果潜在世界动态确实保留了任务变化信息，那么在外观和布局随机化后不应完全退化。但不同论文的预训练资源与 SFT 配方仍不同，因此 Radar 保留 recipe，而不把同 family 直接等同于同训练预算。",
+            "sources": [
+              {
+                "label": "arXiv v1 正文",
+                "url": "https://arxiv.org/html/2606.15768v1"
+              }
+            ]
+          },
+          {
+            "id": "efficiency",
+            "title": "效率：187 ms/action chunk 是作者硬件与实现下的模型延迟",
+            "body": "LaWAM 报告一次 action-chunk prediction 约 187 ms，并称相对若干像素空间 WAM 可获得最高约 24× 的 wall-clock latency 降低。这个数字的意义在于潜特征世界模型避免了完整视频生成链路，但它不是硬件无关常数，也不能直接换算成所有机器人的控制频率。Radar 将延迟作为论文证据保留，而不会与不同 GPU、不同 chunk 长度的系统做统一速度排名。",
+            "sources": [
+              {
+                "label": "arXiv v1 正文",
+                "url": "https://arxiv.org/html/2606.15768v1"
+              }
+            ]
+          },
+          {
+            "id": "ablation",
+            "title": "消融：收益来自世界预测链路的组合，而非单一模块标签",
+            "body": "论文的组件消融把 LaWM、latent-action distillation、Knowledge Insulation 等因素逐项移除。移除显式未来预测时性能下降最明显，Long 类任务尤其敏感；这与方法动机一致，因为长程执行更需要提前表达动作后的场景状态。其余模块更多影响训练稳定性、信息隔离和 latent action 的可用性。阅读这些消融时应关注是否保持相同预训练/后训练预算，而不是只比较最终表格中的单个百分比差。",
+            "sources": [
+              {
+                "label": "arXiv v1 正文",
+                "url": "https://arxiv.org/html/2606.15768v1"
+              }
+            ]
+          },
+          {
+            "id": "replication",
+            "title": "复现关注点：潜特征空间、时间跨度与数据采样决定 latent action 的语义",
+            "body": "代码仓库已经公开训练与评测流程，并给出 LIBERO、RoboTwin SFT 入口；但要复现论文结论，不能只载入最终 action policy。latent action 的时间间隔、视觉 encoder、LaWM checkpoint、归一化统计和 action chunk 配置共同决定“潜动作”到底编码何种变化。RoboTwin 官方复现说明还强调有效 global batch size 等训练细节，因此 Radar 将代码链接作为资源，而不把“已开源”自动等价为“一键得到论文数字”。",
+            "sources": [
+              {
+                "label": "官方代码仓库",
+                "url": "https://github.com/RLinf/LaWAM"
+              }
+            ]
+          },
+          {
+            "id": "limits",
+            "title": "边界：潜在未来有效，但相机运动仍是显式风险",
+            "body": "论文指出方法更适合相对稳定的相机视角；剧烈自运动会把相机运动和物体交互混进 latent action，使其更难代表真正的环境变化。对细粒度可变形物体的建模也受训练数据覆盖限制。换言之，潜空间压缩解决的是像素冗余与速度问题，并不会自动获得显式三维几何、接触力或相机运动分解；这些仍是下一步 world-action modeling 需要补足的部分。",
+            "sources": [
+              {
+                "label": "arXiv v1 正文",
+                "url": "https://arxiv.org/html/2606.15768v1"
+              }
+            ]
+          },
+          {
+            "id": "revision-dec-2026",
+            "title": "真机评测怎样计算一次成功",
+            "body": "抓放、开抽屉和叠毛巾各做 30 次；开抽屉的 30 次覆盖 10 个预设初始布局。清桌任务微调用了 302 条遥操作演示，八个子任务全部完成才算一次成功。表 8 的 Wilson 区间专用于每个条件 50 次试验的项目。复现实验应按任务保留试验数和成功定义，尤其要把完整清桌成功与完成一部分物体的进度分开记录。",
+            "sources": [
+              {
+                "label": "附录真机评测与表 8",
+                "url": "https://arxiv.org/html/2606.15768v2"
+              }
+            ]
+          }
+        ],
+        "coverage": {
+          "level": "deep",
+          "scope": "primary-methods-experiments",
+          "source": "https://arxiv.org/html/2606.15768v2"
+        },
+        "figures": [],
+        "tables": [
+          {
+            "title": "LaWAM 关键结果",
+            "columns": [
+              "评测",
+              "结果",
+              "证据边界"
+            ],
+            "rows": [
+              [
+                "LIBERO",
+                "98.6% Avg",
+                "四套件；50 rollouts/task"
+              ],
+              [
+                "RoboTwin 2.0",
+                "92.64 / 89.80 / 91.22%",
+                "Clean / Random / Avg；100 rollouts/task"
+              ],
+              [
+                "模型延迟",
+                "187 ms / action chunk",
+                "作者指定硬件与实现"
+              ]
+            ],
+            "locator": "主结果表与效率表",
+            "caption": "作者报告；三个条目属于不同协议/单位，不做跨行平均。"
+          }
+        ],
+        "benchmarkReview": {
+          "status": "extracted",
+          "checkedAt": "2026-09-25",
+          "note": "结构化标准 LIBERO 四套件和 RoboTwin 2.0 Clean/Random 主结果；真机与延迟保留深读，不并入跨论文统一成功率榜。"
+        }
+      }
+    },
+    {
+      "paperId": "p016",
+      "expectedVersion": "arXiv 2608.16889 v1；§3–4、Table 1",
+      "note": {
+        "status": "expanded",
+        "updatedAt": "2026-12-02",
+        "verifiedAt": "2026-12-02",
+        "version": "arXiv 2608.16889v3，§4.3，表 3",
+        "sections": [
+          {
+            "id": "problem",
+            "title": "研究问题：单个技能成功，为何拼成任务仍失败？",
+            "body": "长任务的下一阶段从上一阶段留下的状态开始，而不是从示范中的理想初始状态开始。例如开门后夹爪仍然倾斜，抓起罐子的方式又可能让它无法放入微波炉。BATON认为，失败不仅来自忘记过去，还来自技能入口、出口与后续需求没有显式表示。\n其基础是冻结VLA加代码代理：自由空间移动、重定位由解析动作原语完成，接触密集操作才交给VLA。它不是对VLA增加一个新的训练损失，而是重构探索单元和执行接口。",
+            "sources": [
+              {
+                "label": "§3.1–3.2 · 指定版本原文",
+                "url": "https://arxiv.org/html/2608.16889v1"
+              }
+            ]
+          },
+          {
+            "id": "exploration",
+            "title": "贡献一：先探索子任务，再逐层验证组合",
+            "body": "代理先拆解任务，将尚未解决的短技能独立探索；失败保存原因，成功保存以语义感知查询表达的粗轨迹和调用条件。随后先组合相邻技能，再把已验证的组合连接成长任务，新增探索主要针对新出现的边界。\n论文用T的K次方与KT对比说明整链成功探索和分段探索的成本差异。这是建立在阶段可靠性、可重用解与可分解失败等假设上的说明，不应当作对任意环境、任意依赖结构都成立的严格复杂度保证；组合验证和重置成本仍存在。",
+            "sources": [
+              {
+                "label": "§3.3 Decompose first；Hierarchical composition · 指定版本原文",
+                "url": "https://arxiv.org/html/2608.16889v1"
+              }
+            ]
+          },
+          {
+            "id": "invocation",
+            "title": "第一种转移：什么时候允许VLA接管",
+            "body": "每个接触技能包含入口就绪条件，而不仅有结束条件。腕部图像验证夹爪是否位于把手两侧、是否已正确进入容器等；未准备好时先用解析原语重新摆位，再次检查，不把明显偏离示范分布的状态强行交给VLA。\n这个verifier是同一LLM扮演的角色，不必然是单独训练的网络。条件通过探索形成并保存在技能记忆中；它比固定调用时刻更能适应前序动作漂移，但仍依赖视觉判断可靠性，也不构成形式化碰撞安全证明。",
+            "sources": [
+              {
+                "label": "§3.4 Invocation transition · 指定版本原文",
+                "url": "https://arxiv.org/html/2608.16889v1"
+              }
+            ]
+          },
+          {
+            "id": "handoff",
+            "title": "第二、三种转移：修复入口，以及提前选择兼容的做法",
+            "body": "handoff记录前一技能留给下一技能的不利状态，例如手腕方向不对，需要先恢复竖直、开爪和接近位置。它保存在技能之间的边上，因为问题来自这两个技能的组合，不应错误地反复重学两个本来都能独立成功的技能。\nlookahead则反过来约束当前技能如何结束：下一步要放进低矮微波炉，就应选择侧抓而非顶部抓。记忆保留同一技能的多种成功策略，由后续计划选择兼容版本；没有合适版本时再带着约束探索，而不是把第一次成功当成唯一标准答案。",
+            "sources": [
+              {
+                "label": "§3.4 Handoff；Lookahead；One store · 指定版本原文",
+                "url": "https://arxiv.org/html/2608.16889v1"
+              }
+            ]
+          },
+          {
+            "id": "memory",
+            "title": "节点与边的语言记忆如何使用",
+            "body": "节点保存失败经历、可替代的粗轨迹和VLA就绪条件；边保存入口条件与执行约束，组成可检查的交接契约。约束失效后更新对应条目，让同类边界在新任务中复用经验。系统不更新任何模型参数，但会执行额外探索并改变语言记忆。\n因此它属于测试时经验积累与工具编排，不是零交互、零适配成本的方法。保持冻结只说明没有梯度更新；感知、LLM调用、环境重置、解析控制和VLA执行都属于总成本，比较时不能只计算VLA本体的前向延迟。",
+            "sources": [
+              {
+                "label": "§3.3–3.4 · 指定版本原文",
+                "url": "https://arxiv.org/html/2608.16889v1"
+              }
+            ]
+          },
+          {
+            "id": "protocol",
+            "title": "评测：探索场景与测试场景分开，但规模仍有限",
+            "body": "RoboMemArena包含26个家庭长程任务，分transferring、occlusion、counting和sequence四类。作者在seed50参考场景探索，在seed51、52两个保留场景测试并取平均；直接运行的Harness VLA对照具有其原有记忆与每整任务20次探索预算。\n表中另一些基线来自基准论文报告，预训练、外部工具和探索预算未必完全相同。因此同场景同预算的Harness对照与引用行应分开解释。TSR要求所有验证阶段完成，CSR表示完成阶段比例，二者不可互换。",
+            "sources": [
+              {
+                "label": "§4 Setup；RoboMemArena · 指定版本原文",
+                "url": "https://arxiv.org/html/2608.16889v1"
+              }
+            ]
+          },
+          {
+            "id": "results",
+            "title": "结果与反例：平均更高，不是每个任务类别最优",
+            "body": "BATON报告平均TSR57.7%、CSR78.8%；相对FrameSamp+Modul的46.1%和63.9%，分别提高11.6与14.9个百分点。与直接整任务探索的Harness VLA 26.9% TSR相比也更高，但不意味着单独验证了每一种交接机制的独立贡献。\ntransferring类别中BATON的TSR39.4%低于FrameSamp+Modul的63.8%，因此不能写成四类任务全面领先。即使有oracle过去记忆，执行链仍会失败，这支持“记住过去不足以解决交接”的论点，但不证明所有失败都能用语言契约修复。",
+            "sources": [
+              {
+                "label": "Table 1；§4 Results · 指定版本原文",
+                "url": "https://arxiv.org/html/2608.16889v1"
+              }
+            ]
+          },
+          {
+            "id": "reading",
+            "title": "阅读路线：把边界当作方法对象，而不是只看任务分解",
+            "body": "用“开微波炉—拿罐子—放入”的例子追踪三个问题：VLA何时接管、前序残留如何修复、抓取方式如何受后续空间约束。它们分别对应调用、交接和前瞻转移，而不是三种同义的历史缓存。\n再看节点与边的存储结构，最后对照TSR和CSR差距。读完应能解释为何一个子任务成功仍可能为后续埋下失败，以及这套系统依赖哪些解析动作、视觉验证与探索预算，而不是把收益误归因于VLA参数能力变强。",
+            "sources": [
+              {
+                "label": "Figure 1；§3.4；Table 1 · 指定版本原文",
+                "url": "https://arxiv.org/html/2608.16889v1"
+              }
+            ]
+          },
+          {
+            "id": "revision-dec-2026",
+            "title": "什么证据能定位长程失败",
+            "body": "作者固定分层子任务探索与评测协议，每次仅移除调用前就绪判断、子任务交接条件、后继策略选择中的一项。移除交接或前瞻记忆对整体表现的影响大于移除调用判断。TSR 要求整条链成功，CSR 允许部分进度，因此同一条失败轨迹在两列中的贡献不同。若要复查记忆模块的作用，应保留任务类别和两种指标，单条成功视频只能说明机制怎样工作。",
+            "sources": [
+              {
+                "label": "§4.3，表 3",
+                "url": "https://arxiv.org/html/2608.16889v3"
+              }
+            ]
+          }
+        ],
+        "coverage": {
+          "level": "deep",
+          "scope": "primary-methods-experiments",
+          "source": "https://arxiv.org/html/2608.16889v3"
+        },
+        "figures": [
+          {
+            "title": "Figure 1：长任务中的三类交接",
+            "url": "https://arxiv.org/html/2608.16889v1#S1.F1",
+            "caption": "沿技能内的VLA调用入口和技能间的前向、后向约束阅读；方法的核心对象是可检查的交接关系，不仅是子任务列表。"
+          }
+        ],
+        "tables": [
+          {
+            "title": "RoboMemArena整体与transferring切面",
+            "columns": [
+              "方法",
+              "平均TSR",
+              "平均CSR",
+              "Transferring TSR"
+            ],
+            "rows": [
+              [
+                "FrameSamp+Modul",
+                "46.1%",
+                "63.9%",
+                "63.8%"
+              ],
+              [
+                "Harness VLA",
+                "26.9%",
+                "38.5%",
+                "50.0%"
+              ],
+              [
+                "BATON",
+                "57.7%",
+                "78.8%",
+                "39.4%"
+              ]
+            ],
+            "locator": "Table 1",
+            "caption": "引用基线与作者重跑基线的来源不同；保留BATON未占优的类别，不把CSR当整任务成功率。"
+          }
+        ],
+        "benchmarkReview": {
+          "status": "extracted",
+          "checkedAt": "2026-09-20",
+          "note": "最终24篇清理：提取6条源定位记录；无精确表格时只记录正文可确认的定量上界/任务计数，不从曲线估值。"
+        }
+      }
+    },
+    {
+      "paperId": "p001",
+      "expectedVersion": "arXiv 2608.27550 v1；§2–4、附录C–I",
+      "note": {
+        "status": "expanded",
+        "updatedAt": "2026-12-02",
+        "verifiedAt": "2026-12-02",
+        "version": "arXiv 2608.27550v2，附录 C.2，表 6",
+        "sections": [
+          {
+            "id": "problem",
+            "title": "研究问题：预训练留下的是策略，还是可复用的骨干？",
+            "body": "动作预测损失下降不等于骨干获得了可迁移能力。若预训练骨干只适应某一种动作解码器，更换动作头后收益可能消失。VLAct 因而把研究对象从一套固定策略，改为能够接入不同动作头、适配不同机器人本体的视觉语言骨干。\n§2 的试验分别改变预训练和微调动作头：离散监督可能留下可迁移的粗粒度结构，却损失精细动作信息；单一连续头的同头微调表现较好，也可能掩盖对解码器的专门化。这里的 representation collapse 是作者对迁移现象的解释，不等于已经证明特征严格降秩。",
+            "sources": [
+              {
+                "label": "§1–2 · 指定版本原文",
+                "url": "https://arxiv.org/html/2608.27550v1"
+              }
+            ]
+          },
+          {
+            "id": "novelty",
+            "title": "贡献与新颖性：三种约束共同塑造表征",
+            "body": "第一项约束保护原有视觉语言先验，避免狭窄机器人轨迹把通用视觉语义覆盖掉。第二项让 OFT、PI、GR00T 三种连续动作头同时读取同一骨干表示，减少表示只服务一种解码方式的倾向。第三项只在物理语义相近的动作维度上跨本体共享监督。\n这些设计不是一个新的动作生成器，而是一套持续预训练配方。其价值应由更换动作头后的表现、固定下游配置的对照和新本体适配来判断，而不能只由与数据规模不同的工业模型横向比较得出。",
+            "sources": [
+              {
+                "label": "§3；附录E–F · 指定版本原文",
+                "url": "https://arxiv.org/html/2608.27550v1"
+              }
+            ]
+          },
+          {
+            "id": "mechanism",
+            "title": "信息流：一次骨干前向，多头共同约束",
+            "body": "输入图像和任务语言首先形成共享表示 z；三种动作头分别预测同一真实动作片段，各自损失共同更新可训练的骨干层。不同头采用不同的连续动作参数化与优化几何，迫使共享特征为多种解码路径保留动作信息。\n共享的是骨干计算而非三次独立视觉编码。动作头的额外开销仍需计入训练预算，但这与复制整个 VLM 训练三个策略不同。下游会丢弃预训练阶段的动作头，重新初始化任务需要的头；因此，收益并非简单继承一个已经拟合好的输出层。",
+            "sources": [
+              {
+                "label": "§3.1、§3.3 · 指定版本原文",
+                "url": "https://arxiv.org/html/2608.27550v1"
+              }
+            ]
+          },
+          {
+            "id": "training",
+            "title": "训练配方：冻结、语言锚定与动作维度掩码",
+            "body": "持续预训练冻结视觉编码器与语言模型较低的一半层，只更新上层和动作头；同时混入图像描述数据，给可训练层保留对象、属性和场景关系的语义约束。进入下游微调后，模型可以整体解冻，不能把预训练冻结策略误解为永久冻结。\n动作空间采用部分统一：例如不同本体的夹爪开合有相似意义，可以共享；不同机构的关节坐标则不能仅因维数相同就强行对齐。不存在的维度由掩码排除。周期性关节角采用环绕误差，避免把跨越正负180度的微小动作算成大幅旋转。",
+            "sources": [
+              {
+                "label": "§3.2–3.4；附录F、H–I · 指定版本原文",
+                "url": "https://arxiv.org/html/2608.27550v1"
+              }
+            ]
+          },
+          {
+            "id": "deployment",
+            "title": "推理路径与迁移：保留骨干，不强制保留辅助组件",
+            "body": "部署沿用下游动作头的正常控制接口：观察当前场景、编码任务条件、输出一个动作片段并闭环执行。预训练的图像描述数据流和多头共同监督不要求在机器人运行时继续存在。\n这一分离解释了论文为什么强调骨干质量：持续预训练阶段约束表示，后训练阶段选择动作接口。不同下游动作头的速度、采样次数和控制平滑性仍由其自身决定，不能把某一个头的速度当作所有 VLAct 配置的统一推理速度。",
+            "sources": [
+              {
+                "label": "§3.1；§4 · 指定版本原文",
+                "url": "https://arxiv.org/html/2608.27550v1"
+              }
+            ]
+          },
+          {
+            "id": "experiments",
+            "title": "关键实验：鲁棒性、双臂控制与未见本体各回答什么",
+            "body": "LIBERO-Plus 检验在标准 LIBERO 训练后对相机、状态、语言、光照、背景、噪声和布局扰动的鲁棒性。Table 1 中 VLAct 的82.6%相对内部 Qwen3VL-OFT 的75.0%提高7.6个百分点；该内部对照更接近对预训练配方的检验。\nRoboCasa-GR1 关注预训练未见的人形本体，20%下游轨迹得到49.5%，对照全数据 GR00T-N1.6为47.6%。这是低数据后训练迁移而非零样本控制。RoboTwin 的 clean-only 与额外随机化示范设置必须分开，RoboDojo 的过程得分与最终成功率也不能互换。",
+            "sources": [
+              {
+                "label": "§4；Tables 1–4 · 指定版本原文",
+                "url": "https://arxiv.org/html/2608.27550v1"
+              }
+            ]
+          },
+          {
+            "id": "ablations",
+            "title": "消融与证据边界：别让同头高分遮住迁移问题",
+            "body": "附录分别检查浅层保护、caption 混合、多头监督和动作布局。需要先看是否固定下游数据、初始化与动作头，再解释某个组件的增益；只有完整系统比别的模型更高，不能自动证明所有组件都必要。\n论文报告的开放数据与16张GPU设置有助于理解复用成本，但并不意味着各工业基线在数据、训练步数和模型大小上等预算。作者的结果支持这套配方在所测任务中的可迁移性，不支持它已覆盖任意机械结构、所有下游解码器或所有真实环境。",
+            "sources": [
+              {
+                "label": "附录C–I；§4 · 指定版本原文",
+                "url": "https://arxiv.org/html/2608.27550v1"
+              }
+            ]
+          },
+          {
+            "id": "reading",
+            "title": "怎样读图与建立整篇论文的逻辑",
+            "body": "先看 Figure 2：把预训练头与微调头分别当成两个轴，理解“同头适配好”为什么不足以说明表示通用。再看 Figure 3：左侧是预训练的三类约束，右侧是重新接头后的下游使用；不要把预训练支路全部画进部署路径。\n最后将 Figure 4 的部分动作共享与新本体实验对应起来：共享的是可比的物理语义，而不是宣称不同机器人所有关节完全同构。读完后应能够说明，每个设计针对哪一种失效现象、由哪个控制对照支持，而不仅记住总成功率。",
+            "sources": [
+              {
+                "label": "Figures 2–4 · 指定版本原文",
+                "url": "https://arxiv.org/html/2608.27550v1"
+              }
+            ]
+          },
+          {
+            "id": "revision-dec-2026",
+            "title": "浅层保护发生在哪个训练阶段",
+            "body": "续预训练时更新全部主干，LIBERO-Plus 与 RoboTwin2.0 分别为 78.9% 和 77.1%；仅冻结视觉编码器得到 81.3% 和 79.3%；同时冻结视觉编码器与语言模型下半部分得到 82.6% 和 80.5%。下游微调会再解冻全模型。迁移这一训练策略时，应分别记录两个阶段的可训练参数；论文的消融基于 4B 规模，尚不能确定其他规模的最优冻结深度。",
+            "sources": [
+              {
+                "label": "附录 C.2，表 6",
+                "url": "https://arxiv.org/html/2608.27550v2"
+              }
+            ]
+          }
+        ],
+        "coverage": {
+          "level": "deep",
+          "scope": "primary-methods-experiments",
+          "source": "https://arxiv.org/html/2608.27550v2"
+        },
+        "figures": [
+          {
+            "title": "Figure 3：持续预训练与下游微调",
+            "url": "https://arxiv.org/html/2608.27550v1#S3.F3",
+            "caption": "按“保护先验—多头约束—部分动作共享—下游重新接头”的顺序阅读。图中的训练辅助支路不等于部署时必须执行的计算。"
+          }
+        ],
+        "tables": [
+          {
+            "title": "两个不能混为同一排名的结果切面",
+            "columns": [
+              "评测设置",
+              "方法",
+              "作者报告",
+              "正确解释"
+            ],
+            "rows": [
+              [
+                "LIBERO-Plus",
+                "Qwen3VL-OFT",
+                "75.0%",
+                "内部参考"
+              ],
+              [
+                "LIBERO-Plus",
+                "VLAct",
+                "82.6%",
+                "相对参考提高7.6个百分点"
+              ],
+              [
+                "RoboCasa-GR1：20%数据",
+                "VLAct",
+                "49.5%",
+                "新本体低数据后训练"
+              ],
+              [
+                "RoboCasa-GR1：全数据",
+                "GR00T-N1.6",
+                "47.6%",
+                "数据预算不同，不作为严格等预算排序"
+              ]
+            ],
+            "locator": "§4；Tables 1、4",
+            "caption": "均为原文作者报告；不同任务、数据预算不合并排名。"
+          }
+        ],
+        "benchmarkReview": {
+          "status": "extracted",
+          "checkedAt": "2026-09-18",
+          "note": "保留10条具有来源版本及原表定位的核验记录；只代表这些行，不声称已穷尽全文结果。 2026-09-18官网/原表回补：新增2条，保留版本、预算、报告方和指标单位；非本站复现。"
+        }
+      }
+    },
+    {
+      "paperId": "p127",
+      "expectedVersion": "arXiv:2609.24170v1（2026-09-21）；§1–6和Appendix B–H，2026-10-13复核",
+      "note": {
+        "status": "expanded",
+        "updatedAt": "2026-12-02",
+        "verifiedAt": "2026-12-02",
+        "version": "arXiv 2609.24170v2，表 4、附录 B 与 H",
+        "sections": [
+          {
+            "id": "motivation",
+            "title": "研究动机：大型推理模型能否直接充当闭环动作策略？",
+            "body": "视觉语言动作系统通常把语言推理和高频控制拆成 System 2 与 System 1：前者负责高层规划，后者通过机器人数据预训练输出动作。本文提出不同问题：在没有针对目标任务训练运动策略的情况下，是否能由一个现有大型推理模型直接选择下一步可执行末端目标？作者将这一条件明确命名为 LLM as policy，而不是传统System 2仅生成任务列表。实验对象是名为GPT-6 Astra的被评估模型，以及GPT-5.5和DeepSeek-Flash等同接口对照。研究目的在于测量语义理解能否跨越到操作执行、什么任务表现良好、何处因缺少精细运动建模而失败；这不是提出新的网络架构或对语言模型做机器人微调。",
+            "sources": [
+              {
+                "label": "arXiv:2609.24170v1 · motivation",
+                "url": "https://arxiv.org/html/2609.24170v1"
+              }
+            ]
+          },
+          {
+            "id": "pipeline",
+            "title": "执行链：语言模型输出末端目标，确定性控制器完成运动规划",
+            "body": "模型接收机器人当前状态与视觉信息，使用受约束的工具接口提出世界坐标系下末端执行器目标，例如 move_eef，而不是直接生成每个关节每个时间步的原始电机命令。非学习后处理先验证目标的合理性，再把抓取点姿态转成法兰坐标，执行逆运动学、路径规划和关节指令生成，完成动作后回传新观察、末端误差与工具状态。未通过约束的目标会直接拒绝并返回错误，不对机器人产生运动；give_up命令只表示模型放弃，并不自动判为任务失败或成功。这条链路的重要限制是控制执行与安全边界由外部确定性控制器承担，不能将轨迹规划能力误归功于语言模型参数。",
+            "sources": [
+              {
+                "label": "arXiv:2609.24170v1 · pipeline",
+                "url": "https://arxiv.org/html/2609.24170v1"
+              }
+            ]
+          },
+          {
+            "id": "observations",
+            "title": "观测与信息权限：三视角、状态、历史和任务配方",
+            "body": "论文报告的模型接口会提供多个RGB相机视角、机器人状态以及交互历史，并保留各相机近期两帧图像供模型形成局部时间上下文。为了使机器人操作步骤清晰，Prompt中有从RoboDojo任务说明整理出的wiki式动作配方；这些是任务一般性文字知识，不是每次评测实例的精确物体位姿或隐藏成功条件。论文同时明确不向模型提供度量深度、真实物体位姿、奖励状态、布局的标准答案或特定场景动作序列。必须强调，其他排行榜中的预训练机器人策略未统一收到同样wiki配方，因此分数可以按榜单记录对照，但并非严格匹配感知和额外先验的控制变量实验。",
+            "sources": [
+              {
+                "label": "arXiv:2609.24170v1 · observations",
+                "url": "https://arxiv.org/html/2609.24170v1"
+              }
+            ]
+          },
+          {
+            "id": "protocol",
+            "title": "RoboDojo 正式协议与统计：42任务、每任务50次",
+            "body": "主实验选择RoboDojo-Sim的42个双臂任务，按泛化、精细操作、长程、记忆和开放能力分轴评价。GPT-6 Astra 与 GPT-5.5 每任务50回合，共2100次；DeepSeek-Flash因成本使用每任务10次合计420次，作者在表中用特殊记号标识，不能把样本量不同的数字当作完全等价统计。模型评测设置包含中等推理强度和每回合最多100次模型调用。Score是归一化进展奖励，SR是完整成功的回合百分比；五个能力轴的Average为轴级非加权均值，不一定等于把2100回合逐个汇总的micro平均，因此应直接采用论文/官方已经报告的平均值，而不是重新按任务数量推算。",
+            "sources": [
+              {
+                "label": "arXiv:2609.24170v1 · protocol",
+                "url": "https://arxiv.org/html/2609.24170v1"
+              }
+            ]
+          },
+          {
+            "id": "results",
+            "title": "主结果：语义型动作能力与精细控制之间存在明显不均衡",
+            "body": "论文给出GPT-6 Astra Average Score 28.97、Average SR22.48%，其中按总回合统计为472/2100个成功回合；由于轴级宏平均与micro统计权重不同，micro Score与官网榜单Average并不完全一致。分能力看，GPT-6 Astra 的Memory Score43.04/SR38.67%、Open Score34.36/SR31.00%、Generalization相关指标有相对较强的语义处理表现；而Precision Score12.65/SR4.00%、Long-horizon Score21.45/SR8.25%，显示需要毫米级接触、连续调整及长链的任务仍明显困难。GPT-5.5和DeepSeek-Flash在同类接口下结果远低于Astra，这说明不能把Astra的结果推广成“所有LLM无需机器人学习就能当好策略”。",
+            "sources": [
+              {
+                "label": "arXiv:2609.24170v1 · results",
+                "url": "https://arxiv.org/html/2609.24170v1"
+              }
+            ]
+          },
+          {
+            "id": "comparability",
+            "title": "历史排名与2026年10月官方榜单：排名必须带日期",
+            "body": "原文在2026年9月评测时将Astra与当时40个公开机器人策略对照，并报告其在该历史快照中位居第一。2026-10-09的RoboDojo官方Simulation榜单已出现更高的VPP2、PhysicalRSI、InternW0-Δ等方法，Astra在按Average Score排序的现时Top10中是第10名，不能继续把它写成当前榜首。作者9月快照与10月官方排序在提交集合和可能的服务设置上存在差别，本站把它当作带时间戳的作者/官方报告而非独立重测；与VPP2、InternW0共享RoboDojo Score/SR指标，但不据此宣称训练预算和输入先验一致的公平竞争。",
+            "sources": [
+              {
+                "label": "arXiv:2609.24170v1 · comparability",
+                "url": "https://arxiv.org/html/2609.24170v1"
+              }
+            ]
+          },
+          {
+            "id": "iclablation",
+            "title": "上下文学习、扰动与失败分析：任务语义不等于精准运动技能",
+            "body": "文章追加一次示范的in-context学习实验与多种环境/视觉扰动分析。单次演示不保证整体成功率提高，因为示范可能在长文本上下文中引入错误的动作节奏、相机差异或目标对象歧义；不同任务的负面和正面变化需要看逐任务记录，不可只挑提升案例。动作执行失败包括末端落点偏移、过早终止、对物体碰撞关系理解不全、缺少多回合视觉伺服和对接触变化的反应不够精细。需要把拒绝执行的无效目标与已执行却失败的动作区分开，并将控制器返回的错误视为一次新的观察信息；模型是否能自我修正，仍要看发生在同一任务的可复核轨迹。",
+            "sources": [
+              {
+                "label": "arXiv:2609.24170v1 · iclablation",
+                "url": "https://arxiv.org/html/2609.24170v1"
+              }
+            ]
+          },
+          {
+            "id": "hardware",
+            "title": "真机和额外能力演示：不能冒充正式RoboDojo-Real成绩",
+            "body": "作者在真机平台进行过探索性部署，但论文明确没有完成官方RoboDojo-Real全套测试。部分机器人动作出现不合理和危险行为，试验因硬件损伤等安全风险而中止；这些片段仅作为诊断材料，不能填入正式RoboDojo-Real Score/SR。论文还展示了与主榜不同的双手钢琴控制器生成及移动人形机器人的演示，部分任务使用不同控制接口和指标，例如钢琴演奏用F1而不是机器人抓放成功率。这些研究探索说明模型能够提出程序化策略或结合外部控制，但无法证明普适的真机安全性、重复性和机器人泛化能力，也不是可以和现有榜单混算的独立分数。",
+            "sources": [
+              {
+                "label": "arXiv:2609.24170v1 · hardware",
+                "url": "https://arxiv.org/html/2609.24170v1"
+              }
+            ]
+          },
+          {
+            "id": "limits",
+            "title": "可复现性、因果归因与科研阅读重点",
+            "body": "该研究是对已有大模型进行评测，而不是发布一个新训练出的开源机器人大模型。因此 RoboProbe 的评测仓库和报告网址应被正确表述为评测协议、脚本及案例入口，不能当成 GPT-6 Astra 的官方基础模型训练权重，也不能自动声明模型提供方正式发布了专用机器人checkpoint。GPT-6 Astra通过任务描述、外部运动学控制器和多次工具交互完成动作，整体成绩不可简单分解成语言权重的内在运动能力。复核时需要检查回合预算、任务维度、wiki配方、硬件安全边界、宏/微平均值以及作者给出的未完成真实机器人实验限制；尤其避免把历史第一名的描述沿用到更新后的官网榜单。",
+            "sources": [
+              {
+                "label": "arXiv:2609.24170v1 · limits",
+                "url": "https://arxiv.org/html/2609.24170v1"
+              }
+            ]
+          },
+          {
+            "id": "revision-dec-2026",
+            "title": "读榜时怎样处理预算和随机性",
+            "body": "附录 B 给出完整的 43 行 RoboDojo-Sim 结果。正文表 4 另外说明，增加调用预算才成功的补充重跑不计入标准预算成功数。扰动实验主要使用同一随机种子，缺少去历史条件的对照；坐标翻转时工具还会暴露变换后的边界。因此，从这些例子能观察到动作会随反馈调整，但无法单独估计历史上下文、工具提示和逐步反馈各自的贡献。",
+            "sources": [
+              {
+                "label": "表 4、附录 B 与 H",
+                "url": "https://arxiv.org/html/2609.24170v2"
+              }
+            ]
+          }
+        ],
+        "coverage": {
+          "level": "deep",
+          "scope": "primary-methods-experiments",
+          "source": "https://arxiv.org/html/2609.24170v2"
+        },
+        "benchmarkReview": {
+          "status": "extracted",
+          "checkedAt": "2026-10-13",
+          "note": "RoboDojo仿真42任务官方2026-10-09 Average Score/SR和原文Table1相互核对；复用RoboDojo现有官方多任务track，原文RoboDojo-Real未完成，不记录虚构真机Score/SR。"
+        }
+      }
+    },
+    {
+      "paperId": "p143",
+      "expectedVersion": "arXiv:2610.25961v1 · 2026-10-26",
+      "note": {
+        "status": "expanded",
+        "updatedAt": "2026-12-02",
+        "verifiedAt": "2026-12-02",
+        "version": "arXiv 2610.25961v2，§4，表 5",
+        "sections": [
+          {
+            "id": "motivation",
+            "title": "研究动机：动作生成速度不等于机器人实际执行效率",
+            "body": "VLA模型每次生成一个动作chunk，实际机器人按采集示范中的节奏执行，因此即便推理模块延迟很低也可能缓慢完成任务。自由空间的接近与运输阶段能容忍较粗动作，但接触、抓取和最终放置又必须保持精细控制。盲目把整段动作加速或固定时间量化虽可能减少时钟时间，却易在接触阶段损失成功率。PaceVLA研究怎样依据当前视觉、语言与状态选择速度和预测长度，让策略能够快于示教节奏而不在关键步骤过冲。这里的效率目标是任务完成时长、success throughput和失败惩罚，而不仅是单次神经网络的毫秒延迟。",
+            "sources": [
+              {
+                "label": "arXiv 2610.25961v1 方法、原表和附录",
+                "url": "https://arxiv.org/html/2610.25961v1"
+              }
+            ]
+          },
+          {
+            "id": "architecture",
+            "title": "共享Flow-Matching Action Expert与多个有语义的动作模式",
+            "body": "作者在GR00T N1.5与RLDX-1-IMG等预训练连续动作VLA上扩展一个共享flow matching动作专家，给不同时间量化倍数和预测horizon配备模式专属输出解码器。细粒度模式输出近似演示时间频率的动作，粗粒度模式把多个连续低层动作合成为更大步长的控制目标，用更少的控制周期覆盖同一操作距离。模式是有明确含义的执行粒度和时间跨度组合，而不是无解释的MoE expert索引；共享骨干并不意味着所有模式的输出在接触力学上严格等价。训练与部署还必须配置控制器追踪增益以避免大跨度命令被硬件误跟踪。",
+            "sources": [
+              {
+                "label": "arXiv 2610.25961v1 方法、原表和附录",
+                "url": "https://arxiv.org/html/2610.25961v1"
+              }
+            ]
+          },
+          {
+            "id": "judge",
+            "title": "Quantization Judge判断当前阶段能否粗粒度执行",
+            "body": "量化判断器从共享多模态条件向量预测一个量化适合度分数，先决定当前应在细粒度模式组还是粗粒度模式组。判断器的监督来自任务轨迹各时刻的量化可行性，而非假设所有移动越快越好。原文使用示范统计、自动化评价和大模型辅助构造弱标签，以KL和均衡项使模式选择更稳定；任务失败的位置附近通常被标注为不宜加速。作者对RoboCasa-Kitchen一条示范可视化发现搬运阶段分数高，接近抓取及放置转折时下降。此类标签不是接触传感器的真值，测试时也不能使用完整未来示范事件来替代判断器。",
+            "sources": [
+              {
+                "label": "arXiv 2610.25961v1 方法、原表和附录",
+                "url": "https://arxiv.org/html/2610.25961v1"
+              }
+            ]
+          },
+          {
+            "id": "router",
+            "title": "Router在细/粗模式组内部按当下语境选具体时间跨度",
+            "body": "进入某一组后，router再根据多模态上下文在多个时间分辨率与动作预测跨度之间选择，决定后续是保守短程反馈还是较大胆的较长命令。输出语义先由judge决定是否粗化，再由router决定模式，避免一个无约束混合路由同时负责接触安全和速度选择。模式概率通过任务相关训练目标、均衡约束与KL约束学习；消融显示无judge、无专属decoder都会导致成功率及有效吞吐下降。策略虽然可以减少硬件执行步骤，但每个在线VLA前向仍要额外运行judge和router，不能宣称推理步骤成本完全不变。",
+            "sources": [
+              {
+                "label": "arXiv 2610.25961v1 方法、原表和附录",
+                "url": "https://arxiv.org/html/2610.25961v1"
+              }
+            ]
+          },
+          {
+            "id": "controller",
+            "title": "真实控制闭环与动作量化的实际边界",
+            "body": "时间动作量化不是无条件地调高频率，而是把连续相邻示范动作的位移和姿态变化组合成粗步控制目标，仍必须经过机器人低层控制器的轨迹跟踪。作者指出默认控制增益不一定能跟踪较大的动作跳变，因此针对仿真与实体机器人的tracking/gripper控制参数分别调整。PaceVLA与Fixed Quantization、DemoSpeedUp及SAIL等对照因此包含模型侧模式选择及控制器部署共同条件。若实验控制器、示范频率或动作表示不同，时间节省无法纯粹归因于神经网络模块。RoboCasa和LIBERO采用delta动作，而DexJoCo使用absolute动作，三组不可合并指标。",
+            "sources": [
+              {
+                "label": "arXiv 2610.25961v1 方法、原表和附录",
+                "url": "https://arxiv.org/html/2610.25961v1"
+              }
+            ]
+          },
+          {
+            "id": "protocol",
+            "title": "三类仿真与六个真机任务使用不同成功定义",
+            "body": "仿真涉及RoboCasa-Kitchen 24任务、每任务300条示范，LIBERO四个标准套件，以及DexJoCo六个单臂灵巧接触任务。实验报告SR、TPR和ES；ES按成功吞吐相对底座归一，失败任务按完整episode预算惩罚，故超过1表示真正考虑失败成本后仍有效加速。真实任务有Franka夹爪的Pick-and-Place、Air Fryer、Stack Cup，OpenArm双手的Table Sweeping、Pump-and-Scrub，及ALLEX人形输送线处理。前五项每任务32次，部分多阶段任务允许0.5的部分得分；真实执行Time仅对完全成功的episode统计，ALLEX则用每分钟成功包裹数而非秒数。",
+            "sources": [
+              {
+                "label": "arXiv 2610.25961v1 方法、原表和附录",
+                "url": "https://arxiv.org/html/2610.25961v1"
+              }
+            ]
+          },
+          {
+            "id": "simresults",
+            "title": "仿真Table 1/3：SR与TPR/ES的意义和负结果",
+            "body": "RLDX-1-IMG骨干的LIBERO Long中原始底座SR 88.6%、加入PaceVLA为90.2%；在RoboCasa-Kitchen非PnP任务分别76.3%与76.9%。然而其PnP对应48.5%到45.0%，而有效速度ES仅0.93，即某一任务组存在反效果，不能声称所有类别成功率均无下降。DexJoCo Table 3的GR00T N1.5底座SR76.3%、TPR1.83×10^-3，PaceVLA为77.3%、2.22×10^-3，ES1.11。用户不能把TPR标成百分比、把ES当成模型参数比，也不能把短程与长程套件平均成不存在的原文总SR。",
+            "sources": [
+              {
+                "label": "arXiv 2610.25961v1 方法、原表和附录",
+                "url": "https://arxiv.org/html/2610.25961v1"
+              }
+            ]
+          },
+          {
+            "id": "realresults",
+            "title": "真机Table 2/4：任务墙钟与成功率必须一同读",
+            "body": "Franka Air Fryer任务中底座GR00T N1.5成功率81.3%、完全成功耗时24.6秒，PaceVLA同为81.3%却耗时14.6秒；Pick-and-Place成功率81.3%到84.4%、耗时12.1到7.6秒。OpenArm Table Sweeping成功率62.5%到59.4%，耗时21.9到14.6秒，说明不是每一项都不降SR。ALLEX处理输送线包装任务由86%成功率与3.6件/分钟变为94%与6.3件/分钟，作者报告约1.75倍吞吐。ALLEX统计与前五项32次任务SR/成功回合耗时不同，数据不合并为一个统一排行。速度提升归因必须包含控制器与动作周期改变。",
+            "sources": [
+              {
+                "label": "arXiv 2610.25961v1 方法、原表和附录",
+                "url": "https://arxiv.org/html/2610.25961v1"
+              }
+            ]
+          },
+          {
+            "id": "ablations",
+            "title": "消融与推理代价：额外2毫秒不等于机器人执行变慢",
+            "body": "RoboCasa 24任务完整PaceVLA消融平均SR66.9%、TPR2.75和ES1.14；移除模式专属decoder得到63.3%、2.44、1.00，移除judge为65.1%、2.01、1.01。无KL项SR63.7%和ES0.98，说明学习模式路由受到训练目标影响。作者用RTX5090测量100次：GR00T N1.5单步前向40.07毫秒、PaceVLA 42.15毫秒，约增加5%计算开销；但Air Fryer端到端执行时间仍减少10秒。模型推理延迟、硬件墙钟、TPR、SR是四类不同指标，不能相互替代。",
+            "sources": [
+              {
+                "label": "arXiv 2610.25961v1 方法、原表和附录",
+                "url": "https://arxiv.org/html/2610.25961v1"
+              }
+            ]
+          },
+          {
+            "id": "limitations",
+            "title": "开放资源与外推限制：项目网站不等于训练代码开放",
+            "body": "官方项目网站展示原文、方法图和多个真机视频，本文可确认其为作者项目资源。当前没有充分来源能证明可执行训练/评测代码、所有模式配置、模型权重与真实数据集已公开，因此Resources只添加project，不虚构code链接。作者也指出量化接触动作时会引发控制器跟踪和抓取质量问题，需额外调参与实际硬件适配；不同机器人支持的动作表示和相机反馈频率改变速度收益。真实五项测试中部分任务有部分分数，需区分完成率与多阶段任务折中评分，避免“成功率保持不变”的泛化结论。",
+            "sources": [
+              {
+                "label": "arXiv 2610.25961v1 方法、原表和附录",
+                "url": "https://arxiv.org/html/2610.25961v1"
+              }
+            ]
+          },
+          {
+            "id": "revision-dec-2026",
+            "title": "动作压缩率怎样转化为实际收益",
+            "body": "表 5 将专用解码器换成单一解码器后，成功率由 66.9% 降到 63.3%，有效加速由 1.14 降到 1.00。去掉量化判别器后，TPR 从 2.75 降到 2.01，有效加速为 1.01；去掉 KL 目标后有效加速进一步降到 0.98。复核部署收益时需要同时读取成功率、时间压缩指标和有效加速，仅凭粗粒度动作执行得更快无法推出整条任务更有效率。",
+            "sources": [
+              {
+                "label": "§4，表 5",
+                "url": "https://arxiv.org/html/2610.25961v2"
+              }
+            ]
+          }
+        ],
+        "coverage": {
+          "level": "deep",
+          "scope": "primary-methods-experiments",
+          "source": "https://arxiv.org/html/2610.25961v2"
+        },
+        "figures": [
+          {
+            "title": "Figure 2：多个动作粒度模式与Judge/Router",
+            "url": "https://arxiv.org/html/2610.25961v1",
+            "caption": "模式选择发生在动作执行时间尺度，不是自回归逐维动作预测。"
+          }
+        ],
+        "tables": [
+          {
+            "title": "作者Table 2 / Table 4：三个实体平台不同任务效率与成功率",
+            "columns": [
+              "平台与任务",
+              "底座SR",
+              "PaceVLA SR",
+              "底座效率",
+              "PaceVLA 效率"
+            ],
+            "rows": [
+              [
+                "Franka · Air Fryer",
+                "81.3%",
+                "81.3%",
+                "24.6s",
+                "14.6s"
+              ],
+              [
+                "OpenArm · Table Sweeping",
+                "62.5%",
+                "59.4%",
+                "21.9s",
+                "14.6s"
+              ],
+              [
+                "ALLEX · Conveyor",
+                "86.0%",
+                "94.0%",
+                "3.6 packages/min",
+                "6.3 packages/min"
+              ]
+            ],
+            "locator": "Table 2，Table 4；实机不同统计方式",
+            "caption": "成功率、耗时和包裹吞吐是不同指标；统计边界不可混合。"
+          }
+        ],
+        "benchmarkReview": {
+          "status": "extracted",
+          "checkedAt": "2026-10-26",
+          "note": "仅建立有清晰版本/方法对照的RoboCasa-Kitchen非PnP SR、DexJoCo单臂SR、ALLEX实机Conveyor SR三个独立paper-table/case study轨道；TPR/ES、吞吐及墙钟留原文深读，不伪造统一速度排行。"
+        }
+      }
+    }
+  ],
+  "tracks": [],
+  "results": []
+}
