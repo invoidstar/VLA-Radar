@@ -13,7 +13,7 @@ def test_robot_series_inventory_and_depth():
     assert len(manifest['paperOrder']) >= 116
     for pid in NEW:
         p=j(f'catalog/papers/{pid}.json')
-        assert p['note']['status']=='expanded'
+        assert p['note']['status']=='expanded' or (p['note']['status']=='needs_review' and p['publication']['latestArxivAt']>p['note']['verifiedAt'])
         assert p['note']['coverage']['level']=='deep'
         assert p['note']['verifiedAt']=='2026-09-25'
         assert len(p['note']['sections']) >= 8
@@ -43,4 +43,8 @@ def test_robot_series_resources_and_queue():
     order=j('catalog/manifest.json')['paperOrder']
     pending={pid for pid in order if j(f'catalog/papers/{pid}.json')['note']['status']!='expanded'}
     assert queue['remainingNotes']==len(pending)
-    assert not any(x['paperId'] in NEW for x in queue['notes'])
+    for entry in queue['notes']:
+        if entry['paperId'] in NEW:
+            record=j('catalog/papers/'+entry['paperId']+'.json')
+            assert entry['reason']==record['note']['status']=='needs_review'
+            assert record['publication']['latestArxivAt']>record['note']['verifiedAt']

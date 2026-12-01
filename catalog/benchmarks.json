@@ -8426,6 +8426,73 @@
       "trainingRegime": "Only source ActPrune context merging grid choice changed; encoder weights unchanged.",
       "source": "https://arxiv.org/html/2611.08827v1",
       "comparisonScope": "paper-table"
+    },
+    {
+      "id": "leanwam-libero",
+      "dataset": "LIBERO",
+      "name": "LIBERO · 40 tasks",
+      "version": "LIBERO",
+      "tasks": "40 tasks",
+      "split": "四套件各 500 回合",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "四套件各 500 回合，按原表报告成功率。",
+      "trainingRegime": "逐条见 Result Report。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Spatial",
+        "Object",
+        "Goal",
+        "Long",
+        "Average"
+      ],
+      "source": "https://arxiv.org/html/2611.31740v1#S5.T1"
+    },
+    {
+      "id": "leanwam-libero-plus",
+      "dataset": "LIBERO-Plus",
+      "name": "LIBERO-Plus · 10,030 perturbed episodes",
+      "version": "LIBERO-Plus",
+      "tasks": "10,030 perturbed episodes",
+      "split": "七类扰动；完整 10,030 回合",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "七类扰动；完整 10,030 回合，按原表报告成功率。",
+      "trainingRegime": "逐条见 Result Report。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Camera",
+        "Robot",
+        "Language",
+        "Light",
+        "Background",
+        "Noise",
+        "Layout",
+        "Total"
+      ],
+      "source": "https://arxiv.org/html/2611.31740v1#S5.T2"
+    },
+    {
+      "id": "leanwam-robotwin10",
+      "dataset": "RoboTwin",
+      "name": "RoboTwin · 10 tasks listed in appendix Table 11",
+      "version": "2.0",
+      "tasks": "10 tasks listed in appendix Table 11",
+      "split": "Clean and Randomized；每任务每条件 100 回合",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "Clean and Randomized；每任务每条件 100 回合，按原表报告成功率。",
+      "trainingRegime": "逐条见 Result Report。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Clean",
+        "Randomized",
+        "Average"
+      ],
+      "source": "https://arxiv.org/html/2611.31740v1#S5.T3"
     }
   ]
 }

@@ -11,7 +11,11 @@ def test_final24_counts_and_zero_deferred():
     assert len(j('catalog/benchmarks.json')['tracks'])>=286
     assert len(list((R/'catalog/results').glob('r-*.json')))>=1063
     q=j('maintenance/state/work-queue.json')
-    assert not any(x['paperId'] in set(ALL) for x in q['notes'])
+    for entry in q['notes']:
+        if entry['paperId'] in ALL:
+            record=j('catalog/papers/'+entry['paperId']+'.json')
+            assert entry['reason']==record['note']['status']=='needs_review'
+            assert record['publication']['latestArxivAt']>record['note']['verifiedAt']
 def test_efficiency_is_not_robot_success():
     t={x['id']:x for x in j('catalog/benchmarks.json')['tracks']}
     assert t['fast-v1-training-speedup']['unit']=='score'

@@ -202,7 +202,12 @@ class CatalogTests(unittest.TestCase):
             root=Path(tmp);shutil.copytree(ROOT/'catalog',root/'catalog')
             pending={'p001','p002','p003'}
             for pid in pending:
-                path=root/'catalog'/'papers'/f'{pid}.json';rec=json.loads(path.read_text());rec['note']['status']='needs_review';path.write_text(json.dumps(rec,ensure_ascii=False,indent=2)+'\n')
+                path=root/'catalog'/'papers'/f'{pid}.json'
+                rec=json.loads(path.read_text())
+                rec['note']['status']='needs_review'
+                rec['paper']['priority']='deep'
+                rec['note']['verifiedAt']='2000-01-01'
+                path.write_text(json.dumps(rec,ensure_ascii=False,indent=2)+'\n')
             p=plan(root,3)
             self.assertEqual({x['paperId'] for x in p['notes']},pending)
             _,records,_,_=read_catalog(root)

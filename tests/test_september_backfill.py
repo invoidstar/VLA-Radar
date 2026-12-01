@@ -19,7 +19,8 @@ def test_september_backfill_inventory_and_depth():
         p=j(f'catalog/papers/{pid}.json')
         assert p['paper']['arxiv']==arxiv and p['paper']['firstPublished']==date
         assert p['paper']['collectionMonth']=='2026-09'
-        assert p['note']['status']=='expanded' and p['note']['coverage']['level']=='deep'
+        assert p['note']['status']=='expanded' or (p['note']['status']=='needs_review' and p['publication']['latestArxivAt']>p['note']['verifiedAt'])
+        assert p['note']['coverage']['level']=='deep'
         assert p['note']['verifiedAt']=='2026-09-24' and len(p['note']['sections'])>=8
         assert sum(len(s['body']) for s in p['note']['sections'])>=2000
         assert all(s['sources'] for s in p['note']['sections'])
@@ -38,7 +39,11 @@ def test_september_discovery_window_is_complete_but_deferred_stays_explicit():
         assert latest['status'] == 'partial'
         assert state['lastCompleteDiscoveryAudit'] != state['lastDiscoveryAudit']
     queue=j('maintenance/state/work-queue.json')
-    assert not any(x['paperId'] in set(NEW) for x in queue['notes'])
+    for entry in queue['notes']:
+        if entry['paperId'] in NEW:
+            record=j('catalog/papers/'+entry['paperId']+'.json')
+            assert entry['reason']==record['note']['status']=='needs_review'
+            assert record['publication']['latestArxivAt']>record['note']['verifiedAt']
 
 def test_september_benchmark_dispositions_and_canonical_counts():
     review=j('maintenance/state/benchmark-review.json')['papers']
