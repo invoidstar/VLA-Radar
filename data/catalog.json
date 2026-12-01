@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-15",
+  "updatedAt": "2026-12-02",
   "title": "VLA Research Radar",
   "collection": "2019—2026 · 关键文献与近期研究",
   "description": "结合奠基性工作与近期成果，整理公开论文的方法、量化结论和证据边界；关键文献为编辑精选，不是引用量排名。",
@@ -64,6 +64,72 @@
   ],
   "papers": [
     {
+      "id": "p155",
+      "name": "LeanWAM",
+      "title": "LeanWAM: Learning Latent World Action Models from Frozen Video Models",
+      "team": "Shaolong Li, Hongze Fu, Joyce Chai, Yinpei Dai",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-11-24",
+      "dateNote": "arXiv v1 首发日期。",
+      "collectionMonth": "2026-12",
+      "versionNote": "核对 v1 正文、原表与实验附录。",
+      "topics": [
+        "world",
+        "action",
+        "efficiency"
+      ],
+      "tags": [
+        "latent WAM",
+        "predictive code",
+        "flow matching",
+        "RoboTwin",
+        "LIBERO-Plus"
+      ],
+      "priority": "deep",
+      "contribution": "冻结视频生成模型学习紧凑的预测码和世界令牌，再以两路特征蒸馏训练仅依赖当前观测的策略。",
+      "findings": "LIBERO 98.4%，LIBERO-Plus 84.6%；RoboTwin 2.0 十任务混合演示训练在干净与随机环境达 93.9% / 92.3%。",
+      "limitations": "仿真评估；RoboTwin 为十任务子集，第一阶段个别消融同时移除多条监督路径。",
+      "insight": "将未来观测当作训练监督，可以单独测量未来特征可解码性以及部署策略是否从中受益。",
+      "readingFocus": "图 2；表 1–5 与附录表 9–11，特别注意当前令牌的可见信息及实际执行步数。",
+      "evidence": "checked",
+      "evidenceNote": "作者论文 v1 正文与表格，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2611.31740v1"
+        },
+        {
+          "label": "正文与附录",
+          "url": "https://arxiv.org/html/2611.31740v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2611.31740v1",
+      "arxiv": "2611.31740",
+      "doi": "",
+      "detailUrl": "data/details/p155.json?v=45d37d9a6704ec5e",
+      "resultUrl": "data/paper-results/p155.7a33a0da3489ee28.json",
+      "noteStatus": "expanded",
+      "resources": {
+        "project": "https://shaolonl-16.github.io/leanwam/",
+        "code": "https://github.com/shaolonl-16/LeanWAM-code"
+      },
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p155.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-11-24",
+        "latestArxivVersion": "v1",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-02"
+      }
+    },
+    {
       "id": "p154",
       "name": "ActPrune",
       "title": "ActPrune: Action-Grounded Visual Token Pruning for Efficient Vision-Language-Action Models",
@@ -124,7 +190,7 @@
       "paperUrl": "https://arxiv.org/abs/2611.08827",
       "arxiv": "2611.08827",
       "doi": "",
-      "detailUrl": "data/details/p154.json?v=92b695ae065f865e",
+      "detailUrl": "data/details/p154.json?v=e174f9039420a07b",
       "resultUrl": "data/paper-results/p154.9ea2dfad58603d74.json",
       "noteStatus": "expanded",
       "resources": {},
@@ -138,7 +204,7 @@
         "firstArxivAt": "2026-11-06",
         "latestArxivVersion": "v2",
         "status": "preprint",
-        "lastCheckedAt": "2026-11-13"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -194,9 +260,9 @@
       "paperUrl": "https://arxiv.org/abs/2611.13030",
       "arxiv": "2611.13030",
       "doi": "",
-      "detailUrl": "data/details/p152.json?v=62a82b2a8992d60a",
+      "detailUrl": "data/details/p152.json?v=313c2cfc6cda92bc",
       "resultUrl": "data/paper-results/p152.5c9ded543f73440d.json",
-      "noteStatus": "expanded",
+      "noteStatus": "needs_review",
       "resources": {},
       "relations": {
         "previous": [],
@@ -206,9 +272,9 @@
       "reproducibilityUrl": "data/reproducibility/p152.json",
       "lifecycle": {
         "firstArxivAt": "2026-11-09",
-        "latestArxivVersion": "v1",
+        "latestArxivVersion": "v2",
         "status": "preprint",
-        "lastCheckedAt": "2026-11-13"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -274,7 +340,7 @@
       "paperUrl": "https://arxiv.org/abs/2611.10894",
       "arxiv": "2611.10894",
       "doi": "",
-      "detailUrl": "data/details/p153.json?v=3ab9df9400c052ff",
+      "detailUrl": "data/details/p153.json?v=6e3ac6bdb83a0ca1",
       "resultUrl": "data/paper-results/p153.f34df0749a462296.json",
       "noteStatus": "expanded",
       "resources": {
@@ -290,7 +356,7 @@
         "firstArxivAt": "2026-11-07",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-11-13"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -353,7 +419,7 @@
       "paperUrl": "https://arxiv.org/abs/2611.13160",
       "arxiv": "2611.13160",
       "doi": "",
-      "detailUrl": "data/details/p151.json?v=1153e00f94bfb3e1",
+      "detailUrl": "data/details/p151.json?v=4d6b96a572f31a5b",
       "resultUrl": "data/paper-results/p151.d6a00286b691ddf4.json",
       "noteStatus": "expanded",
       "resources": {
@@ -370,7 +436,7 @@
         "firstArxivAt": "2026-11-09",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-11-13"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -441,7 +507,7 @@
       "paperUrl": "https://arxiv.org/abs/2608.30880",
       "arxiv": "2608.30880",
       "doi": "",
-      "detailUrl": "data/details/p150.json?v=dc58ab35cf49f3c0",
+      "detailUrl": "data/details/p150.json?v=e7ae4e7822fe70df",
       "resultUrl": "data/paper-results/p150.1e3febd1dada962e.json",
       "noteStatus": "expanded",
       "resources": {
@@ -458,7 +524,7 @@
         "firstArxivAt": "2026-08-31",
         "latestArxivVersion": "v2",
         "status": "preprint",
-        "lastCheckedAt": "2026-11-11"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -523,7 +589,7 @@
       "paperUrl": "https://arxiv.org/abs/2610.01939",
       "arxiv": "2610.01939",
       "doi": "",
-      "detailUrl": "data/details/p149.json?v=fc8c0058b616b0f7",
+      "detailUrl": "data/details/p149.json?v=33f2ff6564fd6fc1",
       "resultUrl": "data/paper-results/p149.5f5f4f3387bb8f3a.json",
       "noteStatus": "expanded",
       "resources": {
@@ -540,7 +606,7 @@
         "firstArxivAt": "2026-10-01",
         "latestArxivVersion": "v2",
         "status": "preprint",
-        "lastCheckedAt": "2026-11-11"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -605,7 +671,7 @@
       "paperUrl": "https://arxiv.org/abs/2611.08373",
       "arxiv": "2611.08373",
       "doi": "",
-      "detailUrl": "data/details/p148.json?v=cba479af910047e6",
+      "detailUrl": "data/details/p148.json?v=7bbf2c923c854ddb",
       "resultUrl": "data/paper-results/p148.6cc4ed548d837acf.json",
       "noteStatus": "expanded",
       "resources": {
@@ -622,7 +688,7 @@
         "firstArxivAt": "2026-11-05",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-11-11"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -674,7 +740,7 @@
       "paperUrl": "https://arxiv.org/abs/2610.29161",
       "arxiv": "2610.29161",
       "doi": "",
-      "detailUrl": "data/details/p147.json?v=6a94526873e1bb4c",
+      "detailUrl": "data/details/p147.json?v=e831cd051795b494",
       "resultUrl": "data/paper-results/p147.7026915e45297761.json",
       "noteStatus": "expanded",
       "resources": {},
@@ -688,7 +754,7 @@
         "firstArxivAt": "2026-10-21",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-10-27"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -747,7 +813,7 @@
       "paperUrl": "https://arxiv.org/abs/2610.21306",
       "arxiv": "2610.21306",
       "doi": "",
-      "detailUrl": "data/details/p146.json?v=8146896c760ee39c",
+      "detailUrl": "data/details/p146.json?v=99aed702de77faa0",
       "resultUrl": "data/paper-results/p146.ff7c7f1fa5798b45.json",
       "noteStatus": "expanded",
       "resources": {
@@ -764,7 +830,7 @@
         "firstArxivAt": "2026-10-15",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-10-27"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -824,9 +890,9 @@
       "paperUrl": "https://arxiv.org/abs/2610.29866",
       "arxiv": "2610.29866",
       "doi": "",
-      "detailUrl": "data/details/p145.json?v=dd335a44179966c1",
+      "detailUrl": "data/details/p145.json?v=9e5c82ff80c34448",
       "resultUrl": "data/paper-results/p145.71dc6c18e13473cd.json",
-      "noteStatus": "expanded",
+      "noteStatus": "needs_review",
       "resources": {
         "project": "https://geomem-vla.github.io/",
         "code": "https://github.com/GeoMem-VLA/GeoMem-VLA"
@@ -839,9 +905,9 @@
       "reproducibilityUrl": "data/reproducibility/p145.json",
       "lifecycle": {
         "firstArxivAt": "2026-10-21",
-        "latestArxivVersion": "v1",
+        "latestArxivVersion": "v3",
         "status": "preprint",
-        "lastCheckedAt": "2026-10-27"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -894,7 +960,7 @@
       "paperUrl": "https://arxiv.org/abs/2610.26487",
       "arxiv": "2610.26487",
       "doi": "",
-      "detailUrl": "data/details/p144.json?v=8ece4f8781550fd0",
+      "detailUrl": "data/details/p144.json?v=8b91f5f8305c9da4",
       "resultUrl": "data/paper-results/p144.05c811d04708bb3e.json",
       "noteStatus": "expanded",
       "resources": {},
@@ -908,7 +974,7 @@
         "firstArxivAt": "2026-10-19",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-10-26"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -965,9 +1031,9 @@
       "paperUrl": "https://arxiv.org/abs/2610.25961",
       "arxiv": "2610.25961",
       "doi": "",
-      "detailUrl": "data/details/p143.json?v=f0327a4a056d9dad",
+      "detailUrl": "data/details/p143.json?v=a06db1c864047c3e",
       "resultUrl": "data/paper-results/p143.65a015ef2bceed73.json",
-      "noteStatus": "expanded",
+      "noteStatus": "needs_review",
       "resources": {
         "project": "https://pacevla.github.io/"
       },
@@ -979,9 +1045,9 @@
       "reproducibilityUrl": "data/reproducibility/p143.json",
       "lifecycle": {
         "firstArxivAt": "2026-10-19",
-        "latestArxivVersion": "v1",
+        "latestArxivVersion": "v2",
         "status": "preprint",
-        "lastCheckedAt": "2026-10-26"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -1041,9 +1107,9 @@
       "paperUrl": "https://arxiv.org/abs/2610.00575",
       "arxiv": "2610.00575",
       "doi": "",
-      "detailUrl": "data/details/p142.json?v=56009fd93f3e53ee",
+      "detailUrl": "data/details/p142.json?v=55bcd7630770ba1a",
       "resultUrl": "data/paper-results/p142.0ab3769778e3c78e.json",
-      "noteStatus": "expanded",
+      "noteStatus": "needs_review",
       "resources": {
         "project": "https://chuyaofu.github.io/Token-World/"
       },
@@ -1055,9 +1121,9 @@
       "reproducibilityUrl": "data/reproducibility/p142.json",
       "lifecycle": {
         "firstArxivAt": "2026-09-30",
-        "latestArxivVersion": "v1",
+        "latestArxivVersion": "v2",
         "status": "preprint",
-        "lastCheckedAt": "2026-10-26"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -1112,7 +1178,7 @@
       "paperUrl": "https://arxiv.org/abs/2610.31427",
       "arxiv": "2610.31427",
       "doi": "",
-      "detailUrl": "data/details/p141.json?v=4d156a89116258df",
+      "detailUrl": "data/details/p141.json?v=f81593fd31067405",
       "resultUrl": "data/paper-results/p141.d30776af89ed5457.json",
       "noteStatus": "expanded",
       "resources": {
@@ -1128,7 +1194,7 @@
         "firstArxivAt": "2026-10-22",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-10-26"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -1179,9 +1245,9 @@
       "paperUrl": "https://arxiv.org/abs/2610.31613",
       "arxiv": "2610.31613",
       "doi": "",
-      "detailUrl": "data/details/p140.json?v=c630e2f692cacedf",
+      "detailUrl": "data/details/p140.json?v=31156b5ddd5bc140",
       "resultUrl": "data/paper-results/p140.cd1e2aa7755f2968.json",
-      "noteStatus": "expanded",
+      "noteStatus": "needs_review",
       "resources": {},
       "relations": {
         "previous": [],
@@ -1191,9 +1257,9 @@
       "reproducibilityUrl": "data/reproducibility/p140.json",
       "lifecycle": {
         "firstArxivAt": "2026-10-22",
-        "latestArxivVersion": "v1",
+        "latestArxivVersion": "v2",
         "status": "preprint",
-        "lastCheckedAt": "2026-10-26"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -1252,7 +1318,7 @@
       "paperUrl": "https://arxiv.org/abs/2610.31569",
       "arxiv": "2610.31569",
       "doi": "",
-      "detailUrl": "data/details/p139.json?v=ef292b431499a1df",
+      "detailUrl": "data/details/p139.json?v=c334d8d474f84b27",
       "resultUrl": "data/paper-results/p139.1e8db7d00dd29455.json",
       "noteStatus": "expanded",
       "resources": {
@@ -1269,7 +1335,7 @@
         "firstArxivAt": "2026-10-22",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-10-26"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -1327,7 +1393,7 @@
       "paperUrl": "https://arxiv.org/abs/2610.26855",
       "arxiv": "2610.26855",
       "doi": "",
-      "detailUrl": "data/details/p138.json?v=153e357e69813c89",
+      "detailUrl": "data/details/p138.json?v=0981a56afcbda06d",
       "resultUrl": "data/paper-results/p138.546711141c172ff6.json",
       "noteStatus": "expanded",
       "resources": {
@@ -1344,7 +1410,7 @@
         "firstArxivAt": "2026-10-19",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-10-26"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -1394,7 +1460,7 @@
       "paperUrl": "https://arxiv.org/abs/2610.31423",
       "arxiv": "2610.31423",
       "doi": "",
-      "detailUrl": "data/details/p137.json?v=c35f284e9ab0e058",
+      "detailUrl": "data/details/p137.json?v=9b4460801611b831",
       "resultUrl": "data/paper-results/p137.b2b42ea1e9673e60.json",
       "noteStatus": "expanded",
       "resources": {},
@@ -1408,7 +1474,7 @@
         "firstArxivAt": "2026-10-22",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-10-26"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -1466,7 +1532,7 @@
       "paperUrl": "https://arxiv.org/abs/2610.21389",
       "arxiv": "2610.21389",
       "doi": "",
-      "detailUrl": "data/details/p136.json?v=d7f4e9189939616d",
+      "detailUrl": "data/details/p136.json?v=db0980f1791d3722",
       "resultUrl": "data/paper-results/p136.2375d3ac9080d731.json",
       "noteStatus": "expanded",
       "resources": {
@@ -1483,7 +1549,7 @@
         "firstArxivAt": "2026-10-15",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-10-22"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -1532,7 +1598,7 @@
       "paperUrl": "https://arxiv.org/abs/2610.12369",
       "arxiv": "2610.12369",
       "doi": "",
-      "detailUrl": "data/details/p134.json?v=f20dbc56b7b168ec",
+      "detailUrl": "data/details/p134.json?v=d83fddbd7ed3c899",
       "resultUrl": "data/paper-results/p134.04ac631a7b8af3d2.json",
       "noteStatus": "expanded",
       "resources": {},
@@ -1546,7 +1612,7 @@
         "firstArxivAt": "2026-10-08",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-10-14"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -1596,7 +1662,7 @@
       "paperUrl": "https://arxiv.org/abs/2610.08995",
       "arxiv": "2610.08995",
       "doi": "",
-      "detailUrl": "data/details/p135.json?v=0b8634c7384cf635",
+      "detailUrl": "data/details/p135.json?v=17f49af5c2f5ec72",
       "resultUrl": "data/paper-results/p135.69aff3fb9ab0276b.json",
       "noteStatus": "expanded",
       "resources": {},
@@ -1610,7 +1676,7 @@
         "firstArxivAt": "2026-10-06",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-10-14"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -1664,7 +1730,7 @@
       "paperUrl": "https://arxiv.org/abs/2610.02368",
       "arxiv": "2610.02368",
       "doi": "",
-      "detailUrl": "data/details/p131.json?v=fe547bb8e28e2c2f",
+      "detailUrl": "data/details/p131.json?v=0d0573a66f08bd83",
       "resultUrl": "data/paper-results/p131.b1d37b47f546a373.json",
       "noteStatus": "expanded",
       "resources": {
@@ -1681,7 +1747,7 @@
         "firstArxivAt": "2026-10-01",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-10-13"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -1736,7 +1802,7 @@
       "paperUrl": "https://arxiv.org/abs/2609.25961",
       "arxiv": "2609.25961",
       "doi": "",
-      "detailUrl": "data/details/p132.json?v=4b6f107abb884709",
+      "detailUrl": "data/details/p132.json?v=2d619bfcba1567e8",
       "resultUrl": "data/paper-results/p132.2a6d6418623f25ed.json",
       "noteStatus": "expanded",
       "resources": {
@@ -1752,7 +1818,7 @@
         "firstArxivAt": "2026-09-22",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-10-13"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -1807,7 +1873,7 @@
       "paperUrl": "https://arxiv.org/abs/2609.21449",
       "arxiv": "2609.21449",
       "doi": "",
-      "detailUrl": "data/details/p133.json?v=2a840e8237ecf666",
+      "detailUrl": "data/details/p133.json?v=883c243a7364d99a",
       "resultUrl": "data/paper-results/p133.972752a614a3baf6.json",
       "noteStatus": "expanded",
       "resources": {
@@ -1824,7 +1890,7 @@
         "firstArxivAt": "2026-09-18",
         "latestArxivVersion": "v2",
         "status": "preprint",
-        "lastCheckedAt": "2026-10-13"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -1874,7 +1940,7 @@
       "paperUrl": "https://arxiv.org/abs/2610.13262",
       "arxiv": "2610.13262",
       "doi": "",
-      "detailUrl": "data/details/p130.json?v=7b82e812cdab0578",
+      "detailUrl": "data/details/p130.json?v=bbfd1ce54fc29f6d",
       "resultUrl": "data/paper-results/p130.e67926e1efb119e7.json",
       "noteStatus": "expanded",
       "resources": {},
@@ -1888,7 +1954,7 @@
         "firstArxivAt": "2026-10-09",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-10-13"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -1938,7 +2004,7 @@
       "paperUrl": "https://arxiv.org/abs/2610.13732",
       "arxiv": "2610.13732",
       "doi": "",
-      "detailUrl": "data/details/p129.json?v=80c21bbb8a22cc4d",
+      "detailUrl": "data/details/p129.json?v=d92a612a8dc2d3ba",
       "resultUrl": "data/paper-results/p129.23bb06cac642ef58.json",
       "noteStatus": "expanded",
       "resources": {},
@@ -1952,7 +2018,7 @@
         "firstArxivAt": "2026-10-09",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-10-13"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -2002,7 +2068,7 @@
       "paperUrl": "https://arxiv.org/abs/2610.13945",
       "arxiv": "2610.13945",
       "doi": "",
-      "detailUrl": "data/details/p128.json?v=a0639a1061b30b6d",
+      "detailUrl": "data/details/p128.json?v=676ff1284a47d0e7",
       "resultUrl": null,
       "noteStatus": "expanded",
       "resources": {
@@ -2018,7 +2084,7 @@
         "firstArxivAt": "2026-10-09",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-10-13"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -2081,9 +2147,9 @@
       "paperUrl": "https://arxiv.org/abs/2610.10270",
       "arxiv": "2610.10270",
       "doi": "",
-      "detailUrl": "data/details/p125.json?v=78d1f4a76b94ec92",
+      "detailUrl": "data/details/p125.json?v=6e7781b9f05da13d",
       "resultUrl": "data/paper-results/p125.1193e091ba9ca104.json",
-      "noteStatus": "expanded",
+      "noteStatus": "needs_review",
       "resources": {
         "project": "https://robert-gyj.github.io/video-prediction-policy-2/",
         "code": "https://github.com/roboterax/video-prediction-policy-2"
@@ -2096,9 +2162,9 @@
       "reproducibilityUrl": "data/reproducibility/p125.json",
       "lifecycle": {
         "firstArxivAt": "2026-10-07",
-        "latestArxivVersion": "v2",
+        "latestArxivVersion": "v4",
         "status": "preprint",
-        "lastCheckedAt": "2026-10-13"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -2164,7 +2230,7 @@
       "paperUrl": "https://arxiv.org/abs/2609.31394",
       "arxiv": "2609.31394",
       "doi": "",
-      "detailUrl": "data/details/p126.json?v=9770d304bb3dd959",
+      "detailUrl": "data/details/p126.json?v=4ec6fc873f990a1d",
       "resultUrl": "data/paper-results/p126.8b1fadf223161e70.json",
       "noteStatus": "expanded",
       "resources": {
@@ -2181,7 +2247,7 @@
         "firstArxivAt": "2026-09-25",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-10-13"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -2243,9 +2309,9 @@
       "paperUrl": "https://arxiv.org/abs/2609.24170",
       "arxiv": "2609.24170",
       "doi": "",
-      "detailUrl": "data/details/p127.json?v=de8db80d761c95bb",
+      "detailUrl": "data/details/p127.json?v=7e1e50096c877090",
       "resultUrl": "data/paper-results/p127.546b3d54c0144622.json",
-      "noteStatus": "expanded",
+      "noteStatus": "needs_review",
       "resources": {
         "project": "https://robodojo-benchmark.com/report/gpt-6-astra-eval",
         "code": "https://github.com/RoboProbe/RoboProbe"
@@ -2258,9 +2324,9 @@
       "reproducibilityUrl": "data/reproducibility/p127.json",
       "lifecycle": {
         "firstArxivAt": "2026-09-21",
-        "latestArxivVersion": "v1",
+        "latestArxivVersion": "v2",
         "status": "preprint",
-        "lastCheckedAt": "2026-10-13"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -2321,7 +2387,7 @@
       "paperUrl": "https://arxiv.org/abs/2609.33800",
       "arxiv": "2609.33800",
       "doi": "",
-      "detailUrl": "data/details/p123.json?v=83d172cbeea98e0b",
+      "detailUrl": "data/details/p123.json?v=c972ac9252bb8208",
       "resultUrl": null,
       "noteStatus": "expanded",
       "resources": {
@@ -2338,7 +2404,7 @@
         "firstArxivAt": "2026-09-27",
         "latestArxivVersion": "v1",
         "status": "accepted",
-        "lastCheckedAt": "2026-10-09"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -2392,9 +2458,9 @@
       "paperUrl": "https://arxiv.org/abs/2610.04607",
       "arxiv": "2610.04607",
       "doi": "",
-      "detailUrl": "data/details/p124.json?v=5ab0f50a009e2021",
+      "detailUrl": "data/details/p124.json?v=5a2253f5114c1816",
       "resultUrl": "data/paper-results/p124.336dddb1cee7aab9.json",
-      "noteStatus": "expanded",
+      "noteStatus": "needs_review",
       "resources": {
         "code": "https://github.com/anthonytao80-crypto/ForeAct3D"
       },
@@ -2406,9 +2472,9 @@
       "reproducibilityUrl": "data/reproducibility/p124.json",
       "lifecycle": {
         "firstArxivAt": "2026-10-03",
-        "latestArxivVersion": "v1",
+        "latestArxivVersion": "v2",
         "status": "preprint",
-        "lastCheckedAt": "2026-10-06"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -2466,7 +2532,7 @@
       "paperUrl": "https://arxiv.org/abs/2610.02323",
       "arxiv": "2610.02323",
       "doi": "",
-      "detailUrl": "data/details/p122.json?v=85910c58f1f626e5",
+      "detailUrl": "data/details/p122.json?v=37e61450ef2ebe40",
       "resultUrl": "data/paper-results/p122.e5f499e613fd6995.json",
       "noteStatus": "expanded",
       "resources": {
@@ -2483,7 +2549,7 @@
         "firstArxivAt": "2026-10-01",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-10-06"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -2535,7 +2601,7 @@
       "paperUrl": "https://arxiv.org/abs/2610.00899",
       "arxiv": "2610.00899",
       "doi": "",
-      "detailUrl": "data/details/p121.json?v=e284fb94422d9cea",
+      "detailUrl": "data/details/p121.json?v=abac935254fc09ec",
       "resultUrl": "data/paper-results/p121.15d60ee58941ac81.json",
       "noteStatus": "expanded",
       "resources": {
@@ -2551,7 +2617,7 @@
         "firstArxivAt": "2026-10-01",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-10-06"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -2599,7 +2665,7 @@
       "paperUrl": "https://arxiv.org/abs/2609.29964",
       "arxiv": "2609.29964",
       "doi": "",
-      "detailUrl": "data/details/p119.json?v=dcb599848575ca48",
+      "detailUrl": "data/details/p119.json?v=83385339ca21e533",
       "resultUrl": "data/paper-results/p119.6a191242735e803a.json",
       "noteStatus": "expanded",
       "resources": {},
@@ -2613,7 +2679,7 @@
         "firstArxivAt": "2026-09-24",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-09-29"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -2665,7 +2731,7 @@
       "paperUrl": "https://arxiv.org/abs/2609.30092",
       "arxiv": "2609.30092",
       "doi": "",
-      "detailUrl": "data/details/p118.json?v=700ffe82c43037c2",
+      "detailUrl": "data/details/p118.json?v=ce9042b18e365a11",
       "resultUrl": null,
       "noteStatus": "expanded",
       "resources": {
@@ -2681,7 +2747,7 @@
         "firstArxivAt": "2026-09-24",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-09-29"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -2733,7 +2799,7 @@
       "paperUrl": "https://arxiv.org/abs/2609.26313",
       "arxiv": "2609.26313",
       "doi": "",
-      "detailUrl": "data/details/p120.json?v=4de22b7cd20c5c5b",
+      "detailUrl": "data/details/p120.json?v=05535e69005ffbf4",
       "resultUrl": "data/paper-results/p120.ca12899de2755933.json",
       "noteStatus": "expanded",
       "resources": {
@@ -2749,7 +2815,7 @@
         "firstArxivAt": "2026-09-22",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-09-29"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -2796,7 +2862,7 @@
       "paperUrl": "https://arxiv.org/abs/2609.16641",
       "arxiv": "2609.16641",
       "doi": "",
-      "detailUrl": "data/details/p117.json?v=1d1d9ff4c0c60066",
+      "detailUrl": "data/details/p117.json?v=97462a15c8c04268",
       "resultUrl": "data/paper-results/p117.7163c6c4a7d99251.json",
       "noteStatus": "expanded",
       "resources": {},
@@ -2810,7 +2876,7 @@
         "firstArxivAt": "2026-09-15",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-09-29"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -2863,7 +2929,7 @@
       "paperUrl": "https://arxiv.org/abs/2606.17030",
       "arxiv": "2606.17030",
       "doi": "",
-      "detailUrl": "data/details/p116.json?v=73f04f6aeb2ea3dd",
+      "detailUrl": "data/details/p116.json?v=796e410cea903e47",
       "resultUrl": null,
       "noteStatus": "expanded",
       "resources": {
@@ -2924,7 +2990,7 @@
         "firstArxivAt": "2026-06-15",
         "latestArxivVersion": "v3",
         "status": "preprint",
-        "lastCheckedAt": "2026-09-25"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -2981,7 +3047,7 @@
       "paperUrl": "https://arxiv.org/abs/2606.18112",
       "arxiv": "2606.18112",
       "doi": "",
-      "detailUrl": "data/details/p115.json?v=52b936cd72191f1a",
+      "detailUrl": "data/details/p115.json?v=e4156a14418d817d",
       "resultUrl": null,
       "noteStatus": "expanded",
       "resources": {
@@ -3043,7 +3109,7 @@
         "firstArxivAt": "2026-06-16",
         "latestArxivVersion": "v3",
         "status": "preprint",
-        "lastCheckedAt": "2026-09-25"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -3100,7 +3166,7 @@
       "paperUrl": "https://arxiv.org/abs/2606.17846",
       "arxiv": "2606.17846",
       "doi": "",
-      "detailUrl": "data/details/p114.json?v=1cef5a248bd49118",
+      "detailUrl": "data/details/p114.json?v=f1c66d0922abd8fc",
       "resultUrl": "data/paper-results/p114.840edb43d812ca13.json",
       "noteStatus": "expanded",
       "resources": {
@@ -3162,7 +3228,7 @@
         "firstArxivAt": "2026-06-16",
         "latestArxivVersion": "v2",
         "status": "preprint",
-        "lastCheckedAt": "2026-09-25"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -3219,7 +3285,7 @@
       "paperUrl": "https://arxiv.org/abs/2605.30280",
       "arxiv": "2605.30280",
       "doi": "",
-      "detailUrl": "data/details/p113.json?v=027c5be061c0f21d",
+      "detailUrl": "data/details/p113.json?v=8ea374911add9f8e",
       "resultUrl": "data/paper-results/p113.adc83590cee11294.json",
       "noteStatus": "expanded",
       "resources": {
@@ -3281,7 +3347,7 @@
         "firstArxivAt": "2026-05-28",
         "latestArxivVersion": "v2",
         "status": "preprint",
-        "lastCheckedAt": "2026-09-25"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -3339,7 +3405,7 @@
       "paperUrl": "https://arxiv.org/abs/2602.12684",
       "arxiv": "2602.12684",
       "doi": "",
-      "detailUrl": "data/details/p112.json?v=7aac76dd2ca8ead9",
+      "detailUrl": "data/details/p112.json?v=4d1088aae01bc0e9",
       "resultUrl": "data/paper-results/p112.1ae4fec80086d7cb.json",
       "noteStatus": "expanded",
       "resources": {
@@ -3377,7 +3443,7 @@
         "firstArxivAt": "2026-02-13",
         "latestArxivVersion": "v2",
         "status": "preprint",
-        "lastCheckedAt": "2026-09-25"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -3430,9 +3496,9 @@
       "paperUrl": "https://arxiv.org/abs/2606.15768",
       "arxiv": "2606.15768",
       "doi": "",
-      "detailUrl": "data/details/p111.json?v=e80fdf818f0ca630",
+      "detailUrl": "data/details/p111.json?v=22b58c38243a5bee",
       "resultUrl": "data/paper-results/p111.d23c9768a1923dee.json",
-      "noteStatus": "expanded",
+      "noteStatus": "needs_review",
       "resources": {
         "project": "https://rlinf.github.io/LaWAM/",
         "code": "https://github.com/RLinf/LaWAM"
@@ -3445,9 +3511,9 @@
       "reproducibilityUrl": "data/reproducibility/p111.json",
       "lifecycle": {
         "firstArxivAt": "2026-06-14",
-        "latestArxivVersion": "v1",
+        "latestArxivVersion": "v2",
         "status": "preprint",
-        "lastCheckedAt": "2026-09-25"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -3498,7 +3564,7 @@
       "paperUrl": "https://arxiv.org/abs/2609.28431",
       "arxiv": "2609.28431",
       "doi": "",
-      "detailUrl": "data/details/p110.json?v=8cbac1fea57d4187",
+      "detailUrl": "data/details/p110.json?v=7c7e030e7158527f",
       "resultUrl": null,
       "noteStatus": "expanded",
       "resources": {
@@ -3514,7 +3580,7 @@
         "firstArxivAt": "2026-09-23",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-09-24"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -3565,9 +3631,9 @@
       "paperUrl": "https://arxiv.org/abs/2609.25562",
       "arxiv": "2609.25562",
       "doi": "",
-      "detailUrl": "data/details/p107.json?v=b99e8bf015e328dd",
+      "detailUrl": "data/details/p107.json?v=3dc17447d78caca6",
       "resultUrl": null,
-      "noteStatus": "expanded",
+      "noteStatus": "needs_review",
       "resources": {
         "code": "https://github.com/xiaoqi-7/IndustrialVLA-Bench"
       },
@@ -3579,9 +3645,9 @@
       "reproducibilityUrl": "data/reproducibility/p107.json",
       "lifecycle": {
         "firstArxivAt": "2026-09-22",
-        "latestArxivVersion": "v1",
+        "latestArxivVersion": "v2",
         "status": "preprint",
-        "lastCheckedAt": "2026-09-24"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -3632,7 +3698,7 @@
       "paperUrl": "https://arxiv.org/abs/2609.25636",
       "arxiv": "2609.25636",
       "doi": "",
-      "detailUrl": "data/details/p108.json?v=5070c4db4060f0b3",
+      "detailUrl": "data/details/p108.json?v=ad4ba863094ad4ad",
       "resultUrl": "data/paper-results/p108.673bf386f80aab51.json",
       "noteStatus": "expanded",
       "resources": {
@@ -3648,7 +3714,7 @@
         "firstArxivAt": "2026-09-22",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-09-24"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -3695,7 +3761,7 @@
       "paperUrl": "https://arxiv.org/abs/2609.26292",
       "arxiv": "2609.26292",
       "doi": "",
-      "detailUrl": "data/details/p109.json?v=73c956210226a851",
+      "detailUrl": "data/details/p109.json?v=ddf3517c748feb0e",
       "resultUrl": "data/paper-results/p109.e62a6d4a9ed9c92e.json",
       "noteStatus": "expanded",
       "resources": {},
@@ -3709,7 +3775,7 @@
         "firstArxivAt": "2026-09-22",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-09-24"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -3760,7 +3826,7 @@
       "paperUrl": "https://arxiv.org/abs/2609.24350",
       "arxiv": "2609.24350",
       "doi": "",
-      "detailUrl": "data/details/p105.json?v=0469dbe88b0c89c2",
+      "detailUrl": "data/details/p105.json?v=faf8c017c43b5cca",
       "resultUrl": null,
       "noteStatus": "expanded",
       "resources": {
@@ -3776,7 +3842,7 @@
         "firstArxivAt": "2026-09-21",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-09-24"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -3827,9 +3893,9 @@
       "paperUrl": "https://arxiv.org/abs/2609.24682",
       "arxiv": "2609.24682",
       "doi": "",
-      "detailUrl": "data/details/p106.json?v=097474609ea1fbd7",
+      "detailUrl": "data/details/p106.json?v=f740b28670a5f805",
       "resultUrl": "data/paper-results/p106.ba0e4dd1e189e01e.json",
-      "noteStatus": "expanded",
+      "noteStatus": "needs_review",
       "resources": {
         "project": "https://thaw-vla.trung-dt.com/"
       },
@@ -3841,9 +3907,9 @@
       "reproducibilityUrl": "data/reproducibility/p106.json",
       "lifecycle": {
         "firstArxivAt": "2026-09-21",
-        "latestArxivVersion": "v2",
+        "latestArxivVersion": "v3",
         "status": "preprint",
-        "lastCheckedAt": "2026-09-24"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -3894,9 +3960,9 @@
       "paperUrl": "https://arxiv.org/abs/2609.23863",
       "arxiv": "2609.23863",
       "doi": "",
-      "detailUrl": "data/details/p104.json?v=4a561a732791724b",
+      "detailUrl": "data/details/p104.json?v=5a190c8019d15d7b",
       "resultUrl": "data/paper-results/p104.45275dfd364b6386.json",
-      "noteStatus": "expanded",
+      "noteStatus": "needs_review",
       "resources": {
         "project": "https://grounded-action-model.github.io/"
       },
@@ -3908,9 +3974,9 @@
       "reproducibilityUrl": "data/reproducibility/p104.json",
       "lifecycle": {
         "firstArxivAt": "2026-09-20",
-        "latestArxivVersion": "v1",
+        "latestArxivVersion": "v2",
         "status": "preprint",
-        "lastCheckedAt": "2026-09-24"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -3961,7 +4027,7 @@
       "paperUrl": "https://arxiv.org/abs/2609.19666",
       "arxiv": "2609.19666",
       "doi": "",
-      "detailUrl": "data/details/p103.json?v=c5ef59a1841d152e",
+      "detailUrl": "data/details/p103.json?v=9d0d90742fdedfa6",
       "resultUrl": null,
       "noteStatus": "expanded",
       "resources": {},
@@ -3975,7 +4041,7 @@
         "firstArxivAt": "2026-09-17",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-09-24"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -4026,9 +4092,9 @@
       "paperUrl": "https://arxiv.org/abs/2609.18197",
       "arxiv": "2609.18197",
       "doi": "",
-      "detailUrl": "data/details/p102.json?v=c875d973290213ec",
+      "detailUrl": "data/details/p102.json?v=521e874d4ca8d169",
       "resultUrl": null,
-      "noteStatus": "expanded",
+      "noteStatus": "needs_review",
       "resources": {
         "project": "https://zbzyjya.github.io/WholeBodyWAM/"
       },
@@ -4040,9 +4106,9 @@
       "reproducibilityUrl": "data/reproducibility/p102.json",
       "lifecycle": {
         "firstArxivAt": "2026-09-16",
-        "latestArxivVersion": "v1",
+        "latestArxivVersion": "v2",
         "status": "preprint",
-        "lastCheckedAt": "2026-09-24"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -4093,7 +4159,7 @@
       "paperUrl": "https://arxiv.org/abs/2609.16074",
       "arxiv": "2609.16074",
       "doi": "",
-      "detailUrl": "data/details/p101.json?v=a0694ee3777dc7c0",
+      "detailUrl": "data/details/p101.json?v=f0327d6452c471bd",
       "resultUrl": null,
       "noteStatus": "expanded",
       "resources": {
@@ -4110,7 +4176,7 @@
         "firstArxivAt": "2026-09-13",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-09-24"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -4161,7 +4227,7 @@
       "paperUrl": "https://arxiv.org/abs/2609.11561",
       "arxiv": "2609.11561",
       "doi": "",
-      "detailUrl": "data/details/p100.json?v=a77c37d2c76ddf9b",
+      "detailUrl": "data/details/p100.json?v=c9ea89a781d063ee",
       "resultUrl": "data/paper-results/p100.6d4a693516e844c7.json",
       "noteStatus": "expanded",
       "resources": {
@@ -4177,7 +4243,7 @@
         "firstArxivAt": "2026-09-10",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-09-24"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -4228,9 +4294,9 @@
       "paperUrl": "https://arxiv.org/abs/2609.05588",
       "arxiv": "2609.05588",
       "doi": "",
-      "detailUrl": "data/details/p099.json?v=fac596f6b234dca7",
+      "detailUrl": "data/details/p099.json?v=6e1f70145665bbe8",
       "resultUrl": "data/paper-results/p099.989ca1f5237ddd1a.json",
-      "noteStatus": "expanded",
+      "noteStatus": "needs_review",
       "resources": {
         "project": "https://ge-act-v2.github.io/"
       },
@@ -4242,9 +4308,9 @@
       "reproducibilityUrl": "data/reproducibility/p099.json",
       "lifecycle": {
         "firstArxivAt": "2026-09-04",
-        "latestArxivVersion": "v1",
+        "latestArxivVersion": "v3",
         "status": "preprint",
-        "lastCheckedAt": "2026-09-24"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -4293,9 +4359,9 @@
       "paperUrl": "https://arxiv.org/abs/2608.27550",
       "arxiv": "2608.27550",
       "doi": "",
-      "detailUrl": "data/details/p001.json?v=48b4f4cde427d775",
+      "detailUrl": "data/details/p001.json?v=89ed1e81a3587c3f",
       "resultUrl": "data/paper-results/p001.59a5ec1029b3738f.json",
-      "noteStatus": "expanded",
+      "noteStatus": "needs_review",
       "resources": {
         "project": "https://starvla.github.io/VLAct/"
       },
@@ -4307,9 +4373,9 @@
       "reproducibilityUrl": "data/reproducibility/p001.json",
       "lifecycle": {
         "firstArxivAt": "2026-08-27",
-        "latestArxivVersion": "v1",
+        "latestArxivVersion": "v2",
         "status": "preprint",
-        "lastCheckedAt": "2026-09-18"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -4354,7 +4420,7 @@
       "paperUrl": "https://arxiv.org/abs/2607.01586",
       "arxiv": "2607.01586",
       "doi": "",
-      "detailUrl": "data/details/p002.json?v=018ffa06850e6ae7",
+      "detailUrl": "data/details/p002.json?v=bf5e44b8dddecf0a",
       "resultUrl": "data/paper-results/p002.bc221fa51692df42.json",
       "noteStatus": "expanded",
       "resources": {
@@ -4370,7 +4436,7 @@
         "firstArxivAt": "2026-07-02",
         "latestArxivVersion": "v2",
         "status": "preprint",
-        "lastCheckedAt": "2026-09-18"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -4423,7 +4489,7 @@
       "paperUrl": "https://arxiv.org/abs/2602.01067",
       "arxiv": "2602.01067",
       "doi": "10.15607/rss.2026.xxii.007",
-      "detailUrl": "data/details/p035.json?v=2d2f06d4d7cd6d1c",
+      "detailUrl": "data/details/p035.json?v=f3f0aae5d61c7233",
       "resultUrl": "data/paper-results/p035.96ca7927d6797737.json",
       "noteStatus": "expanded",
       "resources": {
@@ -4439,7 +4505,7 @@
         "firstArxivAt": "2026-02-01",
         "latestArxivVersion": "v1",
         "status": "published",
-        "lastCheckedAt": "2026-09-18"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -4483,7 +4549,7 @@
       "paperUrl": "https://arxiv.org/abs/2607.11270",
       "arxiv": "2607.11270",
       "doi": "",
-      "detailUrl": "data/details/p003.json?v=79a0282a4c6cda72",
+      "detailUrl": "data/details/p003.json?v=324db655ee5604ee",
       "resultUrl": "data/paper-results/p003.d84a1ae32ae0bf51.json",
       "noteStatus": "expanded",
       "resources": {
@@ -4499,7 +4565,7 @@
         "firstArxivAt": "2026-07-13",
         "latestArxivVersion": "v1",
         "status": "legacy",
-        "lastCheckedAt": "2026-09-18"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -4544,7 +4610,7 @@
       "paperUrl": "https://arxiv.org/abs/2607.15330",
       "arxiv": "2607.15330",
       "doi": "",
-      "detailUrl": "data/details/p004.json?v=66bcf0bc1b5d6692",
+      "detailUrl": "data/details/p004.json?v=69cf951789e27f72",
       "resultUrl": "data/paper-results/p004.580fecf7e2612221.json",
       "noteStatus": "expanded",
       "resources": {
@@ -4582,7 +4648,7 @@
         "firstArxivAt": "2026-07-16",
         "latestArxivVersion": "v2",
         "status": "legacy",
-        "lastCheckedAt": "2026-09-20"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -4685,7 +4751,7 @@
       "paperUrl": "https://arxiv.org/abs/2608.05738",
       "arxiv": "2608.05738",
       "doi": "",
-      "detailUrl": "data/details/p006.json?v=2a68d67f0c917914",
+      "detailUrl": "data/details/p006.json?v=e0a1a6487d7d79b2",
       "resultUrl": "data/paper-results/p006.8ac0d97ea787d80d.json",
       "noteStatus": "expanded",
       "resources": {},
@@ -4699,7 +4765,7 @@
         "firstArxivAt": "2026-08-06",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-09-18"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -4753,7 +4819,7 @@
       "paperUrl": "https://arxiv.org/abs/2512.15692",
       "arxiv": "2512.15692",
       "doi": "10.15607/rss.2026.xxii.077",
-      "detailUrl": "data/details/p038.json?v=1c58c1bed5975fb6",
+      "detailUrl": "data/details/p038.json?v=ea30a3743b63827d",
       "resultUrl": "data/paper-results/p038.a020b2c84e7f8923.json",
       "noteStatus": "expanded",
       "resources": {
@@ -4770,7 +4836,7 @@
         "firstArxivAt": "2025-12-17",
         "latestArxivVersion": "v2",
         "status": "published",
-        "lastCheckedAt": "2026-09-18"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -4816,7 +4882,7 @@
       "paperUrl": "https://arxiv.org/abs/2608.03727",
       "arxiv": "2608.03727",
       "doi": "",
-      "detailUrl": "data/details/p007.json?v=828a07ab73fbe964",
+      "detailUrl": "data/details/p007.json?v=b9522beb9d669bce",
       "resultUrl": "data/paper-results/p007.5a7b12af19d3c052.json",
       "noteStatus": "expanded",
       "resources": {
@@ -4832,7 +4898,7 @@
         "firstArxivAt": "2026-08-04",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-09-18"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -4878,7 +4944,7 @@
       "paperUrl": "https://arxiv.org/abs/2607.05468",
       "arxiv": "2607.05468",
       "doi": "",
-      "detailUrl": "data/details/p008.json?v=fbb614be34bf4914",
+      "detailUrl": "data/details/p008.json?v=46e705deec213f63",
       "resultUrl": "data/paper-results/p008.b1f8680ff631f850.json",
       "noteStatus": "expanded",
       "resources": {},
@@ -4892,7 +4958,7 @@
         "firstArxivAt": "2026-07-06",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-09-18"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -4938,7 +5004,7 @@
       "paperUrl": "https://arxiv.org/abs/2608.07619",
       "arxiv": "2608.07619",
       "doi": "",
-      "detailUrl": "data/details/p009.json?v=688dd491a210a2a4",
+      "detailUrl": "data/details/p009.json?v=b249132a684d0c8e",
       "resultUrl": "data/paper-results/p009.ca8ea7fc4f273865.json",
       "noteStatus": "expanded",
       "resources": {},
@@ -4952,7 +5018,7 @@
         "firstArxivAt": "2026-08-07",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-09-18"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -4999,9 +5065,9 @@
       "paperUrl": "https://arxiv.org/abs/2608.05369",
       "arxiv": "2608.05369",
       "doi": "",
-      "detailUrl": "data/details/p010.json?v=04146819431b40bb",
+      "detailUrl": "data/details/p010.json?v=7427cf92528b97b7",
       "resultUrl": "data/paper-results/p010.d878f138308a01d5.json",
-      "noteStatus": "expanded",
+      "noteStatus": "needs_review",
       "resources": {
         "code": "https://github.com/yyyyu120/W2-VLA"
       },
@@ -5013,9 +5079,9 @@
       "reproducibilityUrl": "data/reproducibility/p010.json",
       "lifecycle": {
         "firstArxivAt": "2026-08-05",
-        "latestArxivVersion": "v1",
+        "latestArxivVersion": "v2",
         "status": "preprint",
-        "lastCheckedAt": "2026-09-18"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -5072,7 +5138,7 @@
       "paperUrl": "https://arxiv.org/abs/2607.11498",
       "arxiv": "2607.11498",
       "doi": "",
-      "detailUrl": "data/details/p011.json?v=e2f88b1fb18278ce",
+      "detailUrl": "data/details/p011.json?v=b7f9c72a51bc384f",
       "resultUrl": "data/paper-results/p011.1978ba396d6e0a1e.json",
       "noteStatus": "expanded",
       "resources": {
@@ -5088,7 +5154,7 @@
         "firstArxivAt": "2026-07-13",
         "latestArxivVersion": "v2",
         "status": "preprint",
-        "lastCheckedAt": "2026-10-22"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -5133,7 +5199,7 @@
       "paperUrl": "https://arxiv.org/abs/2608.01066",
       "arxiv": "2608.01066",
       "doi": "",
-      "detailUrl": "data/details/p012.json?v=cb4693940ad926ea",
+      "detailUrl": "data/details/p012.json?v=deddfa5660f634fe",
       "resultUrl": "data/paper-results/p012.2733b8e1ac4b3fb6.json",
       "noteStatus": "expanded",
       "resources": {},
@@ -5147,7 +5213,7 @@
         "firstArxivAt": "2026-08-02",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-09-18"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -5193,7 +5259,7 @@
       "paperUrl": "https://arxiv.org/abs/2608.05042",
       "arxiv": "2608.05042",
       "doi": "",
-      "detailUrl": "data/details/p013.json?v=5a715e4b60ac3d7b",
+      "detailUrl": "data/details/p013.json?v=27fdc52866cffc3d",
       "resultUrl": "data/paper-results/p013.b2edcecf913ebe5b.json",
       "noteStatus": "expanded",
       "resources": {
@@ -5210,7 +5276,7 @@
         "firstArxivAt": "2026-08-05",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-09-18"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -5255,7 +5321,7 @@
       "paperUrl": "https://arxiv.org/abs/2608.26821",
       "arxiv": "2608.26821",
       "doi": "",
-      "detailUrl": "data/details/p014.json?v=d239d1c4846cc14a",
+      "detailUrl": "data/details/p014.json?v=26d6b83268371205",
       "resultUrl": "data/paper-results/p014.3eb779d3d2c79663.json",
       "noteStatus": "expanded",
       "resources": {},
@@ -5269,7 +5335,7 @@
         "firstArxivAt": "2026-08-27",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-09-18"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -5314,9 +5380,9 @@
       "paperUrl": "https://arxiv.org/abs/2608.16889",
       "arxiv": "2608.16889",
       "doi": "",
-      "detailUrl": "data/details/p016.json?v=0f2312fa1b453ef2",
+      "detailUrl": "data/details/p016.json?v=eebf5d4539a9b551",
       "resultUrl": "data/paper-results/p016.37bc9b4252c8c860.json",
-      "noteStatus": "expanded",
+      "noteStatus": "needs_review",
       "resources": {},
       "relations": {
         "previous": [],
@@ -5326,9 +5392,9 @@
       "reproducibilityUrl": "data/reproducibility/p016.json",
       "lifecycle": {
         "firstArxivAt": "2026-08-17",
-        "latestArxivVersion": "v1",
+        "latestArxivVersion": "v3",
         "status": "preprint",
-        "lastCheckedAt": "2026-09-18"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -5381,7 +5447,7 @@
       "paperUrl": "https://arxiv.org/abs/2606.25136",
       "arxiv": "2606.25136",
       "doi": "10.15607/rss.2026.xxii.010",
-      "detailUrl": "data/details/p036.json?v=5744241f1eb405a6",
+      "detailUrl": "data/details/p036.json?v=1dbe9f2289f5e55b",
       "resultUrl": "data/paper-results/p036.a7bc8165a791a06b.json",
       "noteStatus": "expanded",
       "resources": {
@@ -5397,7 +5463,7 @@
         "firstArxivAt": "2026-06-23",
         "latestArxivVersion": "v1",
         "status": "published",
-        "lastCheckedAt": "2026-09-18"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -5451,7 +5517,7 @@
       "paperUrl": "https://arxiv.org/abs/2606.18247",
       "arxiv": "2606.18247",
       "doi": "10.15607/rss.2026.xxii.079",
-      "detailUrl": "data/details/p039.json?v=5dfe320e5f43f578",
+      "detailUrl": "data/details/p039.json?v=0d80051ee86ada47",
       "resultUrl": "data/paper-results/p039.cef82ec20f98b7f3.json",
       "noteStatus": "expanded",
       "resources": {
@@ -5468,7 +5534,7 @@
         "firstArxivAt": "2026-06-16",
         "latestArxivVersion": "v1",
         "status": "published",
-        "lastCheckedAt": "2026-09-18"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -5524,7 +5590,7 @@
       "paperUrl": "https://arxiv.org/abs/2608.08749",
       "arxiv": "2608.08749",
       "doi": "",
-      "detailUrl": "data/details/p015.json?v=3cbf9a055747d485",
+      "detailUrl": "data/details/p015.json?v=b9cd32ec82e60cf0",
       "resultUrl": "data/paper-results/p015.4398eea533aca14c.json",
       "noteStatus": "expanded",
       "resources": {},
@@ -5538,7 +5604,7 @@
         "firstArxivAt": "2026-08-09",
         "latestArxivVersion": "v1",
         "status": "accepted",
-        "lastCheckedAt": "2026-10-26"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -5584,7 +5650,7 @@
       "paperUrl": "https://arxiv.org/abs/2608.16885",
       "arxiv": "2608.16885",
       "doi": "",
-      "detailUrl": "data/details/p017.json?v=74f479592bf850d3",
+      "detailUrl": "data/details/p017.json?v=13c752150ae935a6",
       "resultUrl": "data/paper-results/p017.2ea5c9877f8bc84c.json",
       "noteStatus": "expanded",
       "resources": {
@@ -5600,7 +5666,7 @@
         "firstArxivAt": "2026-08-17",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-09-18"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -5650,7 +5716,7 @@
       "paperUrl": "https://arxiv.org/abs/2608.24115",
       "arxiv": "2608.24115",
       "doi": "",
-      "detailUrl": "data/details/p018.json?v=b8f9cfcb665e66a5",
+      "detailUrl": "data/details/p018.json?v=fd5f1d449f021f1c",
       "resultUrl": "data/paper-results/p018.e4eef25fa7ec74bf.json",
       "noteStatus": "expanded",
       "resources": {
@@ -5666,7 +5732,7 @@
         "firstArxivAt": "2026-08-25",
         "latestArxivVersion": "v2",
         "status": "preprint",
-        "lastCheckedAt": "2026-09-18"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -5712,7 +5778,7 @@
       "paperUrl": "https://arxiv.org/abs/2608.16172",
       "arxiv": "2608.16172",
       "doi": "",
-      "detailUrl": "data/details/p019.json?v=670af2346290a6d4",
+      "detailUrl": "data/details/p019.json?v=ec723631a1b21d8b",
       "resultUrl": "data/paper-results/p019.036bed8e22267de3.json",
       "noteStatus": "expanded",
       "resources": {
@@ -5729,7 +5795,7 @@
         "firstArxivAt": "2026-08-17",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-09-18"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -5779,7 +5845,7 @@
       "paperUrl": "https://arxiv.org/abs/2508.05342",
       "arxiv": "2508.05342",
       "doi": "10.1016/j.inffus.2026.104193",
-      "detailUrl": "data/details/p045.json?v=e44055937b27b9de",
+      "detailUrl": "data/details/p045.json?v=679ea27863525256",
       "resultUrl": "data/paper-results/p045.fcbb0c62fb547b6a.json",
       "noteStatus": "expanded",
       "resources": {},
@@ -5793,7 +5859,7 @@
         "firstArxivAt": "2025-08-07",
         "latestArxivVersion": "v2",
         "status": "published",
-        "lastCheckedAt": "2026-09-20"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -5838,7 +5904,7 @@
       "paperUrl": "https://arxiv.org/abs/2608.00725",
       "arxiv": "2608.00725",
       "doi": "",
-      "detailUrl": "data/details/p021.json?v=2f6f3b1aa55347a5",
+      "detailUrl": "data/details/p021.json?v=282c6929da3ec052",
       "resultUrl": "data/paper-results/p021.12ff2f14d17d5966.json",
       "noteStatus": "expanded",
       "resources": {
@@ -5855,7 +5921,7 @@
         "firstArxivAt": "2026-08-01",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-09-18"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -5900,7 +5966,7 @@
       "paperUrl": "https://arxiv.org/abs/2607.28993",
       "arxiv": "2607.28993",
       "doi": "",
-      "detailUrl": "data/details/p022.json?v=639d7a51a70428a5",
+      "detailUrl": "data/details/p022.json?v=a466a5c98c5ffced",
       "resultUrl": "data/paper-results/p022.99049d6f9a069bd9.json",
       "noteStatus": "expanded",
       "resources": {
@@ -5916,7 +5982,7 @@
         "firstArxivAt": "2026-07-31",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-09-18"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -5961,7 +6027,7 @@
       "paperUrl": "https://arxiv.org/abs/2608.22197",
       "arxiv": "2608.22197",
       "doi": "",
-      "detailUrl": "data/details/p026.json?v=e9bc530cf13e66bb",
+      "detailUrl": "data/details/p026.json?v=fbd22ef01783e24a",
       "resultUrl": null,
       "noteStatus": "expanded",
       "resources": {},
@@ -5975,7 +6041,7 @@
         "firstArxivAt": "2026-08-23",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-09-18"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -6019,7 +6085,7 @@
       "paperUrl": "https://arxiv.org/abs/2607.04927",
       "arxiv": "2607.04927",
       "doi": "",
-      "detailUrl": "data/details/p023.json?v=099b1ebc262ec589",
+      "detailUrl": "data/details/p023.json?v=188f9f07e1532a00",
       "resultUrl": "data/paper-results/p023.ab14daf4e7010649.json",
       "noteStatus": "expanded",
       "resources": {
@@ -6035,7 +6101,7 @@
         "firstArxivAt": "2026-07-06",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-09-18"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -6080,7 +6146,7 @@
       "paperUrl": "https://arxiv.org/abs/2607.00678",
       "arxiv": "2607.00678",
       "doi": "",
-      "detailUrl": "data/details/p024.json?v=d88aa9886231efda",
+      "detailUrl": "data/details/p024.json?v=3b3abb4936cd21b1",
       "resultUrl": "data/paper-results/p024.6cb9248de73341ee.json",
       "noteStatus": "expanded",
       "resources": {
@@ -6096,7 +6162,7 @@
         "firstArxivAt": "2026-07-01",
         "latestArxivVersion": "v2",
         "status": "preprint",
-        "lastCheckedAt": "2026-09-20"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -6154,7 +6220,7 @@
       "paperUrl": "https://arxiv.org/abs/2601.21998",
       "arxiv": "2601.21998",
       "doi": "10.15607/rss.2026.xxii.016",
-      "detailUrl": "data/details/p037.json?v=824d4e955622246b",
+      "detailUrl": "data/details/p037.json?v=ed03c0ad4e566e5d",
       "resultUrl": "data/paper-results/p037.c79351afba100ba5.json",
       "noteStatus": "expanded",
       "resources": {
@@ -6171,7 +6237,7 @@
         "firstArxivAt": "2026-01-29",
         "latestArxivVersion": "v2",
         "status": "published",
-        "lastCheckedAt": "2026-09-18"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -6217,7 +6283,7 @@
       "paperUrl": "https://arxiv.org/abs/2607.02503",
       "arxiv": "2607.02503",
       "doi": "",
-      "detailUrl": "data/details/p025.json?v=d216d74ad6e607f9",
+      "detailUrl": "data/details/p025.json?v=8ce0a4044255c502",
       "resultUrl": "data/paper-results/p025.b7660573d472171f.json",
       "noteStatus": "expanded",
       "resources": {
@@ -6233,7 +6299,7 @@
         "firstArxivAt": "2026-07-02",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-09-18"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -6363,7 +6429,7 @@
       "paperUrl": "https://arxiv.org/abs/2607.27205",
       "arxiv": "2607.27205",
       "doi": "",
-      "detailUrl": "data/details/p027.json?v=4d39f3d7bea978c0",
+      "detailUrl": "data/details/p027.json?v=e531daa681f1a18e",
       "resultUrl": "data/paper-results/p027.919bd87b4ffbb725.json",
       "noteStatus": "expanded",
       "resources": {
@@ -6380,7 +6446,7 @@
         "firstArxivAt": "2026-07-29",
         "latestArxivVersion": "v3",
         "status": "preprint",
-        "lastCheckedAt": "2026-10-22"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -6425,7 +6491,7 @@
       "paperUrl": "https://arxiv.org/abs/2607.06370",
       "arxiv": "2607.06370",
       "doi": "",
-      "detailUrl": "data/details/p028.json?v=d67da4a010aac446",
+      "detailUrl": "data/details/p028.json?v=4f655e9306d6f3d9",
       "resultUrl": "data/paper-results/p028.b1b55b77cf81e0e7.json",
       "noteStatus": "expanded",
       "resources": {},
@@ -6439,7 +6505,7 @@
         "firstArxivAt": "2026-07-07",
         "latestArxivVersion": "v2",
         "status": "preprint",
-        "lastCheckedAt": "2026-09-18"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -6485,7 +6551,7 @@
       "paperUrl": "https://arxiv.org/abs/2608.27384",
       "arxiv": "2608.27384",
       "doi": "",
-      "detailUrl": "data/details/p029.json?v=03be7c6b3c1b2d17",
+      "detailUrl": "data/details/p029.json?v=5857e1479c4f186b",
       "resultUrl": "data/paper-results/p029.5c8c0d805cfbe184.json",
       "noteStatus": "expanded",
       "resources": {
@@ -6501,7 +6567,7 @@
         "firstArxivAt": "2026-08-27",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-09-18"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -6554,7 +6620,7 @@
       "paperUrl": "https://arxiv.org/abs/2608.29208",
       "arxiv": "2608.29208",
       "doi": "",
-      "detailUrl": "data/details/p030.json?v=f3d852284e115752",
+      "detailUrl": "data/details/p030.json?v=4fba3fca4b7e87e2",
       "resultUrl": "data/paper-results/p030.a4ff50368879d389.json",
       "noteStatus": "expanded",
       "resources": {},
@@ -6568,7 +6634,7 @@
         "firstArxivAt": "2026-08-29",
         "latestArxivVersion": "v2",
         "status": "accepted",
-        "lastCheckedAt": "2026-10-23"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -6613,7 +6679,7 @@
       "paperUrl": "https://arxiv.org/abs/2607.02501",
       "arxiv": "2607.02501",
       "doi": "",
-      "detailUrl": "data/details/p031.json?v=38dfb24924add83c",
+      "detailUrl": "data/details/p031.json?v=528d14ecd0d81146",
       "resultUrl": "data/paper-results/p031.8085f57bd469e512.json",
       "noteStatus": "expanded",
       "resources": {
@@ -6629,7 +6695,7 @@
         "firstArxivAt": "2026-07-02",
         "latestArxivVersion": "v3",
         "status": "preprint",
-        "lastCheckedAt": "2026-09-18"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -6678,7 +6744,7 @@
       "paperUrl": "https://arxiv.org/abs/2604.05323",
       "arxiv": "2604.05323",
       "doi": "",
-      "detailUrl": "data/details/p042.json?v=78a6c3a3b9050895",
+      "detailUrl": "data/details/p042.json?v=a0311e13bca7c078",
       "resultUrl": "data/paper-results/p042.5b85711d6894a185.json",
       "noteStatus": "expanded",
       "resources": {},
@@ -6692,7 +6758,7 @@
         "firstArxivAt": "2026-04-07",
         "latestArxivVersion": "v1",
         "status": "accepted",
-        "lastCheckedAt": "2026-10-26"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -6737,7 +6803,7 @@
       "paperUrl": "https://arxiv.org/abs/2608.04428",
       "arxiv": "2608.04428",
       "doi": "",
-      "detailUrl": "data/details/p032.json?v=4ad2adfe3728c020",
+      "detailUrl": "data/details/p032.json?v=4ca913c822565420",
       "resultUrl": "data/paper-results/p032.0309004a1b53f681.json",
       "noteStatus": "expanded",
       "resources": {},
@@ -6751,7 +6817,7 @@
         "firstArxivAt": "2026-08-05",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-09-18"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -6859,7 +6925,7 @@
       "paperUrl": "https://arxiv.org/abs/2608.29432",
       "arxiv": "2608.29432",
       "doi": "",
-      "detailUrl": "data/details/p020.json?v=409432bb4c16f697",
+      "detailUrl": "data/details/p020.json?v=c24330f47ef30113",
       "resultUrl": "data/paper-results/p020.a687120bdc77faa9.json",
       "noteStatus": "expanded",
       "resources": {
@@ -6875,7 +6941,7 @@
         "firstArxivAt": "2026-08-29",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-09-18"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -6921,7 +6987,7 @@
       "paperUrl": "https://arxiv.org/abs/2607.06262",
       "arxiv": "2607.06262",
       "doi": "",
-      "detailUrl": "data/details/p033.json?v=71dd8e9523903616",
+      "detailUrl": "data/details/p033.json?v=ee8faf2877a1830f",
       "resultUrl": "data/paper-results/p033.76d913c941e189e7.json",
       "noteStatus": "expanded",
       "resources": {
@@ -6937,7 +7003,7 @@
         "firstArxivAt": "2026-07-07",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-09-18"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -6987,7 +7053,7 @@
       "paperUrl": "https://arxiv.org/abs/2602.12978",
       "arxiv": "2602.12978",
       "doi": "",
-      "detailUrl": "data/details/p041.json?v=06b499bd2bfeef74",
+      "detailUrl": "data/details/p041.json?v=0ea490ce924cc608",
       "resultUrl": "data/paper-results/p041.7d73dfa562aec789.json",
       "noteStatus": "expanded",
       "resources": {
@@ -7004,7 +7070,7 @@
         "firstArxivAt": "2026-02-13",
         "latestArxivVersion": "v2",
         "status": "published",
-        "lastCheckedAt": "2026-10-22"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -7053,7 +7119,7 @@
       "paperUrl": "https://arxiv.org/abs/2607.04434",
       "arxiv": "2607.04434",
       "doi": "",
-      "detailUrl": "data/details/p034.json?v=7020dab71990ad11",
+      "detailUrl": "data/details/p034.json?v=e9b79700c41837ef",
       "resultUrl": "data/paper-results/p034.659876f064644f7f.json",
       "noteStatus": "expanded",
       "resources": {
@@ -7070,7 +7136,7 @@
         "firstArxivAt": "2026-07-05",
         "latestArxivVersion": "v3",
         "status": "preprint",
-        "lastCheckedAt": "2026-09-18"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -7123,7 +7189,7 @@
       "paperUrl": "https://arxiv.org/abs/2603.13616",
       "arxiv": "2603.13616",
       "doi": "10.15607/rss.2026.xxii.076",
-      "detailUrl": "data/details/p040.json?v=586bd3f4868242e4",
+      "detailUrl": "data/details/p040.json?v=1aa151a6ff6fd94d",
       "resultUrl": null,
       "noteStatus": "expanded",
       "resources": {
@@ -7139,7 +7205,7 @@
         "firstArxivAt": "2026-03-13",
         "latestArxivVersion": "v1",
         "status": "published",
-        "lastCheckedAt": "2026-09-18"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -7261,7 +7327,7 @@
       "paperUrl": "https://arxiv.org/abs/2109.12098",
       "arxiv": "2109.12098",
       "doi": "",
-      "detailUrl": "data/details/p047.json?v=cda6369e0b2a3e86",
+      "detailUrl": "data/details/p047.json?v=c6aaabddb3b37c9b",
       "resultUrl": "data/paper-results/p047.76203b97fce8fbae.json",
       "noteStatus": "expanded",
       "resources": {
@@ -7278,7 +7344,7 @@
         "firstArxivAt": "2021-09-24",
         "latestArxivVersion": "v1",
         "status": "published",
-        "lastCheckedAt": "2026-09-19"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -7413,7 +7479,7 @@
       "paperUrl": "https://arxiv.org/abs/2202.02005",
       "arxiv": "2202.02005",
       "doi": "",
-      "detailUrl": "data/details/p049.json?v=e9c23271e2eb4ef9",
+      "detailUrl": "data/details/p049.json?v=7a34e5d9c4cee4ac",
       "resultUrl": "data/paper-results/p049.8e611c37d7edf69d.json",
       "noteStatus": "expanded",
       "resources": {
@@ -7429,7 +7495,7 @@
         "firstArxivAt": "2022-02-04",
         "latestArxivVersion": "v1",
         "status": "published",
-        "lastCheckedAt": "2026-09-19"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -7488,7 +7554,7 @@
       "paperUrl": "https://arxiv.org/abs/2204.01691",
       "arxiv": "2204.01691",
       "doi": "",
-      "detailUrl": "data/details/p050.json?v=4b3b768daa6739b5",
+      "detailUrl": "data/details/p050.json?v=55a5796925130da9",
       "resultUrl": "data/paper-results/p050.e4b95f4a807cae36.json",
       "noteStatus": "expanded",
       "resources": {
@@ -7504,7 +7570,7 @@
         "firstArxivAt": "2022-04-04",
         "latestArxivVersion": "v2",
         "status": "published",
-        "lastCheckedAt": "2026-09-19"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -7555,7 +7621,7 @@
       "paperUrl": "https://arxiv.org/abs/2209.05451",
       "arxiv": "2209.05451",
       "doi": "",
-      "detailUrl": "data/details/p051.json?v=5391a0817d6d0bfa",
+      "detailUrl": "data/details/p051.json?v=687b53888c9ca180",
       "resultUrl": "data/paper-results/p051.18f22c9ebae17e04.json",
       "noteStatus": "expanded",
       "resources": {
@@ -7572,7 +7638,7 @@
         "firstArxivAt": "2022-09-12",
         "latestArxivVersion": "v2",
         "status": "legacy",
-        "lastCheckedAt": "2026-09-20"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -7627,7 +7693,7 @@
       "paperUrl": "https://arxiv.org/abs/2212.06817",
       "arxiv": "2212.06817",
       "doi": "10.15607/RSS.2023.XIX.025",
-      "detailUrl": "data/details/p052.json?v=7933787b734cbc02",
+      "detailUrl": "data/details/p052.json?v=9857de20ebf59935",
       "resultUrl": "data/paper-results/p052.ecbda2113e9ebdb0.json",
       "noteStatus": "expanded",
       "resources": {
@@ -7668,7 +7734,7 @@
         "firstArxivAt": "2022-12-13",
         "latestArxivVersion": "v2",
         "status": "published",
-        "lastCheckedAt": "2026-09-19"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -7719,7 +7785,7 @@
       "paperUrl": "https://arxiv.org/abs/2302.00111",
       "arxiv": "2302.00111",
       "doi": "10.52202/075280-0403",
-      "detailUrl": "data/details/p053.json?v=4c182210e7319b6e",
+      "detailUrl": "data/details/p053.json?v=1ed38d7a118b32de",
       "resultUrl": "data/paper-results/p053.75382b1cb910e972.json",
       "noteStatus": "expanded",
       "resources": {
@@ -7735,7 +7801,7 @@
         "firstArxivAt": "2023-01-31",
         "latestArxivVersion": "v3",
         "status": "published",
-        "lastCheckedAt": "2026-09-19"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -7790,7 +7856,7 @@
       "paperUrl": "https://arxiv.org/abs/2303.03378",
       "arxiv": "2303.03378",
       "doi": "",
-      "detailUrl": "data/details/p054.json?v=eaf27744c7aee17d",
+      "detailUrl": "data/details/p054.json?v=b73a1a3fdc0ab991",
       "resultUrl": "data/paper-results/p054.c1ef7aaeae39b54c.json",
       "noteStatus": "expanded",
       "resources": {
@@ -7806,7 +7872,7 @@
         "firstArxivAt": "2023-03-06",
         "latestArxivVersion": "v1",
         "status": "published",
-        "lastCheckedAt": "2026-09-19"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -7864,7 +7930,7 @@
       "paperUrl": "https://arxiv.org/abs/2303.04137",
       "arxiv": "2303.04137",
       "doi": "10.1177/02783649241273668",
-      "detailUrl": "data/details/p055.json?v=f4ec0478c7ac6f7c",
+      "detailUrl": "data/details/p055.json?v=7447a12bc9470fd7",
       "resultUrl": "data/paper-results/p055.237dea8f0205a603.json",
       "noteStatus": "expanded",
       "resources": {
@@ -7881,7 +7947,7 @@
         "firstArxivAt": "2023-03-07",
         "latestArxivVersion": "v5",
         "status": "published",
-        "lastCheckedAt": "2026-10-10"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -7928,7 +7994,7 @@
       "paperUrl": "https://arxiv.org/abs/2304.13705",
       "arxiv": "2304.13705",
       "doi": "",
-      "detailUrl": "data/details/p056.json?v=40342835e6225a37",
+      "detailUrl": "data/details/p056.json?v=c9c46c00ef9ac0f0",
       "resultUrl": "data/paper-results/p056.bf232ce77e993533.json",
       "noteStatus": "expanded",
       "resources": {
@@ -7945,7 +8011,7 @@
         "firstArxivAt": "2023-04-23",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-09-18"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -7996,7 +8062,7 @@
       "paperUrl": "https://arxiv.org/abs/2306.03310",
       "arxiv": "2306.03310",
       "doi": "10.52202/075280-1939",
-      "detailUrl": "data/details/p057.json?v=bd1e911cf9027ef0",
+      "detailUrl": "data/details/p057.json?v=aee71304a66b56a9",
       "resultUrl": "data/paper-results/p057.e994d302154a2389.json",
       "noteStatus": "expanded",
       "resources": {
@@ -8013,7 +8079,7 @@
         "firstArxivAt": "2023-06-05",
         "latestArxivVersion": "v2",
         "status": "published",
-        "lastCheckedAt": "2026-09-19"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -8072,7 +8138,7 @@
       "paperUrl": "https://arxiv.org/abs/2307.15818",
       "arxiv": "2307.15818",
       "doi": "",
-      "detailUrl": "data/details/p058.json?v=377e6dade3131a47",
+      "detailUrl": "data/details/p058.json?v=0e37fe5eb3c7ae53",
       "resultUrl": "data/paper-results/p058.517c431b4b0c922d.json",
       "noteStatus": "expanded",
       "resources": {
@@ -8113,7 +8179,7 @@
         "firstArxivAt": "2023-07-28",
         "latestArxivVersion": "v1",
         "status": "published",
-        "lastCheckedAt": "2026-09-19"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -8244,7 +8310,7 @@
       "paperUrl": "https://arxiv.org/abs/2311.01378",
       "arxiv": "2311.01378",
       "doi": "",
-      "detailUrl": "data/details/p060.json?v=7b8abdffe58d171c",
+      "detailUrl": "data/details/p060.json?v=070cd14d1e6fb07f",
       "resultUrl": "data/paper-results/p060.5503695f0838c979.json",
       "noteStatus": "expanded",
       "resources": {
@@ -8261,7 +8327,7 @@
         "firstArxivAt": "2023-11-02",
         "latestArxivVersion": "v3",
         "status": "published",
-        "lastCheckedAt": "2026-09-19"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -8313,7 +8379,7 @@
       "paperUrl": "https://arxiv.org/abs/2312.13139",
       "arxiv": "2312.13139",
       "doi": "",
-      "detailUrl": "data/details/p061.json?v=3e7b94235062c96d",
+      "detailUrl": "data/details/p061.json?v=839bf288b4083afa",
       "resultUrl": "data/paper-results/p061.27edd801846e41ac.json",
       "noteStatus": "expanded",
       "resources": {
@@ -8330,7 +8396,7 @@
         "firstArxivAt": "2023-12-20",
         "latestArxivVersion": "v2",
         "status": "preprint",
-        "lastCheckedAt": "2026-09-18"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -8385,7 +8451,7 @@
       "paperUrl": "https://arxiv.org/abs/2403.12945",
       "arxiv": "2403.12945",
       "doi": "10.15607/RSS.2024.XX.120",
-      "detailUrl": "data/details/p062.json?v=4a9a1e9b12fb6f8a",
+      "detailUrl": "data/details/p062.json?v=5622b064f5e165c4",
       "resultUrl": "data/paper-results/p062.5204eba9d9ee1e8a.json",
       "noteStatus": "expanded",
       "resources": {
@@ -8402,7 +8468,7 @@
         "firstArxivAt": "2024-03-19",
         "latestArxivVersion": "v2",
         "status": "published",
-        "lastCheckedAt": "2026-09-19"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -8457,7 +8523,7 @@
       "paperUrl": "https://arxiv.org/abs/2405.12213",
       "arxiv": "2405.12213",
       "doi": "10.15607/RSS.2024.XX.090",
-      "detailUrl": "data/details/p063.json?v=be8758c893a9807d",
+      "detailUrl": "data/details/p063.json?v=6b6fc5c5256e5735",
       "resultUrl": "data/paper-results/p063.873f85a476020390.json",
       "noteStatus": "expanded",
       "resources": {
@@ -8474,7 +8540,7 @@
         "firstArxivAt": "2024-05-20",
         "latestArxivVersion": "v2",
         "status": "published",
-        "lastCheckedAt": "2026-09-19"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -8525,7 +8591,7 @@
       "paperUrl": "https://arxiv.org/abs/2406.09246",
       "arxiv": "2406.09246",
       "doi": "",
-      "detailUrl": "data/details/p064.json?v=55838faaef9c3cd1",
+      "detailUrl": "data/details/p064.json?v=3480616759ff49b9",
       "resultUrl": "data/paper-results/p064.7673c68cfead6f96.json",
       "noteStatus": "expanded",
       "resources": {
@@ -8579,7 +8645,7 @@
         "firstArxivAt": "2024-06-13",
         "latestArxivVersion": "v3",
         "status": "published",
-        "lastCheckedAt": "2026-09-17"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -8630,7 +8696,7 @@
       "paperUrl": "https://arxiv.org/abs/2410.07864",
       "arxiv": "2410.07864",
       "doi": "",
-      "detailUrl": "data/details/p065.json?v=01a782e92c76a1c2",
+      "detailUrl": "data/details/p065.json?v=f605a4f99b1201bd",
       "resultUrl": "data/paper-results/p065.c001f8ea097ff334.json",
       "noteStatus": "expanded",
       "resources": {
@@ -8647,7 +8713,7 @@
         "firstArxivAt": "2024-10-10",
         "latestArxivVersion": "v2",
         "status": "published",
-        "lastCheckedAt": "2026-10-23"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -8694,7 +8760,7 @@
       "paperUrl": "https://arxiv.org/abs/2410.24164",
       "arxiv": "2410.24164",
       "doi": "",
-      "detailUrl": "data/details/p066.json?v=d9101fbbb5f6ae86",
+      "detailUrl": "data/details/p066.json?v=2ba0e4e7e4b86d07",
       "resultUrl": "data/paper-results/p066.b8306052648bca0d.json",
       "noteStatus": "expanded",
       "resources": {
@@ -8747,7 +8813,7 @@
         "firstArxivAt": "2024-10-31",
         "latestArxivVersion": "v4",
         "status": "legacy",
-        "lastCheckedAt": "2026-09-18"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -8794,7 +8860,7 @@
       "paperUrl": "https://arxiv.org/abs/2501.09747",
       "arxiv": "2501.09747",
       "doi": "",
-      "detailUrl": "data/details/p067.json?v=baafc50ddc9543fa",
+      "detailUrl": "data/details/p067.json?v=214d24dda81c1867",
       "resultUrl": "data/paper-results/p067.fc560f5555640bcf.json",
       "noteStatus": "expanded",
       "resources": {
@@ -8810,7 +8876,7 @@
         "firstArxivAt": "2025-01-16",
         "latestArxivVersion": "v1",
         "status": "legacy",
-        "lastCheckedAt": "2026-09-18"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -8925,7 +8991,7 @@
       "paperUrl": "https://arxiv.org/abs/2502.19645",
       "arxiv": "2502.19645",
       "doi": "10.15607/RSS.2025.XXI.017",
-      "detailUrl": "data/details/p069.json?v=da59055770d14ca5",
+      "detailUrl": "data/details/p069.json?v=25270433e11b2315",
       "resultUrl": "data/paper-results/p069.fa3769750a5ca864.json",
       "noteStatus": "expanded",
       "resources": {
@@ -8979,7 +9045,7 @@
         "firstArxivAt": "2025-02-27",
         "latestArxivVersion": "v2",
         "status": "published",
-        "lastCheckedAt": "2026-09-17"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -9026,7 +9092,7 @@
       "paperUrl": "https://arxiv.org/abs/2503.14734",
       "arxiv": "2503.14734",
       "doi": "",
-      "detailUrl": "data/details/p070.json?v=16ca70c169939220",
+      "detailUrl": "data/details/p070.json?v=be4fd2d65f318216",
       "resultUrl": "data/paper-results/p070.2d14c2e5396dd037.json",
       "noteStatus": "expanded",
       "resources": {
@@ -9043,7 +9109,7 @@
         "firstArxivAt": "2025-03-18",
         "latestArxivVersion": "v2",
         "status": "preprint",
-        "lastCheckedAt": "2026-09-18"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -9091,7 +9157,7 @@
       "paperUrl": "https://arxiv.org/abs/2503.20020",
       "arxiv": "2503.20020",
       "doi": "",
-      "detailUrl": "data/details/p071.json?v=59dc6a28f8146d91",
+      "detailUrl": "data/details/p071.json?v=9461c7023f790581",
       "resultUrl": "data/paper-results/p071.8a8ce57537f59544.json",
       "noteStatus": "expanded",
       "resources": {
@@ -9107,7 +9173,7 @@
         "firstArxivAt": "2025-03-25",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-09-18"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -9155,7 +9221,7 @@
       "paperUrl": "https://arxiv.org/abs/2504.16054",
       "arxiv": "2504.16054",
       "doi": "",
-      "detailUrl": "data/details/p072.json?v=0f07641ea6e39973",
+      "detailUrl": "data/details/p072.json?v=1f81bdc88721e658",
       "resultUrl": "data/paper-results/p072.3afab610142edee1.json",
       "noteStatus": "expanded",
       "resources": {
@@ -9208,7 +9274,7 @@
         "firstArxivAt": "2025-04-22",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-09-18"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -9256,7 +9322,7 @@
       "paperUrl": "https://arxiv.org/abs/2506.01844",
       "arxiv": "2506.01844",
       "doi": "",
-      "detailUrl": "data/details/p073.json?v=8e1a11c9f1cdd487",
+      "detailUrl": "data/details/p073.json?v=f65fa5554671a385",
       "resultUrl": "data/paper-results/p073.f3dd8c3ea348d7c0.json",
       "noteStatus": "expanded",
       "resources": {
@@ -9272,7 +9338,7 @@
         "firstArxivAt": "2025-06-02",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-09-18"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -9323,7 +9389,7 @@
       "paperUrl": "https://arxiv.org/abs/2509.09372",
       "arxiv": "2509.09372",
       "doi": "",
-      "detailUrl": "data/details/p074.json?v=c92ead463717ef15",
+      "detailUrl": "data/details/p074.json?v=aa3862f4396cee3d",
       "resultUrl": "data/paper-results/p074.5a1b92bf249b9f07.json",
       "noteStatus": "expanded",
       "resources": {
@@ -9340,7 +9406,7 @@
         "firstArxivAt": "2025-09-11",
         "latestArxivVersion": "v2",
         "status": "preprint",
-        "lastCheckedAt": "2026-09-20"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -9392,7 +9458,7 @@
       "paperUrl": "https://arxiv.org/abs/2511.14759",
       "arxiv": "2511.14759",
       "doi": "",
-      "detailUrl": "data/details/p075.json?v=51bdb918a6e8ddb4",
+      "detailUrl": "data/details/p075.json?v=0428e9a85dffbba5",
       "resultUrl": "data/paper-results/p075.2eadde913d55386c.json",
       "noteStatus": "expanded",
       "resources": {
@@ -9408,7 +9474,7 @@
         "firstArxivAt": "2025-11-18",
         "latestArxivVersion": "v2",
         "status": "preprint",
-        "lastCheckedAt": "2026-09-18"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -9455,7 +9521,7 @@
       "paperUrl": "https://arxiv.org/abs/2601.16163",
       "arxiv": "2601.16163",
       "doi": "",
-      "detailUrl": "data/details/p076.json?v=a397f4cdaeb7bb77",
+      "detailUrl": "data/details/p076.json?v=45d5a82cb92f02ba",
       "resultUrl": "data/paper-results/p076.79a95f4986dd60bd.json",
       "noteStatus": "expanded",
       "resources": {
@@ -9471,7 +9537,7 @@
         "firstArxivAt": "2026-01-22",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-09-18"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -9519,7 +9585,7 @@
       "paperUrl": "https://arxiv.org/abs/2602.15922",
       "arxiv": "2602.15922",
       "doi": "",
-      "detailUrl": "data/details/p077.json?v=85771468f31b74e7",
+      "detailUrl": "data/details/p077.json?v=c04494b3094a39ae",
       "resultUrl": "data/paper-results/p077.f45498740c24adf0.json",
       "noteStatus": "expanded",
       "resources": {
@@ -9535,7 +9601,7 @@
         "firstArxivAt": "2026-02-17",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-09-18"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -9582,7 +9648,7 @@
       "paperUrl": "https://arxiv.org/abs/2603.16666",
       "arxiv": "2603.16666",
       "doi": "",
-      "detailUrl": "data/details/p078.json?v=e3d29807bc9a1fad",
+      "detailUrl": "data/details/p078.json?v=3b4e1844669f2151",
       "resultUrl": "data/paper-results/p078.b89e329eb94d207a.json",
       "noteStatus": "expanded",
       "resources": {
@@ -9599,7 +9665,7 @@
         "firstArxivAt": "2026-03-17",
         "latestArxivVersion": "v2",
         "status": "preprint",
-        "lastCheckedAt": "2026-09-18"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -9713,7 +9779,7 @@
       "paperUrl": "https://arxiv.org/abs/2603.04356",
       "arxiv": "2603.04356",
       "doi": "",
-      "detailUrl": "data/details/p080.json?v=6fb45c31d5119510",
+      "detailUrl": "data/details/p080.json?v=3510797967bb0e1d",
       "resultUrl": "data/paper-results/p080.cb3eb222ec5559a8.json",
       "noteStatus": "expanded",
       "resources": {
@@ -9729,7 +9795,7 @@
         "firstArxivAt": "2026-03-04",
         "latestArxivVersion": "v1",
         "status": "published",
-        "lastCheckedAt": "2026-09-18"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -9776,7 +9842,7 @@
       "paperUrl": "https://arxiv.org/abs/2605.03269",
       "arxiv": "2605.03269",
       "doi": "",
-      "detailUrl": "data/details/p081.json?v=582c5b501cbfed7c",
+      "detailUrl": "data/details/p081.json?v=91ef164dfa49ba27",
       "resultUrl": "data/paper-results/p081.f38e8dbe4fc1ce28.json",
       "noteStatus": "expanded",
       "resources": {
@@ -9792,7 +9858,7 @@
         "firstArxivAt": "2026-05-05",
         "latestArxivVersion": "v2",
         "status": "preprint",
-        "lastCheckedAt": "2026-09-18"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -9838,7 +9904,7 @@
       "paperUrl": "https://arxiv.org/abs/2604.27472",
       "arxiv": "2604.27472",
       "doi": "",
-      "detailUrl": "data/details/p082.json?v=16fcb3e7db238872",
+      "detailUrl": "data/details/p082.json?v=00272c4408109e6b",
       "resultUrl": "data/paper-results/p082.5dae83bb41ca736d.json",
       "noteStatus": "expanded",
       "resources": {
@@ -9855,7 +9921,7 @@
         "firstArxivAt": "2026-04-30",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-09-18"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -9901,7 +9967,7 @@
       "paperUrl": "https://arxiv.org/abs/2603.17240",
       "arxiv": "2603.17240",
       "doi": "",
-      "detailUrl": "data/details/p083.json?v=f7ab75e08bf108d7",
+      "detailUrl": "data/details/p083.json?v=d0017e3985a2ee53",
       "resultUrl": "data/paper-results/p083.e22803cbde27b2a4.json",
       "noteStatus": "expanded",
       "resources": {
@@ -9917,7 +9983,7 @@
         "firstArxivAt": "2026-03-18",
         "latestArxivVersion": "v2",
         "status": "preprint",
-        "lastCheckedAt": "2026-09-18"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -9962,7 +10028,7 @@
       "paperUrl": "https://arxiv.org/abs/2608.09892",
       "arxiv": "2608.09892",
       "doi": "",
-      "detailUrl": "data/details/p084.json?v=c26d9e8e9ff6c18f",
+      "detailUrl": "data/details/p084.json?v=d326fc73238174ab",
       "resultUrl": "data/paper-results/p084.40353f616f7ea545.json",
       "noteStatus": "expanded",
       "resources": {
@@ -9979,7 +10045,7 @@
         "firstArxivAt": "2026-08-10",
         "latestArxivVersion": "v3",
         "status": "preprint",
-        "lastCheckedAt": "2026-09-18"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -10029,7 +10095,7 @@
       "paperUrl": "https://arxiv.org/abs/2403.03954",
       "arxiv": "2403.03954",
       "doi": "10.15607/RSS.2024.XX.067",
-      "detailUrl": "data/details/p085.json?v=0e42651cb803d6c7",
+      "detailUrl": "data/details/p085.json?v=a120e1e16f462155",
       "resultUrl": "data/paper-results/p085.a631b2382f7cf721.json",
       "noteStatus": "expanded",
       "resources": {
@@ -10046,7 +10112,7 @@
         "firstArxivAt": "2024-03-06",
         "latestArxivVersion": "v7",
         "status": "published",
-        "lastCheckedAt": "2026-09-18"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -10097,7 +10163,7 @@
       "paperUrl": "https://arxiv.org/abs/2306.14896",
       "arxiv": "2306.14896",
       "doi": "",
-      "detailUrl": "data/details/p086.json?v=625a153d1b9edcfc",
+      "detailUrl": "data/details/p086.json?v=8953db82819eb77a",
       "resultUrl": "data/paper-results/p086.86f3b7a585b840ee.json",
       "noteStatus": "expanded",
       "resources": {
@@ -10151,7 +10217,7 @@
         "firstArxivAt": "2023-06-26",
         "latestArxivVersion": "v1",
         "status": "published",
-        "lastCheckedAt": "2026-09-18"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -10202,7 +10268,7 @@
       "paperUrl": "https://arxiv.org/abs/2406.08545",
       "arxiv": "2406.08545",
       "doi": "10.15607/RSS.2024.XX.055",
-      "detailUrl": "data/details/p087.json?v=3f3ffad1d4ceac1e",
+      "detailUrl": "data/details/p087.json?v=d5a157ff3817ea8b",
       "resultUrl": "data/paper-results/p087.a564ab10e33bde40.json",
       "noteStatus": "expanded",
       "resources": {
@@ -10256,7 +10322,7 @@
         "firstArxivAt": "2024-06-12",
         "latestArxivVersion": "v1",
         "status": "published",
-        "lastCheckedAt": "2026-09-18"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -10307,7 +10373,7 @@
       "paperUrl": "https://arxiv.org/abs/2402.10885",
       "arxiv": "2402.10885",
       "doi": "",
-      "detailUrl": "data/details/p088.json?v=9f60b402a0edb214",
+      "detailUrl": "data/details/p088.json?v=80344660d6560a4f",
       "resultUrl": "data/paper-results/p088.23ae3e09b98c3f0f.json",
       "noteStatus": "expanded",
       "resources": {
@@ -10324,7 +10390,7 @@
         "firstArxivAt": "2024-02-16",
         "latestArxivVersion": "v3",
         "status": "published",
-        "lastCheckedAt": "2026-09-18"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -10374,7 +10440,7 @@
       "paperUrl": "https://arxiv.org/abs/2402.08191",
       "arxiv": "2402.08191",
       "doi": "10.15607/RSS.2024.XX.133",
-      "detailUrl": "data/details/p089.json?v=64e857bcc089b0aa",
+      "detailUrl": "data/details/p089.json?v=5fa768f4e24f077d",
       "resultUrl": "data/paper-results/p089.23571e93705e832b.json",
       "noteStatus": "expanded",
       "resources": {
@@ -10391,7 +10457,7 @@
         "firstArxivAt": "2024-02-13",
         "latestArxivVersion": "v2",
         "status": "published",
-        "lastCheckedAt": "2026-09-18"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -10445,7 +10511,7 @@
       "paperUrl": "https://arxiv.org/abs/2306.17817",
       "arxiv": "2306.17817",
       "doi": "",
-      "detailUrl": "data/details/p090.json?v=39357d7dbb068933",
+      "detailUrl": "data/details/p090.json?v=23aaf46423136be1",
       "resultUrl": "data/paper-results/p090.5a22e57ba10e5b60.json",
       "noteStatus": "expanded",
       "resources": {
@@ -10461,7 +10527,7 @@
         "firstArxivAt": "2023-06-30",
         "latestArxivVersion": "v2",
         "status": "published",
-        "lastCheckedAt": "2026-09-18"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -10516,7 +10582,7 @@
       "paperUrl": "https://arxiv.org/abs/2308.16891",
       "arxiv": "2308.16891",
       "doi": "",
-      "detailUrl": "data/details/p091.json?v=c372ae37e3bbff9d",
+      "detailUrl": "data/details/p091.json?v=0a2d75ef6fc4c816",
       "resultUrl": "data/paper-results/p091.5b353c8cb0c805fa.json",
       "noteStatus": "expanded",
       "resources": {
@@ -10533,7 +10599,7 @@
         "firstArxivAt": "2023-08-31",
         "latestArxivVersion": "v3",
         "status": "published",
-        "lastCheckedAt": "2026-09-18"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -10650,7 +10716,7 @@
       "paperUrl": "https://arxiv.org/abs/2108.03298",
       "arxiv": "2108.03298",
       "doi": "",
-      "detailUrl": "data/details/p093.json?v=01f7815f6773162d",
+      "detailUrl": "data/details/p093.json?v=12c11eb06aa6c383",
       "resultUrl": "data/paper-results/p093.51b3ec049d99a7ac.json",
       "noteStatus": "expanded",
       "resources": {
@@ -10667,7 +10733,7 @@
         "firstArxivAt": "2021-08-06",
         "latestArxivVersion": "v2",
         "status": "published",
-        "lastCheckedAt": "2026-09-18"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -10783,7 +10849,7 @@
       "paperUrl": "https://arxiv.org/abs/2405.05941",
       "arxiv": "2405.05941",
       "doi": "",
-      "detailUrl": "data/details/p095.json?v=23080ff949ff131f",
+      "detailUrl": "data/details/p095.json?v=8aae9906e2e0f466",
       "resultUrl": "data/paper-results/p095.06541aba040a6c87.json",
       "noteStatus": "expanded",
       "resources": {
@@ -10800,7 +10866,7 @@
         "firstArxivAt": "2024-05-09",
         "latestArxivVersion": "v1",
         "status": "published",
-        "lastCheckedAt": "2026-09-18"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -10850,7 +10916,7 @@
       "paperUrl": "https://arxiv.org/abs/2203.12601",
       "arxiv": "2203.12601",
       "doi": "",
-      "detailUrl": "data/details/p096.json?v=561636b23853899b",
+      "detailUrl": "data/details/p096.json?v=85eda99a4fcd4ac3",
       "resultUrl": "data/paper-results/p096.5ade49d366ba590f.json",
       "noteStatus": "expanded",
       "resources": {
@@ -10866,7 +10932,7 @@
         "firstArxivAt": "2022-03-23",
         "latestArxivVersion": "v3",
         "status": "published",
-        "lastCheckedAt": "2026-09-19"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -10916,7 +10982,7 @@
       "paperUrl": "https://arxiv.org/abs/2203.06173",
       "arxiv": "2203.06173",
       "doi": "",
-      "detailUrl": "data/details/p097.json?v=3065c599474181e1",
+      "detailUrl": "data/details/p097.json?v=b1055dce2123a6bf",
       "resultUrl": "data/paper-results/p097.152cb928b802c3c2.json",
       "noteStatus": "expanded",
       "resources": {
@@ -10932,7 +10998,7 @@
         "firstArxivAt": "2022-03-11",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-09-19"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
@@ -10982,7 +11048,7 @@
       "paperUrl": "https://arxiv.org/abs/1910.10897",
       "arxiv": "1910.10897",
       "doi": "",
-      "detailUrl": "data/details/p098.json?v=6eb0c2e3439a0db2",
+      "detailUrl": "data/details/p098.json?v=7a51f92928d37026",
       "resultUrl": "data/paper-results/p098.ca698671206c9fc2.json",
       "noteStatus": "expanded",
       "resources": {
@@ -10998,7 +11064,7 @@
         "firstArxivAt": "2019-10-24",
         "latestArxivVersion": "v2",
         "status": "published",
-        "lastCheckedAt": "2026-09-19"
+        "lastCheckedAt": "2026-12-02"
       }
     }
   ]

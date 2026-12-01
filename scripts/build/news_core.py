@@ -8,7 +8,8 @@ for _name in ('build','validate','browser','maintenance','discovery','migrations
     if _candidate not in _sys.path:_sys.path.insert(0,_candidate)
 import hashlib, ipaddress, json, re
 from collections import Counter, defaultdict
-from datetime import date, datetime, timedelta
+from datetime import date, timedelta
+from catalog_core import today as editorial_today
 from pathlib import Path
 from urllib.parse import urlsplit, urlunsplit
 
@@ -42,7 +43,7 @@ def week_start(key):
 def stamp(record): return record['eventDate'] or record['publishedAt']
 
 def validate(records,paper_ids,state,today=None):
-    today=today or date.today(); ids=set();keys=set();canonical=set()
+    today=today or day(editorial_today()); ids=set();keys=set();canonical=set()
     require(state.get('schemaVersion')==1 and state.get('status') in {'not_run','partial','complete'},'news state schema')
     asof=day(state['asOf']);require(asof<=today,'future news checkpoint')
     require(state.get('lastSuccessfulSearchAt') is None or day(state['lastSuccessfulSearchAt'])<=asof,'invalid news success checkpoint')

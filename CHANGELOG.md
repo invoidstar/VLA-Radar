@@ -1,3 +1,11 @@
+## 2026-12-02 — 2026-12-02-doi-followup
+
+交叉核对剩余23个身份后，17项既有元数据得到确认；保留已有日期精度和深读日期。证据见 publication-doi-catchup-20261202.json。
+
+## 2026-12-02 — 2026-12-02-weekly-catchup
+
+补查11月22日和29日周更。四路发现与来源审计、LeanWAM v1 深读与三张原表、两条具身资讯及到期论文版本核对。
+
 ## 2026-11-15 — 2026-11-15-weekly-news-discovery
 
 Stable-maintenance editorial batch: one official Hugging Face LeRobot v0.7.0 Nov05 software release, original blog and GitHub v0.7.0 tag evidence; three new Nov10–12 original-arXiv VLA/BEHAVIOR papers retained deferred until 8-section fulltext and original benchmark-table review. Four-lane discovery schema-v2 audit honestly partial (academic APIs inaccessible), neither paper nor news success checkpoint advances. Zero new paper/result/setting/relation/repro counts and README inventory unchanged; generated public data and news activity must come from canonical builder.

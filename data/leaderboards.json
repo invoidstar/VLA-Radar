@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-15",
+  "updatedAt": "2026-12-02",
   "tracks": [
     {
       "id": "robotwin2-selfwam-27500",
@@ -17784,6 +17784,190 @@
         "Long": "percent",
         "Average": "percent"
       }
+    },
+    {
+      "id": "leanwam-libero",
+      "dataset": "LIBERO",
+      "name": "LIBERO · 40 tasks",
+      "version": "LIBERO",
+      "tasks": "40 tasks",
+      "split": "四套件各 500 回合",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "四套件各 500 回合，按原表报告成功率。",
+      "trainingRegime": "逐条见 Result Report。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Spatial",
+        "Object",
+        "Goal",
+        "Long",
+        "Average"
+      ],
+      "source": "https://arxiv.org/html/2611.31740v1#S5.T1",
+      "qualityKind": "benchmark",
+      "columnSpecs": {
+        "Spatial": {
+          "unit": "percent",
+          "direction": "higher"
+        },
+        "Object": {
+          "unit": "percent",
+          "direction": "higher"
+        },
+        "Goal": {
+          "unit": "percent",
+          "direction": "higher"
+        },
+        "Long": {
+          "unit": "percent",
+          "direction": "higher"
+        },
+        "Average": {
+          "unit": "percent",
+          "direction": "higher"
+        }
+      },
+      "columnDirections": {
+        "Spatial": "higher",
+        "Object": "higher",
+        "Goal": "higher",
+        "Long": "higher",
+        "Average": "higher"
+      },
+      "columnUnits": {
+        "Spatial": "percent",
+        "Object": "percent",
+        "Goal": "percent",
+        "Long": "percent",
+        "Average": "percent"
+      }
+    },
+    {
+      "id": "leanwam-libero-plus",
+      "dataset": "LIBERO-Plus",
+      "name": "LIBERO-Plus · 10,030 perturbed episodes",
+      "version": "LIBERO-Plus",
+      "tasks": "10,030 perturbed episodes",
+      "split": "七类扰动；完整 10,030 回合",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "七类扰动；完整 10,030 回合，按原表报告成功率。",
+      "trainingRegime": "逐条见 Result Report。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Camera",
+        "Robot",
+        "Language",
+        "Light",
+        "Background",
+        "Noise",
+        "Layout",
+        "Total"
+      ],
+      "source": "https://arxiv.org/html/2611.31740v1#S5.T2",
+      "qualityKind": "benchmark",
+      "columnSpecs": {
+        "Camera": {
+          "unit": "percent",
+          "direction": "higher"
+        },
+        "Robot": {
+          "unit": "percent",
+          "direction": "higher"
+        },
+        "Language": {
+          "unit": "percent",
+          "direction": "higher"
+        },
+        "Light": {
+          "unit": "percent",
+          "direction": "higher"
+        },
+        "Background": {
+          "unit": "percent",
+          "direction": "higher"
+        },
+        "Noise": {
+          "unit": "percent",
+          "direction": "higher"
+        },
+        "Layout": {
+          "unit": "percent",
+          "direction": "higher"
+        },
+        "Total": {
+          "unit": "percent",
+          "direction": "higher"
+        }
+      },
+      "columnDirections": {
+        "Camera": "higher",
+        "Robot": "higher",
+        "Language": "higher",
+        "Light": "higher",
+        "Background": "higher",
+        "Noise": "higher",
+        "Layout": "higher",
+        "Total": "higher"
+      },
+      "columnUnits": {
+        "Camera": "percent",
+        "Robot": "percent",
+        "Language": "percent",
+        "Light": "percent",
+        "Background": "percent",
+        "Noise": "percent",
+        "Layout": "percent",
+        "Total": "percent"
+      }
+    },
+    {
+      "id": "leanwam-robotwin10",
+      "dataset": "RoboTwin",
+      "name": "RoboTwin · 10 tasks listed in appendix Table 11",
+      "version": "2.0",
+      "tasks": "10 tasks listed in appendix Table 11",
+      "split": "Clean and Randomized；每任务每条件 100 回合",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "Clean and Randomized；每任务每条件 100 回合，按原表报告成功率。",
+      "trainingRegime": "逐条见 Result Report。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Clean",
+        "Randomized",
+        "Average"
+      ],
+      "source": "https://arxiv.org/html/2611.31740v1#S5.T3",
+      "qualityKind": "benchmark",
+      "columnSpecs": {
+        "Clean": {
+          "unit": "percent",
+          "direction": "higher"
+        },
+        "Randomized": {
+          "unit": "percent",
+          "direction": "higher"
+        },
+        "Average": {
+          "unit": "percent",
+          "direction": "higher"
+        }
+      },
+      "columnDirections": {
+        "Clean": "higher",
+        "Randomized": "higher",
+        "Average": "higher"
+      },
+      "columnUnits": {
+        "Clean": "percent",
+        "Randomized": "percent",
+        "Average": "percent"
+      }
     }
   ],
   "settings": [
@@ -18108,7 +18292,8 @@
         "actprune-v1-libero-pi05-sr",
         "actprune-v1-libero-pi05-view-ablation",
         "actprune-v1-libero-pi05-horizon-ablation",
-        "actprune-v1-libero-oft-grid-ablation"
+        "actprune-v1-libero-oft-grid-ablation",
+        "leanwam-libero"
       ],
       "resultIds": [
         "r-actprune-v1-libero-oft-grid-ablation-grid0",
@@ -18183,6 +18368,7 @@
         "r-knn-v1-libero40-author-pi05",
         "r-knn-v1-libero40-author-resnet",
         "r-lawam-v1-libero-lawam",
+        "r-leanwam-libero",
         "r-libero-actioncache-v2-pi05-cache-one",
         "r-libero-cosmos-3seeds-cosmos-policy",
         "r-libero-infoentropy-v1-100-fastv",
@@ -18253,8 +18439,8 @@
         "r-w2vla-v1-libero-w2",
         "r-xiaomi0-v2-libero-xiaomi-robotics-0"
       ],
-      "resultCount": 141,
-      "paperCount": 31,
+      "resultCount": 142,
+      "paperCount": 32,
       "paperIds": [
         "p154",
         "p030",
@@ -18266,6 +18452,7 @@
         "p009",
         "p151",
         "p111",
+        "p155",
         "p028",
         "p076",
         "p042",
@@ -18288,7 +18475,7 @@
         "p010",
         "p112"
       ],
-      "methodCount": 127,
+      "methodCount": 128,
       "primaryTrackId": "libero-oft-single-view",
       "trainingOptions": [
         {
@@ -18354,6 +18541,12 @@
         {
           "id": "data-75e1fd415c00",
           "label": "LaWAM pretraining + LIBERO SFT",
+          "known": true,
+          "count": 1
+        },
+        {
+          "id": "data-e3fc811c804f",
+          "label": "LIBERO 1,693 demonstrations",
           "known": true,
           "count": 1
         },
@@ -18599,6 +18792,7 @@
         "r-knn-v1-libero40-author-pi05": "data-6a0be5d608d9",
         "r-knn-v1-libero40-author-resnet": "data-6a0be5d608d9",
         "r-lawam-v1-libero-lawam": "data-75e1fd415c00",
+        "r-leanwam-libero": "data-e3fc811c804f",
         "r-libero-actioncache-v2-pi05-cache-one": "data-3783e97e1263",
         "r-libero-cosmos-3seeds-cosmos-policy": "data-ed20e1582e15",
         "r-libero-infoentropy-v1-100-fastv": "unknown-p042",
@@ -18708,9 +18902,9 @@
         }
       },
       "qualityKind": "benchmark",
-      "primaryResultCount": 94,
-      "primaryPaperCount": 25,
-      "latestReportVerifiedAt": "2026-11-13",
+      "primaryResultCount": 95,
+      "primaryPaperCount": 26,
+      "latestReportVerifiedAt": "2026-12-02",
       "methodNames": [
         "OpenVLA-OFT context grid0",
         "OpenVLA-OFT context grid1",
@@ -18783,6 +18977,7 @@
         "π0.5 (paper reproduced)",
         "kNN ResNet (image-only)",
         "LaWAM",
+        "LeanWAM",
         "ActionCache",
         "Cosmos Policy",
         "FastV",
@@ -32718,23 +32913,32 @@
       "protocol": "同一 Evaluation Setting；来源论文的回合数、种子或报告细节可能不同，详见各行 Evidence。",
       "trackIds": [
         "proact-v1-libero-plus",
-        "patchwam-v1-libero-plus"
+        "patchwam-v1-libero-plus",
+        "leanwam-libero-plus"
       ],
       "resultIds": [
+        "r-leanwam-libero-plus",
         "r-patchwam-v1-libero-plus",
         "r-proact-v1-libero-plus-openvlaoft",
         "r-proact-v1-libero-plus-pi05",
         "r-proact-v1-libero-plus-proact"
       ],
-      "resultCount": 4,
-      "paperCount": 2,
+      "resultCount": 5,
+      "paperCount": 3,
       "paperIds": [
+        "p155",
         "p132",
         "p122"
       ],
-      "methodCount": 4,
+      "methodCount": 5,
       "primaryTrackId": "proact-v1-libero-plus",
       "trainingOptions": [
+        {
+          "id": "data-b1ea53024012",
+          "label": "LIBERO checkpoint；no LIBERO-Plus finetuning",
+          "known": true,
+          "count": 1
+        },
         {
           "id": "data-7df484f72423",
           "label": "LIBERO-Plus augmented perturbation training ~75k updates；original LIBERO-only train has different 80.2% Total.",
@@ -32749,6 +32953,7 @@
         }
       ],
       "trainingByResult": {
+        "r-leanwam-libero-plus": "data-b1ea53024012",
         "r-patchwam-v1-libero-plus": "data-7df484f72423",
         "r-proact-v1-libero-plus-openvlaoft": "unknown-p122",
         "r-proact-v1-libero-plus-pi05": "unknown-p122",
@@ -32789,10 +32994,11 @@
         }
       },
       "qualityKind": "benchmark",
-      "primaryResultCount": 4,
-      "primaryPaperCount": 2,
-      "latestReportVerifiedAt": "2026-10-13",
+      "primaryResultCount": 5,
+      "primaryPaperCount": 3,
+      "latestReportVerifiedAt": "2026-12-02",
       "methodNames": [
+        "LeanWAM",
         "PatchWAM",
         "OpenVLA-OFT",
         "π0.5",
@@ -35270,6 +35476,68 @@
         "Franka π0.5 ActPrune retained 50%",
         "Franka π0.5 ActPrune retained 25%"
       ]
+    },
+    {
+      "id": "setting-robotwin-success-437b4a91ee-10-18c338336ecc",
+      "dataset": "RoboTwin",
+      "evalId": "auto:success-437b4a91ee-10",
+      "name": "RoboTwin · 10 Tasks · Success Rate",
+      "tasks": "10 tasks listed in appendix Table 11",
+      "split": "Clean and Randomized；每任务每条件 100 回合",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "columns": [
+        "Clean",
+        "Randomized",
+        "Average"
+      ],
+      "protocol": "Clean and Randomized；每任务每条件 100 回合，按原表报告成功率。",
+      "trackIds": [
+        "leanwam-robotwin10"
+      ],
+      "resultIds": [
+        "r-leanwam-robotwin10"
+      ],
+      "resultCount": 1,
+      "paperCount": 1,
+      "paperIds": [
+        "p155"
+      ],
+      "methodCount": 1,
+      "primaryTrackId": "leanwam-robotwin10",
+      "trainingOptions": [
+        {
+          "id": "data-a85347702ef7",
+          "label": "5,338 filtered clean and randomized demonstrations",
+          "known": true,
+          "count": 1
+        }
+      ],
+      "trainingByResult": {
+        "r-leanwam-robotwin10": "data-a85347702ef7"
+      },
+      "columnMeta": {
+        "Clean": {
+          "unit": "percent",
+          "direction": "higher"
+        },
+        "Randomized": {
+          "unit": "percent",
+          "direction": "higher"
+        },
+        "Average": {
+          "unit": "percent",
+          "direction": "higher"
+        }
+      },
+      "qualityKind": "benchmark",
+      "primaryResultCount": 1,
+      "primaryPaperCount": 1,
+      "latestReportVerifiedAt": "2026-12-02",
+      "methodNames": [
+        "LeanWAM"
+      ]
     }
   ],
   "taxonomy": {
@@ -36099,7 +36367,7 @@
     "legacySettingTracks": {
       "setting-libero-plus-d7a11d009077": "libero-plus-rldx-v2"
     },
-    "primaryResultCount": 746,
+    "primaryResultCount": 749,
     "archivedResultCount": 356
   },
   "officialBoards": {
@@ -45307,6 +45575,82 @@
       "evaluationNotes": "50 tasks；每任务每设置100次；作者报告。",
       "supersedes": "",
       "methodId": "lawam",
+      "displayTier": "primary",
+      "sourceClass": "paper-reported"
+    },
+    {
+      "id": "r-leanwam-libero-plus",
+      "paperId": "p155",
+      "method": "LeanWAM",
+      "trackId": "leanwam-libero-plus",
+      "values": {
+        "Camera": 90.9,
+        "Robot": 61.8,
+        "Language": 81.3,
+        "Light": 96.4,
+        "Background": 88.4,
+        "Noise": 97.1,
+        "Layout": 79.8,
+        "Total": 84.6
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-02",
+      "source": "https://arxiv.org/html/2611.31740v1#S5.T2",
+      "sourceVersion": "arXiv 2611.31740v1",
+      "locator": "Table 2; Appendix C",
+      "attribution": "author-reported",
+      "trainingData": "LIBERO checkpoint; no LIBERO-Plus finetuning",
+      "evaluationNotes": "七类扰动；完整 10,030 回合；原文作者报告。",
+      "supersedes": "",
+      "methodId": "leanwam",
+      "displayTier": "primary",
+      "sourceClass": "paper-reported"
+    },
+    {
+      "id": "r-leanwam-libero",
+      "paperId": "p155",
+      "method": "LeanWAM",
+      "trackId": "leanwam-libero",
+      "values": {
+        "Spatial": 98.4,
+        "Object": 99.4,
+        "Goal": 97.8,
+        "Long": 98.0,
+        "Average": 98.4
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-02",
+      "source": "https://arxiv.org/html/2611.31740v1#S5.T1",
+      "sourceVersion": "arXiv 2611.31740v1",
+      "locator": "Table 1; Appendix C",
+      "attribution": "author-reported",
+      "trainingData": "LIBERO 1,693 demonstrations, four suites jointly",
+      "evaluationNotes": "四套件各 500 回合；原文作者报告。",
+      "supersedes": "",
+      "methodId": "leanwam",
+      "displayTier": "primary",
+      "sourceClass": "paper-reported"
+    },
+    {
+      "id": "r-leanwam-robotwin10",
+      "paperId": "p155",
+      "method": "LeanWAM",
+      "trackId": "leanwam-robotwin10",
+      "values": {
+        "Clean": 93.9,
+        "Randomized": 92.3,
+        "Average": 93.1
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-02",
+      "source": "https://arxiv.org/html/2611.31740v1#S5.T3",
+      "sourceVersion": "arXiv 2611.31740v1",
+      "locator": "Table 3; Appendix C",
+      "attribution": "author-reported",
+      "trainingData": "5,338 filtered clean and randomized demonstrations; joint training on 10 tasks",
+      "evaluationNotes": "Clean and Randomized；每任务每条件 100 回合；原文作者报告。",
+      "supersedes": "",
+      "methodId": "leanwam",
       "displayTier": "primary",
       "sourceClass": "paper-reported"
     },

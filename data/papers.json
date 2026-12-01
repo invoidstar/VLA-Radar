@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-15",
+  "updatedAt": "2026-12-02",
   "title": "VLA Research Radar",
   "collection": "2019—2026 · 关键文献与近期研究",
   "description": "结合奠基性工作与近期成果，整理公开论文的方法、量化结论和证据边界；关键文献为编辑精选，不是引用量排名。",
@@ -63,6 +63,53 @@
     }
   ],
   "papers": [
+    {
+      "id": "p155",
+      "name": "LeanWAM",
+      "title": "LeanWAM: Learning Latent World Action Models from Frozen Video Models",
+      "team": "Shaolong Li, Hongze Fu, Joyce Chai, Yinpei Dai",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-11-24",
+      "dateNote": "arXiv v1 首发日期。",
+      "collectionMonth": "2026-12",
+      "versionNote": "核对 v1 正文、原表与实验附录。",
+      "topics": [
+        "world",
+        "action",
+        "efficiency"
+      ],
+      "tags": [
+        "latent WAM",
+        "predictive code",
+        "flow matching",
+        "RoboTwin",
+        "LIBERO-Plus"
+      ],
+      "priority": "deep",
+      "contribution": "冻结视频生成模型学习紧凑的预测码和世界令牌，再以两路特征蒸馏训练仅依赖当前观测的策略。",
+      "findings": "LIBERO 98.4%，LIBERO-Plus 84.6%；RoboTwin 2.0 十任务混合演示训练在干净与随机环境达 93.9% / 92.3%。",
+      "limitations": "仿真评估；RoboTwin 为十任务子集，第一阶段个别消融同时移除多条监督路径。",
+      "insight": "将未来观测当作训练监督，可以单独测量未来特征可解码性以及部署策略是否从中受益。",
+      "readingFocus": "图 2；表 1–5 与附录表 9–11，特别注意当前令牌的可见信息及实际执行步数。",
+      "evidence": "checked",
+      "evidenceNote": "作者论文 v1 正文与表格，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2611.31740v1"
+        },
+        {
+          "label": "正文与附录",
+          "url": "https://arxiv.org/html/2611.31740v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2611.31740v1",
+      "arxiv": "2611.31740",
+      "doi": ""
+    },
     {
       "id": "p154",
       "name": "ActPrune",
