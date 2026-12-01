@@ -69,7 +69,7 @@ class BatchElevenTests(unittest.TestCase):
   self.assertEqual(self.rec['p044']['publication']['firstArxivAt'],'2025-07-23')
   b=read('catalog/bibliography.json')['entries']
   self.assertEqual(len(b['p053']['item']['author']),8);self.assertEqual(len(b['p044']['item']['author']),5)
-  self.assertEqual(b['p044']['item']['type'],'article');self.assertNotIn('DOI',b['p044']['item'])
+  self.assertEqual(b['p044']['item']['type'],'article-journal');self.assertEqual(b['p044']['item']['DOI'].lower(),'10.1109/lra.2026.3692345')
  def test_corrections_have_exact_before_after_sources(self):
   k=self.audit['keyResultCorrections'][0]
   self.assertEqual(k['paperId'],'p053');self.assertEqual(k['after'],self.rec['p053']['paper']['findings'])
