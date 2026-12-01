@@ -152,7 +152,9 @@ def outputs(root):
     # Coverage and follow/navigation use the same public comparison universe.
     # Canonical Result Reports and paper-detail evidence above remain complete.
     experience,indexurl=experience_outputs(root,records,comparison_tracks,comparison_results);out.update(experience)
-    news,newsurl=news_outputs(root,records);out.update(news)
+    # News checkpoints use the catalog editorial day, including on UTC CI hosts.
+    news,newsurl=news_outputs(root,records)
+    out.update(news)
     tools,toolsurl=tools_outputs(root,records,comparison_tracks,comparison_results,experience,indexurl);out.update(tools)
     # V3.1: validate each original paragraph/source pointer and emit only public commentary shards.
     # Never load original PDF bytes, full translations or Base64 figures into the site catalog.
