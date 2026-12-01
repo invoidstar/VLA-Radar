@@ -18013,6 +18013,75 @@
         "Randomized": "percent",
         "Average": "percent"
       }
+    },
+    {
+      "id": "partial-evidence-robotwin",
+      "dataset": "RoboTwin",
+      "name": "RoboTwin · 背景替换与训练遮挡",
+      "version": "v1",
+      "tasks": "50 项任务，每项 30 次，三组固定种子；测试图像无训练遮挡。",
+      "split": "Clean / BG OOD",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "50 项任务，每项 30 次，三组固定种子；测试图像无训练遮挡。",
+      "trainingRegime": "训练数据见各结果记录。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Clean",
+        "BG OOD"
+      ],
+      "source": "https://arxiv.org/html/2611.41666v1",
+      "qualityKind": "benchmark",
+      "columnSpecs": {
+        "Clean": {
+          "unit": "percent",
+          "direction": "higher"
+        },
+        "BG OOD": {
+          "unit": "percent",
+          "direction": "higher"
+        }
+      },
+      "columnDirections": {
+        "Clean": "higher",
+        "BG OOD": "higher"
+      },
+      "columnUnits": {
+        "Clean": "percent",
+        "BG OOD": "percent"
+      }
+    },
+    {
+      "id": "embodiedevo-paired",
+      "dataset": "RoboDojo",
+      "name": "RoboDojo-Sim · 继承经验配对实验",
+      "version": "v2",
+      "tasks": "固定 Astra/xhigh、任务说明和 wiki；比较继承与未继承经验的完整任务成功率。",
+      "split": "Author paired evaluation",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "固定 Astra/xhigh、任务说明和 wiki；比较继承与未继承经验的完整任务成功率。",
+      "trainingRegime": "训练数据见各结果记录。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Success rate"
+      ],
+      "source": "https://lab.einsia.ai/embodiedevo/details/",
+      "qualityKind": "benchmark",
+      "columnSpecs": {
+        "Success rate": {
+          "unit": "percent",
+          "direction": "higher"
+        }
+      },
+      "columnDirections": {
+        "Success rate": "higher"
+      },
+      "columnUnits": {
+        "Success rate": "percent"
+      }
     }
   ],
   "settings": [
@@ -35603,6 +35672,115 @@
       "methodNames": [
         "LeanWAM"
       ]
+    },
+    {
+      "id": "setting-robotwin-success-9edd52ef59-na-72a850860098",
+      "dataset": "RoboTwin",
+      "evalId": "auto:success-9edd52ef59-na",
+      "name": "RoboTwin · Clean / BG OOD · Success Rate",
+      "tasks": "50 项任务，每项 30 次，三组固定种子；测试图像无训练遮挡。",
+      "split": "Clean / BG OOD",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "columns": [
+        "Clean",
+        "BG OOD"
+      ],
+      "protocol": "50 项任务，每项 30 次，三组固定种子；测试图像无训练遮挡。",
+      "trackIds": [
+        "partial-evidence-robotwin"
+      ],
+      "resultIds": [
+        "r-partial-evidence-robotwin"
+      ],
+      "resultCount": 1,
+      "paperCount": 1,
+      "paperIds": [
+        "p158"
+      ],
+      "methodCount": 1,
+      "primaryTrackId": "partial-evidence-robotwin",
+      "trainingOptions": [
+        {
+          "id": "unknown-p158",
+          "label": "训练数据未完整披露 · p158",
+          "known": false,
+          "count": 1
+        }
+      ],
+      "trainingByResult": {
+        "r-partial-evidence-robotwin": "unknown-p158"
+      },
+      "columnMeta": {
+        "Clean": {
+          "unit": "percent",
+          "direction": "higher"
+        },
+        "BG OOD": {
+          "unit": "percent",
+          "direction": "higher"
+        }
+      },
+      "qualityKind": "benchmark",
+      "primaryResultCount": 1,
+      "primaryPaperCount": 1,
+      "latestReportVerifiedAt": "2026-12-02",
+      "methodNames": [
+        "SDO (single)"
+      ]
+    },
+    {
+      "id": "setting-robodojo-success-ef40d961-c4ea478f0e8e",
+      "dataset": "RoboDojo",
+      "evalId": "auto:success-ef40d961",
+      "name": "RoboDojo · Success rate · Success Rate",
+      "tasks": "固定 Astra/xhigh、任务说明和 wiki；比较继承与未继承经验的完整任务成功率。",
+      "split": "Author paired evaluation",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "columns": [
+        "Success rate"
+      ],
+      "protocol": "固定 Astra/xhigh、任务说明和 wiki；比较继承与未继承经验的完整任务成功率。",
+      "trackIds": [
+        "embodiedevo-paired"
+      ],
+      "resultIds": [
+        "r-embodiedevo-paired"
+      ],
+      "resultCount": 1,
+      "paperCount": 1,
+      "paperIds": [
+        "p159"
+      ],
+      "methodCount": 1,
+      "primaryTrackId": "embodiedevo-paired",
+      "trainingOptions": [
+        {
+          "id": "unknown-p159",
+          "label": "训练数据未完整披露 · p159",
+          "known": false,
+          "count": 1
+        }
+      ],
+      "trainingByResult": {
+        "r-embodiedevo-paired": "unknown-p159"
+      },
+      "columnMeta": {
+        "Success rate": {
+          "unit": "percent",
+          "direction": "higher"
+        }
+      },
+      "qualityKind": "benchmark",
+      "primaryResultCount": 1,
+      "primaryPaperCount": 1,
+      "latestReportVerifiedAt": "2026-12-02",
+      "methodNames": [
+        "Astra/xhigh + Skills & Lessons"
+      ]
     }
   ],
   "taxonomy": {
@@ -36432,7 +36610,7 @@
     "legacySettingTracks": {
       "setting-libero-plus-d7a11d009077": "libero-plus-rldx-v2"
     },
-    "primaryResultCount": 751,
+    "primaryResultCount": 753,
     "archivedResultCount": 356
   },
   "officialBoards": {
@@ -42503,6 +42681,27 @@
       "supersedes": "",
       "methodId": "pi05",
       "displayTier": "case-study",
+      "sourceClass": "paper-reported"
+    },
+    {
+      "id": "r-embodiedevo-paired",
+      "paperId": "p159",
+      "method": "Astra/xhigh + Skills & Lessons",
+      "trackId": "embodiedevo-paired",
+      "values": {
+        "Success rate": 35.08
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-02",
+      "source": "https://lab.einsia.ai/embodiedevo/details/",
+      "sourceVersion": "arXiv 2610.18867v2",
+      "locator": "Method & Results, paired Astra/xhigh results",
+      "attribution": "author-reported",
+      "trainingData": "Astra/xhigh with inherited skills and lessons",
+      "evaluationNotes": "作者配对实验；官方排名另行记录。",
+      "supersedes": "",
+      "methodId": "astraxhighskillslessons",
+      "displayTier": "primary",
       "sourceClass": "paper-reported"
     },
     {
@@ -49584,6 +49783,28 @@
       "supersedes": "",
       "methodId": "rldx1imgpacevla",
       "displayTier": "paper",
+      "sourceClass": "paper-reported"
+    },
+    {
+      "id": "r-partial-evidence-robotwin",
+      "paperId": "p158",
+      "method": "SDO (single)",
+      "trackId": "partial-evidence-robotwin",
+      "values": {
+        "Clean": 79.2,
+        "BG OOD": 53.4
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-02",
+      "source": "https://arxiv.org/html/2611.41666v1",
+      "sourceVersion": "arXiv 2611.41666v1",
+      "locator": "Table 2",
+      "attribution": "author-reported",
+      "trainingData": "Paper-specific WAM training with single-view structured occlusion",
+      "evaluationNotes": "单视图训练遮挡；背景 OOD 与完整 Random 测试不同。",
+      "supersedes": "",
+      "methodId": "sdosingle",
+      "displayTier": "primary",
       "sourceClass": "paper-reported"
     },
     {

@@ -1,0 +1,248 @@
+{
+  "schemaVersion": 2,
+  "paper": {
+    "id": "p158",
+    "name": "Training-Time Partial Visual Evidence",
+    "title": "Training-Time Partial Visual Evidence in World-Action Models: An Empirical Study",
+    "team": "Haoran Ding, Wen Yang, Tianyu Liu et al.",
+    "venue": "arXiv",
+    "publicationType": "preprint",
+    "publicationStatus": "arXiv v1 预印本",
+    "firstPublished": "2026-11-30",
+    "dateNote": "首次公开日期以 arXiv v1 为据。",
+    "collectionMonth": "2026-12",
+    "versionNote": "核验 v1 的作者报告与原表。",
+    "topics": [
+      "world",
+      "evaluation"
+    ],
+    "tags": [
+      "structured occlusion",
+      "RoboTwin",
+      "background shift"
+    ],
+    "priority": "deep",
+    "contribution": "固定训练与测试协议，对照遮挡空间、遮挡组织方式与多视图预算。",
+    "findings": "RoboTwin 背景 OOD 成功率从标准训练 7.6% 提高到单视图 SDO 的 53.4%。",
+    "limitations": "全视图满强度方案使用更多遮挡预算，背景变化与干扰物泛化须分别对待。",
+    "insight": "作者固定机器人、物体状态、相机位姿及动作采样噪声，仅重渲染背景再比较动作块。配对可以减少随机采样掩盖背景影响的机会，但动作差越小也可能意味着策略缺乏反应。因而该诊断必须和闭环成功率一起读。迁移到自己的 Clean-only 训练时，还应匹配示范量、训练步数和扰动种子，才便于定位增强的效果。",
+    "readingFocus": "Table 2",
+    "evidence": "checked",
+    "evidenceNote": "作者报告及实验条件，未独立复现。",
+    "hasCautionaryResult": true,
+    "sources": [
+      {
+        "label": "arXiv v1",
+        "url": "https://arxiv.org/abs/2611.41666v1"
+      },
+      {
+        "label": "方法与实验",
+        "url": "https://arxiv.org/html/2611.41666v1"
+      },
+      {
+        "label": "作者项目",
+        "url": "https://mrdinghr.github.io/see-less-act-better/"
+      }
+    ],
+    "paperUrl": "https://arxiv.org/abs/2611.41666v1",
+    "arxiv": "2611.41666",
+    "doi": ""
+  },
+  "publication": {
+    "firstArxivAt": "2026-11-30",
+    "firstArxivSource": "https://arxiv.org/abs/2611.41666v1",
+    "latestArxivVersion": "v1",
+    "latestArxivAt": "2026-11-30",
+    "status": "preprint",
+    "venue": "arXiv",
+    "doi": "",
+    "acceptedAt": null,
+    "publishedAt": null,
+    "lastCheckedAt": "2026-12-02",
+    "history": [
+      {
+        "kind": "arxiv_first",
+        "date": "2026-11-30",
+        "observedAt": "2026-12-02",
+        "venue": "arXiv",
+        "source": "https://arxiv.org/abs/2611.41666v1",
+        "note": "v1 技术报告公开。"
+      }
+    ],
+    "alerts": []
+  },
+  "note": {
+    "status": "expanded",
+    "updatedAt": "2026-12-02",
+    "verifiedAt": "2026-12-02",
+    "version": "arXiv 2611.41666v1，Table 2",
+    "sections": [
+      {
+        "id": "reading-1",
+        "title": "训练时缺失视觉证据要检验什么",
+        "body": "世界动作模型可能把背景纹理作为动作预测线索。论文在训练时主动隐藏部分视觉证据，再恢复完整观测评测，检查策略是否较少依赖这些相关性。研究问题是训练正则化对分布外控制的作用；表中完整输入的成绩不能直接回答真实摄像头掉线时的容错问题。两种问题需要不同的测试输入和对照条件。",
+        "sources": [
+          {
+            "label": "论文正文与实验",
+            "url": "https://arxiv.org/html/2611.41666v1"
+          }
+        ]
+      },
+      {
+        "id": "reading-2",
+        "title": "遮挡发生在哪个表示空间",
+        "body": "作者比较像素空间的视觉扰动与注意力层面的潜变量掩码。名义上匹配被遮挡的区域，只能对齐几何覆盖，两个实现改变的信息路径仍有区别。表中的结论适用于所测试的实现，不能推广为所有潜变量方法都较弱。复现者应记下先遮图像还是先编码、遮挡在哪一层起作用，以及动作监督是否保持一致。",
+        "sources": [
+          {
+            "label": "论文正文与实验",
+            "url": "https://arxiv.org/html/2611.41666v1"
+          }
+        ]
+      },
+      {
+        "id": "reading-3",
+        "title": "遮挡块怎样组织",
+        "body": "控制遮挡面积之外，作者还比较遮挡区域的形状及多个区域是否共享替换颜色。共享颜色的结构化多样遮挡改变轮廓，同时减少通过遮挡纹理本身区分区域的机会。对照的意义在于拆开几何布局和填充颜色两个变量；若一次同时改变面积、颜色、视角和形状，就无法判断哪一个因素改善了泛化。",
+        "sources": [
+          {
+            "label": "论文正文与实验",
+            "url": "https://arxiv.org/html/2611.41666v1"
+          }
+        ]
+      },
+      {
+        "id": "reading-4",
+        "title": "多视图实验怎样匹配预算",
+        "body": "把一次强遮挡拆到多个相机，与对每个相机都施加完整强度，代表不同的干预量。RoboTwin 表 2 单视图方案的背景 OOD 成功率为 53.4%，多视图名义总预算匹配时为 41.2%，全视图满强度则为 58.1%。全视图最高同时伴随更高预算，所以不能把它解释成保持强度不变时增加相机数的纯收益。值得复现的是预算匹配这一行，它直接提醒我们同样的遮挡总量在不同视角之间分配也可能改变策略。",
+        "sources": [
+          {
+            "label": "论文正文与实验",
+            "url": "https://arxiv.org/html/2611.41666v1"
+          }
+        ]
+      },
+      {
+        "id": "reading-5",
+        "title": "RoboTwin 的成功率如何计算",
+        "body": "表 2 覆盖 50 个任务，每个任务用三组固定种子共评测 30 个回合，测试输入始终不遮挡。基线在标准与背景 OOD 环境为 74.9% 和 7.6%，单视图方案为 79.2% 和 53.4%。两列差距显示训练方法对特定背景变化有显著影响。此处 OOD 的定义要随成绩保留，不能直接等同于 RoboTwin 全套 Random 扰动。",
+        "sources": [
+          {
+            "label": "论文正文与实验",
+            "url": "https://arxiv.org/html/2611.41666v1"
+          }
+        ]
+      },
+      {
+        "id": "reading-6",
+        "title": "其他仿真基准提供什么对照",
+        "body": "RoboCasa 表 3 采用 18 项任务、每项 10 次的协议；与 RoboTwin 专门保留未见背景的设置不同，背景在该评测中的训练覆盖不同。两张表都可以检验各自条件下的收益，但缺少共同的任务难度和扰动分母。建立跨数据集视图时应按任务集分别显示，避免把两个成功率直接相加后当成统一泛化指标。",
+        "sources": [
+          {
+            "label": "论文正文与实验",
+            "url": "https://arxiv.org/html/2611.41666v1"
+          }
+        ]
+      },
+      {
+        "id": "reading-7",
+        "title": "真实机器人上的收益集中在哪",
+        "body": "TROSSEN 真机表 5 覆盖五项任务，每项在每个条件下做 30 次。清洁条件平均成功率从 80.7% 到 86.0%，背景变化平均从 15.3% 到 68.0%，干扰物条件从 49.3% 到 56.0%。实测收益依赖变化类型，尤其集中在背景；增加干扰物的情况应单列，不能用背景改善幅度作为所有真实环境变化的预期。",
+        "sources": [
+          {
+            "label": "论文正文与实验",
+            "url": "https://arxiv.org/html/2611.41666v1"
+          }
+        ]
+      },
+      {
+        "id": "reading-8",
+        "title": "如何使用动作敏感度诊断",
+        "body": "作者固定机器人、物体状态、相机位姿及动作采样噪声，仅重渲染背景再比较动作块。配对可以减少随机采样掩盖背景影响的机会，但动作差越小也可能意味着策略缺乏反应。因而该诊断必须和闭环成功率一起读。迁移到自己的 Clean-only 训练时，还应匹配示范量、训练步数和扰动种子，才便于定位增强的效果。",
+        "sources": [
+          {
+            "label": "论文正文与实验",
+            "url": "https://arxiv.org/html/2611.41666v1"
+          }
+        ]
+      },
+      {
+        "id": "evidence-1",
+        "title": "相同位置的像素与潜变量扰动",
+        "body": "RoboTwin 的像素遮挡行和基于潜变量注意力的遮挡行分别测试视觉证据在输入端和模型内部缺失的后果。几何对齐后，两类方法仍会看到不同的周围纹理信息，参数更新路径也不同。因而可据此决定在当前 WAM 上优先试哪种训练增强，却不能把一种实现的对照结果外推成对所有掩码策略的排序。",
+        "sources": [
+          {
+            "label": "原文 PDF 实验表与方法",
+            "url": "https://arxiv.org/pdf/2611.41666v1"
+          }
+        ]
+      },
+      {
+        "id": "evidence-2",
+        "title": "替换颜色与形状可分别比较",
+        "body": "表 2 中 MAE-style 的 clean/background OOD 为 79.2/22.2，采用共享颜色的 MAE-SC 为 79.4/30.1。SDO-SC 为 80.6/50.6。前一个对照便于观察填充方式，后一个同时涉及遮挡形态。将不同命名行分开尤其重要：表中的 SDO (single) 是另一条视角覆盖实验记录，其 53.4% 和 SDO-SC 行的 50.6% 不能互换。",
+        "sources": [
+          {
+            "label": "原文 PDF 实验表与方法",
+            "url": "https://arxiv.org/pdf/2611.41666v1"
+          }
+        ]
+      },
+      {
+        "id": "evidence-3",
+        "title": "RoboCasa 的视图覆盖有何结果",
+        "body": "在 RoboCasa 的 18 项任务上，单视图 SDO 为 68.3%，名义预算匹配的多视图方案为 66.7%，所有视角满强度为 73.3%。在这个基准里，覆盖全部视角的高预算方案同样最高，但单视图和匹配方案的差距比 RoboTwin 背景 OOD 小。并排保留两套结果，有助于判断设计是否只在某个特定渲染偏移上起作用。",
+        "sources": [
+          {
+            "label": "原文 PDF 实验表与方法",
+            "url": "https://arxiv.org/pdf/2611.41666v1"
+          }
+        ]
+      },
+      {
+        "id": "evidence-4",
+        "title": "训练目标会不会改变结论",
+        "body": "作者把遮挡放入另外两种 WAM 训练配置。表 4 的 Joint + SDO 和 IDM + SDO 在背景 OOD 条件分别为 65.0% 和 63.8%，所报相对各自标准训练的提升分别为 54.0 和 47.4 个百分点。对照应以各自配置的标准训练为起点，因为两个配置的基线不同。把两种提升直接相减不足以识别模型结构与增强之间的因果交互。",
+        "sources": [
+          {
+            "label": "原文 PDF 实验表与方法",
+            "url": "https://arxiv.org/pdf/2611.41666v1"
+          }
+        ]
+      },
+      {
+        "id": "evidence-5",
+        "title": "从配对渲染到可复现实验",
+        "body": "如果计划在自己的机器人管线上复查结果，可以在同一回放状态下保存两种背景对应的观测，并为动作采样使用同一噪声；同时保留清洁条件下的策略动作和真实任务结局。这样可以分别检查策略是否变得对背景不敏感、是否仍对物体变化敏感，以及这种变化能否提高闭环成功率。这是从论文结论出发的检验设计，原始表格仅支持其已实际测试的条件。",
+        "sources": [
+          {
+            "label": "原文 PDF 实验表与方法",
+            "url": "https://arxiv.org/pdf/2611.41666v1"
+          }
+        ]
+      },
+      {
+        "id": "evidence-6",
+        "title": "数据使用范围",
+        "body": "原文的关键控制变量是训练时保留或移除的视觉证据。把这些结果与直接引入随机环境示范的策略比较时，还要记录两者是否取得额外轨迹、目标物是否变化、相机是否移动，以及评测时有没有再做测试增强。缺少这些字段时，性能差异可能来自训练分布扩展，不能统一归为遮挡策略带来的收益。",
+        "sources": [
+          {
+            "label": "原文 PDF 实验表与方法",
+            "url": "https://arxiv.org/pdf/2611.41666v1"
+          }
+        ]
+      }
+    ],
+    "coverage": {
+      "level": "deep",
+      "scope": "primary-methods-experiments",
+      "source": "https://arxiv.org/html/2611.41666v1"
+    },
+    "figures": [],
+    "tables": [],
+    "benchmarkReview": {
+      "status": "extracted",
+      "checkedAt": "2026-12-02",
+      "note": "单视图训练遮挡；背景 OOD 与完整 Random 测试不同。"
+    }
+  }
+}

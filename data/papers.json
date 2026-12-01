@@ -64,6 +64,151 @@
   ],
   "papers": [
     {
+      "id": "p159",
+      "name": "EmbodiedEvo",
+      "title": "EmbodiedEvo: Self-improving Coding Agents for Physical Intelligence",
+      "team": "Wenyi Li, Yizhe Chi, Youjie Zheng et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v2 预印本",
+      "firstPublished": "2026-10-13",
+      "dateNote": "首次公开日期以 arXiv v1 为据。",
+      "collectionMonth": "2026-12",
+      "versionNote": "核验 v2 的作者报告与原表。",
+      "topics": [
+        "memory",
+        "action",
+        "evaluation"
+      ],
+      "tags": [
+        "procedural memory",
+        "RoboDojo",
+        "coding agents"
+      ],
+      "priority": "deep",
+      "contribution": "把探索产生的可复用程序和经验传给后续场景中的控制代理。",
+      "findings": "10 月 9 日 RoboDojo-Sim 快照报告 44.48 分、37.82% 成功率，配对实验单列。",
+      "limitations": "精细接触仍限制完整任务成功，跨任务和跨执行器效果依赖经验来源。",
+      "insight": "作者展示未完成探索也能留下移动目标观察经验；反过来，程序能完成定位或等待，并不保证后续接触成功。应分别保留部分进度和二值完成指标，把案例作为机制说明，成功率以明确分母的批量试验为准。",
+      "readingFocus": "Method & Results, paired Astra/xhigh results",
+      "evidence": "checked",
+      "evidenceNote": "作者报告及实验条件，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v2",
+          "url": "https://arxiv.org/abs/2610.18867v2"
+        },
+        {
+          "label": "方法与实验",
+          "url": "https://lab.einsia.ai/embodiedevo/details/"
+        },
+        {
+          "label": "作者项目",
+          "url": "https://lab.einsia.ai/embodiedevo/"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2610.18867v2",
+      "arxiv": "2610.18867",
+      "doi": ""
+    },
+    {
+      "id": "p158",
+      "name": "Training-Time Partial Visual Evidence",
+      "title": "Training-Time Partial Visual Evidence in World-Action Models: An Empirical Study",
+      "team": "Haoran Ding, Wen Yang, Tianyu Liu et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-11-30",
+      "dateNote": "首次公开日期以 arXiv v1 为据。",
+      "collectionMonth": "2026-12",
+      "versionNote": "核验 v1 的作者报告与原表。",
+      "topics": [
+        "world",
+        "evaluation"
+      ],
+      "tags": [
+        "structured occlusion",
+        "RoboTwin",
+        "background shift"
+      ],
+      "priority": "deep",
+      "contribution": "固定训练与测试协议，对照遮挡空间、遮挡组织方式与多视图预算。",
+      "findings": "RoboTwin 背景 OOD 成功率从标准训练 7.6% 提高到单视图 SDO 的 53.4%。",
+      "limitations": "全视图满强度方案使用更多遮挡预算，背景变化与干扰物泛化须分别对待。",
+      "insight": "作者固定机器人、物体状态、相机位姿及动作采样噪声，仅重渲染背景再比较动作块。配对可以减少随机采样掩盖背景影响的机会，但动作差越小也可能意味着策略缺乏反应。因而该诊断必须和闭环成功率一起读。迁移到自己的 Clean-only 训练时，还应匹配示范量、训练步数和扰动种子，才便于定位增强的效果。",
+      "readingFocus": "Table 2",
+      "evidence": "checked",
+      "evidenceNote": "作者报告及实验条件，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2611.41666v1"
+        },
+        {
+          "label": "方法与实验",
+          "url": "https://arxiv.org/html/2611.41666v1"
+        },
+        {
+          "label": "作者项目",
+          "url": "https://mrdinghr.github.io/see-less-act-better/"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2611.41666v1",
+      "arxiv": "2611.41666",
+      "doi": ""
+    },
+    {
+      "id": "p157",
+      "name": "SkilledVLA",
+      "title": "SkilledVLA: Integrating Classical Skills into Vision-Language-Action Models",
+      "team": "Rumi Loghmani, Mohamed Kari, Dong-Ki Kim et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-11-30",
+      "dateNote": "首次公开日期以 arXiv v1 为据。",
+      "collectionMonth": "2026-12",
+      "versionNote": "核验 v1 的作者报告与原表。",
+      "topics": [
+        "action",
+        "spatial"
+      ],
+      "tags": [
+        "skill dispatch",
+        "DexMimicGen",
+        "Unitree G1"
+      ],
+      "priority": "deep",
+      "contribution": "利用逐臂分类和目标预测，在学习策略与经典控制技能之间切换。",
+      "findings": "六个仿真任务平均 74%；穿线任务中 VLM 编排对照仍有优势。",
+      "limitations": "技能库、人工审核的轨迹标签和平台专用控制接口都构成迁移成本。",
+      "insight": "标注由人员在模型协助下完成并经人工审核，部署还依赖平台已有的技能及前置条件。新的实验若只移植预测头，而缺少同等质量的标签和控制器，比较的系统能力就不同。对现有 VLA 框架最直接的复用对象是逐臂接口；应分别报告纯策略、同技能库的替代路由器和完整系统的结果，以定位改进来源。",
+      "readingFocus": "Real-robot evaluation",
+      "evidence": "checked",
+      "evidenceNote": "作者报告及实验条件，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2611.41634v1"
+        },
+        {
+          "label": "方法与实验",
+          "url": "https://arxiv.org/html/2611.41634v1"
+        },
+        {
+          "label": "作者项目",
+          "url": "https://rumilog.github.io/skilledvla/"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2611.41634v1",
+      "arxiv": "2611.41634",
+      "doi": ""
+    },
+    {
       "id": "p156",
       "name": "CogACT2",
       "title": "CogACT2: Pretraining Simple Vision-Language-Action Models for Strong and Generalizable Robotic Manipulation",
@@ -4564,7 +4709,7 @@
     {
       "id": "p044",
       "name": "VLA-Touch",
-      "title": "VLA-Touch: Enhancing Vision-Language-Action Models with Dual-Level Tactile Feedback",
+      "title": "VLA-Touch: Enhancing Vision-Language-Action Model With Dual-Level Tactile Feedback",
       "team": "新加坡国立大学CLeAR／Show Lab\nJianxin Bi、Kevin Yuchen Ma、Ce Hao、Mike Zheng Shou、Harold Soh",
       "venue": "IEEE Robotics and Automation Letters",
       "publicationType": "journal",
@@ -4572,7 +4717,7 @@
       "firstPublished": "2025-07-23",
       "dateNote": "",
       "collectionMonth": "2026-07",
-      "versionNote": "arXiv2507.17294v2（2025-07-29），18页正文§1–6与附录A–C；2026-09-19实际阅读；非期刊终稿核验",
+      "versionNote": "arXiv2507.17294v2（2025-07-29），18页正文§1–6与附录A–C；2026-09-19实际阅读；非期刊终稿核验 预印本题名为《VLA-Touch: Enhancing Vision-Language-Action Models with Dual-Level Tactile Feedback》；展示采用正式论文集或期刊题名。",
       "topics": [
         "tactile"
       ],
@@ -6373,7 +6518,7 @@
       "firstPublished": "2025-01-27",
       "dateNote": "日期采用 arXiv v1 提交日（UTC），不等同于修订日、会议举办日或网站收录日。",
       "collectionMonth": "2026-09",
-      "versionNote": "arXiv v1，Section III、IV 与表 I",
+      "versionNote": "arXiv v1，Section III、IV 与表 I 预印本题名为《SpatialVLA: Exploring Spatial Representations for Visual-Language-Action Models》；展示采用正式论文集或期刊题名。",
       "topics": [
         "spatial",
         "pretraining"

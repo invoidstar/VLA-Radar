@@ -8513,6 +8513,62 @@
         "Average"
       ],
       "source": "https://arxiv.org/html/2611.37948v1"
+    },
+    {
+      "id": "skilledvla-g1",
+      "dataset": "SkilledVLA G1 real",
+      "name": "Unitree G1 · 两项真机技能任务",
+      "version": "v1",
+      "tasks": "两项任务各 20 次；按任务登记闭环成功。",
+      "split": "Real robot",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "两项任务各 20 次；按任务登记闭环成功。",
+      "trainingRegime": "训练数据见各结果记录。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Pong toss",
+        "Toast prepare"
+      ],
+      "source": "https://arxiv.org/html/2611.41634v1"
+    },
+    {
+      "id": "partial-evidence-robotwin",
+      "dataset": "RoboTwin",
+      "name": "RoboTwin · 背景替换与训练遮挡",
+      "version": "v1",
+      "tasks": "50 项任务，每项 30 次，三组固定种子；测试图像无训练遮挡。",
+      "split": "Clean / BG OOD",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "50 项任务，每项 30 次，三组固定种子；测试图像无训练遮挡。",
+      "trainingRegime": "训练数据见各结果记录。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Clean",
+        "BG OOD"
+      ],
+      "source": "https://arxiv.org/html/2611.41666v1"
+    },
+    {
+      "id": "embodiedevo-paired",
+      "dataset": "RoboDojo",
+      "name": "RoboDojo-Sim · 继承经验配对实验",
+      "version": "v2",
+      "tasks": "固定 Astra/xhigh、任务说明和 wiki；比较继承与未继承经验的完整任务成功率。",
+      "split": "Author paired evaluation",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "固定 Astra/xhigh、任务说明和 wiki；比较继承与未继承经验的完整任务成功率。",
+      "trainingRegime": "训练数据见各结果记录。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Success rate"
+      ],
+      "source": "https://lab.einsia.ai/embodiedevo/details/"
     }
   ]
 }
