@@ -1,0 +1,238 @@
+{
+  "schemaVersion": 1,
+  "paperId": "p027",
+  "title": "TurboVLA · 关键段落与原表精读",
+  "subtitle": "从双向视觉语言交互到双臂任务评测",
+  "sourceVersion": "arXiv 2607.27205v3",
+  "sourceUrl": "https://arxiv.org/abs/2607.27205v3",
+  "pdfUrl": "https://arxiv.org/pdf/2607.27205v3",
+  "curatedAt": "2026-12-02",
+  "readingKind": "argument-annotation",
+  "origin": {
+    "kind": "editorial-primary-source",
+    "source": "https://arxiv.org/pdf/2607.27205v3"
+  },
+  "copyright": {
+    "mode": "commentary-and-reference",
+    "originalFullTextRepublished": false,
+    "fullTranslationRepublished": false,
+    "figuresMirrored": false,
+    "notes": "公开页面提供独立撰写的中文批注与原稿页码，读者可通过各单元链接核查作者原文。"
+  },
+  "argument": {
+    "claim": "任务指令给出了当前执行目标。作者考察轻量文本表示能否为动作提供所需条件，实验主要衡量指定任务的执行能力，对开放式语言推理的要求有限。",
+    "strength": "四项 Piper 实验从 LIBERO 策略初始化，再对真机遥操示范微调。解释模拟结果和真机结果时要分别记录初始化，尤其不能把前者的无额外机器人预训练标记直接复制到后者。",
+    "weakness": "文本查询视觉和视觉查询文本分别得到 96.8% 与 97.2%。两种单向设置的差异较小，解释完整模型收益时要保留这些实际对照及套件间的变化。",
+    "chain": [
+      {
+        "step": "执行级指令",
+        "detail": "任务指令给出了当前执行目标。作者考察轻量文本表示能否为动作提供所需条件，实验主要衡量指定任务的执行能力，对开放式语言推理的要求有限。"
+      },
+      {
+        "step": "双向交互",
+        "detail": "视觉查询文本，使视觉位置受到任务语义调节；文本查询视觉，使指令表示携带场景信息。区分两条路径有助于解释后面的单向注意力消融。"
+      },
+      {
+        "step": "RoboTwin 配置",
+        "detail": "0.4B 配置使用 ViT-L，在五十任务上分别报告干净与随机测试成功率 88.02% 和 88.10%。两种条件的示范都进入训练，因此不能由这一行读出 Clean-only 的跨域结果。"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "question",
+      "title": "问题与假设",
+      "englishTitle": "Research question",
+      "units": [
+        {
+          "id": "P001",
+          "kind": "paragraph",
+          "dimension": "thesis",
+          "title": "执行级指令",
+          "sourcePageLabel": "PDF p.2",
+          "pdfPage": 2,
+          "sourceUrl": "https://arxiv.org/pdf/2607.27205v3#page=2",
+          "argumentRole": "确定论文试图简化的计算路径",
+          "function": "执行级指令",
+          "criticalNote": "任务指令给出了当前执行目标。作者考察轻量文本表示能否为动作提供所需条件，实验主要衡量指定任务的执行能力，对开放式语言推理的要求有限。",
+          "englishKeywords": [],
+          "evidenceTracks": [],
+          "htmlAnchor": "S1.p3.1"
+        },
+        {
+          "id": "FIG2",
+          "kind": "figure",
+          "dimension": "concept",
+          "title": "架构对照",
+          "sourcePageLabel": "PDF p.2",
+          "pdfPage": 2,
+          "sourceUrl": "https://arxiv.org/pdf/2607.27205v3#page=2",
+          "argumentRole": "比较语义主干在两种架构中的位置",
+          "function": "架构对照",
+          "criticalNote": "图将不同的计算路径并列。判断提速机制时应区分减少语言模型计算、动作生成方式及骨干参数变化，单凭总时延难以归因到某一模块。",
+          "englishKeywords": [],
+          "evidenceTracks": [],
+          "htmlAnchor": "S1.F2"
+        }
+      ]
+    },
+    {
+      "id": "method",
+      "title": "机制与信息流",
+      "englishTitle": "Method",
+      "units": [
+        {
+          "id": "P002",
+          "kind": "paragraph",
+          "dimension": "method",
+          "title": "多流输入",
+          "sourcePageLabel": "PDF p.4",
+          "pdfPage": 4,
+          "sourceUrl": "https://arxiv.org/pdf/2607.27205v3#page=4",
+          "argumentRole": "沿观测到动作追踪信息",
+          "function": "多流输入",
+          "criticalNote": "图像、指令分别编码，状态提供控制所需的当前身体信息。分开编码允许使用各自已有的视觉与语言初始化，策略仍需从示范学习如何将语义落实为动作。",
+          "englishKeywords": [],
+          "evidenceTracks": [],
+          "htmlAnchor": "S3.SS1.p3.1"
+        },
+        {
+          "id": "FIG3",
+          "kind": "figure",
+          "dimension": "method",
+          "title": "双向交互",
+          "sourcePageLabel": "PDF p.5",
+          "pdfPage": 5,
+          "sourceUrl": "https://arxiv.org/pdf/2607.27205v3#page=5",
+          "argumentRole": "核对两路特征的查询方向",
+          "function": "双向交互",
+          "criticalNote": "视觉查询文本，使视觉位置受到任务语义调节；文本查询视觉，使指令表示携带场景信息。区分两条路径有助于解释后面的单向注意力消融。",
+          "englishKeywords": [],
+          "evidenceTracks": [],
+          "htmlAnchor": "S3.F3"
+        },
+        {
+          "id": "P003",
+          "kind": "paragraph",
+          "dimension": "method",
+          "title": "动作查询",
+          "sourcePageLabel": "PDF p.6",
+          "pdfPage": 6,
+          "sourceUrl": "https://arxiv.org/pdf/2607.27205v3#page=6",
+          "argumentRole": "核对一次前向究竟输出什么",
+          "function": "动作查询",
+          "criticalNote": "可学习的动作查询对应预测时间范围，解码器从融合表示预测动作块。单次前向成本与执行完整任务的响应速度还取决于实际执行几步后重新观测。",
+          "englishKeywords": [],
+          "evidenceTracks": [],
+          "htmlAnchor": "S3.SS4.p1.2"
+        },
+        {
+          "id": "P004",
+          "kind": "paragraph",
+          "dimension": "method",
+          "title": "实现配置",
+          "sourcePageLabel": "PDF p.6",
+          "pdfPage": 6,
+          "sourceUrl": "https://arxiv.org/pdf/2607.27205v3#page=6",
+          "argumentRole": "把模型组成和初始化分别列出",
+          "function": "实现配置",
+          "criticalNote": "作者使用 DINOv3 与 BERT，并以已有 Grounding DINO 参数初始化六层双向交互。对照实验应同时核对骨干版本、交互初始化、动作解码和训练数据。",
+          "englishKeywords": [],
+          "evidenceTracks": [],
+          "htmlAnchor": "S4.SS1.p1.1"
+        }
+      ]
+    },
+    {
+      "id": "evaluation",
+      "title": "实验与证据范围",
+      "englishTitle": "Evaluation",
+      "units": [
+        {
+          "id": "TAB1",
+          "kind": "table",
+          "dimension": "evidence",
+          "title": "LIBERO 配置",
+          "sourcePageLabel": "PDF p.7",
+          "pdfPage": 7,
+          "sourceUrl": "https://arxiv.org/pdf/2607.27205v3#page=7",
+          "argumentRole": "核对小模型的质量与计时环境",
+          "function": "LIBERO 配置",
+          "criticalNote": "0.2B 配置在四套件平均 97.6%，一次动作块推理 31.2 ms；单张 RTX 4090、batch size 1 的测量条件是解释速度和显存数据的前提。",
+          "englishKeywords": [],
+          "evidenceTracks": [
+            "turbovla-v3-libero-main"
+          ],
+          "htmlAnchor": "S4.T1"
+        },
+        {
+          "id": "TAB2",
+          "kind": "table",
+          "dimension": "evidence",
+          "title": "RoboTwin 配置",
+          "sourcePageLabel": "PDF p.7",
+          "pdfPage": 7,
+          "sourceUrl": "https://arxiv.org/pdf/2607.27205v3#page=7",
+          "argumentRole": "将训练和测试的分布分别写清",
+          "function": "RoboTwin 配置",
+          "criticalNote": "0.4B 配置使用 ViT-L，在五十任务上分别报告干净与随机测试成功率 88.02% 和 88.10%。两种条件的示范都进入训练，因此不能由这一行读出 Clean-only 的跨域结果。",
+          "englishKeywords": [],
+          "evidenceTracks": [
+            "turbovla-v3-robotwin50-mixed"
+          ],
+          "htmlAnchor": "S4.T2"
+        },
+        {
+          "id": "P005",
+          "kind": "paragraph",
+          "dimension": "concession",
+          "title": "真机初始化",
+          "sourcePageLabel": "PDF p.6",
+          "pdfPage": 6,
+          "sourceUrl": "https://arxiv.org/pdf/2607.27205v3#page=6",
+          "argumentRole": "跟踪仿真到实机的迁移起点",
+          "function": "真机初始化",
+          "criticalNote": "四项 Piper 实验从 LIBERO 策略初始化，再对真机遥操示范微调。解释模拟结果和真机结果时要分别记录初始化，尤其不能把前者的无额外机器人预训练标记直接复制到后者。",
+          "englishKeywords": [],
+          "evidenceTracks": [],
+          "htmlAnchor": "S4.SS1.p4.1"
+        },
+        {
+          "id": "TAB4",
+          "kind": "table",
+          "dimension": "evidence",
+          "title": "指令编码器",
+          "sourcePageLabel": "PDF p.9",
+          "pdfPage": 9,
+          "sourceUrl": "https://arxiv.org/pdf/2607.27205v3#page=9",
+          "argumentRole": "识别可替换的语言组件",
+          "function": "指令编码器",
+          "criticalNote": "论文比较指令编码器选择对任务成功率和模型规模的影响。任务集合、评估指令和消融预算共同限定结论，可据此讨论执行语言编码，开放语言泛化还需额外评估。",
+          "englishKeywords": [],
+          "evidenceTracks": [],
+          "htmlAnchor": "S4.F5"
+        },
+        {
+          "id": "TAB5",
+          "kind": "table",
+          "dimension": "evidence",
+          "title": "交互方向消融",
+          "sourcePageLabel": "PDF p.9",
+          "pdfPage": 9,
+          "sourceUrl": "https://arxiv.org/pdf/2607.27205v3#page=9",
+          "argumentRole": "将单向读写与双向读写比较",
+          "function": "交互方向消融",
+          "criticalNote": "文本查询视觉和视觉查询文本分别得到 96.8% 与 97.2%。两种单向设置的差异较小，解释完整模型收益时要保留这些实际对照及套件间的变化。",
+          "englishKeywords": [],
+          "evidenceTracks": [],
+          "htmlAnchor": "S4.F5"
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "paragraphs": 5,
+    "tables": 4,
+    "figures": 2
+  }
+}

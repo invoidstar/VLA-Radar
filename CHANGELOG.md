@@ -1,3 +1,11 @@
+## 2026-12-02 — 2026-12-02-source-linked-readings
+
+LeanWAM 与 TurboVLA 精选段落与原表增加 PDF 页码、原文 HTML 定位与中文批注；保留 SLA 本地双语模式。
+
+## 2026-12-02 — 2026-12-02-four-revisions
+
+对读 VPP2 v4、WholeBodyWAM v2、IndustrialVLA-Bench v2 和 APS-VLA v2 的新版原表。保留此前版本定位，新增逐篇协议、样本分母与指标解读。
+
 ## 2026-12-02 — 2026-12-02-doi-followup
 
 交叉核对剩余23个身份后，17项既有元数据得到确认；保留已有日期精度和深读日期。证据见 publication-doi-catchup-20261202.json。

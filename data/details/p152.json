@@ -86,10 +86,10 @@
     "alerts": []
   },
   "note": {
-    "status": "needs_review",
-    "updatedAt": "2026-11-13",
-    "verifiedAt": "2026-11-13",
-    "version": "arXiv 2611.13030v1 (first 2026-11-09), original methods/tables/ablations source-read 2026-11-13",
+    "status": "expanded",
+    "updatedAt": "2026-12-02",
+    "verifiedAt": "2026-12-02",
+    "version": "arXiv 2611.13030v2，§3–4、表 1–2、真机与消融",
     "sections": [
       {
         "id": "motivation",
@@ -233,12 +233,23 @@
             "url": "https://arxiv.org/html/2611.13030v1"
           }
         ]
+      },
+      {
+        "id": "revision-dec-2026",
+        "title": "压缩率、单次策略时延与汇总预算",
+        "body": "v2 表 1 在 A800 上给出 OFT 三个剪枝档位：保留 256、128、64 个视觉令牌时，平均成功率依次为 96.58%、95.75%、93.92%，单次策略时延分别为 81.39、68.75、66.21 ms。最后一次减半只省下 2.54 ms，却损失 1.83 个百分点。表 2 的 RoboCasa365 则跨 256 和 128 两档取平均，包含两种骨干和三个任务划分，无法用这一平均行反推出任一单独预算的表现。",
+        "sources": [
+          {
+            "label": "arXiv v2，§3–4、表 1–2、真机与消融",
+            "url": "https://arxiv.org/html/2611.13030v2"
+          }
+        ]
       }
     ],
     "coverage": {
       "level": "deep",
       "scope": "primary-methods-experiments",
-      "source": "https://arxiv.org/html/2611.13030v1"
+      "source": "https://arxiv.org/html/2611.13030v2"
     },
     "figures": [],
     "tables": [],

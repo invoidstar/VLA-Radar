@@ -21,7 +21,12 @@ def test_september_backfill_inventory_and_depth():
         assert p['paper']['collectionMonth']=='2026-09'
         assert p['note']['status']=='expanded' or (p['note']['status']=='needs_review' and p['publication']['latestArxivAt']>p['note']['verifiedAt'])
         assert p['note']['coverage']['level']=='deep'
-        assert p['note']['verifiedAt']=='2026-09-24' and len(p['note']['sections'])>=8
+        verified = p['note']['verifiedAt']
+        assert verified >= '2026-09-24' and len(p['note']['sections'])>=8
+        if verified > '2026-09-24' and p['note']['status'] == 'expanded':
+            version_url = arxiv + p['publication']['latestArxivVersion']
+            assert version_url in p['note']['coverage']['source']
+            assert any(version_url in source['url'] for section in p['note']['sections'] for source in section['sources'])
         assert sum(len(s['body']) for s in p['note']['sections'])>=2000
         assert all(s['sources'] for s in p['note']['sections'])
 

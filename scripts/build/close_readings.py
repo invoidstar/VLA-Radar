@@ -97,7 +97,14 @@ def validate_reading(data, known_papers, known_tracks):
             require(isinstance(refs, list) and all(ref in known_tracks for ref in refs), uid + " unknown Benchmark track")
     require(counts == data.get("totals"), "stored totals do not match source records: " + repr(counts))
     require(counts["paragraphs"] > 0, "no original paragraph locations")
-    require(data.get("origin", {}).get("kind") == "user-provided-bilingual-annotation-HTML", "source provenance")
+    origin = data.get("origin", {})
+    if origin.get("kind") == "editorial-primary-source":
+        require(origin.get("source") == data["pdfUrl"], "editorial source PDF")
+        for section in sections:
+            for unit in section["units"]:
+                require(re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", unit.get("htmlAnchor", "")), "editorial source anchor")
+    else:
+        require(origin.get("kind") == "user-provided-bilingual-annotation-HTML", "source provenance")
     return counts
 
 
