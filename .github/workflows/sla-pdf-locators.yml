@@ -1,0 +1,18 @@
+name: Verify SLA source page locators
+on:
+  push:
+    branches: ['audit/sla-public-pdf-locators-20261202']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download original paper and check locators
+        run: |
+          curl --fail --location --retry 2 --max-time 90 https://arxiv.org/pdf/2611.08373v1 -o "$RUNNER_TEMP/sla.pdf"
+          sha256sum "$RUNNER_TEMP/sla.pdf"
+          python scripts/maintenance/verify_sla_pdf_locators.py "$RUNNER_TEMP/sla.pdf"
