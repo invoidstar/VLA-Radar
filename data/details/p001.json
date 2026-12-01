@@ -95,10 +95,10 @@
     "alerts": []
   },
   "note": {
-    "status": "needs_review",
-    "updatedAt": "2026-09-17",
-    "verifiedAt": "2026-09-17",
-    "version": "arXiv 2608.27550 v1；§2–4、附录C–I",
+    "status": "expanded",
+    "updatedAt": "2026-12-02",
+    "verifiedAt": "2026-12-02",
+    "version": "arXiv 2608.27550v2，附录 C.2，表 6",
     "sections": [
       {
         "id": "problem",
@@ -187,12 +187,23 @@
             "url": "https://arxiv.org/html/2608.27550v1"
           }
         ]
+      },
+      {
+        "id": "revision-dec-2026",
+        "title": "浅层保护发生在哪个训练阶段",
+        "body": "续预训练时更新全部主干，LIBERO-Plus 与 RoboTwin2.0 分别为 78.9% 和 77.1%；仅冻结视觉编码器得到 81.3% 和 79.3%；同时冻结视觉编码器与语言模型下半部分得到 82.6% 和 80.5%。下游微调会再解冻全模型。迁移这一训练策略时，应分别记录两个阶段的可训练参数；论文的消融基于 4B 规模，尚不能确定其他规模的最优冻结深度。",
+        "sources": [
+          {
+            "label": "附录 C.2，表 6",
+            "url": "https://arxiv.org/html/2608.27550v2"
+          }
+        ]
       }
     ],
     "coverage": {
       "level": "deep",
       "scope": "primary-methods-experiments",
-      "source": "https://arxiv.org/html/2608.27550v1"
+      "source": "https://arxiv.org/html/2608.27550v2"
     },
     "figures": [
       {

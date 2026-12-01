@@ -89,10 +89,10 @@
     "alerts": []
   },
   "note": {
-    "status": "needs_review",
-    "updatedAt": "2026-09-24",
-    "verifiedAt": "2026-09-24",
-    "version": "arXiv:2609.24682v2（2026-09-22），方法、LIBERO、RoboCasa-GR1、真机与消融；2026-09-24复核",
+    "status": "expanded",
+    "updatedAt": "2026-12-02",
+    "verifiedAt": "2026-12-02",
+    "version": "arXiv 2609.24682v3，表 V–VI",
     "sections": [
       {
         "id": "problem",
@@ -214,12 +214,23 @@
             "url": "https://arxiv.org/html/2609.24682v2"
           }
         ]
+      },
+      {
+        "id": "revision-dec-2026",
+        "title": "蒸馏该对齐哪一层",
+        "body": "RoboCasa-GR1 的层位置消融只用了完整训练步数的四分之一，每个变体评测一次。第 24 层成功率 49.8%，第 12 层 49.4%，第 16 层 45.9%。这些结果支持优先尝试实现成本低的末层，但 0.4 个百分点不足以确立末层优势。另一个 LIBERO 实验固定学生和未蒸馏对照 95.3%，三种教师分别提升 1.2、1.6、2.6 个百分点。两张表回答的是不同问题。",
+        "sources": [
+          {
+            "label": "表 V–VI",
+            "url": "https://arxiv.org/html/2609.24682v3"
+          }
+        ]
       }
     ],
     "coverage": {
       "level": "deep",
       "scope": "primary-methods-experiments",
-      "source": "https://arxiv.org/html/2609.24682v2"
+      "source": "https://arxiv.org/html/2609.24682v3"
     },
     "figures": [],
     "tables": [
