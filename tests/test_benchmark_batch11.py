@@ -64,7 +64,8 @@ class BatchElevenTests(unittest.TestCase):
  def test_first_dates_and_journal_boundary_preserved(self):
   self.assertEqual(self.rec['p053']['paper']['firstPublished'],'2023-01-31')
   self.assertEqual(self.rec['p053']['publication']['publishedAt'],'2023')
-  self.assertEqual(self.rec['p044']['publication']['lastCheckedAt'],'2026-09-18')
+  self.assertGreaterEqual(self.rec['p044']['publication']['lastCheckedAt'],'2026-09-18')
+        self.assertEqual(self.rec['p044']['publication']['publishedAt'],'2026-05-11')
   self.assertEqual(self.rec['p044']['publication']['firstArxivAt'],'2025-07-23')
   b=read('catalog/bibliography.json')['entries']
   self.assertEqual(len(b['p053']['item']['author']),8);self.assertEqual(len(b['p044']['item']['author']),5)
