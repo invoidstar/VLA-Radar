@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 2,
+  "paper": {
+    "id": "p159",
+    "name": "EmbodiedEvo",
+    "title": "EmbodiedEvo: Self-improving Coding Agents for Physical Intelligence",
+    "team": "Wenyi Li, Yizhe Chi, Youjie Zheng et al.",
+    "venue": "arXiv",
+    "publicationType": "preprint",
+    "publicationStatus": "arXiv v2 预印本",
+    "firstPublished": "2026-10-13",
+    "dateNote": "首次公开日期以 arXiv v1 为据。",
+    "collectionMonth": "2026-12",
+    "versionNote": "核验 v2 的作者报告与原表。",
+    "topics": [
+      "memory",
+      "action",
+      "evaluation"
+    ],
+    "tags": [
+      "procedural memory",
+      "RoboDojo",
+      "coding agents"
+    ],
+    "priority": "deep",
+    "contribution": "把探索产生的可复用程序和经验传给后续场景中的控制代理。",
+    "findings": "10 月 9 日 RoboDojo-Sim 快照报告 44.48 分、37.82% 成功率，配对实验单列。",
+    "limitations": "精细接触仍限制完整任务成功，跨任务和跨执行器效果依赖经验来源。",
+    "insight": "作者展示未完成探索也能留下移动目标观察经验；反过来，程序能完成定位或等待，并不保证后续接触成功。应分别保留部分进度和二值完成指标，把案例作为机制说明，成功率以明确分母的批量试验为准。",
+    "readingFocus": "Method & Results, paired Astra/xhigh results",
+    "evidence": "checked",
+    "evidenceNote": "作者报告及实验条件，未独立复现。",
+    "hasCautionaryResult": true,
+    "sources": [
+      {
+        "label": "arXiv v2",
+        "url": "https://arxiv.org/abs/2610.18867v2"
+      },
+      {
+        "label": "方法与实验",
+        "url": "https://lab.einsia.ai/embodiedevo/details/"
+      },
+      {
+        "label": "作者项目",
+        "url": "https://lab.einsia.ai/embodiedevo/"
+      }
+    ],
+    "paperUrl": "https://arxiv.org/abs/2610.18867v2",
+    "arxiv": "2610.18867",
+    "doi": ""
+  },
+  "publication": {
+    "firstArxivAt": "2026-10-13",
+    "firstArxivSource": "https://arxiv.org/abs/2610.18867v1",
+    "latestArxivVersion": "v2",
+    "latestArxivAt": "2026-10-14",
+    "status": "preprint",
+    "venue": "arXiv",
+    "doi": "",
+    "acceptedAt": null,
+    "publishedAt": null,
+    "lastCheckedAt": "2026-12-02",
+    "history": [
+      {
+        "kind": "arxiv_first",
+        "date": "2026-10-13",
+        "observedAt": "2026-12-02",
+        "venue": "arXiv",
+        "source": "https://arxiv.org/abs/2610.18867v1",
+        "note": "v1 技术报告公开。"
+      },
+      {
+        "kind": "arxiv_version",
+        "date": "2026-10-14",
+        "observedAt": "2026-12-02",
+        "venue": "arXiv",
+        "source": "https://arxiv.org/abs/2610.18867v2",
+        "note": "arXiv v2 更新稿。"
+      }
+    ],
+    "alerts": []
+  },
+  "note": {
+    "status": "expanded",
+    "updatedAt": "2026-12-02",
+    "verifiedAt": "2026-12-02",
+    "version": "arXiv 2610.18867v2，Method & Results, paired Astra/xhigh results",
+    "sections": [
+      {
+        "id": "reading-1",
+        "title": "经验怎样跨回合保留",
+        "body": "代理在机器人提供的程序接口上观察、执行与修订操作。论文区分回合内基于反馈纠错和跨场景保存经验，后者通过复用技能程序与经验说明向下一次执行提供先验。",
+        "sources": [
+          {
+            "label": "作者方法与结果页",
+            "url": "https://lab.einsia.ai/embodiedevo/details/"
+          }
+        ]
+      },
+      {
+        "id": "reading-2",
+        "title": "排行榜使用哪个快照",
+        "body": "作者结果页明确注明 10 月 9 日快照，RoboDojo-Sim 总分 44.48、成功率 37.82%。两种指标反映不同完成程度，也不能与之后更新过的榜单覆盖写入同一记录。",
+        "sources": [
+          {
+            "label": "作者方法与结果页",
+            "url": "https://lab.einsia.ai/embodiedevo/details/"
+          }
+        ]
+      },
+      {
+        "id": "reading-3",
+        "title": "经验效果由哪个对照支持",
+        "body": "固定 Astra/xhigh 与任务说明及 wiki 时，无继承经验得 20.67 分、成功率 13.36%；加入技能和经验后得 42.42 分、成功率 35.08%。这组配对与排行榜报告的输入条件不同。",
+        "sources": [
+          {
+            "label": "作者方法与结果页",
+            "url": "https://lab.einsia.ai/embodiedevo/details/"
+          }
+        ]
+      },
+      {
+        "id": "reading-4",
+        "title": "程序由谁产生会影响结果吗",
+        "body": "以同一个弱执行器为比较对象，由 Astra 产生的经验相对无经验使 Sol 成功率提高 8.86 个百分点、Luna 提高 5.50 个百分点。该对照区分经验生产者和使用者，也说明复用效果依赖经验质量。",
+        "sources": [
+          {
+            "label": "作者方法与结果页",
+            "url": "https://lab.einsia.ai/embodiedevo/details/"
+          }
+        ]
+      },
+      {
+        "id": "reading-5",
+        "title": "跨任务究竟迁移了什么",
+        "body": "12 个目标任务上，无经验、同任务、相关任务和不匹配来源的成功率分别为 1.67%、23.06%、16.39% 和 18.33%。不匹配来源在这组实验仍有帮助，所以相关任务标签不能单独预测迁移效果。",
+        "sources": [
+          {
+            "label": "作者方法与结果页",
+            "url": "https://lab.einsia.ai/embodiedevo/details/"
+          }
+        ]
+      },
+      {
+        "id": "reading-6",
+        "title": "局部成功能否解释整条任务",
+        "body": "作者展示未完成探索也能留下移动目标观察经验；反过来，程序能完成定位或等待，并不保证后续接触成功。应分别保留部分进度和二值完成指标，把案例作为机制说明，成功率以明确分母的批量试验为准。",
+        "sources": [
+          {
+            "label": "作者方法与结果页",
+            "url": "https://lab.einsia.ai/embodiedevo/details/"
+          }
+        ]
+      }
+    ],
+    "coverage": {
+      "level": "limited",
+      "scope": "author-materials-partial",
+      "source": "https://lab.einsia.ai/embodiedevo/details/"
+    },
+    "figures": [],
+    "tables": [],
+    "benchmarkReview": {
+      "status": "extracted",
+      "checkedAt": "2026-12-02",
+      "note": "作者配对实验；官方排名另行记录。"
+    }
+  }
+}

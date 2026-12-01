@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-02",
+  "scope": "保留既有作者原表与适用范围，按实际原因区分自定义真机协议、诊断实验和专用评测体系。",
+  "papers": {
+    "p102": {
+      "disposition": "paper-specific-case",
+      "reason": "WholeBodyWAM六项TianGong 3.0真机任务为作者自定义协议；保留原表与消融，暂不建立跨论文Benchmark。",
+      "record": "catalog/papers/p102.json"
+    },
+    "p103": {
+      "disposition": "paper-specific-case",
+      "reason": "五项高DoF真实任务及SFT/DAgger/RL阶段为作者自定义post-training协议；保留20-trial结果，不与其他dexterous任务强行合榜。",
+      "record": "catalog/papers/p103.json"
+    },
+    "p105": {
+      "disposition": "split-diagnostic-settings",
+      "reason": "LIBERO-VPro含96视觉鲁棒性设置且部分条件具有诊断性非单调语义；本批完成Benchmark深读，不压成单一总榜。",
+      "record": "catalog/papers/p105.json"
+    },
+    "p107": {
+      "disposition": "split-diagnostic-settings",
+      "reason": "IndustrialVLA-Bench混合protocol-faithful/near-reproduction/pending-verification证据等级；本批不将弱证据行复制进统一Leaderboard。",
+      "record": "catalog/papers/p107.json"
+    },
+    "p110": {
+      "disposition": "paper-specific-case",
+      "reason": "LiMA六项双臂任务及异步延迟为作者自定义真机协议；保留70.8/78.9和325ms原始证据，不建跨论文统一Benchmark。",
+      "record": "catalog/papers/p110.json"
+    },
+    "p115": {
+      "disposition": "requires-domain-specific-metrics",
+      "reason": "R2R/RxR、ObjectNav、NAVSIM、Tracking 需要导航专用 taxonomy；暂不与操作类 Leaderboard 混合。",
+      "record": "catalog/papers/p115.json"
+    },
+    "p116": {
+      "disposition": "requires-domain-specific-metrics",
+      "reason": "EWMBench/DreamGen/WorldModelBench/PBench 属于 world-model 生成评测；不与 VLA 闭环 task success 强行合榜。",
+      "record": "catalog/papers/p116.json"
+    },
+    "p118": {
+      "disposition": "paper-specific-case",
+      "reason": "Self-Adaptive VLA 的四项真机 hardware-shift 任务为作者自定义协议；保留深读原表，不新增跨论文 Benchmark。",
+      "record": "catalog/papers/p118.json"
+    },
+    "p128": {
+      "disposition": "paper-specific-case",
+      "reason": "Splat2Act训练和评测由其自采建筑环境Office/Conference及Stretch 3定制案例构成；无可核实公共协议，不建单论文Benchmark，保留完整数字与负结果于深读。",
+      "record": "catalog/papers/p128.json"
+    }
+  }
+}
