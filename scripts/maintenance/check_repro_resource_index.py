@@ -1,3 +1,5 @@
+import html.parser
+import urllib.error
 """Inventory evidence in officially linked repositories without executing their code."""
 import base64
 import concurrent.futures
@@ -14,6 +16,17 @@ def get(path):
     with urllib.request.urlopen(req, timeout=16) as response:
         return json.load(response)
 
+class ProjectLinks(html.parser.HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.links = []
+    def handle_starttag(self, tag, attrs):
+        if tag == "a":
+            href = dict(attrs).get("href", "")
+            parts = urllib.parse.urlparse(href)
+            if parts.hostname in {"github.com", "huggingface.co"} and len(parts.path.strip("/").split("/")) >= 2:
+                self.links.append(href.split("#")[0])
+
 def inspect(job):
     pid, links = job
     url = links.get("code", "")
@@ -21,6 +34,18 @@ def inspect(job):
     item = {"id": pid, "project": links.get("project"), "code": url or None}
     if not match:
         item["outcome"] = "no-official-github-code-link-in-catalog"
+        project = links.get("project")
+        if project and project.startswith("https://"):
+            try:
+                req = urllib.request.Request(project, headers={"User-Agent":"VLA-Radar-source-review/1.0"})
+                with urllib.request.urlopen(req, timeout=9) as response:
+                    item["httpStatus"] = response.status
+                    parser = ProjectLinks()
+                    if "html" in response.headers.get("Content-Type", ""):
+                        parser.feed(response.read(2000000).decode(errors="replace"))
+                        item["outgoingResourceCandidates"] = list(dict.fromkeys(parser.links))[:25]
+            except Exception as error:
+                item["projectLimit"] = str(error)[:110]
         return item
     repo = match.group(1).removesuffix(".git")
     try:
@@ -44,7 +69,7 @@ def inspect(job):
 
 resources = json.loads(Path("catalog/resources.json").read_text())["papers"]
 records = json.loads(Path("catalog/reproducibility.json").read_text())["papers"]
-jobs = [(pid, resources.get(pid, {})) for pid, record in records.items() if record["level"] == "baseline"]
+jobs = [(pid, resources.get(pid, {})) for pid, record in records.items() if record["level"] == "baseline" and not re.match(r"https://github\\.com/", resources.get(pid, {}).get("code", ""))]
 with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
     for item in pool.map(inspect, jobs):
         print("AUDIT", json.dumps(item,ensure_ascii=False), flush=True)
