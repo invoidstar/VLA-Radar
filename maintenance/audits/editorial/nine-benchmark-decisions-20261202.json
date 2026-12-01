@@ -5,47 +5,353 @@
     "p102": {
       "disposition": "paper-specific-case",
       "reason": "WholeBodyWAM六项TianGong 3.0真机任务为作者自定义协议；保留原表与消融，暂不建立跨论文Benchmark。",
-      "record": "catalog/papers/p102.json"
+      "record": "catalog/papers/p102.json",
+      "source": "https://arxiv.org/html/2609.18197v2",
+      "reviewedVersion": "arXiv 2609.18197v2，§III–IV、表 I 与附录表 A4",
+      "tables": [
+        {
+          "title": "WholeBodyWAM 六项真机平均得分",
+          "columns": [
+            "方法/变体",
+            "平均任务得分"
+          ],
+          "rows": [
+            [
+              "GR00T N1.7",
+              "60.8%"
+            ],
+            [
+              "τ0-WM + Motion Pretraining",
+              "62.7%"
+            ],
+            [
+              "WholeBodyWAM w/o Motion Pretraining",
+              "59.1%"
+            ],
+            [
+              "WholeBodyWAM w/o Motion→Action",
+              "46.3%"
+            ],
+            [
+              "WholeBodyWAM",
+              "72.2%"
+            ]
+          ],
+          "locator": "Table I",
+          "caption": "作者报告；论文自定义TianGong 3.0真机协议，不与其他Benchmark合榜。"
+        }
+      ]
     },
     "p103": {
       "disposition": "paper-specific-case",
       "reason": "五项高DoF真实任务及SFT/DAgger/RL阶段为作者自定义post-training协议；保留20-trial结果，不与其他dexterous任务强行合榜。",
-      "record": "catalog/papers/p103.json"
+      "record": "catalog/papers/p103.json",
+      "source": "https://arxiv.org/html/2609.19666v1",
+      "reviewedVersion": "arXiv:2609.19666v1（2026-09-17），action codec、SFT、DAgger、真实RL与消融；2026-09-24复核",
+      "tables": [
+        {
+          "title": "高DoF后训练关键量化结果",
+          "columns": [
+            "项目",
+            "结果"
+          ],
+          "rows": [
+            [
+              "Transfer Marker: latent RL",
+              "70% → 100%"
+            ],
+            [
+              "Rotate Marker: latent RL",
+              "50% → 100%"
+            ],
+            [
+              "最终五任务",
+              "每项20/20"
+            ],
+            [
+              "100 episodes人力估计",
+              "SFT 2.0h / DAgger 3.9h / RL 1.2h"
+            ]
+          ],
+          "locator": "Fig.7、Fig.9、Table 2、§4.5",
+          "caption": "作者报告；人力为估算，成功率来自特定真实任务与试验次数。"
+        }
+      ]
     },
     "p105": {
       "disposition": "split-diagnostic-settings",
       "reason": "LIBERO-VPro含96视觉鲁棒性设置且部分条件具有诊断性非单调语义；本批完成Benchmark深读，不压成单一总榜。",
-      "record": "catalog/papers/p105.json"
+      "record": "catalog/papers/p105.json",
+      "source": "https://arxiv.org/html/2609.24350v1",
+      "reviewedVersion": "arXiv:2609.24350v1（2026-09-21），benchmark设计、六模型仿真与真机；2026-09-24复核",
+      "tables": [
+        {
+          "title": "LIBERO-VPro 评测规模",
+          "columns": [
+            "维度",
+            "规模/对象"
+          ],
+          "rows": [
+            [
+              "挑战维度",
+              "4"
+            ],
+            [
+              "challenge categories",
+              "12"
+            ],
+            [
+              "experimental settings",
+              "96"
+            ],
+            [
+              "task-condition cases",
+              "3,296"
+            ],
+            [
+              "simulation episodes",
+              "约196,000"
+            ],
+            [
+              "Franka real rollouts",
+              "200"
+            ]
+          ],
+          "locator": "§III–IV",
+          "caption": "作者报告；不同设置具有不同诊断语义，不将其直接合成一个总榜。"
+        }
+      ]
     },
     "p107": {
       "disposition": "split-diagnostic-settings",
       "reason": "IndustrialVLA-Bench混合protocol-faithful/near-reproduction/pending-verification证据等级；本批不将弱证据行复制进统一Leaderboard。",
-      "record": "catalog/papers/p107.json"
+      "record": "catalog/papers/p107.json",
+      "source": "https://arxiv.org/html/2609.25562v2",
+      "reviewedVersion": "arXiv 2609.25562v2，§3–4、表 2–5",
+      "tables": [
+        {
+          "title": "IndustrialVLA-Bench 结果跨度",
+          "columns": [
+            "范围",
+            "Clean LIBERO",
+            "LIBERO-Plus robustness",
+            "LIBERO-Para"
+          ],
+          "rows": [
+            [
+              "全部6系统",
+              "1.58 pt",
+              "14.62 pt",
+              "31.08 pt"
+            ],
+            [
+              "3个protocol-faithful系统",
+              "1.36 pt",
+              "14.62 pt",
+              "23.10 pt"
+            ]
+          ],
+          "locator": "Abstract；Results",
+          "caption": "这是各轴最大-最小跨度，不是方法得分；作者只允许protocol-faithful子集做严格比较。"
+        }
+      ]
     },
     "p110": {
       "disposition": "paper-specific-case",
       "reason": "LiMA六项双臂任务及异步延迟为作者自定义真机协议；保留70.8/78.9和325ms原始证据，不建跨论文统一Benchmark。",
-      "record": "catalog/papers/p110.json"
+      "record": "catalog/papers/p110.json",
+      "source": "https://arxiv.org/html/2609.28431v1",
+      "reviewedVersion": "arXiv:2609.28431v1（2026-09-23），异步双系统、Schrödinger Bridge、六项双臂任务与延迟；2026-09-24复核",
+      "tables": [
+        {
+          "title": "LiMA主结果与延迟",
+          "columns": [
+            "配置",
+            "总体成功率",
+            "平均子任务成功率",
+            "延迟"
+          ],
+          "rows": [
+            [
+              "InternVLA-A1",
+              "—",
+              "—",
+              "360 ms"
+            ],
+            [
+              "Cosmos-Policy",
+              "—",
+              "—",
+              "600 ms"
+            ],
+            [
+              "LiMA",
+              "70.8%",
+              "78.9%",
+              "325 ms"
+            ]
+          ],
+          "locator": "Main results / latency analysis",
+          "caption": "作者报告；325ms为ΔT=4异步调度下的摊销32-step action-chunk延迟。"
+        }
+      ]
     },
     "p115": {
       "disposition": "requires-domain-specific-metrics",
       "reason": "R2R/RxR、ObjectNav、NAVSIM、Tracking 需要导航专用 taxonomy；暂不与操作类 Leaderboard 混合。",
-      "record": "catalog/papers/p115.json"
+      "record": "catalog/papers/p115.json",
+      "source": "https://arxiv.org/html/2606.18112v3",
+      "reviewedVersion": "arXiv:2606.18112v3（2026-06-29），参数化导航上下文、数据、scaling、agentic system 与真机；2026-09-25复核",
+      "tables": [
+        {
+          "title": "Qwen-RobotNav 8B 代表结果",
+          "columns": [
+            "Benchmark",
+            "Metric",
+            "Result"
+          ],
+          "rows": [
+            [
+              "R2R",
+              "SR",
+              "72.1%"
+            ],
+            [
+              "RxR",
+              "SR",
+              "76.5%"
+            ],
+            [
+              "HM3Dv2 ObjectNav",
+              "SR",
+              "75.6%"
+            ],
+            [
+              "NAVSIM",
+              "PDMS",
+              "91.4"
+            ],
+            [
+              "EVT-Bench",
+              "Tracking Rate",
+              "90.0"
+            ]
+          ],
+          "locator": "技术报告主结果",
+          "caption": "五个 benchmark 的任务和指标不同；当前不生成跨 family 排名。"
+        }
+      ]
     },
     "p116": {
       "disposition": "requires-domain-specific-metrics",
       "reason": "EWMBench/DreamGen/WorldModelBench/PBench 属于 world-model 生成评测；不与 VLA 闭环 task success 强行合榜。",
-      "record": "catalog/papers/p116.json"
+      "record": "catalog/papers/p116.json",
+      "source": "https://arxiv.org/html/2606.17030v3",
+      "reviewedVersion": "arXiv:2606.17030v3（2026-06-17），世界模型架构、EWK、Scene2Robot、多视角与评测；2026-09-25复核",
+      "tables": [
+        {
+          "title": "Qwen-RobotWorld 评测定位",
+          "columns": [
+            "证据",
+            "报告结论",
+            "Radar 处理"
+          ],
+          "rows": [
+            [
+              "EWMBench",
+              "总体第 1",
+              "world-model 指标，不并入动作 SR"
+            ],
+            [
+              "DreamGen Bench",
+              "总体第 1",
+              "world-model 指标，不并入动作 SR"
+            ],
+            [
+              "WorldModelBench / PBench",
+              "开源模型中最佳",
+              "保留原报告，不复制排名为统一分数"
+            ],
+            [
+              "RoboTwin-IF",
+              "零样本分析",
+              "用于泛化/一致性证据"
+            ]
+          ],
+          "locator": "技术报告主结果与官方博客",
+          "caption": "这里的排名/生成指标不与 VLA 控制成功率直接比较。"
+        }
+      ]
     },
     "p118": {
       "disposition": "paper-specific-case",
       "reason": "Self-Adaptive VLA 的四项真机 hardware-shift 任务为作者自定义协议；保留深读原表，不新增跨论文 Benchmark。",
-      "record": "catalog/papers/p118.json"
+      "record": "catalog/papers/p118.json",
+      "source": "https://arxiv.org/html/2609.30092v1",
+      "reviewedVersion": "arXiv:2609.30092v1（2026-09-24），shift-conditioned demonstrations、context encoder、AdaLN、trial-level adaptation、token ensembling、四项真机任务与安全边界；2026-09-29复核",
+      "tables": [
+        {
+          "title": "Self-Adaptive VLA · 硬件偏移摘要",
+          "columns": [
+            "条件",
+            "Base",
+            "单次上下文",
+            "Context ensemble"
+          ],
+          "rows": [
+            [
+              "Actuation bias",
+              "7.5%",
+              "45.0%",
+              "72.5%"
+            ],
+            [
+              "Joint encoder offset",
+              "5.0%",
+              "46.3%",
+              "75.0%"
+            ]
+          ],
+          "locator": "hardware-shift experiments",
+          "caption": "作者报告的跨任务汇总；不同任务与偏移设置详见原文，不能与标准 Benchmark SR 直接混排。"
+        }
+      ]
     },
     "p128": {
       "disposition": "paper-specific-case",
       "reason": "Splat2Act训练和评测由其自采建筑环境Office/Conference及Stretch 3定制案例构成；无可核实公共协议，不建单论文Benchmark，保留完整数字与负结果于深读。",
-      "record": "catalog/papers/p128.json"
+      "record": "catalog/papers/p128.json",
+      "source": "https://arxiv.org/html/2610.13945v1",
+      "reviewedVersion": "arXiv:2610.13945v1（2026-10-09）；主文Methods/Experiments与附录，2026-10-13核验",
+      "tables": [
+        {
+          "title": "Splat2Act 场景与真机案例",
+          "columns": [
+            "条件",
+            "目标",
+            "成功率"
+          ],
+          "rows": [
+            [
+              "Office1k → Office",
+              "Office",
+              "62.5%"
+            ],
+            [
+              "Multi1k → Conference",
+              "Conference",
+              "51.4%"
+            ],
+            [
+              "Stretch 3 真机",
+              "12任务共36次",
+              "63.9%"
+            ]
+          ],
+          "locator": "Office / Conference 场景内与 Stretch 3 真机实验",
+          "caption": "训练与目标场景均保留，真机分母独立。"
+        }
+      ]
     }
   }
 }

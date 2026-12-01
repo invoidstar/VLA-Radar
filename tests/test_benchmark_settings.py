@@ -32,9 +32,15 @@ def test_settings_are_evaluation_protocols_not_training_buckets():
     # Source-batch bounded additions: previous identities keep their strict
     # pre-2026-11 cohort invariant; ActPrune can introduce at most 10 genuine
     # protocol questions, rather than simply raising the global cap.
+    december_ids = {'cogact2-robotwin-50', 'skilledvla-g1',
+                    'partial-evidence-robotwin', 'embodiedevo-paired'}
+    historical_tracks = [track for track in tracks if track['id'] not in december_ids]
+    historical_results = [result for result in results if result['trackId'] not in december_ids]
+    historical_settings = build_settings(historical_tracks, historical_results)
+    assert 0 <= len(settings) - len(historical_settings) <= len(december_ids)
     actprune_tracks=[t for t in tracks if t['id'].startswith('actprune-v1-')]
-    prior_tracks=[t for t in tracks if not t['id'].startswith('actprune-v1-')]
-    prior_results=[r for r in results if not r['id'].startswith('r-actprune-v1-')]
+    prior_tracks=[t for t in historical_tracks if not t['id'].startswith('actprune-v1-')]
+    prior_results=[r for r in historical_results if not r['id'].startswith('r-actprune-v1-')]
     prior_settings=build_settings(prior_tracks,prior_results)
     current_prefixes=('aps-v1-', 'ragu-v1-')
     original_tracks=[t for t in prior_tracks if not t['id'].startswith(('zeva-v2-',)+current_prefixes)]
@@ -53,7 +59,7 @@ def test_settings_are_evaluation_protocols_not_training_buckets():
         f"Zeva Setting growth exceeds {len(zeva_tracks)} tracks: "
         f"{len(prior_settings)} vs {len(without_zeva_settings)}")
     assert len(actprune_tracks)==10, "ActPrune must have 10 source-scoped tracks"
-    assert 0 <= len(settings)-len(prior_settings) <= len(actprune_tracks), (
+    assert 0 <= len(historical_settings)-len(prior_settings) <= len(actprune_tracks), (
         f"ActPrune Setting growth exceeds {len(actprune_tracks)} tracks: "
         f"{len(settings)} vs {len(prior_settings)}")
     for s in settings:
