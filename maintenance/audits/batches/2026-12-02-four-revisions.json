@@ -1,0 +1,689 @@
+{
+  "id": "2026-12-02-four-revisions",
+  "date": "2026-12-02",
+  "summary": "对读 VPP2 v4、WholeBodyWAM v2、IndustrialVLA-Bench v2 和 APS-VLA v2 的新版原表。保留此前版本定位，新增逐篇协议、样本分母与指标解读。",
+  "notes": [
+    {
+      "paperId": "p125",
+      "expectedVersion": "arXiv:2610.10270v2（2026-10-08）；§1–4、Appendix A–C、RoboDojo Table 7/8，2026-10-13复核",
+      "note": {
+        "status": "expanded",
+        "updatedAt": "2026-12-02",
+        "verifiedAt": "2026-12-02",
+        "version": "arXiv 2610.10270v4，§3–4、表 2–3、附录 C 表 5–8",
+        "sections": [
+          {
+            "id": "problem",
+            "title": "研究问题：为什么视频世界模型能想象未来，却未必能完成未知操控任务？",
+            "body": "视觉世界动作模型希望利用大规模视频模型学习物体运动、接触关系与操作的因果先验，再由未来状态生成动作。但论文指出两类实际失效：一是通用视频模型主要被优化为生成自然、美观的视频，未必准确执行抓取、移动、摆放等指令；二是直接把动作损失接入视频主干，可能改变原先可泛化的动态表示，使模型重新适应训练集而牺牲未见任务表现。作者因此不是只把模型参数做大，而是首先使视频预测与完整操作事件的语言条件对齐，再让独立动作分支读取预测表示。要注意，视频好看、视频可遵循指令和机器人动作能真正成功是三种不同证据，不能用其中一个指标替代另一个。",
+            "sources": [
+              {
+                "label": "problem · arXiv:2610.10270v2",
+                "url": "https://arxiv.org/html/2610.10270v2"
+              }
+            ]
+          },
+          {
+            "id": "data",
+            "title": "数据与跨本体对齐：先减小动作语义和坐标系歧义",
+            "body": "训练来源包含单臂、双臂、移动及灵巧操作的机器人视频，人手第一视角活动，以及过滤后与操控相关的通用视频。视频片段先去掉传感器错误或明显不连续轨迹，再根据手/末端速度、夹爪状态等切分为完整事件，利用视觉语言模型补充操作对象、末端执行器、运动过程与相机视角的细粒度文字描述。对于来自不同机器人的动作，系统分别对齐工作空间和末端执行器局部坐标系，降低“向左运动”被编码为不同轴符号的歧义。多相机画面被整理为主相机加两辅助视角的 T 形复合输入；视角不足时以空槽填充。这个统一方案便利跨本体学习，但并不意味着不同机器人都拥有完全等价的动作空间或传感器能力。",
+            "sources": [
+              {
+                "label": "data · arXiv:2610.10270v2",
+                "url": "https://arxiv.org/html/2610.10270v2"
+              }
+            ]
+          },
+          {
+            "id": "pretraining",
+            "title": "第一阶段：以完整操控事件持续预训练视频主干",
+            "body": "底座是 Wan2.1-I2V-14B。作者认为，如果固定间隔预测的短片段没有涵盖完整事件，文字说“把物体放进容器”而监督画面只记录到抓起过程，模型便容易学习不完整的语义—轨迹映射。因此第一阶段按事件跨度采样初始观测和未来视频帧，使用 flow matching 学习从噪声恢复事件级未来，并以包含目标、末端、动作意图的文字作为条件。论文披露该阶段预测49帧、416×240分辨率、训练约30,000步、batch size 1,024及学习率1e-5。预训练视频模型并不是直接输出控制指令；其可迁移价值需要后续零样本任务及动作生成评估共同验证。",
+            "sources": [
+              {
+                "label": "pretraining · arXiv:2610.10270v2",
+                "url": "https://arxiv.org/html/2610.10270v2"
+              }
+            ]
+          },
+          {
+            "id": "distillation",
+            "title": "第二阶段：固定时间跨度预测与单步一致性蒸馏",
+            "body": "事件可能持续长短不同，按固定帧数均匀采样会让相邻输出帧的物理时间间隔随事件变化，不利于下游与长度固定的 action chunk 对齐。第二阶段因此将预测目标改成固定时间跨度的未来片段：作者在人手数据上使用约2秒，在机器人操控数据上使用约8秒，再通过 consistency distillation 把原先需要多个去噪积分步骤的未来潜变量预测压缩为一次前向。训练时学生和指数移动平均教师的终态预测受到一致性约束；推理时可从噪声直接生成固定 horizon 的未来潜变量。核心是减少推理开销并统一时间语义，而非声称单步蒸馏能保证所有接触动态在像素和几何层面均正确。",
+            "sources": [
+              {
+                "label": "distillation · arXiv:2610.10270v2",
+                "url": "https://arxiv.org/html/2610.10270v2"
+              }
+            ]
+          },
+          {
+            "id": "action",
+            "title": "第三阶段：MoT 动作专家读取预测未来而非重新学习视频世界",
+            "body": "动作分支采用约0.9B参数的 Diffusion Transformer，经 Mixture-of-Transformers（MoT）架构访问视频主干产生的表征与 KV context，从而在视觉未来线索条件下预测动作 chunk。动作专家初始化后，为避免动作训练立刻覆盖视频模型的泛化能力，早期冻结视频主干的基础参数，并以 LoRA 形式进行有限适配。这构成视频世界先验与动作学习之间的明确分工：世界部分提供与操作指令一致的未来表征，动作头负责把它变成可执行轨迹。论文报告视频侧约0.12秒、动作侧五步去噪约0.10秒，合计约0.22秒每个 action chunk；它是指定精度和 torch.compile 条件下的分模块推理量测，不能直接解释为完整机器人控制闭环的固定频率。",
+            "sources": [
+              {
+                "label": "action · arXiv:2610.10270v2",
+                "url": "https://arxiv.org/html/2610.10270v2"
+              }
+            ]
+          },
+          {
+            "id": "planning",
+            "title": "长任务执行：外部 VLM 子任务规划的作用与零样本边界",
+            "body": "开放指令可能同时包含多次抓放和依赖上下文的阶段转换，因此系统可以由高层 VLM 把自然语言请求拆成明确的子任务，并扩展成与事件字幕训练相匹配的细粒度指令，再由 VPP2 产生未来与局部动作。这个规划器可以在本地部署，也可通过 API 访问其他视觉语言模型，不能将规划器提供的常识、语义分解和记忆收益全部归因于底层 Video Prediction Policy。论文所说的零样本 ALOHA 操作是不对指定任务额外微调，但底座仍经过大量操作视频与动作数据训练；标准 LIBERO、LIBERO-Pro、LIBERO-OOD 和 RoboDojo 的表格还包含 benchmark-specific post-training，与纯零样本结果必须分别解读。",
+            "sources": [
+              {
+                "label": "planning · arXiv:2610.10270v2",
+                "url": "https://arxiv.org/html/2610.10270v2"
+              }
+            ]
+          },
+          {
+            "id": "results",
+            "title": "核心实验：视频指令一致性、真实 ALOHA 与仿真评测",
+            "body": "视频预测指令跟随表中，VPP2在人手与机器人场景的成功率分别为0.80和0.90，而 Cosmos3-64B 对应为0.70和0.78；这是评价预测视频是否依照指令的指标，不是机器人操作成功率。真实 ALOHA 十类未见具体任务平均成功率为58.5%，相同对照表的 π0.5 为40.0%、Fast-WAM为20.5%；论文同时披露这些对照模型使用了相关 ALOHA 数据进行训练。在 LIBERO 正式训练/测试设置中，标准四套平均98.8%，LIBERO-Pro为45.0%，LIBERO-OOD为63.9%。这三个评测的扰动难度与指标范围不同，不能合成一个“总体机器人成功率”。上述全部是作者报告，不等于本站独立复现。",
+            "sources": [
+              {
+                "label": "results · arXiv:2610.10270v2",
+                "url": "https://arxiv.org/html/2610.10270v2"
+              }
+            ]
+          },
+          {
+            "id": "robodojo",
+            "title": "RoboDojo Top 10：Score、SR 与缺失列处理",
+            "body": "RoboDojo-Sim 有42个双臂任务，涵盖泛化、精细操作、长程、记忆与开放任务；泛化另有 standard 和 randomized 条件。官方榜单于2026-10-09记录 VPP2 的 Average Score 39.26、Average Success Rate 32.26%，按该次 Score 排序位于第一名。论文附录给出合并的 Generalization Score 36.39、Precision 43.03、Long-Horizon 56.28、Memory 56.01、Open 4.61；SR对应 Generalization 29.50、Precision35.17、Long-Horizon37.00、Memory55.56、Open4.08。现有Radar表单把泛化细分为 Gen standard/randomized 两列，但原表未提供可直接确认的两列数值，故这两列必须保持 null，不能把合并的Generalization一分为二。VPP2-Preview是该模型更早预览版本，而不是另一篇独立论文。",
+            "sources": [
+              {
+                "label": "robodojo · arXiv:2610.10270v2",
+                "url": "https://arxiv.org/html/2610.10270v2"
+              }
+            ]
+          },
+          {
+            "id": "limits",
+            "title": "局限与复现边界：把阶段贡献和评测身份分开",
+            "body": "系统性能来自数据清洗与详细事件字幕、视频底座领域预训练、定长时域蒸馏、MoT动作分支、跨本体坐标对齐和可能使用的外部高层规划器；只凭最终成功率不能证明其中任一模块单独产生全部提升。RoboDojo的第一名成绩是面向该基准的后训练结果，不能拿它直接代表零样本跨本体泛化；相反，ALOHＡ无任务级微调结果也不能等同在未见硬件上免配置使用。训练数据同时含自采与多个上游数据集，真实复现还受数据访问、算力、权重与许可证约束。官方项目与代码能帮助复核实现，但仓库存在并不自动说明所有预训练轨迹与模型资产完整公开；应逐项查看资源卡，而非把链接等同于端到端可复现。",
+            "sources": [
+              {
+                "label": "limits · arXiv:2610.10270v2",
+                "url": "https://arxiv.org/html/2610.10270v2"
+              }
+            ]
+          },
+          {
+            "id": "revision-dec-2026",
+            "title": "RoboDojo 的两个指标怎样复核",
+            "body": "v4 表 3 把后训练策略的平均进度分列为 39.26，二值任务成功率列为 32.26%。两者都先依五个能力维度汇总。附录表 5 的 LIBERO-Pro 则是八列各 100 个回合，共 800 回合，平均成功率 45.0%。在这两个协议之间改变的是评测任务与分母；其中任何一个数字都不能当成 ALOHA 十类零样本任务的执行成绩。",
+            "sources": [
+              {
+                "label": "arXiv v4，§3–4、表 2–3、附录 C 表 5–8",
+                "url": "https://arxiv.org/html/2610.10270v4"
+              }
+            ]
+          }
+        ],
+        "coverage": {
+          "level": "deep",
+          "scope": "primary-methods-experiments",
+          "source": "https://arxiv.org/html/2610.10270v4"
+        },
+        "benchmarkReview": {
+          "status": "extracted",
+          "checkedAt": "2026-10-13",
+          "note": "RoboDojo-Sim官方2026-10-09模型项与论文附录Table7/8一致；Score与SR分别落在现有官方多任务track；Gen standard/randomized未被原表分别报告，保持null，其他LIBERO/ALOHA结果保留深读。"
+        }
+      }
+    },
+    {
+      "paperId": "p102",
+      "expectedVersion": "arXiv:2609.18197v1（2026-09-16），方法、UniMotion-4K、真机与消融；2026-09-24复核",
+      "note": {
+        "status": "expanded",
+        "updatedAt": "2026-12-02",
+        "verifiedAt": "2026-12-02",
+        "version": "arXiv 2609.18197v2，§III–IV、表 I 与附录表 A4",
+        "sections": [
+          {
+            "id": "problem",
+            "title": "问题：人形全身动作稀缺，但运动数据并不稀缺",
+            "body": "目标机器人上的高质量whole-body操控轨迹昂贵，而人类视频、3D motion capture和不同人形平台积累了大量运动数据。论文提出把这些数据看作‘未来身体运动’监督，而不是直接当成目标机器人action。这样预训练阶段无需目标机器人动作标签，先学习什么样的全身运动会随语言和历史发生，再在后训练中把这一预测先验迁移到具体控制空间。",
+            "sources": [
+              {
+                "label": "arXiv 正文",
+                "url": "https://arxiv.org/html/2609.18197v1"
+              }
+            ]
+          },
+          {
+            "id": "data",
+            "title": "UniMotion-4K：把30K小时原始运动筛成4.1K小时统一语料",
+            "body": "作者从人类视频、原生3D motion数据和异构人形平台汇集超过30K小时原始运动，经质量和可用性筛选后形成超过4.1K小时、约119万序列和4.44亿帧的UniMotion-4K。不同来源被canonicalize到统一的root-free 63D表示，由21个关节的局部旋转组成，减少世界坐标和形态差异对预训练的干扰。",
+            "sources": [
+              {
+                "label": "arXiv 正文",
+                "url": "https://arxiv.org/html/2609.18197v1"
+              }
+            ]
+          },
+          {
+            "id": "pretrain",
+            "title": "Stage I：Motion Expert只预测未来运动，不学目标机器人动作",
+            "body": "第一阶段使用语言条件Motion Expert，根据16帧历史预测未来32帧全身运动，并以flow matching训练。这里没有目标机器人action supervision，目的是把跨来源、跨形态运动规律压进可迁移的预测模型。论文随着motion-pretraining数据规模增加观察到未来运动预测和下游任务同步改善，把运动规模本身作为独立研究变量。",
+            "sources": [
+              {
+                "label": "arXiv 正文",
+                "url": "https://arxiv.org/html/2609.18197v1"
+              }
+            ]
+          },
+          {
+            "id": "posttrain",
+            "title": "Stage II：Video、Motion、Action专家通过MoT协作",
+            "body": "后训练阶段引入Video Expert和Action Expert，与冻结/初始化后的Motion Expert按layer-wise Mixture-of-Transformers连接。非对称attention明确限制信息流，既让动作能读取场景与运动预测，又避免训练时未来视觉信息泄漏到动作输入。未来视频latent主要作为训练监督，部署时不需要生成完整未来视频，从而把世界预测价值和测试时生成成本部分解耦。",
+            "sources": [
+              {
+                "label": "arXiv 正文",
+                "url": "https://arxiv.org/html/2609.18197v1"
+              }
+            ]
+          },
+          {
+            "id": "deployment",
+            "title": "部署：预测先验保留，但控制接口仍是目标形态动作",
+            "body": "论文在TianGong 3.0上使用34维动作空间；推理在单张RTX 5090、4个Euler步骤下，一次输出32动作chunk并以30Hz执行。这个设置说明预训练运动先验最终必须通过目标机器人的action expert落地，而不是直接回放通用63D运动。速度数字因此只代表所述硬件与采样设置，不能外推到其他人形平台。",
+            "sources": [
+              {
+                "label": "arXiv 正文",
+                "url": "https://arxiv.org/html/2609.18197v1"
+              }
+            ]
+          },
+          {
+            "id": "protocol",
+            "title": "真机协议：六项whole-body与loco-manipulation任务",
+            "body": "主实验覆盖六项真实whole-body任务，每任务约100条目标机器人示范，评测每任务20次rollout，并用归一化任务/子任务得分汇总。对照包括FastWAM、π0.5、GR00T N1.7、τ0-WM及内部变体。由于这是论文自定义TianGong协议，Radar保留原表证据，但不把它与RoboTwin或其他‘humanoid’报告强行放入一个Setting。",
+            "sources": [
+              {
+                "label": "arXiv 正文",
+                "url": "https://arxiv.org/html/2609.18197v1"
+              }
+            ]
+          },
+          {
+            "id": "results",
+            "title": "结果：运动预训练与Motion→Action交互都贡献明显",
+            "body": "WholeBodyWAM六任务平均72.2%，高于GR00T N1.7的60.8%和π0.5的58.1%。去掉Stage-I motion pretraining降至59.1%；保留运动预测监督但阻断Motion→Action attention进一步降到46.3%。这个消融很关键：收益不仅来自多一个辅助预测loss，而来自预训练运动表征在动作生成时能被直接访问。",
+            "sources": [
+              {
+                "label": "arXiv 正文",
+                "url": "https://arxiv.org/html/2609.18197v1"
+              }
+            ]
+          },
+          {
+            "id": "limits",
+            "title": "边界：统一运动空间不是万能跨形态动作空间",
+            "body": "63D root-free表示降低来源差异，但仍会丢失形态特定的接触、关节限制和动力学；这些信息最终仍由目标机器人后训练补齐。当前六项任务和单个平台不足以判断运动先验对手部精细接触、不同腿式结构或极端动力学变化是否同样有效。更稳妥的结论是：可规模化的运动预测能成为WAM动作学习的强先验。",
+            "sources": [
+              {
+                "label": "arXiv 正文",
+                "url": "https://arxiv.org/html/2609.18197v1"
+              }
+            ]
+          },
+          {
+            "id": "comparison-notes",
+            "title": "对照归因：最关键消融是 motion pretraining 与 Motion→Action 信息流",
+            "body": "WholeBodyWAM 的最终 72.2% 同时包含数据规模、Motion Expert、Video Expert、Action Expert 和 MoT 信息流；真正支持机制结论的是受控消融：去掉 Stage-I motion pretraining 降到 59.1%，进一步阻断 Motion→Action attention 降到 46.3%。这说明“有一个运动预测辅助任务”和“动作端能读取预训练运动表征”不是同一件事。跨 GR00T、π0.5 等外部基线的差异则还混有预训练与模型规模，不宜承担单组件归因。",
+            "sources": [
+              {
+                "label": "正文复核 · 证据解释",
+                "url": "https://arxiv.org/html/2609.18197v1"
+              }
+            ]
+          },
+          {
+            "id": "evidence-boundary",
+            "title": "证据边界：30K 原始运动与 4.1K UniMotion-4K 是不同统计口径",
+            "body": "作者从超过 30K 小时的候选运动来源中筛选、规范化，得到超过 4.1K 小时用于预训练的 UniMotion-4K。两者不能同时当作实际训练时长，也不能把所有人类视频理解成与目标机器人同质量的动作示范。root-free 63D 表示提供跨来源共享接口，但接触、关节极限和平台动力学仍要靠 TianGong 3.0 的后训练补齐。因而这里展示的是可迁移 motion prior，而不是“直接用人类动作替代机器人数据”。",
+            "sources": [
+              {
+                "label": "正文复核 · 证据解释",
+                "url": "https://arxiv.org/html/2609.18197v1"
+              }
+            ]
+          },
+          {
+            "id": "radar-reading",
+            "title": "在 Radar 中的用法：把 motion prior 与 whole-body 真机协议分开记账",
+            "body": "WholeBodyWAM 对 Radar 的价值在于给 WAM 增加一条“可规模化运动先验”轴：未来信息不必只来自视频，可以来自统一人体/机器人运动空间。六项 TianGong 真机结果属于作者自定义 whole-body/loco-manipulation 协议，目前缺少可严格对齐的跨论文 Setting，因此保留深读而不强行入榜。后续若出现同平台同六任务复现，再把训练 motion 数据量、目标机器人 demonstrations 和动作接口作为结果层 recipe 一起比较。",
+            "sources": [
+              {
+                "label": "正文复核 · 证据解释",
+                "url": "https://arxiv.org/html/2609.18197v1"
+              }
+            ]
+          },
+          {
+            "id": "revision-dec-2026",
+            "title": "六任务真机分数如何复算",
+            "body": "表 I 在同一全身人形平台和 34 维动作接口下评估六项任务，每项 20 回合。单回合先按完成的子任务计分，再除以该任务可获得的最高分；因此平均值 72.2% 包含部分成功。移除运动预训练为 59.1%，保留预训练而隔断动作查询对运动键值的访问为 46.3%。两行消融各自与完整模型比较；读者不能将 72.2% 解释为 120 次试验中的二值完成比例。",
+            "sources": [
+              {
+                "label": "arXiv v2，§III–IV、表 I 与附录表 A4",
+                "url": "https://arxiv.org/html/2609.18197v2"
+              }
+            ]
+          }
+        ],
+        "coverage": {
+          "level": "deep",
+          "scope": "primary-methods-experiments",
+          "source": "https://arxiv.org/html/2609.18197v2"
+        },
+        "figures": [],
+        "tables": [
+          {
+            "title": "WholeBodyWAM 六项真机平均得分",
+            "columns": [
+              "方法/变体",
+              "平均任务得分"
+            ],
+            "rows": [
+              [
+                "GR00T N1.7",
+                "60.8%"
+              ],
+              [
+                "τ0-WM + Motion Pretraining",
+                "62.7%"
+              ],
+              [
+                "WholeBodyWAM w/o Motion Pretraining",
+                "59.1%"
+              ],
+              [
+                "WholeBodyWAM w/o Motion→Action",
+                "46.3%"
+              ],
+              [
+                "WholeBodyWAM",
+                "72.2%"
+              ]
+            ],
+            "locator": "Table I",
+            "caption": "作者报告；论文自定义TianGong 3.0真机协议，不与其他Benchmark合榜。"
+          }
+        ],
+        "benchmarkReview": {
+          "status": "protocol-unresolved",
+          "checkedAt": "2026-09-24",
+          "note": "六项TianGong真机任务是论文自定义协议；保留原表，不新建跨论文Benchmark。"
+        }
+      }
+    },
+    {
+      "paperId": "p107",
+      "expectedVersion": "arXiv:2609.25562v1（2026-09-22），统一schema、证据分级、LIBERO/Plus/Para与部署成本；2026-09-24复核",
+      "note": {
+        "status": "expanded",
+        "updatedAt": "2026-12-02",
+        "verifiedAt": "2026-12-02",
+        "version": "arXiv 2609.25562v2，§3–4、表 2–5",
+        "sections": [
+          {
+            "id": "problem",
+            "title": "问题：VLA和WAM常在不同协议下各报最有利数字",
+            "body": "开放机器人policy越来越多，但同名LIBERO结果可能来自不同checkpoint、seed、runtime和实现；WAM又常另报未来生成成本。若直接把论文表拼在一起，会把协议差异误当方法差异。IndustrialVLA-Bench的核心不是造一个更大的总榜，而是为已发布policy建立统一报告schema，并让每一行说明其证据质量和实际可比较范围。",
+            "sources": [
+              {
+                "label": "arXiv 正文",
+                "url": "https://arxiv.org/html/2609.25562v1"
+              }
+            ]
+          },
+          {
+            "id": "axes",
+            "title": "四轴分离：Clean、robustness、language、deployment",
+            "body": "评测把标准LIBERO作为clean capability；LIBERO-Plus承担不以语言为主的视觉/环境robustness；LIBERO-Para用于instruction paraphrase/sensitivity；系统侧记录observed inference latency、peak memory和runtime mode。四个轴回答不同问题，因此作者不把它们再平均成单一‘综合分’，这与Radar的Setting-first原则高度一致。",
+            "sources": [
+              {
+                "label": "arXiv 正文",
+                "url": "https://arxiv.org/html/2609.25562v1"
+              }
+            ]
+          },
+          {
+            "id": "evidence",
+            "title": "证据等级是Benchmark本身的一部分",
+            "body": "每个系统被标记为protocol-faithful、near-reproduction或pending-verification。前者满足作者设定的checkpoint、评测次数和推理配置要求；后两者保留用于覆盖，但不能进入strict comparison。这个机制承认‘有一个数字’和‘数字可严格比较’不是一回事，也避免为追求表格完整度而隐藏复现缺口。",
+            "sources": [
+              {
+                "label": "arXiv 正文",
+                "url": "https://arxiv.org/html/2609.25562v1"
+              }
+            ]
+          },
+          {
+            "id": "repeat",
+            "title": "重复评测：每个task score来自三次完整运行",
+            "body": "作者对报告的task scores聚合三次独立随机seed的完整评测，并固定checkpoint与inference configuration。这里的重复不是简单重复同一episode，而是完整evaluation run，从而减少单次随机初始化带来的波动。对VLA-Radar而言，这种信息应留在Evaluation Setting / result evidence中，而不是只保存最终average。",
+            "sources": [
+              {
+                "label": "arXiv 正文",
+                "url": "https://arxiv.org/html/2609.25562v1"
+              }
+            ]
+          },
+          {
+            "id": "results",
+            "title": "Clean接近，但鲁棒与语言轴把差异拉开",
+            "body": "六个系统的clean LIBERO averages跨度仅1.58个百分点，看起来几乎同档；LIBERO-Plus robustness跨度扩大到14.62，LIBERO-Para paraphrase达到31.08。更重要的是，只看三条protocol-faithful系统，跨度仍为1.36、14.62、23.10，说明主要现象不是由低证据等级条目人为放大的。",
+            "sources": [
+              {
+                "label": "arXiv 正文",
+                "url": "https://arxiv.org/html/2609.25562v1"
+              }
+            ]
+          },
+          {
+            "id": "cost",
+            "title": "部署成本是独立能力轴，不由成功率代替",
+            "body": "论文同时记录latency、peak memory和runtime mode，因为一个高成功率policy可能无法满足目标控制频率或硬件预算。尤其WAM和VLA的推理路径不同，‘每动作延迟’、‘chunk生成时间’和world imagination成本不能互换。作者把系统成本与任务成功并列，而不是转成任意加权综合分，是其评测设计的重要部分。",
+            "sources": [
+              {
+                "label": "arXiv 正文",
+                "url": "https://arxiv.org/html/2609.25562v1"
+              }
+            ]
+          },
+          {
+            "id": "interpretation",
+            "title": "论文不声称VLA或WAM范式有统一赢家",
+            "body": "作者明确把结果限定为所评checkpoints，并指出多轴表现并不一致。某系统clean高并不保证鲁棒性或语言敏感性高，架构类别也不是唯一变量。因而正确用法是查看每条结果的protocol/evidence/runtime条件，而不是从六系统中挑一个最高平均当成‘VLA vs WAM’结论。",
+            "sources": [
+              {
+                "label": "arXiv 正文",
+                "url": "https://arxiv.org/html/2609.25562v1"
+              }
+            ]
+          },
+          {
+            "id": "radar",
+            "title": "对Radar的直接启示：Evidence status应与分数同等显眼",
+            "body": "IndustrialVLA-Bench验证了Radar长期坚持的结构：Benchmark/Setting描述评测问题，训练与来源留在result，证据等级不能被总榜抹掉。本次不把其near-reproduction和pending-verification条目复制进统一leaderboard，而是保留论文的多轴结论与代码入口；未来若逐行核验，可按protocol-faithful证据逐条接入。",
+            "sources": [
+              {
+                "label": "arXiv 正文",
+                "url": "https://arxiv.org/html/2609.25562v1"
+              }
+            ]
+          },
+          {
+            "id": "comparison-notes",
+            "title": "对照归因：严格比较只能在 protocol-faithful 子集中进行",
+            "body": "论文故意把 PF、NR、PV 三类系统一起保留，是为了展示公开生态的可追溯性，而不是授权把六行当成同证据等级排名。Clean/Plus/Para 全六系统跨度可以描述“公开结果画像”，真正支持严格方法差异的应优先看 PF-only 子集。near-reproduction 中只要 checkpoint、wrapper 或推理配置有替代，就可能产生与模型本身同量级的变化；pending-verification 更不应进入正式 leaderboard。Radar 因此不直接复制弱证据行。",
+            "sources": [
+              {
+                "label": "正文复核 · 证据解释",
+                "url": "https://arxiv.org/html/2609.25562v1"
+              }
+            ]
+          },
+          {
+            "id": "evidence-boundary",
+            "title": "证据边界：三次完整运行和部署测量各自有统计口径",
+            "body": "每个 model-benchmark 配置按固定 checkpoint/inference configuration 在三个 seeds 下完成整套评测，表中 run-level 标准差描述 simulator/policy sampling 波动。部署表的 latency、peak VRAM 和 setup burden 则是给定硬件/runtime 的观察值，不是同样统计意义的随机变量。把它们线性加权成综合分会同时混淆任务波动与系统工程差异；正确做法是把 reproducibility evidence、任务能力和部署画像并列展示。",
+            "sources": [
+              {
+                "label": "正文复核 · 证据解释",
+                "url": "https://arxiv.org/html/2609.25562v1"
+              }
+            ]
+          },
+          {
+            "id": "radar-reading",
+            "title": "在 Radar 中的用法：把“证据等级”提升到结果本身的一等属性",
+            "body": "IndustrialVLA-Bench 对当前 VLA-Radar 的价值更多是方法论：结果行必须说明来源、checkpoint、实现、协议偏差与复现等级。它强化了 Benchmark→Setting→Result Report 的设计，而不是要求另建一个跨轴总榜。本轮把论文作为 Evaluation 类关键工作收录，保留三轴 gap 与 evidence-promotion 规则；只有未来逐行完成原始 checkpoint/命令核验时，才把相应 PF 结果接入站内可比较 Setting。",
+            "sources": [
+              {
+                "label": "正文复核 · 证据解释",
+                "url": "https://arxiv.org/html/2609.25562v1"
+              }
+            ]
+          },
+          {
+            "id": "revision-dec-2026",
+            "title": "三个种子和三种不同的比较范围",
+            "body": "v2 固定同一检查点与推理配置，以 1、7、42 三个运行级种子安排任务顺序与初始状态。每个种子在标准 LIBERO 跑 2,000 回合，Plus 跑 10,030 回合，Para 跑 4,092 回合。表 2 至表 4 中只有 PF 行进入严格比较。以 OpenPI 为例，三项依次为 96.52%、85.31%、71.33%；中间值排除了语言列，最后一个值来自独立的等义指令评测。把后两项混成均值会改变实验问题。",
+            "sources": [
+              {
+                "label": "arXiv v2，§3–4、表 2–5",
+                "url": "https://arxiv.org/html/2609.25562v2"
+              }
+            ]
+          }
+        ],
+        "coverage": {
+          "level": "deep",
+          "scope": "primary-methods-experiments",
+          "source": "https://arxiv.org/html/2609.25562v2"
+        },
+        "figures": [],
+        "tables": [
+          {
+            "title": "IndustrialVLA-Bench 结果跨度",
+            "columns": [
+              "范围",
+              "Clean LIBERO",
+              "LIBERO-Plus robustness",
+              "LIBERO-Para"
+            ],
+            "rows": [
+              [
+                "全部6系统",
+                "1.58 pt",
+                "14.62 pt",
+                "31.08 pt"
+              ],
+              [
+                "3个protocol-faithful系统",
+                "1.36 pt",
+                "14.62 pt",
+                "23.10 pt"
+              ]
+            ],
+            "locator": "Abstract；Results",
+            "caption": "这是各轴最大-最小跨度，不是方法得分；作者只允许protocol-faithful子集做严格比较。"
+          }
+        ],
+        "benchmarkReview": {
+          "status": "protocol-unresolved",
+          "checkedAt": "2026-09-24",
+          "note": "论文把多个既有Benchmark与证据等级组成评测schema；本批不复制弱证据行到统一Leaderboard，只保留可追溯多轴结论。"
+        }
+      }
+    },
+    {
+      "paperId": "p152",
+      "expectedVersion": "arXiv 2611.13030v1 (first 2026-11-09), original methods/tables/ablations source-read 2026-11-13",
+      "note": {
+        "status": "expanded",
+        "updatedAt": "2026-12-02",
+        "verifiedAt": "2026-12-02",
+        "version": "arXiv 2611.13030v2，§3–4、表 1–2、真机与消融",
+        "sections": [
+          {
+            "id": "motivation",
+            "title": "动机：压缩视觉token不等于只删背景",
+            "body": "多视角VLA在每个动作决策都重新处理数百视觉token，其算力花费与当前接触点的控制关联程度并不一致。传统依据静态patch重要性、当前注意力或输入文本的剪枝方法可能保留目标语义却丢失抓取过程的接触和避障几何。作者认为可从动作示范中学习“哪些视觉证据决定下一段控制”，并利用示范执行后的视觉变化约束选择器。这个命题针对视觉剪枝效率而非重新提出动作生成网络，需要把性能损失与完整政策推理时延同时衡量。",
+            "sources": [
+              {
+                "label": "原始arXiv HTML v1 · §1",
+                "url": "https://arxiv.org/html/2611.13030v1"
+              }
+            ]
+          },
+          {
+            "id": "architecture",
+            "title": "整体结构：冻结原策略，只训练DIE评分器",
+            "body": "给定相机帧、指令和归一化本体状态，冻结图像编码器与投影器先得到视觉token；Decision Influence Estimator对每个token生成分数，训练中借助可微门控近似固定预算选择，推理时每视角top-k硬筛选后真实打包短token序列，再让冻结VLA的原有动作头运行。DIE结合局部特征、视角/patch位置编码、视觉均值和最大值摘要、语言嵌入与proprioception MLP。注意它不是直接在视觉编码前跳过高分辨率patch，编码器仍计算输入token的特征，省下的主要是后续VLM token处理。",
+            "sources": [
+              {
+                "label": "原始arXiv HTML v1 · §3.1–3.4",
+                "url": "https://arxiv.org/html/2611.13030v1"
+              }
+            ]
+          },
+          {
+            "id": "teacher-loss",
+            "title": "动作监督：兼顾原策略蒸馏与真实示范动作",
+            "body": "作者使用两部分动作约束：以完整视觉输入的冻结政策输出为教师，让token剪枝后的输出与它保持一致；又让保留输入产生的动作匹配演示真实动作。对不同动作生成参数化形式，这可作用于平行解码动作或flow-matching的训练路径。完整教师分支和相关训练期运算仅用于选择器更新；部署阶段不要把“骨干冻结”写成“整套模型零训练”。对动作监督的客观判据是剪枝后闭环SR以及与完整输入的动作偏差，而非只根据掩码可视化做结论。",
+            "sources": [
+              {
+                "label": "原始arXiv HTML v1 · §3.2",
+                "url": "https://arxiv.org/html/2611.13030v1"
+              }
+            ]
+          },
+          {
+            "id": "future-loss",
+            "title": "未来视觉监督：用实际动作约束视觉信息保留",
+            "body": "示范样本中存在真实执行动作及之后观察到的结果，作者把压缩后的当前视觉表示与示范动作输入一个辅助预测头，预测未来时刻视觉特征，以实际未来观测的detach目标形成Lpred。该设计鼓励评分器留住能够预测可观测动作效果的信息，而不是仅保留语言相关区域。未来观测只在离线训练中可见；推理时既没有真实未来输入，也不运行预测器，不构成测试时使用未来帧的数据泄漏。其额外监督收益仍需要和仅动作监督的控制实验对比。",
+            "sources": [
+              {
+                "label": "原始arXiv HTML v1 · §3.2",
+                "url": "https://arxiv.org/html/2611.13030v1"
+              }
+            ]
+          },
+          {
+            "id": "selection",
+            "title": "预算与训练推理一致性：软门控到硬选择",
+            "body": "两视角固定分配视觉token预算K，训练时门控数值在0到1之间、每视角满足预算和约束，以便反向传播；部署时执行一次确定性的高分top-k选择与packing，更新位置标识、mask和动作输出索引。用户需要关注soft gate的近似误差，因为选择器若仅在软门控下表现良好，硬截断可能改变策略输出。作者报告硬筛选下的开发集SR，并提供128、256和64 token三个预算的结果，适合分析真正的速度/质量折中。",
+            "sources": [
+              {
+                "label": "原始arXiv HTML v1 · §3.3–3.4",
+                "url": "https://arxiv.org/html/2611.13030v1"
+              }
+            ]
+          },
+          {
+            "id": "training",
+            "title": "训练配方与加速边界",
+            "body": "官方实验保持预训练VLA骨干不变，只用AdamW训练选择器/条件模块与未来视觉辅助头；默认学习率1e-4、batch size 8、5000个更新步、预测h=8、权重λ=0.1。指标中的policy latency覆盖视觉编码、评分、打包、语言主干和动作预测，不应把局部选择器推理称作系统总时延；对跨论文基线有部分时延参考值为估计或归一化，不能凭图表断言所有方法在同一GPU上公平同时运行。",
+            "sources": [
+              {
+                "label": "原始arXiv HTML v1 · §4.1; Appendix A",
+                "url": "https://arxiv.org/html/2611.13030v1"
+              }
+            ]
+          },
+          {
+            "id": "libero",
+            "title": "LIBERO四套：512压到128后的真实拐点",
+            "body": "OpenVLA-OFT原版512-token平均成功率97.00%，policy推理107.95ms；APS 256-token为96.58%和81.39ms，128-token为95.75%和68.75ms，64-token为93.92%和66.21ms。128-token只损失1.25百分点却有1.57倍加速，是观察到的较佳折中；继续从128压到64，时延只降2.54ms而SR又降1.83百分点。它不是无损剪枝，更不能把64-token下的1.63倍速度与128-token的95.75% SR拼成同一配置。",
+            "sources": [
+              {
+                "label": "原始arXiv HTML v1 · Table 1; §4.2.1",
+                "url": "https://arxiv.org/html/2611.13030v1"
+              }
+            ]
+          },
+          {
+            "id": "robocasa",
+            "title": "RoboCasa365：π0.5与XR-1是不同的完整骨干",
+            "body": "作者在RoboCasa365的seen atomic、seen composite、unseen composite三种任务划分上测试，原π0.5的三个SR为39.60/7.10/1.20，APS均值39.15/6.71/1.21；XR-1从80.23/57.10/32.10变为79.77/55.67/30.97。APS给出的SR是256与128预算的均值，因此不能把表2当作某个固定token预算的单次配置；π0.5未剪枝成绩引用已有来源，XR-1原版基线由作者本地测量，两个骨干的绝对能力和训练数据均不等价。",
+            "sources": [
+              {
+                "label": "原始arXiv HTML v1 · Table 2; §4.2.2",
+                "url": "https://arxiv.org/html/2611.13030v1"
+              }
+            ]
+          },
+          {
+            "id": "ablation",
+            "title": "未来视觉监督收益：直接测试A和A+future",
+            "body": "Table3在保持其余设置一致时比较只用动作损失A与增加未来预测的B；保留256/128/64 token下SR分别从95.17/94.58/92.75上升至96.58/95.75/93.92。三种预算增益1.41、1.17、1.17百分点，为future supervision有效提供了受控证据。该增益属于选择器训练目标的作用，不能被解读成预测器必须在线运行。还要区分前文主表和消融表统计定义；这里报告三随机种子的开发评测，结果不是独立公开重训。",
+            "sources": [
+              {
+                "label": "原始arXiv HTML v1 · Table 3; §4.3",
+                "url": "https://arxiv.org/html/2611.13030v1"
+              }
+            ]
+          },
+          {
+            "id": "time-ablation",
+            "title": "对齐未来时刻是独立机制，不只是增加辅助损失",
+            "body": "Table4在LIBERO-Long上固定K=128、h=8、λ=0.1、训练2000次，在同一任务内跨episode打乱future targets但保持其余设置相同。2000次更新时，对齐目标教师动作L1为0.011973，打乱目标为0.019251；前者显著更小，表明future target与当前执行轨迹的对应关系是关键。该实验衡量的是teacher-action L1，不直接证明长期机器人闭环SR同等幅度提升，应该把loss级证据与Table3成功率结果分别阅读。",
+            "sources": [
+              {
+                "label": "原始arXiv HTML v1 · Table 4; §4.3",
+                "url": "https://arxiv.org/html/2611.13030v1"
+              }
+            ]
+          },
+          {
+            "id": "lambda",
+            "title": "辅助权重敏感性：幅度有限且仍是开发集",
+            "body": "Table5固定LIBERO-Long的K=128和h=8，从λ=0.03、0.1、0.3各训三个随机种子，使用相同100个开发初始态评估，均值为92.00±1.73、93.67±1.53、92.33±1.53%。最优是0.1，三组均值最大差1.67百分点。它支持中等λ比较稳定，但不能由三种权重得出所有任务上权重不敏感，也不能把使用模型选择的开发集当成完全独立的最终测试集。",
+            "sources": [
+              {
+                "label": "原始arXiv HTML v1 · Table 5; §4.3",
+                "url": "https://arxiv.org/html/2611.13030v1"
+              }
+            ]
+          },
+          {
+            "id": "real",
+            "title": "真机评测：平均成功率接近但任务存在反向变化",
+            "body": "五个真机任务覆盖YHRG THESEUS-S1和双UR5平台，每个方法每任务40次、合计400次执行。π0.5与APS使用相同任务微调checkpoint，平均SR从60.00提升到61.00%，平均推理延迟137.25降至93.25ms；Close Microwave任务从75.0降到72.5，Clear Toys and Wipe Table从35.0升到40.0。因而更合理的结论是获得显著时延缩短且整体SR近似维持，而非每个真实任务都稳定提升。",
+            "sources": [
+              {
+                "label": "原始arXiv HTML v1 · Table 6; §4.4",
+                "url": "https://arxiv.org/html/2611.13030v1"
+              }
+            ]
+          },
+          {
+            "id": "repro",
+            "title": "开源边界与后续评测",
+            "body": "作者目前在论文中明确表示将在论文录用后发布复现实验代码和检查点；截至本次阅读，未把项目占位或未经核实的第三方实现标为官方可运行复现。论文采用冻结OpenVLA-OFT、π0.5和XR-1骨干的策略，用其他机器人数据训练的是附加Token选择器，不是零训练。后续可在相同checkpoint与控制频率下核对每token预算的GPU实测policy latency、峰值显存和低成功率任务的退化，尤其比较推理是否包含模型的所有步骤。",
+            "sources": [
+              {
+                "label": "原始arXiv HTML v1 · §5; Appendix A",
+                "url": "https://arxiv.org/html/2611.13030v1"
+              }
+            ]
+          },
+          {
+            "id": "revision-dec-2026",
+            "title": "压缩率、单次策略时延与汇总预算",
+            "body": "v2 表 1 在 A800 上给出 OFT 三个剪枝档位：保留 256、128、64 个视觉令牌时，平均成功率依次为 96.58%、95.75%、93.92%，单次策略时延分别为 81.39、68.75、66.21 ms。最后一次减半只省下 2.54 ms，却损失 1.83 个百分点。表 2 的 RoboCasa365 则跨 256 和 128 两档取平均，包含两种骨干和三个任务划分，无法用这一平均行反推出任一单独预算的表现。",
+            "sources": [
+              {
+                "label": "arXiv v2，§3–4、表 1–2、真机与消融",
+                "url": "https://arxiv.org/html/2611.13030v2"
+              }
+            ]
+          }
+        ],
+        "coverage": {
+          "level": "deep",
+          "scope": "primary-methods-experiments",
+          "source": "https://arxiv.org/html/2611.13030v2"
+        },
+        "figures": [],
+        "tables": [],
+        "benchmarkReview": {
+          "status": "extracted",
+          "checkedAt": "2026-11-13",
+          "note": "Table1 LIBERO不同token预算SR和policy seconds时延、Table2 π0.5/XR1各自RoboCasa365细类SR、Table3双损失消融、Table6独立真机SR和policy latency分别成轨，作者报告非本站复现。"
+        }
+      }
+    }
+  ],
+  "tracks": [],
+  "results": []
+}
