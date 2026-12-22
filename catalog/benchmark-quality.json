@@ -390,11 +390,6 @@
       "officialUrl": null,
       "auditSummary": "HoloBrain-0.5 2611.34449v3 Table 2 · 单本体七项真机任务，百分制进度，按同名行合并原表上下两段。 仅作论文内部对照。"
     },
-    "LIBERO-Mem": {
-      "kind": "case-study",
-      "officialUrl": null,
-      "auditSummary": "NoteVLA 2612.33253v1 Table II · 十项任务的平均完成率。分别移除画面上的轨迹或语言记忆的输入与预测。 仅作论文内部对照。"
-    },
     "NoteVLA real": {
       "kind": "case-study",
       "officialUrl": null,
@@ -479,6 +474,41 @@
       "kind": "case-study",
       "officialUrl": null,
       "auditSummary": "Atom-0.5 2612.15177v1 Table 4 · 三平台十八任务，每档六项，每项测试二十次，分布外试验随机分配五类扰动。 仅作论文内部对照。"
+    },
+    "Camera drift sim": {
+      "kind": "case-study",
+      "officialUrl": null,
+      "auditSummary": "Homeward 2611.24455v3 Table 4 · 连续漂移，四套合计一千二百次。不同列为相同处理方式下的不同冻结策略。 仅作论文内部对照。"
+    },
+    "Trossen Solo real": {
+      "kind": "case-study",
+      "officialUrl": null,
+      "auditSummary": "NAT 2611.28873v1 Table VII · 叠毛巾、开秤、马克笔入箱和放葡萄，每任务十次。 仅作论文内部对照。"
+    },
+    "FAR G1 real": {
+      "kind": "case-study",
+      "officialUrl": null,
+      "auditSummary": "FAR 2612.07966v1 Table 4 · Unitree G1 抓运动黄杯，每档带速各二十次，原表次数乘五换算百分率。 仅作论文内部对照。"
+    },
+    "LIBERO-Goal-Switch": {
+      "kind": "case-study",
+      "officialUrl": null,
+      "auditSummary": "DeRail 2611.28803v1 Table 1 · 执行开始后在四个固定时间点切换目标，只看新目标完成情况。 仅作论文内部对照。"
+    },
+    "CALVIN-Custom-Switch": {
+      "kind": "case-study",
+      "officialUrl": null,
+      "auditSummary": "DeRail 2611.28803v1 Table 1 · 自定义任务按切换区间统计新目标成功率，区别于连续五项的平均链长。 仅作论文内部对照。"
+    },
+    "DeRail AIRBOT real": {
+      "kind": "case-study",
+      "officialUrl": null,
+      "auditSummary": "DeRail 2611.28803v1 Table 3 · 表三 AIRBOT Play 改抓不同颜色方块，按方向和切换时点各二十次，换算为百分数。 仅作论文内部对照。"
+    },
+    "LIBERO-Para": {
+      "kind": "case-study",
+      "officialUrl": null,
+      "auditSummary": "SimVLA 2.0 2611.39682v2 Table 20 · 原目标指令与改写后的成功率，动作、物体及组合类单列。 仅作论文内部对照。"
     }
   },
   "datasetAliases": {
@@ -531,16 +561,11 @@
     "democritus-ling": "c2r-ling",
     "par-replay-libero": "replay-50",
     "par-replay-twin": "demo-clean-replay",
-    "par-replay-abl": "replay-10",
-    "par-replay-four": "replay-four",
     "notevla-arena": "arena26-tsr",
     "notevla-arena-sub": "arena26-csr",
     "crossmemvla-nine": "official-nine",
     "crossmemvla-multi": "multi-four",
-    "crossmemvla-ablation": "plus-mat",
     "geo-first-twin": "clean-only",
-    "geo-first-steps": "geo-schedule",
-    "geo-first-component": "geo-components",
     "sgcr-twin": "sgcr-clean",
     "sgcr-factor": "sgcr-factor",
     "sgcr-clean": "clean",
@@ -553,11 +578,7 @@
     "dexwac-dex": "eight-3seeds",
     "dexwac-tasks": "eight-tasks",
     "dexwac-twin": "dexwac-bon",
-    "dexwac-loss": "eight-objectives",
     "tacinno-sim": "tacinno-six",
-    "tacinno-lift": "tacinno-lift",
-    "tacinno-cond": "tacinno-cond",
-    "tacinno-loss": "tacinno-loss",
     "libero-mor-all": "mor-overall",
     "libero-mor-domain": "mor-domains",
     "libero-mor-delay": "mor-delay",
@@ -573,11 +594,7 @@
     "agent-on-guard-main": "aog-full",
     "agent-on-guard-main-score": "aog-full-score",
     "agent-on-guard-dev": "aog-dev",
-    "agent-on-guard-scope": "aog-rsi",
-    "agent-on-guard-scope-score": "aog-rsi-score",
-    "recallflow-abl": "recall-ablation",
     "recallflow-square": "recall-square",
-    "recallflow-steps": "recall-steps",
     "robomorpher-twin": "morph-15",
     "robomorpher-first": "morph-first",
     "robomorpher-rest": "morph-rest",
@@ -593,7 +610,30 @@
     "atom05-wam-dojo-score": "atom-six-score",
     "atom05-wam-memory": "atom-tsr",
     "atom05-wam-memory-csr": "atom-csr",
-    "atom05-wam-rewind": "atom-three"
+    "lend-hands-twin": "ego-scaled",
+    "lend-hands-plus": "ego-scaled",
+    "lend-hands-dojo": "ego-dojo",
+    "homeward-plus": "homeward-camera",
+    "homeward-oracle": "homeward-oracle",
+    "nat-action-long": "nat-long",
+    "nat-action-mw": "nat-four",
+    "nat-action-rm": "nat-four",
+    "nat-action-casa": "nat-four",
+    "nat-action-mix": "nat-hand",
+    "far-wam-libero": "far-control",
+    "far-wam-twin": "far-full",
+    "far-wam-libero-latency": "far-latency",
+    "far-wam-twin-latency": "far-latency",
+    "derail-cas-st": "cas-st",
+    "simvla-2-twin": "simvla2-twin",
+    "simvla-2-chain": "simvla2-prefix",
+    "simvla-2-length-score": "simvla2-length",
+    "simvla-2-para": "para-systems",
+    "pyrua-coder-twin": "pyrua-zero",
+    "democritus-memory": "demo-ten",
+    "geo-first-plus": "geo-seven",
+    "derail-cas-goal": "cas-switch",
+    "democritus-libero": "demo-overall"
   },
   "trackTiers": {
     "safeloop-v1-libero-safety": "paper",
