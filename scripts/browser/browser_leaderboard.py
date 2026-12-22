@@ -43,6 +43,11 @@ def visible_ids(page):
     return page.locator('#bf-plot [data-report]').evaluate_all('(els)=>els.map(el=>el.dataset.report)')
 
 
+def option_disabled(option):
+    # Read native option state directly. A disabled option can have an enabled parent select.
+    return option.evaluate("el => el.disabled && el.matches(':disabled')")
+
+
 def wait_ids(page, ids):
     page.wait_for_function("""ids=>{
         const rows=[...document.querySelectorAll('#bf-plot [data-report]')];
@@ -108,7 +113,7 @@ try:
         yes('a unique match is kept as A when comparison reopens all models',
             searched_pair.first.input_value()==target['id'] and searched_pair.last.locator('option').count()==len(ids))
         yes('single result cannot be paired with itself',searched_pair.last.input_value()!=target['id']
-            and searched_pair.last.locator('option[value="'+target['id']+'"]').is_disabled())
+            and option_disabled(searched_pair.last.locator('option[value="'+target['id']+'"]')))
         page.locator('[data-figure="overview"]').click()
         search.fill('nonexistentmodel987654321')
         wait_ids(page,[])
@@ -141,8 +146,8 @@ try:
         sides=page.locator('#bf-pair select')
         yes('comparison starts with the selected row',sides.count()==2 and sides.first.input_value()==ids[1])
         yes('same report cannot be compared with itself',sides.last.input_value()!=ids[1] and
-            sides.last.locator('option:checked').is_enabled() and
-            sides.last.locator('option[value="'+ids[1]+'"]').is_disabled())
+            sides.last.locator('option:checked').evaluate("el=>!el.disabled") and
+            option_disabled(sides.last.locator('option[value="'+ids[1]+'"]')))
         other=next(r for r in ranked[2:] if r['values']['SR']!=ranked[1]['values']['SR'])
         sides.last.select_option(other['id'])
         yes('changing B keeps the selected report A',sides.first.input_value()==ids[1] and sides.last.input_value()==other['id'])
