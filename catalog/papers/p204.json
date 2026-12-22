@@ -1,0 +1,492 @@
+{
+  "schemaVersion": 2,
+  "paper": {
+    "id": "p204",
+    "name": "RoboMorpher",
+    "title": "RoboMorpher: Scaling Robot Morphology Representations for Cross-Embodiment Action Prediction",
+    "team": "Wenwei Lin, Yan Qin, Weiliang Deng et al.",
+    "venue": "arXiv",
+    "publicationType": "preprint",
+    "publicationStatus": "arXiv v1 预印本",
+    "firstPublished": "2026-11-18",
+    "dateNote": "首次公开日期以 arXiv v1 为据。",
+    "collectionMonth": "2026-12",
+    "versionNote": "已核对 arXiv 2611.24816v1 方法与原表，首发日保留 v1 日期。",
+    "topics": [
+      "pretraining",
+      "action",
+      "spatial"
+    ],
+    "tags": [
+      "跨本体",
+      "运动学",
+      "动作分词"
+    ],
+    "priority": "deep",
+    "contribution": "同时重构关节值和连杆位姿，让离散动作对应实际运动学效果。",
+    "findings": "RoboTwin 十五项达 56.40%，EmbodiBench 十项 23.27%，移除连杆监督降至 5.33%。",
+    "limitations": "下游策略训练和评估未按本体完全隔离，不能据此宣称零样本控制新机器人。",
+    "insight": "区分动作表示能否重构未见机构，与整个策略能否直接部署到新机构。",
+    "readingFocus": "RoboTwin、EmbodiBench",
+    "evidence": "checked",
+    "evidenceNote": "作者报告及实验条件，未独立复现。",
+    "hasCautionaryResult": true,
+    "sources": [
+      {
+        "label": "首发版本",
+        "url": "https://arxiv.org/abs/2611.24816v1"
+      },
+      {
+        "label": "正文与实验 · v1",
+        "url": "https://arxiv.org/html/2611.24816v1"
+      }
+    ],
+    "paperUrl": "https://arxiv.org/abs/2611.24816v1",
+    "arxiv": "2611.24816",
+    "doi": ""
+  },
+  "publication": {
+    "firstArxivAt": "2026-11-18",
+    "firstArxivSource": "https://arxiv.org/abs/2611.24816v1",
+    "latestArxivVersion": "v1",
+    "latestArxivAt": "2026-11-18",
+    "status": "preprint",
+    "venue": "arXiv",
+    "doi": "",
+    "acceptedAt": null,
+    "publishedAt": null,
+    "lastCheckedAt": "2026-12-22",
+    "history": [
+      {
+        "kind": "arxiv_first",
+        "date": "2026-11-18",
+        "observedAt": "2026-12-22",
+        "venue": "arXiv",
+        "source": "https://arxiv.org/abs/2611.24816v1",
+        "note": "原始提交日期。"
+      }
+    ],
+    "alerts": []
+  },
+  "note": {
+    "status": "expanded",
+    "updatedAt": "2026-12-22",
+    "verifiedAt": "2026-12-22",
+    "version": "arXiv 2611.24816v1 · 方法与实验",
+    "sections": [
+      {
+        "id": "reading-1",
+        "title": "同样的关节角并不对应同样的手位",
+        "body": "把肩关节转动同样角度，手臂越长，末端扫过的距离通常越远。将动作直接分箱没有告诉模型这类差异。这里把机构描述也交给动作分词器，要求隐表示既能还原各个关节数值，又能描述运动后连杆在哪里，以几何结果约束动作编码。",
+        "sources": [
+          {
+            "label": "arXiv 2611.24816v1 · S1",
+            "url": "https://arxiv.org/html/2611.24816v1#S1"
+          }
+        ]
+      },
+      {
+        "id": "reading-2",
+        "title": "运动学数据怎样扩大覆盖",
+        "body": "MorphGen 根据已有机械臂几何统计生成串联机构描述，再借助运动学求解和自碰撞检查得到可用的状态。这样可以规模化提供形态与姿态配对，无需为每一种机构都采集完整操作演示。几何可行并不能保证抓取稳定，接触能力仍须用下游策略检验。",
+        "sources": [
+          {
+            "label": "arXiv 2611.24816v1 · S3",
+            "url": "https://arxiv.org/html/2611.24816v1#S3"
+          }
+        ]
+      },
+      {
+        "id": "reading-3",
+        "title": "把分词器和策略的训练分开",
+        "body": "分词器在四千万对形态与状态上预训练三百轮，排除下游机器人描述。随后冻结分词器，更新视觉语言模型和动作头，先预测离散表示再连续细化。两组任务分别训练三万与六万步。下游示范包含将要测试的机构，所以留出约束只适用于分词器预训练。",
+        "sources": [
+          {
+            "label": "arXiv 2611.24816v1 · S5.SS1",
+            "url": "https://arxiv.org/html/2611.24816v1#S5.SS1"
+          }
+        ]
+      },
+      {
+        "id": "reading-4",
+        "title": "生成机构的测试分母",
+        "body": "十个任务每项选三十种机构，每对五十条示范，共一万五千条。各任务的机构集合有重叠，去重后共五十五种。测试时每对取五个合格场景，专家判定不可行的场景不占配额。每次限三百条动作指令，最终分数是在规划器认为可行的条件下得到的成功率。",
+        "sources": [
+          {
+            "label": "arXiv 2611.24816v1 · S4",
+            "url": "https://arxiv.org/html/2611.24816v1#S4"
+          }
+        ]
+      },
+      {
+        "id": "reading-5",
+        "title": "小的平均误差也可能掩盖危险偏差",
+        "body": "生成机构上的位置重构均值约 8.36 毫米，九十分位约 18.59 毫米，最大却超过七十五厘米。平均方向误差约 2.19 度，最大接近一百八十度。因此只用平均重构精度衡量控制风险会遗漏异常姿态。重构和闭环评估分别约束不同环节。",
+        "sources": [
+          {
+            "label": "arXiv 2611.24816v1 · S5.T4",
+            "url": "https://arxiv.org/html/2611.24816v1#S5.T4"
+          }
+        ]
+      },
+      {
+        "id": "reading-6",
+        "title": "RoboTwin · Table 2 成功率",
+        "body": "十五任务乘五个本体，每种组合二十次，合计 1,500 次。\n3,750 条示范。保留六种关节空间方法，末端接口 EE 的 69.93% 仅作异接口参照。\n完整模型较直接关节控制提高 9.73 点，但较已经注入形态的 Angle+M 只提高 4.53 点。后一个比较更接近额外几何监督的贡献。\n按表内数值复算，RoboMorpher 相比 Angle+M，Average 高 4.53 个百分点。\n在所摘录的 6 个条件里，Average 的两端分别是 RoboMorpher（56.4%）和 Angle（45.33%），跨度 11.07 个百分点。处于两端之间的读数包括Angle+M 的 51.87%、256-bin 的 51.6%、FAST 的 50.73%。",
+        "sources": [
+          {
+            "label": "arXiv 2611.24816v1 · S5.T2",
+            "url": "https://arxiv.org/html/2611.24816v1#S5.T2"
+          }
+        ]
+      },
+      {
+        "id": "reading-7",
+        "title": "RoboTwin · Table 2 成功率",
+        "body": "原表前八项，为方便阅读按顺序转置，不另算子集总分。\n同一五本体关节接口，每任务一百次。\n放汉堡薯条与按铃在加入连杆监督后方向相反，前者上升二十一点而后者下降十六点。几何监督的收益并不由单项原始难度决定。\n按表内数值复算，RoboMorpher 相比 Angle+M，Roller 低 5 个百分点，Shake 低 2 个百分点，Mic 高 1 个百分点，Burger 高 21 个百分点，Cup 高 1 个百分点，Bell 低 16 个百分点，Pot 高 8 个百分点，Laptop 高 12 个百分点。两者在 Bell 与 Burger 上的优劣次序相反。\n换一个问题看，若每个分项都允许其余 5 行中表现最好的一行出场，RoboMorpher 在 8 项中有 3 项单独领先、1 项持平。Bell 上，Angle+M 给出的参照是 100%，RoboMorpher 为 84%，两者相差 16 个百分点。Burger 上，FAST 给出的参照是 67%，RoboMorpher 为 74%，两者相差 7 个百分点。",
+        "sources": [
+          {
+            "label": "arXiv 2611.24816v1 · S5.T2",
+            "url": "https://arxiv.org/html/2611.24816v1#S5.T2"
+          }
+        ]
+      },
+      {
+        "id": "reading-8",
+        "title": "RoboTwin · Table 2 成功率",
+        "body": "同一原表后七项，和前八项共同组成十五任务。\n固定示范及训练步数，观察较弱任务的表现。\n摆鞋和放手机从连杆监督中获益，叠碗反而低于 Angle+M。若只拿直接关节回归当基线，叠碗仍然提高二十九点，两种参照回答的问题不同。\n按表内数值复算，RoboMorpher 相比 Angle+M，Hammer 高 16 个百分点，Bowls 低 10 个百分点，Bottles 低 1 个百分点，Can 高 14 个百分点，Phone 高 11 个百分点，Dustbin 低 1 个百分点，Shoes 高 19 个百分点。两者在 Bowls 与 Shoes 上的优劣次序相反。\n换一个问题看，若每个分项都允许其余 5 行中表现最好的一行出场，RoboMorpher 在 7 项中有 4 项单独领先、0 项持平。Bowls 上，Angle+M 给出的参照是 64%，RoboMorpher 为 54%，两者相差 10 个百分点。Shoes 上，256-bin 给出的参照是 26%，RoboMorpher 为 35%，两者相差 9 个百分点。",
+        "sources": [
+          {
+            "label": "arXiv 2611.24816v1 · S5.T2",
+            "url": "https://arxiv.org/html/2611.24816v1#S5.T2"
+          }
+        ]
+      },
+      {
+        "id": "reading-9",
+        "title": "EmbodiBench · Table 3 成功率",
+        "body": "十项各一百五十次，OS、SS 沿用论文双臂设置缩写，保留零成功项。\n每任务三十种生成机构，关节动作分词器与同接口基线比较，EE 另为 32%。\n三项举起平均约 55.11%，三项堆叠却全为零。总体均值大幅提升仍主要来自对运动学映射更敏感的动作，没有显示复杂接触序列得到解决。\n按表内数值复算，RoboMorpher 相比 Angle+M，Lift OS 高 50.66 个百分点，Lift SS 高 44 个百分点，Lift single 高 42 个百分点，Pick OS 高 20 个百分点，Pick SS 高 6.66 个百分点，Pick single 高 2.67 个百分点，Push SS 高 14 个百分点，Stack OS 相同，Stack SS 低 0.67 个百分点，Stack single 相同，Average 高 17.94 个百分点。两者在 Stack SS 与 Lift OS 上的优劣次序相反。\n换一个问题看，若每个分项都允许其余 5 行中表现最好的一行出场，RoboMorpher 在 10 项中有 6 项单独领先、1 项持平。Pick single 上，Joint 给出的参照是 9.33%，RoboMorpher 为 4%，两者相差 5.33 个百分点。Lift OS 上，Joint 给出的参照是 14.67%，RoboMorpher 为 61.33%，两者相差 46.66 个百分点。\n原表平均列中，RoboMorpher 为 23.27%，较 Joint 的 7.93%高 15.34 个百分点。",
+        "sources": [
+          {
+            "label": "arXiv 2611.24816v1 · S5.T3",
+            "url": "https://arxiv.org/html/2611.24816v1#S5.T3"
+          }
+        ]
+      }
+    ],
+    "coverage": {
+      "level": "deep",
+      "scope": "primary-methods-experiments",
+      "source": "https://arxiv.org/html/2611.24816v1"
+    },
+    "figures": [],
+    "tables": [
+      {
+        "title": "RoboTwin · Table 2（%）",
+        "columns": [
+          "方法或配置",
+          "Average"
+        ],
+        "rows": [
+          [
+            "Joint",
+            "46.67"
+          ],
+          [
+            "256-bin",
+            "51.60"
+          ],
+          [
+            "FAST",
+            "50.73"
+          ],
+          [
+            "Angle",
+            "45.33"
+          ],
+          [
+            "Angle+M",
+            "51.87"
+          ],
+          [
+            "RoboMorpher",
+            "56.40"
+          ]
+        ],
+        "locator": "Table 2",
+        "caption": "十五任务乘五个本体，每种组合二十次，合计 1,500 次。"
+      },
+      {
+        "title": "RoboTwin · Table 2（%）",
+        "columns": [
+          "方法或配置",
+          "Roller",
+          "Shake",
+          "Mic",
+          "Burger",
+          "Cup",
+          "Bell",
+          "Pot",
+          "Laptop"
+        ],
+        "rows": [
+          [
+            "Joint",
+            "90.00",
+            "92.00",
+            "47.00",
+            "59.00",
+            "69.00",
+            "88.00",
+            "28.00",
+            "66.00"
+          ],
+          [
+            "256-bin",
+            "97.00",
+            "95.00",
+            "67.00",
+            "65.00",
+            "70.00",
+            "72.00",
+            "37.00",
+            "73.00"
+          ],
+          [
+            "FAST",
+            "95.00",
+            "96.00",
+            "74.00",
+            "67.00",
+            "68.00",
+            "69.00",
+            "17.00",
+            "76.00"
+          ],
+          [
+            "Angle",
+            "95.00",
+            "88.00",
+            "52.00",
+            "58.00",
+            "69.00",
+            "84.00",
+            "5.00",
+            "64.00"
+          ],
+          [
+            "Angle+M",
+            "97.00",
+            "96.00",
+            "74.00",
+            "53.00",
+            "69.00",
+            "100.00",
+            "22.00",
+            "70.00"
+          ],
+          [
+            "RoboMorpher",
+            "92.00",
+            "94.00",
+            "75.00",
+            "74.00",
+            "70.00",
+            "84.00",
+            "30.00",
+            "82.00"
+          ]
+        ],
+        "locator": "Table 2",
+        "caption": "原表前八项，为方便阅读按顺序转置，不另算子集总分。"
+      },
+      {
+        "title": "RoboTwin · Table 2（%）",
+        "columns": [
+          "方法或配置",
+          "Hammer",
+          "Bowls",
+          "Bottles",
+          "Can",
+          "Phone",
+          "Dustbin",
+          "Shoes"
+        ],
+        "rows": [
+          [
+            "Joint",
+            "10.00",
+            "25.00",
+            "32.00",
+            "20.00",
+            "31.00",
+            "21.00",
+            "22.00"
+          ],
+          [
+            "256-bin",
+            "13.00",
+            "59.00",
+            "35.00",
+            "21.00",
+            "34.00",
+            "10.00",
+            "26.00"
+          ],
+          [
+            "FAST",
+            "25.00",
+            "54.00",
+            "32.00",
+            "17.00",
+            "42.00",
+            "12.00",
+            "17.00"
+          ],
+          [
+            "Angle",
+            "11.00",
+            "54.00",
+            "25.00",
+            "20.00",
+            "27.00",
+            "8.00",
+            "20.00"
+          ],
+          [
+            "Angle+M",
+            "18.00",
+            "64.00",
+            "30.00",
+            "12.00",
+            "39.00",
+            "18.00",
+            "16.00"
+          ],
+          [
+            "RoboMorpher",
+            "34.00",
+            "54.00",
+            "29.00",
+            "26.00",
+            "50.00",
+            "17.00",
+            "35.00"
+          ]
+        ],
+        "locator": "Table 2",
+        "caption": "同一原表后七项，和前八项共同组成十五任务。"
+      },
+      {
+        "title": "EmbodiBench · Table 3（%）",
+        "columns": [
+          "方法或配置",
+          "Lift OS",
+          "Lift SS",
+          "Lift single",
+          "Pick OS",
+          "Pick SS",
+          "Pick single",
+          "Push SS",
+          "Stack OS",
+          "Stack SS",
+          "Stack single",
+          "Average"
+        ],
+        "rows": [
+          [
+            "Joint",
+            "14.67",
+            "14.00",
+            "13.33",
+            "6.00",
+            "6.00",
+            "9.33",
+            "16.00",
+            "0.00",
+            "0.00",
+            "0.00",
+            "7.93"
+          ],
+          [
+            "256-bin",
+            "14.00",
+            "4.00",
+            "11.33",
+            "2.67",
+            "4.00",
+            "4.00",
+            "15.33",
+            "0.00",
+            "0.00",
+            "0.00",
+            "5.53"
+          ],
+          [
+            "FAST",
+            "9.33",
+            "11.33",
+            "10.67",
+            "4.00",
+            "2.67",
+            "5.33",
+            "15.33",
+            "0.00",
+            "0.00",
+            "0.67",
+            "5.93"
+          ],
+          [
+            "Angle",
+            "10.67",
+            "6.67",
+            "6.00",
+            "1.33",
+            "2.67",
+            "5.33",
+            "13.33",
+            "0.00",
+            "0.00",
+            "0.00",
+            "4.60"
+          ],
+          [
+            "Angle+M",
+            "10.67",
+            "8.67",
+            "9.33",
+            "3.33",
+            "4.67",
+            "1.33",
+            "14.67",
+            "0.00",
+            "0.67",
+            "0.00",
+            "5.33"
+          ],
+          [
+            "RoboMorpher",
+            "61.33",
+            "52.67",
+            "51.33",
+            "23.33",
+            "11.33",
+            "4.00",
+            "28.67",
+            "0.00",
+            "0.00",
+            "0.00",
+            "23.27"
+          ]
+        ],
+        "locator": "Table 3",
+        "caption": "十项各一百五十次，OS、SS 沿用论文双臂设置缩写，保留零成功项。"
+      }
+    ],
+    "benchmarkReview": {
+      "status": "extracted",
+      "checkedAt": "2026-12-22",
+      "note": "已核对 RoboTwin、EmbodiBench 相关的原表与评测条件。下游策略训练和评估未按本体完全隔离，不能据此宣称零样本控制新机器人。"
+    }
+  }
+}
