@@ -1,0 +1,355 @@
+{
+  "schemaVersion": 2,
+  "paper": {
+    "id": "p214",
+    "name": "PyRUA-Coder 1.0",
+    "title": "PyRUA-Coder 1.0: Towards a Real-Time Open-World Robot-Use Agent",
+    "team": "Ruiyang Si, Guodong Lv, Jiayu Huang et al.",
+    "venue": "arXiv",
+    "publicationType": "preprint",
+    "publicationStatus": "arXiv v1 预印本",
+    "firstPublished": "2026-12-10",
+    "dateNote": "首次公开日期以 arXiv v1 为据。",
+    "collectionMonth": "2026-12",
+    "versionNote": "已核对 arXiv 2612.17172v1 方法与原表，首发日保留 v1 日期。",
+    "topics": [
+      "action",
+      "evaluation"
+    ],
+    "tags": [
+      "程序动作",
+      "跨仿真器",
+      "上下文推理"
+    ],
+    "priority": "deep",
+    "contribution": "以程序表达连续控制与高层调用，只为代码本身没有写清的任务语义添加行级注释。",
+    "findings": "未用 RoboTwin 数据训练，在 245 个可行回合上成功率 57.1%。未见双臂平台两项连续测试成功 7/10 和 8/10。",
+    "limitations": "程序接口与端到端策略的权限、观测和评估分母不一致。",
+    "insight": "通过保留代码只去掉语境注释，可以观察执行陷入重复的原因。",
+    "readingFocus": "LIBERO、LIBERO-PRO、RoboDojo、RoboTwin、RoboLab、PyRUA Franka real",
+    "evidence": "checked",
+    "evidenceNote": "作者报告及实验条件，未独立复现。",
+    "hasCautionaryResult": true,
+    "sources": [
+      {
+        "label": "首发版本",
+        "url": "https://arxiv.org/abs/2612.17172v1"
+      },
+      {
+        "label": "正文与实验 · v1",
+        "url": "https://arxiv.org/html/2612.17172v1"
+      }
+    ],
+    "paperUrl": "https://arxiv.org/abs/2612.17172v1",
+    "arxiv": "2612.17172",
+    "doi": ""
+  },
+  "publication": {
+    "firstArxivAt": "2026-12-10",
+    "firstArxivSource": "https://arxiv.org/abs/2612.17172v1",
+    "latestArxivVersion": "v1",
+    "latestArxivAt": "2026-12-10",
+    "status": "preprint",
+    "venue": "arXiv",
+    "doi": "",
+    "acceptedAt": null,
+    "publishedAt": null,
+    "lastCheckedAt": "2026-12-22",
+    "history": [
+      {
+        "kind": "arxiv_first",
+        "date": "2026-12-10",
+        "observedAt": "2026-12-22",
+        "venue": "arXiv",
+        "source": "https://arxiv.org/abs/2612.17172v1",
+        "note": "原始提交日期。"
+      }
+    ],
+    "alerts": []
+  },
+  "note": {
+    "status": "expanded",
+    "updatedAt": "2026-12-22",
+    "verifiedAt": "2026-12-22",
+    "version": "arXiv 2612.17172v1 · 方法与实验",
+    "sections": [
+      {
+        "id": "reading-1",
+        "title": "哪些推理已经由代码表达",
+        "body": "末端位姿序列需要模型持续记住前一步做过什么。程序本身已经写出先后、循环和相对位置，再在每次操作前生成冗长独立解释会重复这些信息。但程序没有自动记录为什么必须换一种抓法。作者把这部分剩余语境与具体动作放在一起，让策略在下一次读到执行历史时能够利用它。",
+        "sources": [
+          {
+            "label": "arXiv 2612.17172v1 · S1",
+            "url": "https://arxiv.org/html/2612.17172v1#S1"
+          }
+        ]
+      },
+      {
+        "id": "reading-2",
+        "title": "让同一表示跨过不同控制层",
+        "body": "统一接口允许模型写出短程末端控制，也可以调用更高层的函数。前者保留细节，后者压缩反复出现的操作。执行器将程序连接到实际观察和控制，因而模型的有效动作集合还受接口实现影响。把程序模型与只预测末端变化的策略比较时，需要同时声明这种差异。",
+        "sources": [
+          {
+            "label": "arXiv 2612.17172v1 · S2",
+            "url": "https://arxiv.org/html/2612.17172v1#S2"
+          }
+        ]
+      },
+      {
+        "id": "reading-3",
+        "title": "用同一份程序隔离语境的影响",
+        "body": "两组监督训练都用 2,048 条教师轨迹，代码语句相同，只去掉其中一组的行级语境注释。已见环境中的差距约一个点。到了新夹爪或新引擎，动作执行失败后反复提交相同代码的问题明显。这个设计比直接对照两个训练来源不同的系统更能说明注释有何作用。",
+        "sources": [
+          {
+            "label": "arXiv 2612.17172v1 · S4.SS2",
+            "url": "https://arxiv.org/html/2612.17172v1#S4.SS2"
+          }
+        ]
+      },
+      {
+        "id": "reading-4",
+        "title": "区分监督蒸馏与强化后的检查点",
+        "body": "训练只使用 MuJoCo 的 LIBERO 和 Isaac Sim 的 RoboDojo。RoboLab-120 在基础模型、监督训练和多环境强化之后依次为 20.0%、52.5%、61.2%。RoboTwin 则从 23.3% 到 48.6% 再到 57.1%。后两者均未作为训练环境，迁移增益在两个阶段都可见。",
+        "sources": [
+          {
+            "label": "arXiv 2612.17172v1 · S4.SS3",
+            "url": "https://arxiv.org/html/2612.17172v1#S4.SS3"
+          }
+        ]
+      },
+      {
+        "id": "reading-5",
+        "title": "为什么五十乘五不等于有效回合数",
+        "body": "RoboTwin 每项计划五个种子，五个初始条件在策略执行前未通过专家可行性检查，剩下 245 次。执行开始后没有完成的回合都计为失败。这个排除条件与遇到困难后重试不同，也是核对 57.1% 时必须记录的分母。",
+        "sources": [
+          {
+            "label": "arXiv 2612.17172v1 · S4.T3",
+            "url": "https://arxiv.org/html/2612.17172v1#S4.T3"
+          }
+        ]
+      },
+      {
+        "id": "reading-6",
+        "title": "重复率与成功率并非互补",
+        "body": "RoboLab 的重复循环比例由 35.8% 降到 3.3%，而同时成功率只提高 12.1 点。RoboTwin 也从 12.7% 降到 0.4%。少做重复动作能给后续尝试留出预算，但策略可能改成其他无效动作或过早结束，不能把所有减少的循环都算成恢复成功。",
+        "sources": [
+          {
+            "label": "arXiv 2612.17172v1 · S4.SS2",
+            "url": "https://arxiv.org/html/2612.17172v1#S4.SS2"
+          }
+        ]
+      },
+      {
+        "id": "reading-7",
+        "title": "LIBERO · Table 4 成功率",
+        "body": "监督训练消融。四十项各五个保留初态，合计两百次。\n保持教师程序不变，仅改变训练时是否提供剩余语境。\n标准 LIBERO 上加入注释后略降，正好限制了它的适用范围。一个点差距在两百次中仅对应两回，不能声称带来稳定损害。\n按表内数值复算，有 RCR 相比 无 RCR，Average 低 1 个百分点。",
+        "sources": [
+          {
+            "label": "arXiv 2612.17172v1 · S4.T4",
+            "url": "https://arxiv.org/html/2612.17172v1#S4.T4"
+          }
+        ]
+      },
+      {
+        "id": "reading-8",
+        "title": "LIBERO-PRO · Table 4 成功率",
+        "body": "一百六十项各五次，共八百回合。表四只列全部任务平均。\n两个监督检查点使用相同样本，未叠加后续强化。\n保留注释后结果略高，与原始套件上微降的方向相反。缺少逐类扰动结果，不能由此推断具体改善了语义还是位置变化。\n按表内数值复算，有 RCR 相比 无 RCR，Average 高 1 个百分点。",
+        "sources": [
+          {
+            "label": "arXiv 2612.17172v1 · S4.T4",
+            "url": "https://arxiv.org/html/2612.17172v1#S4.T4"
+          }
+        ]
+      },
+      {
+        "id": "reading-9",
+        "title": "RoboDojo · Table 4 成功率",
+        "body": "双臂 ARX-X5 五十四项配置各五个未见布局，共 270 次。\n属于训练接触过的仿真环境，布局留出。\n在已见本体上行级注释的收益有限。开发时接触过这个平台的操作逻辑，与更换运动学、夹爪和物理引擎的评估有本质差别。\n按表内数值复算，有 RCR 相比 无 RCR，Average 高 0.7 个百分点。",
+        "sources": [
+          {
+            "label": "arXiv 2612.17172v1 · S4.T4",
+            "url": "https://arxiv.org/html/2612.17172v1#S4.T4"
+          }
+        ]
+      },
+      {
+        "id": "reading-10",
+        "title": "RoboTwin · Table 5 成功率",
+        "body": "新本体 Aloha-AgileX 和 SAPIEN 3，全五十项随机化条件，未做目标域适配。\nPEAR 与作者代理均为 245 个有效回合。其他引述模型每任务五十次。\n同表系统的权限和评估次数不同。与相同回合数的 PEAR 比较更直接，但两种系统仍采用不同动作表示，不能把差距都归给训练方法。\n按表内数值复算，PyRUA-Coder 1.0 相比 PEAR，Random 高 44.9 个百分点。\n在所摘录的 7 个条件里，Random 的两端分别是 PyRUA-Coder 1.0（57.1%）和 π0.5（1.2%），跨度 55.9 个百分点。处于两端之间的读数包括Dream-1 的 15%、HumanWAM-Goal 混合 的 14.2%、PEAR 的 12.2%。",
+        "sources": [
+          {
+            "label": "arXiv 2612.17172v1 · S4.T5",
+            "url": "https://arxiv.org/html/2612.17172v1#S4.T5"
+          }
+        ]
+      },
+      {
+        "id": "reading-11",
+        "title": "RoboLab · Table 4 成功率",
+        "body": "RoboLab-120 的未见任务，每项两次，使用新夹爪和肩部相机角度。\n仅比较监督检查点，保持代码序列，改变语境注释。\n这里的差异比域内明显，但二百四十回合分散在一百二十项上，每个任务只有两次，难以给单项可靠性下结论。\n按表内数值复算，有 RCR 相比 无 RCR，Average 高 12.1 个百分点。",
+        "sources": [
+          {
+            "label": "arXiv 2612.17172v1 · S4.T4",
+            "url": "https://arxiv.org/html/2612.17172v1#S4.T4"
+          }
+        ]
+      },
+      {
+        "id": "reading-12",
+        "title": "PyRUA Franka real · Table 7 成功率",
+        "body": "未见双臂 Franka Research 3，每任务连续十次，依据完整录像判断。\n仿真训练后直接测试。表七将平均实际时间限定在成功试验。\n堆叠与搜索成功试验分别平均 99.6 秒和 108.8 秒。两项都存在未完成的回合，使用成功条件下的平均时间估计总吞吐会漏掉失败消耗。\nPyRUA-Coder 1.0 的分项读数为 Goal image stack 70%、Clutter search 80%。其中 Clutter search 与 Goal image stack 相差 10 个百分点。\nPyRUA-Coder 1.0 的分项从 Goal image stack 的 70% 到 Clutter search 的 80%，极差为 10 个百分点。",
+        "sources": [
+          {
+            "label": "arXiv 2612.17172v1 · S5.T7",
+            "url": "https://arxiv.org/html/2612.17172v1#S5.T7"
+          }
+        ]
+      }
+    ],
+    "coverage": {
+      "level": "deep",
+      "scope": "primary-methods-experiments",
+      "source": "https://arxiv.org/html/2612.17172v1"
+    },
+    "figures": [],
+    "tables": [
+      {
+        "title": "LIBERO · Table 4（%）",
+        "columns": [
+          "方法或配置",
+          "Average"
+        ],
+        "rows": [
+          [
+            "无 RCR",
+            "76.5"
+          ],
+          [
+            "有 RCR",
+            "75.5"
+          ]
+        ],
+        "locator": "Table 4",
+        "caption": "监督训练消融。四十项各五个保留初态，合计两百次。"
+      },
+      {
+        "title": "LIBERO-PRO · Table 4（%）",
+        "columns": [
+          "方法或配置",
+          "Average"
+        ],
+        "rows": [
+          [
+            "无 RCR",
+            "65.1"
+          ],
+          [
+            "有 RCR",
+            "66.1"
+          ]
+        ],
+        "locator": "Table 4",
+        "caption": "一百六十项各五次，共八百回合。表四只列全部任务平均。"
+      },
+      {
+        "title": "RoboDojo · Table 4（%）",
+        "columns": [
+          "方法或配置",
+          "Average"
+        ],
+        "rows": [
+          [
+            "无 RCR",
+            "18.9"
+          ],
+          [
+            "有 RCR",
+            "19.6"
+          ]
+        ],
+        "locator": "Table 4",
+        "caption": "双臂 ARX-X5 五十四项配置各五个未见布局，共 270 次。"
+      },
+      {
+        "title": "RoboTwin · Table 5（%）",
+        "columns": [
+          "方法或配置",
+          "Random"
+        ],
+        "rows": [
+          [
+            "π0.5",
+            "1.2"
+          ],
+          [
+            "Pelican-VLA 0.5",
+            "4.0"
+          ],
+          [
+            "HumanWAM-Goal 机器人",
+            "11.6"
+          ],
+          [
+            "HumanWAM-Goal 混合",
+            "14.2"
+          ],
+          [
+            "Dream-1",
+            "15.0"
+          ],
+          [
+            "PEAR",
+            "12.2"
+          ],
+          [
+            "PyRUA-Coder 1.0",
+            "57.1"
+          ]
+        ],
+        "locator": "Table 5",
+        "caption": "新本体 Aloha-AgileX 和 SAPIEN 3，全五十项随机化条件，未做目标域适配。"
+      },
+      {
+        "title": "RoboLab · Table 4（%）",
+        "columns": [
+          "方法或配置",
+          "Average"
+        ],
+        "rows": [
+          [
+            "无 RCR",
+            "40.4"
+          ],
+          [
+            "有 RCR",
+            "52.5"
+          ]
+        ],
+        "locator": "Table 4",
+        "caption": "RoboLab-120 的未见任务，每项两次，使用新夹爪和肩部相机角度。"
+      },
+      {
+        "title": "PyRUA Franka real · Table 7（%）",
+        "columns": [
+          "方法或配置",
+          "Goal image stack",
+          "Clutter search"
+        ],
+        "rows": [
+          [
+            "PyRUA-Coder 1.0",
+            "70",
+            "80"
+          ]
+        ],
+        "locator": "Table 7",
+        "caption": "未见双臂 Franka Research 3，每任务连续十次，依据完整录像判断。"
+      }
+    ],
+    "benchmarkReview": {
+      "status": "extracted",
+      "checkedAt": "2026-12-22",
+      "note": "已核对 LIBERO、LIBERO-PRO、RoboDojo、RoboTwin、RoboLab、PyRUA Franka real 相关的原表与评测条件。程序接口与端到端策略的权限、观测和评估分母不一致。"
+    }
+  }
+}

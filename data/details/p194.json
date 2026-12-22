@@ -1,0 +1,472 @@
+{
+  "schemaVersion": 2,
+  "paper": {
+    "id": "p194",
+    "name": "GC-WAM",
+    "title": "GeoFirst: Learning World-Consistent Geometry for Robust Robot Manipulation",
+    "team": "Hongxiao Yu, Tianyi Yan, Zhenxin Zhu et al.",
+    "venue": "arXiv",
+    "publicationType": "preprint",
+    "publicationStatus": "arXiv v1 预印本",
+    "firstPublished": "2026-12-18",
+    "dateNote": "首次公开日期以 arXiv v1 为据。",
+    "collectionMonth": "2026-12",
+    "versionNote": "已核对 arXiv 2612.29886v1 方法与原表，首发日保留 v1 日期。",
+    "topics": [
+      "spatial",
+      "world"
+    ],
+    "tags": [
+      "深度预测",
+      "多视一致性",
+      "分阶段训练"
+    ],
+    "priority": "deep",
+    "contribution": "GeoFirst 先让视频模型预测深度，再把几何与动作联合训练。",
+    "findings": "LIBERO-Plus 上等四万步对照从 63.4% 到 79.6%，引入具身预训练的主模型为 82.3%。",
+    "limitations": "RoboTwin 随机场景成功率仍低于多个基线。",
+    "insight": "深度标签的作用随训练顺序变化，单换预测目标未必有益。",
+    "readingFocus": "LIBERO、LIBERO-Plus、RoboTwin",
+    "evidence": "checked",
+    "evidenceNote": "作者报告及实验条件，未独立复现。",
+    "hasCautionaryResult": true,
+    "sources": [
+      {
+        "label": "首发版本",
+        "url": "https://arxiv.org/abs/2612.29886v1"
+      },
+      {
+        "label": "正文与实验 · v1",
+        "url": "https://arxiv.org/html/2612.29886v1"
+      }
+    ],
+    "paperUrl": "https://arxiv.org/abs/2612.29886v1",
+    "arxiv": "2612.29886",
+    "doi": ""
+  },
+  "publication": {
+    "firstArxivAt": "2026-12-18",
+    "firstArxivSource": "https://arxiv.org/abs/2612.29886v1",
+    "latestArxivVersion": "v1",
+    "latestArxivAt": "2026-12-18",
+    "status": "preprint",
+    "venue": "arXiv",
+    "doi": "",
+    "acceptedAt": null,
+    "publishedAt": null,
+    "lastCheckedAt": "2026-12-22",
+    "history": [
+      {
+        "kind": "arxiv_first",
+        "date": "2026-12-18",
+        "observedAt": "2026-12-22",
+        "venue": "arXiv",
+        "source": "https://arxiv.org/abs/2612.29886v1",
+        "note": "原始提交日期。"
+      }
+    ],
+    "alerts": []
+  },
+  "note": {
+    "status": "expanded",
+    "updatedAt": "2026-12-22",
+    "verifiedAt": "2026-12-22",
+    "version": "arXiv 2612.29886v1 · 方法与实验",
+    "sections": [
+      {
+        "id": "reading-1",
+        "title": "为什么未来图像可能学错重点",
+        "body": "操作需要知道物体距离夹爪还有多远、换一个视角后同一表面在哪里。预测彩色图像时，优化器也会为纹理、光照和背景投入容量。论文将公制深度作为未来监督的主要目标，使学习信号对遮挡边缘和表面位置敏感，降低还原外观细节的必要性。",
+        "sources": [
+          {
+            "label": "arXiv 2612.29886v1 · S1",
+            "url": "https://arxiv.org/html/2612.29886v1#S1"
+          }
+        ]
+      },
+      {
+        "id": "reading-2",
+        "title": "不同相机看到同一个物体",
+        "body": "每个视角独立归一化深度，以免一个视角较大的深度范围吞掉另一视角的精细差异。然后以对比目标把同一世界状态的不同观察联系起来。前者改变单幅图的监督尺度，后者约束跨视角的表示。只提高深度还原质量并不能保证两台相机学到了对应的位置。",
+        "sources": [
+          {
+            "label": "arXiv 2612.29886v1 · S3",
+            "url": "https://arxiv.org/html/2612.29886v1#S3"
+          }
+        ]
+      },
+      {
+        "id": "reading-3",
+        "title": "先形成几何表征，再预测动作",
+        "body": "先学习几何再引入联合目标，使动作损失不必在训练初期与几何信号直接竞争。部署时关注的是从当前观测产生的控制能否抵抗扰动。训练使用的未来深度是监督信号，不能把它理解为机器人可以直接访问下一时刻的真实深度或全局真值地图。",
+        "sources": [
+          {
+            "label": "arXiv 2612.29886v1 · S3",
+            "url": "https://arxiv.org/html/2612.29886v1#S3"
+          }
+        ]
+      },
+      {
+        "id": "reading-4",
+        "title": "拆开目标与日程的交互",
+        "body": "单阶段下 RGB 单独监督为 49.9%，换成深度只有 46.7%。两阶段下顺序反过来，深度达到 75.0%，RGB 为 73.9%。两者并用还低于各自单独使用。用完整系统减去最初的 RGB 基线会混入训练日程和其他组件，明显夸大单项替换的作用。",
+        "sources": [
+          {
+            "label": "arXiv 2612.29886v1 · S4.T3",
+            "url": "https://arxiv.org/html/2612.29886v1#S4.T3"
+          }
+        ]
+      },
+      {
+        "id": "reading-5",
+        "title": "LIBERO · Table 1 成功率",
+        "body": "标准四套，表内 Embodied PT. 标记区分是否做过具身预训练。\n两行 GC-WAM 均保留，其他骨干有各自的数据预算。\n标准环境几项已接近满分，引入具身预训练没有同步拉高常规均值。看长期任务仍能发现与空间任务不同的变化方向。\n按表内数值复算，GC-WAM 有具身预训练 相比 GC-WAM 无具身预训练，Spatial 低 1.2 个百分点，Object 高 0.2 个百分点，Goal 低 0.4 个百分点，Long 高 1 个百分点，Average 低 0.1 个百分点。两者在 Spatial 与 Long 上的优劣次序相反。\n换一个问题看，若每个分项都允许其余 6 行中表现最好的一行出场，GC-WAM 有具身预训练 在 4 项中有 0 项单独领先、0 项持平。Goal 上，OpenWAM-Alpha 给出的参照是 99.8%，GC-WAM 有具身预训练 为 97.8%，两者相差 2 个百分点。Long 上，OpenWAM-Alpha 给出的参照是 98.2%，GC-WAM 有具身预训练 为 98%，两者相差 0.2 个百分点。\n原表平均列中，GC-WAM 有具身预训练 为 98.4%，较 OpenWAM-Alpha 的 99.3%低 0.9 个百分点。",
+        "sources": [
+          {
+            "label": "arXiv 2612.29886v1 · S4.T1",
+            "url": "https://arxiv.org/html/2612.29886v1#S4.T1"
+          }
+        ]
+      },
+      {
+        "id": "reading-6",
+        "title": "LIBERO-Plus · Table 1 成功率",
+        "body": "七类扰动按原文顺序。Sensor 保留作者的传感器列定义。\n与常规主表同一对配置，参照模型仅取原表有完整扰动结果的行。\n预训练对机器人变化和背景有利，相机变化却有回落。几何监督不保证视点大幅偏移后仍保留所有目标，不能从平均成绩直接推断相机不变性。\n按表内数值复算，GC-WAM 有具身预训练 相比 GC-WAM 无具身预训练，Layout 高 0.6 个百分点，Camera 低 7.6 个百分点，Robot 高 17.1 个百分点，Language 高 1.3 个百分点，Light 高 4.4 个百分点，Background 高 11.8 个百分点，Sensor 低 5.6 个百分点，Average 高 2.6 个百分点。两者在 Camera 与 Robot 上的优劣次序相反。\n换一个问题看，若每个分项都允许其余 5 行中表现最好的一行出场，GC-WAM 有具身预训练 在 7 项中有 3 项单独领先、0 项持平。Camera 上，GAM 给出的参照是 83.1%，GC-WAM 有具身预训练 为 63.3%，两者相差 19.8 个百分点。Robot 上，OpenWAM-Alpha 给出的参照是 76.1%，GC-WAM 有具身预训练 为 81.2%，两者相差 5.1 个百分点。\n原表平均列中，GC-WAM 有具身预训练 为 82.3%，较 GAM 的 85.5%低 3.2 个百分点。仅将这里的分项等权相加会得到约 82.90%，与论文的汇总不同。此处保留原表值，不能用展示列直接还原权重。",
+        "sources": [
+          {
+            "label": "arXiv 2612.29886v1 · S4.T1",
+            "url": "https://arxiv.org/html/2612.29886v1#S4.T1"
+          }
+        ]
+      },
+      {
+        "id": "reading-7",
+        "title": "RoboTwin · Table 2 成功率",
+        "body": "RoboTwin 2.0 仅干净数据训练，分别在干净与随机化两类环境测试。\n是否有具身预训练与下游清洁数据的限制分开记录。\n即使干净成绩接近 OpenWAM，随机条件仍明显落后。表中无预训练一行的平均值按作者的 45.1 保留，避免对已舍入的分项二次取整。\n按表内数值复算，GC-WAM 有具身预训练 相比 GC-WAM 无具身预训练，Clean 高 3.1 个百分点，Random 高 22.8 个百分点，Average 高 12.9 个百分点。\n换一个问题看，若每个分项都允许其余 6 行中表现最好的一行出场，GC-WAM 有具身预训练 在 2 项中有 0 项单独领先、0 项持平。Random 上，OpenWAM-Alpha 给出的参照是 48.7%，GC-WAM 有具身预训练 为 27.5%，两者相差 21.2 个百分点。Clean 上，OpenWAM-Alpha 给出的参照是 89.4%，GC-WAM 有具身预训练 为 88.5%，两者相差 0.9 个百分点。\n原表平均列中，GC-WAM 有具身预训练 为 58%，较 OpenWAM-Alpha 的 69%低 11 个百分点。",
+        "sources": [
+          {
+            "label": "arXiv 2612.29886v1 · S4.T2",
+            "url": "https://arxiv.org/html/2612.29886v1#S4.T2"
+          }
+        ]
+      },
+      {
+        "id": "reading-8",
+        "title": "LIBERO-Plus · Table 4 成功率",
+        "body": "比较从头联合训练两万步、四万步和两阶段各两万步。\n两阶段的第一段仅训练深度，第二段再联合动作。\n多跑两万步的联合训练只多 2.6 个百分点。匹配四万步后仍有明显差距，这比直接比较最终模型和训练较短的基线更能检验课程顺序。\n按表内数值复算，几何后联合 20k+20k 相比 联合 40k，Average 高 16.2 个百分点。\n在所摘录的 3 个条件里，Average 的两端分别是 几何后联合 20k+20k（79.6%）和 联合 20k（60.8%），跨度 18.8 个百分点。",
+        "sources": [
+          {
+            "label": "arXiv 2612.29886v1 · S4.T4",
+            "url": "https://arxiv.org/html/2612.29886v1#S4.T4"
+          }
+        ]
+      },
+      {
+        "id": "reading-9",
+        "title": "LIBERO-Plus · Table 5 成功率",
+        "body": "将七类扰动重组为几何、外观和语言三类。沿用原表 M0 至 M4 编号。\nM1 加扰动视角，M2 加几何一致性，M3 合并二者，M4 把投影维数从 64 改为 128。\n仅增加扰动视角已接近完整配置。几何列随维数上升而改善，但语言与外观略有下降，零点几的差距缺少多次运行的离散程度支持。\n按表内数值复算，M4 相比 M3，Geometry 高 0.7 个百分点，Appearance 低 0.5 个百分点，Language 低 0.4 个百分点，Average 高 0.1 个百分点。两者在 Appearance 与 Geometry 上的优劣次序相反。\n换一个问题看，若每个分项都允许其余 4 行中表现最好的一行出场，M4 在 3 项中有 1 项单独领先、0 项持平。Appearance 上，M2 给出的参照是 84.8%，M4 为 82.3%，两者相差 2.5 个百分点。Geometry 上，M3 给出的参照是 72.2%，M4 为 72.9%，两者相差 0.7 个百分点。\n原表平均列中，M4 为 79.7%，较 M3 的 79.6%高 0.1 个百分点。仅将这里的分项等权相加会得到约 83.10%，与论文的汇总不同。此处保留原表值，不能用展示列直接还原权重。",
+        "sources": [
+          {
+            "label": "arXiv 2612.29886v1 · S4.T5",
+            "url": "https://arxiv.org/html/2612.29886v1#S4.T5"
+          }
+        ]
+      }
+    ],
+    "coverage": {
+      "level": "deep",
+      "scope": "primary-methods-experiments",
+      "source": "https://arxiv.org/html/2612.29886v1"
+    },
+    "figures": [],
+    "tables": [
+      {
+        "title": "LIBERO · Table 1（%）",
+        "columns": [
+          "方法或配置",
+          "Spatial",
+          "Object",
+          "Goal",
+          "Long",
+          "Average"
+        ],
+        "rows": [
+          [
+            "π0.5",
+            "98.8",
+            "98.2",
+            "98.0",
+            "92.4",
+            "96.9"
+          ],
+          [
+            "4D-WAM",
+            "98.8",
+            "99.5",
+            "98.6",
+            "97.4",
+            "98.6"
+          ],
+          [
+            "GAM",
+            "98.6",
+            "99.6",
+            "98.6",
+            "94.6",
+            "97.6"
+          ],
+          [
+            "Fast-WAM",
+            "98.2",
+            "100",
+            "97.0",
+            "95.2",
+            "97.6"
+          ],
+          [
+            "OpenWAM-Alpha",
+            "99.6",
+            "99.6",
+            "99.8",
+            "98.2",
+            "99.3"
+          ],
+          [
+            "GC-WAM 无具身预训练",
+            "99.4",
+            "99.4",
+            "98.2",
+            "97.0",
+            "98.5"
+          ],
+          [
+            "GC-WAM 有具身预训练",
+            "98.2",
+            "99.6",
+            "97.8",
+            "98.0",
+            "98.4"
+          ]
+        ],
+        "locator": "Table 1",
+        "caption": "标准四套，表内 Embodied PT. 标记区分是否做过具身预训练。"
+      },
+      {
+        "title": "LIBERO-Plus · Table 1（%）",
+        "columns": [
+          "方法或配置",
+          "Layout",
+          "Camera",
+          "Robot",
+          "Language",
+          "Light",
+          "Background",
+          "Sensor",
+          "Average"
+        ],
+        "rows": [
+          [
+            "4D-WAM",
+            "79.2",
+            "45.2",
+            "64.3",
+            "90.6",
+            "94.3",
+            "57.7",
+            "69.1",
+            "71.0"
+          ],
+          [
+            "GAM",
+            "79.1",
+            "83.1",
+            "70.0",
+            "84.8",
+            "97.2",
+            "94.3",
+            "95.3",
+            "85.5"
+          ],
+          [
+            "Fast-WAM",
+            "61.4",
+            "16.5",
+            "44.5",
+            "67.0",
+            "79.9",
+            "52.6",
+            "38.2",
+            "49.9"
+          ],
+          [
+            "OpenWAM-Alpha",
+            "77.5",
+            "33.8",
+            "76.1",
+            "88.0",
+            "97.0",
+            "87.1",
+            "39.8",
+            "69.2"
+          ],
+          [
+            "GC-WAM 无具身预训练",
+            "83.7",
+            "70.9",
+            "64.1",
+            "94.1",
+            "92.3",
+            "68.9",
+            "84.3",
+            "79.7"
+          ],
+          [
+            "GC-WAM 有具身预训练",
+            "84.3",
+            "63.3",
+            "81.2",
+            "95.4",
+            "96.7",
+            "80.7",
+            "78.7",
+            "82.3"
+          ]
+        ],
+        "locator": "Table 1",
+        "caption": "七类扰动按原文顺序。Sensor 保留作者的传感器列定义。"
+      },
+      {
+        "title": "RoboTwin · Table 2（%）",
+        "columns": [
+          "方法或配置",
+          "Clean",
+          "Random",
+          "Average"
+        ],
+        "rows": [
+          [
+            "π0.5",
+            "68.5",
+            "46.0",
+            "57.3"
+          ],
+          [
+            "LingBot-VA",
+            "80.7",
+            "34.6",
+            "57.7"
+          ],
+          [
+            "4D-WAM",
+            "81.5",
+            "41.8",
+            "61.7"
+          ],
+          [
+            "Fast-WAM",
+            "70.2",
+            "1.2",
+            "35.7"
+          ],
+          [
+            "OpenWAM-Alpha",
+            "89.4",
+            "48.7",
+            "69.0"
+          ],
+          [
+            "GC-WAM 无具身预训练",
+            "85.4",
+            "4.7",
+            "45.1"
+          ],
+          [
+            "GC-WAM 有具身预训练",
+            "88.5",
+            "27.5",
+            "58.0"
+          ]
+        ],
+        "locator": "Table 2",
+        "caption": "RoboTwin 2.0 仅干净数据训练，分别在干净与随机化两类环境测试。"
+      },
+      {
+        "title": "LIBERO-Plus · Table 4（%）",
+        "columns": [
+          "方法或配置",
+          "Average"
+        ],
+        "rows": [
+          [
+            "联合 20k",
+            "60.8"
+          ],
+          [
+            "联合 40k",
+            "63.4"
+          ],
+          [
+            "几何后联合 20k+20k",
+            "79.6"
+          ]
+        ],
+        "locator": "Table 4",
+        "caption": "比较从头联合训练两万步、四万步和两阶段各两万步。"
+      },
+      {
+        "title": "LIBERO-Plus · Table 5（%）",
+        "columns": [
+          "方法或配置",
+          "Geometry",
+          "Appearance",
+          "Language",
+          "Average"
+        ],
+        "rows": [
+          [
+            "M0",
+            "64.9",
+            "79.1",
+            "95.3",
+            "75.0"
+          ],
+          [
+            "M1",
+            "72.1",
+            "81.9",
+            "96.1",
+            "79.5"
+          ],
+          [
+            "M2",
+            "69.4",
+            "84.8",
+            "91.7",
+            "78.7"
+          ],
+          [
+            "M3",
+            "72.2",
+            "82.8",
+            "94.5",
+            "79.6"
+          ],
+          [
+            "M4",
+            "72.9",
+            "82.3",
+            "94.1",
+            "79.7"
+          ]
+        ],
+        "locator": "Table 5",
+        "caption": "将七类扰动重组为几何、外观和语言三类。沿用原表 M0 至 M4 编号。"
+      }
+    ],
+    "benchmarkReview": {
+      "status": "extracted",
+      "checkedAt": "2026-12-22",
+      "note": "已核对 LIBERO、LIBERO-Plus、RoboTwin 相关的原表与评测条件。RoboTwin 随机场景成功率仍低于多个基线。"
+    }
+  }
+}

@@ -1,0 +1,464 @@
+{
+  "schemaVersion": 2,
+  "paper": {
+    "id": "p215",
+    "name": "RoboRAM",
+    "title": "RoboRAM: Random-Access Memory for Robots under Task-Progress Shifts",
+    "team": "Kuancheng Wang, Seungho Yeom, Yuheng Zhi et al.",
+    "venue": "arXiv",
+    "publicationType": "preprint",
+    "publicationStatus": "arXiv v1 预印本",
+    "firstPublished": "2026-11-29",
+    "dateNote": "首次公开日期以 arXiv v1 为据。",
+    "collectionMonth": "2026-12",
+    "versionNote": "已核对 arXiv 2611.39179v1 方法与原表，首发日保留 v1 日期。",
+    "topics": [
+      "memory",
+      "world",
+      "evaluation"
+    ],
+    "tags": [
+      "进度偏移",
+      "记忆校正",
+      "空抓诊断"
+    ],
+    "priority": "deep",
+    "contribution": "用预测未来和已见历史构成可跳转的记忆，根据当前画面重新定位执行阶段。",
+    "findings": "RMBench-Delta 五项向后恢复 90.0%、向前 83.2%。真机六项分别为 85.0% 和 71.7%。",
+    "limitations": "进度突变仍落在已有轨迹或可预测的未来，更开放的状态改变未必能定位。",
+    "insight": "他人代做一步后，即使机器人继续空抓也可能完成任务，终点指标会高估恢复能力。",
+    "readingFocus": "RMBench-Delta、RoboMemArena-Delta、RoboRAM real",
+    "evidence": "checked",
+    "evidenceNote": "作者报告及实验条件，未独立复现。",
+    "hasCautionaryResult": true,
+    "sources": [
+      {
+        "label": "首发版本",
+        "url": "https://arxiv.org/abs/2611.39179v1"
+      },
+      {
+        "label": "正文与实验 · v1",
+        "url": "https://arxiv.org/html/2611.39179v1"
+      }
+    ],
+    "paperUrl": "https://arxiv.org/abs/2611.39179v1",
+    "arxiv": "2611.39179",
+    "doi": ""
+  },
+  "publication": {
+    "firstArxivAt": "2026-11-29",
+    "firstArxivSource": "https://arxiv.org/abs/2611.39179v1",
+    "latestArxivVersion": "v1",
+    "latestArxivAt": "2026-11-29",
+    "status": "preprint",
+    "venue": "arXiv",
+    "doi": "",
+    "acceptedAt": null,
+    "publishedAt": null,
+    "lastCheckedAt": "2026-12-22",
+    "history": [
+      {
+        "kind": "arxiv_first",
+        "date": "2026-11-29",
+        "observedAt": "2026-12-22",
+        "venue": "arXiv",
+        "source": "https://arxiv.org/abs/2611.39179v1",
+        "note": "原始提交日期。"
+      }
+    ],
+    "alerts": []
+  },
+  "note": {
+    "status": "expanded",
+    "updatedAt": "2026-12-22",
+    "verifiedAt": "2026-12-22",
+    "version": "arXiv 2611.39179v1 · 方法与实验",
+    "sections": [
+      {
+        "id": "reading-1",
+        "title": "别人帮了一步，机器人应该跳到哪里",
+        "body": "操作中有人把刚放好的方块拿走，机器人需要回到先前阶段；如果别人已经把下一块放好，它又应该跳过尚未执行的一步。两种情况都破坏了时间与进度之间的固定关系。只追加最新观察的记忆可能仍然保留一个已经失效的任务阶段。",
+        "sources": [
+          {
+            "label": "arXiv 2611.39179v1 · S1",
+            "url": "https://arxiv.org/html/2611.39179v1#S1"
+          }
+        ]
+      },
+      {
+        "id": "reading-2",
+        "title": "把过去和未来接在一起",
+        "body": "先由潜在世界动作模型对已观察到的历史做未来延伸，再训练自监督定位器，把当前观察与这串候选阶段匹配。根据匹配结果将读取位置向前或向后移动，使策略接收到与当前进度一致的上下文。训练使用正常示范，因而没有为每个可能的插手时点录制纠错轨迹。",
+        "sources": [
+          {
+            "label": "arXiv 2611.39179v1 · S3",
+            "url": "https://arxiv.org/html/2611.39179v1#S3"
+          }
+        ]
+      },
+      {
+        "id": "reading-3",
+        "title": "把完成和恢复拆开",
+        "body": "若夹爪在已移动物体原先位置五厘米内闭合，附近又没有真实物体，便可能记为空抓。普通 TSR 统计最终目标是否实现，BSR 和 FSR 还要求进度变化之后没有这类空抓。RoboMemArena 的检查也要求已计入的物品在结束时仍然就位，避免早先一度成功就永久得分。",
+        "sources": [
+          {
+            "label": "arXiv 2611.39179v1 · A4.SS1",
+            "url": "https://arxiv.org/html/2611.39179v1#A4.SS1"
+          }
+        ]
+      },
+      {
+        "id": "reading-4",
+        "title": "发现状态不符之后能否直接清空",
+        "body": "在两个任务上，检测到偏移就重置的方案向后恢复均为百分之百，但向前只剩 8% 和 0%。若别人已经完成一步，清空历史会让策略再做一次。去掉快进同样损害向前恢复。该消融固定权重，只改变测试时处理，能够区分触发检测和修改记忆的作用。",
+        "sources": [
+          {
+            "label": "arXiv 2611.39179v1 · S4.T3",
+            "url": "https://arxiv.org/html/2611.39179v1#S4.T3"
+          }
+        ]
+      },
+      {
+        "id": "reading-5",
+        "title": "RMBench-Delta · Table 1 成功率",
+        "body": "附在同一容器的第一张表。五任务每项每种偏移五十次，部分无偏移行每项一百次。\n只取普通完成率，列内为均值，标准误见原文。\nSimpleMemVLA 在向前变化时仍能完成 94% 的任务。若只测这个数，甚至会判断它比新方法更可靠，需要继续检查抓握行为。\n按表内数值复算，RoboRAM 相比 LatentMemWAM，Original 高 3.6 个百分点，Backward 高 77.6 个百分点，Forward 高 37.2 个百分点。\n换一个问题看，若每个分项都允许其余 6 行中表现最好的一行出场，RoboRAM 在 3 项中有 1 项单独领先、0 项持平。Forward 上，SimpleMemVLA 给出的参照是 94%，RoboRAM 为 84.8%，两者相差 9.2 个百分点。Backward 上，Long-Context DP 给出的参照是 13.6%，RoboRAM 为 90%，两者相差 76.4 个百分点。",
+        "sources": [
+          {
+            "label": "arXiv 2611.39179v1 · S4.T2",
+            "url": "https://arxiv.org/html/2611.39179v1#S4.T2"
+          }
+        ]
+      },
+      {
+        "id": "reading-6",
+        "title": "RMBench-Delta · Table 1 无空抓恢复率",
+        "body": "同五项的向后、向前无空抓恢复率，两个方向分开计算。\n复用表一偏移执行记录，同时要求完成与过程中没有空抓。\nSimpleMemVLA 的向前结果从普通完成的 94% 变成 4.4%。新方法只有 1.6 点的对应落差，说明两个系统到达成功终点的方式差别很大。\n按表内数值复算，RoboRAM 相比 LatentMemWAM，BSR 高 77.6 个百分点，FSR 高 64.4 个百分点。\n换一个问题看，若每个分项都允许其余 6 行中表现最好的一行出场，RoboRAM 在 2 项中有 2 项单独领先、0 项持平。FSR 上，LatentMemWAM 给出的参照是 18.8%，RoboRAM 为 83.2%，两者相差 64.4 个百分点。BSR 上，LatentMemWAM 给出的参照是 12.4%，RoboRAM 为 90%，两者相差 77.6 个百分点。",
+        "sources": [
+          {
+            "label": "arXiv 2611.39179v1 · S4.T2",
+            "url": "https://arxiv.org/html/2611.39179v1#S4.T2"
+          }
+        ]
+      },
+      {
+        "id": "reading-7",
+        "title": "RoboMemArena-Delta · Table 2 成功率",
+        "body": "合并展示的第二张表，八任务所有条件均每项五十次。\n只读 TSR，前两项基线为多任务检查点。\n在这个环境上回退远比快进困难。LingBot-VA 向前普通完成率仍略高，但向后改变后无法保持同样的能力。\n按表内数值复算，RoboRAM 相比 LatentMemWAM，Original 高 2.8 个百分点，Backward 高 37.7 个百分点，Forward 高 29 个百分点。\n换一个问题看，若每个分项都允许其余 3 行中表现最好的一行出场，RoboRAM 在 3 项中有 2 项单独领先、0 项持平。Forward 上，LingBot-VA 给出的参照是 77%，RoboRAM 为 75.8%，两者相差 1.2 个百分点。Backward 上，LingBot-VA 给出的参照是 11.5%，RoboRAM 为 38%，两者相差 26.5 个百分点。",
+        "sources": [
+          {
+            "label": "arXiv 2611.39179v1 · S4.T2",
+            "url": "https://arxiv.org/html/2611.39179v1#S4.T2"
+          }
+        ]
+      },
+      {
+        "id": "reading-8",
+        "title": "RoboMemArena-Delta · Table 2 无空抓恢复率",
+        "body": "八任务各四百个向后与向前回合，要求恢复时没有空抓。\n第二表两个严格指标，未将其他参与者完成的步骤记给策略。\n向后恢复只有 32.5%，即使明显领先当前对照，仍有大多数回合失败。不能用另一套五任务的九成结果替代这个场景。\n按表内数值复算，RoboRAM 相比 LatentMemWAM，BSR 高 32.2 个百分点，FSR 高 62 个百分点。\n换一个问题看，若每个分项都允许其余 3 行中表现最好的一行出场，RoboRAM 在 2 项中有 2 项单独领先、0 项持平。BSR 上，LingBot-VA 给出的参照是 7.5%，RoboRAM 为 32.5%，两者相差 25 个百分点。FSR 上，LatentMemWAM 给出的参照是 8.3%，RoboRAM 为 70.3%，两者相差 62 个百分点。",
+        "sources": [
+          {
+            "label": "arXiv 2611.39179v1 · S4.T2",
+            "url": "https://arxiv.org/html/2611.39179v1#S4.T2"
+          }
+        ]
+      },
+      {
+        "id": "reading-9",
+        "title": "RoboRAM real · Table 4 成功率",
+        "body": "真实机器人六项，每项每模型在每种条件各二十次，表四单步进度变化。\n固定训练后的权重，记录正常与人为改变进度后的整项完成率。\n原始任务基础模型略高，只有发生偏移后两者差距才明显。日常任务很少被干预时，需考虑额外定位步骤的负担。\n按表内数值复算，RoboRAM 相比 LatentMemWAM，Original 低 0.8 个百分点，Backward 高 85 个百分点，Forward 高 63.3 个百分点。两者在 Original 与 Backward 上的优劣次序相反。\n换一个问题看，若每个分项都允许其余 5 行中表现最好的一行出场，RoboRAM 在 3 项中有 2 项单独领先、0 项持平。Original 上，LatentMemWAM 给出的参照是 98.3%，RoboRAM 为 97.5%，两者相差 0.8 个百分点。Backward 上，DP 给出的参照是 2.5%，RoboRAM 为 85%，两者相差 82.5 个百分点。",
+        "sources": [
+          {
+            "label": "arXiv 2611.39179v1 · S4.T4",
+            "url": "https://arxiv.org/html/2611.39179v1#S4.T4"
+          }
+        ]
+      },
+      {
+        "id": "reading-10",
+        "title": "RoboRAM real · Table 4 无空抓恢复率",
+        "body": "六项真机的两个偏移方向，每方向一百二十次，排除成功前的空抓。\n表四单步恢复，未混入另测的多步进度变化。\n两个方向等权约为 78.3%，向前偏移仍然更难。EventVLA 向前的十五点全部来自 Serve Bowls，需警惕平均数掩盖的单任务集中。\n按表内数值复算，RoboRAM 相比 LatentMemWAM，BSR 高 85 个百分点，FSR 高 69.2 个百分点。\n换一个问题看，若每个分项都允许其余 5 行中表现最好的一行出场，RoboRAM 在 2 项中有 2 项单独领先、0 项持平。FSR 上，EventVLA 给出的参照是 15%，RoboRAM 为 71.7%，两者相差 56.7 个百分点。BSR 上，DP 给出的参照是 2.5%，RoboRAM 为 85%，两者相差 82.5 个百分点。",
+        "sources": [
+          {
+            "label": "arXiv 2611.39179v1 · S4.T4",
+            "url": "https://arxiv.org/html/2611.39179v1#S4.T4"
+          }
+        ]
+      }
+    ],
+    "coverage": {
+      "level": "deep",
+      "scope": "primary-methods-experiments",
+      "source": "https://arxiv.org/html/2611.39179v1"
+    },
+    "figures": [],
+    "tables": [
+      {
+        "title": "RMBench-Delta · Table 1（%）",
+        "columns": [
+          "方法或配置",
+          "Original",
+          "Backward",
+          "Forward"
+        ],
+        "rows": [
+          [
+            "DP",
+            "4.2",
+            "1.2",
+            "0.0"
+          ],
+          [
+            "Long-Context DP",
+            "81.2",
+            "13.6",
+            "57.2"
+          ],
+          [
+            "EventVLA",
+            "93.0",
+            "2.4",
+            "30.8"
+          ],
+          [
+            "SimpleMemVLA",
+            "99.6",
+            "8.4",
+            "94.0"
+          ],
+          [
+            "LingBot-VA",
+            "95.6",
+            "2.8",
+            "34.0"
+          ],
+          [
+            "LatentMemWAM",
+            "92.4",
+            "12.4",
+            "47.6"
+          ],
+          [
+            "RoboRAM",
+            "96.0",
+            "90.0",
+            "84.8"
+          ]
+        ],
+        "locator": "Table 1",
+        "caption": "附在同一容器的第一张表。五任务每项每种偏移五十次，部分无偏移行每项一百次。"
+      },
+      {
+        "title": "RMBench-Delta · Table 1（%）",
+        "columns": [
+          "方法或配置",
+          "BSR",
+          "FSR"
+        ],
+        "rows": [
+          [
+            "DP",
+            "1.2",
+            "0.0"
+          ],
+          [
+            "Long-Context DP",
+            "4.4",
+            "4.0"
+          ],
+          [
+            "EventVLA",
+            "0.8",
+            "6.0"
+          ],
+          [
+            "SimpleMemVLA",
+            "0.0",
+            "4.4"
+          ],
+          [
+            "LingBot-VA",
+            "0.4",
+            "0.4"
+          ],
+          [
+            "LatentMemWAM",
+            "12.4",
+            "18.8"
+          ],
+          [
+            "RoboRAM",
+            "90.0",
+            "83.2"
+          ]
+        ],
+        "locator": "Table 1",
+        "caption": "同五项的向后、向前无空抓恢复率，两个方向分开计算。"
+      },
+      {
+        "title": "RoboMemArena-Delta · Table 2（%）",
+        "columns": [
+          "方法或配置",
+          "Original",
+          "Backward",
+          "Forward"
+        ],
+        "rows": [
+          [
+            "SimpleMemVLA",
+            "58.3",
+            "3.3",
+            "47.3"
+          ],
+          [
+            "LingBot-VA",
+            "78.8",
+            "11.5",
+            "77.0"
+          ],
+          [
+            "LatentMemWAM",
+            "77.0",
+            "0.3",
+            "46.8"
+          ],
+          [
+            "RoboRAM",
+            "79.8",
+            "38.0",
+            "75.8"
+          ]
+        ],
+        "locator": "Table 2",
+        "caption": "合并展示的第二张表，八任务所有条件均每项五十次。"
+      },
+      {
+        "title": "RoboMemArena-Delta · Table 2（%）",
+        "columns": [
+          "方法或配置",
+          "BSR",
+          "FSR"
+        ],
+        "rows": [
+          [
+            "SimpleMemVLA",
+            "2.0",
+            "5.8"
+          ],
+          [
+            "LingBot-VA",
+            "7.5",
+            "2.5"
+          ],
+          [
+            "LatentMemWAM",
+            "0.3",
+            "8.3"
+          ],
+          [
+            "RoboRAM",
+            "32.5",
+            "70.3"
+          ]
+        ],
+        "locator": "Table 2",
+        "caption": "八任务各四百个向后与向前回合，要求恢复时没有空抓。"
+      },
+      {
+        "title": "RoboRAM real · Table 4（%）",
+        "columns": [
+          "方法或配置",
+          "Original",
+          "Backward",
+          "Forward"
+        ],
+        "rows": [
+          [
+            "DP",
+            "20.8",
+            "2.5",
+            "4.2"
+          ],
+          [
+            "Long-Context DP",
+            "55.8",
+            "0.0",
+            "2.5"
+          ],
+          [
+            "EventVLA",
+            "76.7",
+            "1.7",
+            "31.7"
+          ],
+          [
+            "LingBot-VA",
+            "74.2",
+            "0.8",
+            "17.5"
+          ],
+          [
+            "LatentMemWAM",
+            "98.3",
+            "0.0",
+            "12.5"
+          ],
+          [
+            "RoboRAM",
+            "97.5",
+            "85.0",
+            "75.8"
+          ]
+        ],
+        "locator": "Table 4",
+        "caption": "真实机器人六项，每项每模型在每种条件各二十次，表四单步进度变化。"
+      },
+      {
+        "title": "RoboRAM real · Table 4（%）",
+        "columns": [
+          "方法或配置",
+          "BSR",
+          "FSR"
+        ],
+        "rows": [
+          [
+            "DP",
+            "2.5",
+            "4.2"
+          ],
+          [
+            "Long-Context DP",
+            "0.0",
+            "0.0"
+          ],
+          [
+            "EventVLA",
+            "1.7",
+            "15.0"
+          ],
+          [
+            "LingBot-VA",
+            "0.8",
+            "0.0"
+          ],
+          [
+            "LatentMemWAM",
+            "0.0",
+            "2.5"
+          ],
+          [
+            "RoboRAM",
+            "85.0",
+            "71.7"
+          ]
+        ],
+        "locator": "Table 4",
+        "caption": "六项真机的两个偏移方向，每方向一百二十次，排除成功前的空抓。"
+      }
+    ],
+    "benchmarkReview": {
+      "status": "extracted",
+      "checkedAt": "2026-12-22",
+      "note": "已核对 RMBench-Delta、RoboMemArena-Delta、RoboRAM real 相关的原表与评测条件。进度突变仍落在已有轨迹或可预测的未来，更开放的状态改变未必能定位。"
+    }
+  }
+}

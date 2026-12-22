@@ -42,10 +42,19 @@ def test_settings_are_evaluation_protocols_not_training_buckets():
     additions = {r['trackId'] for r in results if r['paperId'] in cohort}
     assert len(additions) == 104 and additions <= trackmap.keys()
     assert all((r['paperId'] in cohort) == (r['trackId'] in additions) for r in results)
-    prior = build_settings([t for t in tracks if t['id'] not in additions],
-                           [r for r in results if r['trackId'] not in additions])
-    assert 0 <= len(settings) - len(prior) <= len(additions)
-    before = backfill | additions
+    # Keep the 173-paper review separate so it cannot mask an older regression.
+    priority = {f'p{i}' for i in range(190, 218)}
+    extra = {r['trackId'] for r in results if r['paperId'] in priority}
+    assert len(extra) == 138 and extra <= trackmap.keys()
+    assert all((r['paperId'] in priority) == (r['trackId'] in extra) for r in results)
+    old_tracks = [t for t in tracks if t['id'] not in extra]
+    old_results = [r for r in results if r['trackId'] not in extra]
+    old_settings = build_settings(old_tracks, old_results)
+    assert 0 <= len(settings) - len(old_settings) <= len(extra)
+    prior = build_settings([t for t in old_tracks if t['id'] not in additions],
+                           [r for r in old_results if r['trackId'] not in additions])
+    assert 0 <= len(old_settings) - len(prior) <= len(additions)
+    before = backfill | additions | extra
     previous = build_settings([t for t in tracks if t['id'] not in before],
                               [r for r in results if r['trackId'] not in before])
     assert 0 <= len(prior) - len(previous) <= len(backfill)

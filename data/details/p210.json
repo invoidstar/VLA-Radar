@@ -1,0 +1,421 @@
+{
+  "schemaVersion": 2,
+  "paper": {
+    "id": "p210",
+    "name": "NAT",
+    "title": "NAT: Scaling Causal Neural Action Tokenizers Across Embodiments",
+    "team": "Ahad Jawaid, Alexander Swerdlow, Yu Xiang",
+    "venue": "arXiv",
+    "publicationType": "preprint",
+    "publicationStatus": "arXiv v1 预印本",
+    "firstPublished": "2026-11-21",
+    "dateNote": "首次公开日期以 arXiv v1 为据。",
+    "collectionMonth": "2026-12",
+    "versionNote": "已核对 arXiv 2611.28873v1 方法与原表，首发日保留 v1 日期。",
+    "topics": [
+      "action",
+      "pretraining",
+      "efficiency"
+    ],
+    "tags": [
+      "因果动作分词",
+      "多尺度编码",
+      "首动作延迟"
+    ],
+    "priority": "deep",
+    "contribution": "跨本体训练可按前缀解码的动作分词器，控制端不必等待整段符号生成完毕。",
+    "findings": "四基准联合微调以符号执行时均值 61.4%，FAST+ 为 37.4%；真机四项分别为 55% 和 35%。",
+    "limitations": "首批动作更早可用不保证整段更快，真机本体也出现在上游语料中。",
+    "insight": "动作分词器应同时比较可重构性、策略可预测性和首个控制输出的等待时间。",
+    "readingFocus": "LIBERO、Meta-World、RoboMimic、RoboCasa、Trossen Solo real",
+    "evidence": "checked",
+    "evidenceNote": "作者报告及实验条件，未独立复现。",
+    "hasCautionaryResult": true,
+    "sources": [
+      {
+        "label": "首发版本",
+        "url": "https://arxiv.org/abs/2611.28873v1"
+      },
+      {
+        "label": "正文与实验 · v1",
+        "url": "https://arxiv.org/html/2611.28873v1"
+      }
+    ],
+    "paperUrl": "https://arxiv.org/abs/2611.28873v1",
+    "arxiv": "2611.28873",
+    "doi": ""
+  },
+  "publication": {
+    "firstArxivAt": "2026-11-21",
+    "firstArxivSource": "https://arxiv.org/abs/2611.28873v1",
+    "latestArxivVersion": "v1",
+    "latestArxivAt": "2026-11-21",
+    "status": "preprint",
+    "venue": "arXiv",
+    "doi": "",
+    "acceptedAt": null,
+    "publishedAt": null,
+    "lastCheckedAt": "2026-12-22",
+    "history": [
+      {
+        "kind": "arxiv_first",
+        "date": "2026-11-21",
+        "observedAt": "2026-12-22",
+        "venue": "arXiv",
+        "source": "https://arxiv.org/abs/2611.28873v1",
+        "note": "原始提交日期。"
+      }
+    ],
+    "alerts": []
+  },
+  "note": {
+    "status": "expanded",
+    "updatedAt": "2026-12-22",
+    "verifiedAt": "2026-12-22",
+    "version": "arXiv 2611.28873v1 · 方法与实验",
+    "sections": [
+      {
+        "id": "reading-1",
+        "title": "视频语言模型怎样尽早开始运动",
+        "body": "将一整段动作编码成短符号串能减少生成次数，但若需要得到最后一个符号才能解出第一步，机器人仍须等待。这里强调因果解码，让已生成的前缀足以恢复开头的动作。首批动作可以先交给执行器，后续编码的生成与前几步运动在时间上有机会重叠。",
+        "sources": [
+          {
+            "label": "arXiv 2611.28873v1 · S1",
+            "url": "https://arxiv.org/html/2611.28873v1#S1"
+          }
+        ]
+      },
+      {
+        "id": "reading-2",
+        "title": "离散表示承载多少运动细节",
+        "body": "多尺度表示允许分配不同数量的动作符号。表四中从单尺度八个符号到四尺度二十八个，长程成功率从 12.9% 升至 75.8%，八尺度六十个则为 74.9%。增加容量起初有效，继续加长序列却未必提高完成率，还会让策略承担更多预测工作。",
+        "sources": [
+          {
+            "label": "arXiv 2611.28873v1 · S4",
+            "url": "https://arxiv.org/html/2611.28873v1#S4"
+          }
+        ]
+      },
+      {
+        "id": "reading-3",
+        "title": "只看重构会选错模型",
+        "body": "只用人手数据训练分词器时，FAST 的重构误差为 0.95，NAT 为 1.76，前者误差更小。对应策略成功率却是 67.0% 和 74.4%。能准确表示一条已知动作，与能从相机和语言预测出正确表示之间还有距离，闭环试验提供了独立判断。",
+        "sources": [
+          {
+            "label": "arXiv 2611.28873v1 · S5.SS3",
+            "url": "https://arxiv.org/html/2611.28873v1#S5.SS3"
+          }
+        ]
+      },
+      {
+        "id": "reading-4",
+        "title": "首动作和完整动作段分开计时",
+        "body": "RTX 4090、批量一、CUDA Graphs 下，0.45B 模型前四个 NAT 标记解出八个动作需 19 毫秒，十四个标记全段耗时 39.5 毫秒，流头为 42 毫秒。其他大模型行只测解码步数，没有用 NAT 训练，不代表已有对应闭环策略或实测成功率。",
+        "sources": [
+          {
+            "label": "arXiv 2611.28873v1 · S5.T6",
+            "url": "https://arxiv.org/html/2611.28873v1#S5.T6"
+          }
+        ]
+      },
+      {
+        "id": "reading-5",
+        "title": "两种动作接口怎样控制变量",
+        "body": "两套 450M 视觉语言模型分别采用通用 NAT 和 FAST+，机器人预训练使用同一七本体混合，均为 4.8B 标记。随后比较从符号直接执行和额外流匹配专家执行。表五在五万步处报告结果；采用流头后两种分词器的均值差距缩小到 2.2 点。",
+        "sources": [
+          {
+            "label": "arXiv 2611.28873v1 · S5.SS5",
+            "url": "https://arxiv.org/html/2611.28873v1#S5.SS5"
+          }
+        ]
+      },
+      {
+        "id": "reading-6",
+        "title": "LIBERO · Table I 成功率",
+        "body": "只取 LIBERO-Long 十任务，每项每种子五十次，共四个评估种子。\n每个分词器配一个跨本体策略，保留原表中心估计。\nOAT 比 FAST 更接近 NAT。主表此处比较跨任务联合学习，不能拿下一张单独训练的表直接做增量归因。\n按表内数值复算，NAT 相比 OAT，Long 高 4.1 个百分点。\n在所摘录的 6 个条件里，Long 的两端分别是 NAT（74.4%）和 NAC（57.2%），跨度 17.2 个百分点。处于两端之间的读数包括OAT 的 70.3%、FAST 的 68.6%、ActionCodec 的 61.8%。",
+        "sources": [
+          {
+            "label": "arXiv 2611.28873v1 · S4.T1",
+            "url": "https://arxiv.org/html/2611.28873v1#S4.T1"
+          }
+        ]
+      },
+      {
+        "id": "reading-7",
+        "title": "Meta-World · Table I 成功率",
+        "body": "仅关盒、拉咖啡、拆解与拉杆四项。每项四个种子各五十次。\n脚本示范共八百条，使用跨本体策略。\nFAST 在此处略高。作者指出该任务的动作归一化将执行范围压缩到分词器范围的一部分，精度需求与其他环境不同。\n按表内数值复算，NAT 相比 FAST，Average 低 1.2 个百分点。\n在所摘录的 6 个条件里，Average 的两端分别是 FAST（39.4%）和 NAC（7.9%），跨度 31.5 个百分点。处于两端之间的读数包括NAT 的 38.2%、ActionCodec 的 32.2%、Diffusion Policy 的 31.8%。",
+        "sources": [
+          {
+            "label": "arXiv 2611.28873v1 · S4.T1",
+            "url": "https://arxiv.org/html/2611.28873v1#S4.T1"
+          }
+        ]
+      },
+      {
+        "id": "reading-8",
+        "title": "RoboMimic · Table I 成功率",
+        "body": "Lift、Can、Square 和 ToolHang 四项，采用熟练操作者数据。\n共八百条示范，四评估种子，报告各方法均值。\nOAT 与 ActionCodec 的中心值均略高于 NAT。这组结果限制了跨基准平均领先的适用范围。\n按表内数值复算，NAT 相比 OAT，Average 低 1.4 个百分点。\n在所摘录的 6 个条件里，Average 的两端分别是 OAT（40%）和 NAC（26.1%），跨度 13.9 个百分点。处于两端之间的读数包括ActionCodec 的 39.1%、NAT 的 38.6%、FAST 的 35.1%。",
+        "sources": [
+          {
+            "label": "arXiv 2611.28873v1 · S4.T1",
+            "url": "https://arxiv.org/html/2611.28873v1#S4.T1"
+          }
+        ]
+      },
+      {
+        "id": "reading-9",
+        "title": "RoboCasa · Table I 成功率",
+        "body": "RoboCasa 关抽屉、关水龙头、咖啡机按钮与关闭微波炉四项。\n216 条人类示范，四个种子，各任务每种子五十次。\n点估计高于 FAST，但 FAST 区间半宽为 7.9 点，不能仅根据均值判定每个种子都改善。\n按表内数值复算，NAT 相比 FAST，Average 高 6 个百分点。\n在所摘录的 6 个条件里，Average 的两端分别是 NAT（36.8%）和 NAC（25%），跨度 11.8 个百分点。处于两端之间的读数包括FAST 的 30.8%、ActionCodec 的 30.5%、OAT 的 26.8%。",
+        "sources": [
+          {
+            "label": "arXiv 2611.28873v1 · S4.T1",
+            "url": "https://arxiv.org/html/2611.28873v1#S4.T1"
+          }
+        ]
+      },
+      {
+        "id": "reading-10",
+        "title": "LIBERO · Table II 成功率",
+        "body": "只在 LIBERO 上训练策略，考察 LIBERO-Long。原页面表二和表三共用容器，此处只取上半成功率。\n变化的是动作分词器的训练语料，下游仍需机器人策略训练。\n仅用手部训练 NAT 损失 3.5 点，其余部分神经分词器的损失更大。这里没有实证支持完全免去机器人示范。\n按表内数值复算，NAT 相比 FAST，All sources 高 11.7 个百分点，Human only 高 7.4 个百分点。\n换一个问题看，若每个分项都允许其余 4 行中表现最好的一行出场，NAT 在 2 项中有 2 项单独领先、0 项持平。Human only 上，FAST 给出的参照是 67%，NAT 为 74.4%，两者相差 7.4 个百分点。All sources 上，FAST 给出的参照是 66.2%，NAT 为 77.9%，两者相差 11.7 个百分点。",
+        "sources": [
+          {
+            "label": "arXiv 2611.28873v1 · S5.T3",
+            "url": "https://arxiv.org/html/2611.28873v1#S5.T3"
+          }
+        ]
+      },
+      {
+        "id": "reading-11",
+        "title": "Trossen Solo real · Table VII 成功率",
+        "body": "叠毛巾、开秤、马克笔入箱和放葡萄，每任务十次。\n同一机械臂上用 481 条遥操作示范微调。\nNAT 在前三项占优，放葡萄只有两次成功，FAST+ 却有七次。每项样本较少，四任务平均提升不代表任意单项均有优势。\n按表内数值复算，NAT 相比 FAST+，Towel 高 40 个百分点，Scale 高 50 个百分点，Marker 高 40 个百分点，Grapes 低 50 个百分点，Average 高 20 个百分点。两者在 Grapes 与 Scale 上的优劣次序相反。\nFAST+ 的分项从 Marker 的 0% 到 Grapes 的 70%，极差为 70 个百分点。\nNAT 的分项从 Grapes 的 20% 到 Towel 的 90%，极差为 70 个百分点。\n原表平均列中，NAT 为 55%，较 FAST+ 的 35%高 20 个百分点。",
+        "sources": [
+          {
+            "label": "arXiv 2611.28873v1 · S5.T7",
+            "url": "https://arxiv.org/html/2611.28873v1#S5.T7"
+          }
+        ]
+      }
+    ],
+    "coverage": {
+      "level": "deep",
+      "scope": "primary-methods-experiments",
+      "source": "https://arxiv.org/html/2611.28873v1"
+    },
+    "figures": [],
+    "tables": [
+      {
+        "title": "LIBERO · Table I（%）",
+        "columns": [
+          "方法或配置",
+          "Long"
+        ],
+        "rows": [
+          [
+            "Diffusion Policy",
+            "57.5"
+          ],
+          [
+            "NAC",
+            "57.2"
+          ],
+          [
+            "ActionCodec",
+            "61.8"
+          ],
+          [
+            "FAST",
+            "68.6"
+          ],
+          [
+            "OAT",
+            "70.3"
+          ],
+          [
+            "NAT",
+            "74.4"
+          ]
+        ],
+        "locator": "Table I",
+        "caption": "只取 LIBERO-Long 十任务，每项每种子五十次，共四个评估种子。"
+      },
+      {
+        "title": "Meta-World · Table I（%）",
+        "columns": [
+          "方法或配置",
+          "Average"
+        ],
+        "rows": [
+          [
+            "Diffusion Policy",
+            "31.8"
+          ],
+          [
+            "NAC",
+            "7.9"
+          ],
+          [
+            "ActionCodec",
+            "32.2"
+          ],
+          [
+            "OAT",
+            "9.2"
+          ],
+          [
+            "FAST",
+            "39.4"
+          ],
+          [
+            "NAT",
+            "38.2"
+          ]
+        ],
+        "locator": "Table I",
+        "caption": "仅关盒、拉咖啡、拆解与拉杆四项。每项四个种子各五十次。"
+      },
+      {
+        "title": "RoboMimic · Table I（%）",
+        "columns": [
+          "方法或配置",
+          "Average"
+        ],
+        "rows": [
+          [
+            "Diffusion Policy",
+            "29.2"
+          ],
+          [
+            "NAC",
+            "26.1"
+          ],
+          [
+            "FAST",
+            "35.1"
+          ],
+          [
+            "ActionCodec",
+            "39.1"
+          ],
+          [
+            "OAT",
+            "40.0"
+          ],
+          [
+            "NAT",
+            "38.6"
+          ]
+        ],
+        "locator": "Table I",
+        "caption": "Lift、Can、Square 和 ToolHang 四项，采用熟练操作者数据。"
+      },
+      {
+        "title": "RoboCasa · Table I（%）",
+        "columns": [
+          "方法或配置",
+          "Average"
+        ],
+        "rows": [
+          [
+            "Diffusion Policy",
+            "25.2"
+          ],
+          [
+            "NAC",
+            "25.0"
+          ],
+          [
+            "OAT",
+            "26.8"
+          ],
+          [
+            "ActionCodec",
+            "30.5"
+          ],
+          [
+            "FAST",
+            "30.8"
+          ],
+          [
+            "NAT",
+            "36.8"
+          ]
+        ],
+        "locator": "Table I",
+        "caption": "RoboCasa 关抽屉、关水龙头、咖啡机按钮与关闭微波炉四项。"
+      },
+      {
+        "title": "LIBERO · Table II（%）",
+        "columns": [
+          "方法或配置",
+          "All sources",
+          "Human only"
+        ],
+        "rows": [
+          [
+            "NAC",
+            "57.8",
+            "25.1"
+          ],
+          [
+            "ActionCodec",
+            "58.4",
+            "40.9"
+          ],
+          [
+            "OAT",
+            "61.5",
+            "38.6"
+          ],
+          [
+            "FAST",
+            "66.2",
+            "67.0"
+          ],
+          [
+            "NAT",
+            "77.9",
+            "74.4"
+          ]
+        ],
+        "locator": "Table II",
+        "caption": "只在 LIBERO 上训练策略，考察 LIBERO-Long。原页面表二和表三共用容器，此处只取上半成功率。"
+      },
+      {
+        "title": "Trossen Solo real · Table VII（%）",
+        "columns": [
+          "方法或配置",
+          "Towel",
+          "Scale",
+          "Marker",
+          "Grapes",
+          "Average"
+        ],
+        "rows": [
+          [
+            "FAST+",
+            "50",
+            "20",
+            "0",
+            "70",
+            "35"
+          ],
+          [
+            "NAT",
+            "90",
+            "70",
+            "40",
+            "20",
+            "55"
+          ]
+        ],
+        "locator": "Table VII",
+        "caption": "叠毛巾、开秤、马克笔入箱和放葡萄，每任务十次。"
+      }
+    ],
+    "benchmarkReview": {
+      "status": "extracted",
+      "checkedAt": "2026-12-22",
+      "note": "已核对 LIBERO、Meta-World、RoboMimic、RoboCasa、Trossen Solo real 相关的原表与评测条件。首批动作更早可用不保证整段更快，真机本体也出现在上游语料中。"
+    }
+  }
+}

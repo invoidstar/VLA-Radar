@@ -4,7 +4,7 @@ from unittest import TestCase
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts/discovery'))
-from discovery_coverage import aggregate_candidates, candidate_key, load, reviewed_candidates
+from discovery_coverage import aggregate_candidates, candidate_key, load, reviewed_candidates, priority_review
 
 
 class ReviewTests(TestCase):
@@ -23,8 +23,29 @@ class ReviewTests(TestCase):
         self.assertEqual(sum(r['status'] == 'excluded' for r in rows), 76)
         self.assertTrue(all(a == b for a,b in zip(orig, rows) if a['status'] != 'deferred'))
         queue = aggregate_candidates(ROOT, [(directory / review['source'], audit, {})])
-        for row in review['records']:
+        followup = load(directory / 'priority-review-20261222.json')
+        self.assertEqual(len(followup['records']), 173)
+        self.assertEqual(followup['groups'], {'已入库': 28, '专题参考': 143, '范围外': 2})
+        merged = priority_review(review, followup)
+        ledger = load(ROOT / 'maintenance/state/benchmark-review.json')['papers']
+        for row in followup['records']:
+            if row['paperId']:
+                entry = ledger[row['paperId']]
+                self.assertEqual(row['trackIds'], entry['trackIds'])
+                self.assertEqual(row['results'], len(entry['resultIds']))
+            else:
+                self.assertIn(row['relatedPaperId'], ledger)
+                self.assertFalse(row['trackIds'])
+        self.assertEqual(sum(r['results'] for r in followup['records']), 769)
+        for row in merged['records']:
             self.assertEqual(queue[row['key']]['status'], row['status'])
+        for old, new in zip(review['records'], merged['records']):
+            if old['group'] != '优先复核':
+                self.assertEqual(old, new)
+        with self.assertRaisesRegex(ValueError, 'coverage'):
+            priority_review(review, dict(followup, records=followup['records'][:-1]))
+        with self.assertRaisesRegex(ValueError, 'identity'):
+            priority_review(review, dict(followup, records=followup['records'][::-1]))
         review['records'][0]['key'] = review['records'][1]['key']
         with self.assertRaisesRegex(ValueError, 'identity'):
             reviewed_candidates(ROOT, audit, review)
@@ -32,7 +53,11 @@ class ReviewTests(TestCase):
     def test_display_protocols(self):
         board = load(ROOT / 'data/leaderboards.json')
         settings = {tid: setting for setting in board['settings'] for tid in setting['trackIds']}
-        for a,b in [('free-rua-small', 'native-rua-libero'), ('spar-rua-plus', 'native-rua-plus'),
+        for a,b in [('roboram-rm', 'roboram-rm-recovery'), ('notevla-arena', 'notevla-arena-sub'),
+                    ('atom05-wam-memory', 'atom05-wam-memory-csr'), ('loopq-one', 'loopq-two'),
+                    ('democritus-memory', 'worldmemory-rm'), ('democritus-full', 'democritus-strategy'),
+                    ('agent-on-guard-main', 'agent-on-guard-dev'), ('far-wam-twin', 'far-wam-twin-latency'),
+                    ('free-rua-small', 'native-rua-libero'), ('spar-rua-plus', 'native-rua-plus'),
                     ('vr4wam-original', 'vr4wam-released'), ('replan-vla-length-score', 'cot-wam-calvin-score'),
                     ('mxi-roboicl-core-score', 'mxi-roboicl-open-score'), ('effectvla-single', 'effectvla-dual'),
                     ('effectvla-plus-sft', 'effectvla-plus-zero'), ('native-rua-dojo-sr', 'native-rua-dojo-score'),

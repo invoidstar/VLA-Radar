@@ -1,0 +1,593 @@
+{
+  "schemaVersion": 2,
+  "paper": {
+    "id": "p206",
+    "name": "ADAPT-M",
+    "title": "ADAPT-M: Adaptive Observation-Conditioned Priors for Multi-Task Robotic Manipulation",
+    "team": "Litao Liu, Qi Zhang, Sixu Lin et al.",
+    "venue": "arXiv",
+    "publicationType": "preprint",
+    "publicationStatus": "arXiv v1 预印本",
+    "firstPublished": "2026-12-16",
+    "dateNote": "首次公开日期以 arXiv v1 为据。",
+    "collectionMonth": "2026-12",
+    "versionNote": "已核对 arXiv 2612.25728v1 方法与原表，首发日保留 v1 日期。",
+    "topics": [
+      "action",
+      "evaluation"
+    ],
+    "tags": [
+      "条件先验",
+      "变分动作头",
+      "仿真迁移"
+    ],
+    "priority": "deep",
+    "contribution": "让动作头用部署时可见的观测估计潜变量分布，缩小训练与执行的条件差距。",
+    "findings": "替换固定先验后，LIBERO 监督均值从 94.8% 到 97.5%，RoboTwin 六项从 58.3% 到 65.8%。",
+    "limitations": "固定后验下的理论界不保证最终闭环成功率，真机仅每项十次。",
+    "insight": "判断动作头时需将先验变化、强化更新和完整训练配方分离。",
+    "readingFocus": "LIBERO、RoboTwin、ADAPT-M real",
+    "evidence": "checked",
+    "evidenceNote": "作者报告及实验条件，未独立复现。",
+    "hasCautionaryResult": true,
+    "sources": [
+      {
+        "label": "首发版本",
+        "url": "https://arxiv.org/abs/2612.25728v1"
+      },
+      {
+        "label": "正文与实验 · v1",
+        "url": "https://arxiv.org/html/2612.25728v1"
+      }
+    ],
+    "paperUrl": "https://arxiv.org/abs/2612.25728v1",
+    "arxiv": "2612.25728",
+    "doi": ""
+  },
+  "publication": {
+    "firstArxivAt": "2026-12-16",
+    "firstArxivSource": "https://arxiv.org/abs/2612.25728v1",
+    "latestArxivVersion": "v1",
+    "latestArxivAt": "2026-12-16",
+    "status": "preprint",
+    "venue": "arXiv",
+    "doi": "",
+    "acceptedAt": null,
+    "publishedAt": null,
+    "lastCheckedAt": "2026-12-22",
+    "history": [
+      {
+        "kind": "arxiv_first",
+        "date": "2026-12-16",
+        "observedAt": "2026-12-22",
+        "venue": "arXiv",
+        "source": "https://arxiv.org/abs/2612.25728v1",
+        "note": "原始提交日期。"
+      }
+    ],
+    "alerts": []
+  },
+  "note": {
+    "status": "expanded",
+    "updatedAt": "2026-12-22",
+    "verifiedAt": "2026-12-22",
+    "version": "arXiv 2612.25728v1 · 方法与实验",
+    "sections": [
+      {
+        "id": "reading-1",
+        "title": "训练可以看到将来，执行却不能",
+        "body": "条件变分动作头在训练时可以根据示范的未来动作推断潜变量，部署时却缺少这段信息。所有观察共用一个固定先验会把不同阶段可能采取的动作混在一起。作者把先验也变成依赖当前观测的预测结果，使抓取前和接触后能够从不同的潜变量范围开始解码。",
+        "sources": [
+          {
+            "label": "arXiv 2612.25728v1 · S1",
+            "url": "https://arxiv.org/html/2612.25728v1#S1"
+          }
+        ]
+      },
+      {
+        "id": "reading-2",
+        "title": "理论结论保证了什么",
+        "body": "固定后验和解码器后，期望 KL 可分成条件信息项与先验近似误差。若自适应先验族包含原固定先验，最优近似误差不会更大。这个结论只涉及给定条件下的优化空间，有限样本怎样训练、解码器是否用到这些信号以及误差如何沿轨迹积累仍要通过执行验证。",
+        "sources": [
+          {
+            "label": "arXiv 2612.25728v1 · S3",
+            "url": "https://arxiv.org/html/2612.25728v1#S3"
+          }
+        ]
+      },
+      {
+        "id": "reading-3",
+        "title": "新模块在哪一步介入",
+        "body": "训练时后验提供观察与示范动作共同决定的潜表示，先验仅从部署可用观测预测统计量，二者通过分布约束联系。推理时由当前输入构造先验，再把潜变量送给动作解码器。匹配两行的后验、潜空间维数和解码方式，才能尽量隔离这种条件化本身的作用。",
+        "sources": [
+          {
+            "label": "arXiv 2612.25728v1 · S3",
+            "url": "https://arxiv.org/html/2612.25728v1#S3"
+          }
+        ]
+      },
+      {
+        "id": "reading-4",
+        "title": "强化后的增量归谁",
+        "body": "双臂固定先验由 58.3% 升到 74.2%，自适应先验由 65.8% 到 79.5%。前者改善 15.9 点，比后者还大。最终后者仍然领先，但不能由此推出它天生更适合强化学习。作者也明确没有完成独立的分布外泛化评测。",
+        "sources": [
+          {
+            "label": "arXiv 2612.25728v1 · S5",
+            "url": "https://arxiv.org/html/2612.25728v1#S5"
+          }
+        ]
+      },
+      {
+        "id": "reading-5",
+        "title": "LIBERO · Table 1 成功率",
+        "body": "四十项标准任务，过滤失败演示后训练，各套五百回合。\n监督微调阶段最后两行共享 CVAE 设计，改变先验。\n物体项提升最大。与其他架构的差距还包含特征提取与训练方式差异，因果解释应优先使用最后两行。\n按表内数值复算，ADAPT-M 自适应 相比 ADAPT-M 固定，Spatial 高 2.2 个百分点，Object 高 3.6 个百分点，Goal 高 2.2 个百分点，Long 高 2.8 个百分点，Average 高 2.7 个百分点。\n换一个问题看，若每个分项都允许其余 6 行中表现最好的一行出场，ADAPT-M 自适应 在 4 项中有 1 项单独领先、1 项持平。Spatial 上，π0.5 给出的参照是 98.8%，ADAPT-M 自适应 为 97.6%，两者相差 1.2 个百分点。Object 上，π0.5 给出的参照是 98.2%，ADAPT-M 自适应 为 99.8%，两者相差 1.6 个百分点。\n原表平均列中，ADAPT-M 自适应 为 97.5%，较 π0.5 的 96.9%高 0.6 个百分点。",
+        "sources": [
+          {
+            "label": "arXiv 2612.25728v1 · S4.T1",
+            "url": "https://arxiv.org/html/2612.25728v1#S4.T1"
+          }
+        ]
+      },
+      {
+        "id": "reading-6",
+        "title": "RoboTwin · Table 2 成功率",
+        "body": "RoboTwin 2.0 六任务每项一百个种子，缩写沿用表二。\n每任务一千条随机化示范，监督与强化配置分别保留。\nPEC 在强化后提高二十三点，HMic 则只有一个点的变化，后者原先已经接近饱和。比较先验应先在相同训练阶段内配对。\n按表内数值复算，ADAPT-M RFT 相比 ADAPT-M SFT，BBH 高 16 个百分点，HMic 高 1 个百分点，STB 高 9 个百分点，PEC 高 23 个百分点，PPS 高 19 个百分点，MCP 高 14 个百分点，Average 高 13.7 个百分点。\n换一个问题看，若每个分项都允许其余 7 行中表现最好的一行出场，ADAPT-M RFT 在 6 项中有 4 项单独领先、0 项持平。PEC 上，OpenVLA-OFT RFT 给出的参照是 94%，ADAPT-M RFT 为 77%，两者相差 17 个百分点。STB 上，固定 RFT、ADAPT-M SFT 给出的参照是 84%，ADAPT-M RFT 为 93%，两者相差 9 个百分点。\n原表平均列中，ADAPT-M RFT 为 79.5%，较 固定 RFT 的 74.2%高 5.3 个百分点。",
+        "sources": [
+          {
+            "label": "arXiv 2612.25728v1 · S4.T2",
+            "url": "https://arxiv.org/html/2612.25728v1#S4.T2"
+          }
+        ]
+      },
+      {
+        "id": "reading-7",
+        "title": "LIBERO · Table 4 成功率",
+        "body": "强化更新后的标准任务，每套仍为五百回合。\n表内比较多种强化配方，作者的监督起点见表一。\n相较自身监督起点，整体提升 1.1 点，主要空间在长程与空间套件。物体一项已经到达表中上限。\n按表内数值复算，ADAPT-M RFT 相比 OFT + RLinf，Spatial 低 0.2 个百分点，Object 高 0.2 个百分点，Goal 相同，Long 高 2.4 个百分点，Average 高 0.6 个百分点。两者在 Spatial 与 Long 上的优劣次序相反。\n换一个问题看，若每个分项都允许其余 5 行中表现最好的一行出场，ADAPT-M RFT 在 4 项中有 2 项单独领先、1 项持平。Spatial 上，OFT + RLinf 给出的参照是 99.4%，ADAPT-M RFT 为 99.2%，两者相差 0.2 个百分点。Long 上，OFT + RIPT-VLA 给出的参照是 94.4%，ADAPT-M RFT 为 96.4%，两者相差 2 个百分点。\n原表平均列中，ADAPT-M RFT 为 98.6%，较 OFT + RLinf 的 98%高 0.6 个百分点。",
+        "sources": [
+          {
+            "label": "arXiv 2612.25728v1 · S4.T4",
+            "url": "https://arxiv.org/html/2612.25728v1#S4.T4"
+          }
+        ]
+      },
+      {
+        "id": "reading-8",
+        "title": "LIBERO · Table A1 成功率",
+        "body": "只取空间套件，十项共五百回合。表内验证损失没有混入成功率。\n固定 Qwen3-VL-2B、数据划分与优化设置，四万步更新。\n这个受控实验和完整主表使用不同配方。第七号与第九号任务在两个先验下完全持平，平均改善无法解决所有难例。\n按表内数值复算，自适应先验 相比 固定先验，T0 高 6 个百分点，T1 高 2 个百分点，T2 高 4 个百分点，T3 高 8 个百分点，T4 高 4 个百分点，T5 高 2 个百分点，T6 高 6 个百分点，T7 相同，T8 高 12 个百分点，T9 相同，Average 高 4.4 个百分点。\n换一个问题看，若每个分项都允许其余 5 行中表现最好的一行出场，自适应先验 在 10 项中有 8 项单独领先、1 项持平。T7 上，Flow matching 给出的参照是 54%，自适应先验 为 42%，两者相差 12 个百分点。T8 上，固定先验 给出的参照是 84%，自适应先验 为 96%，两者相差 12 个百分点。\n原表平均列中，自适应先验 为 86.8%，较 固定先验 的 82.4%高 4.4 个百分点。",
+        "sources": [
+          {
+            "label": "arXiv 2612.25728v1 · A2.T1",
+            "url": "https://arxiv.org/html/2612.25728v1#A2.T1"
+          }
+        ]
+      },
+      {
+        "id": "reading-9",
+        "title": "ADAPT-M real · Table 5 成功率",
+        "body": "每项十次，将原表成功次数除以十再转为百分数，平均列沿用作者报告。\n直接转移仿真策略，真实环境没有微调和强化更新。\n六项共六十次，最终成功三十七次。相比监督版多十一回成功，PPS 仍只有三次。这里检验仿真训练成果能否保留到真实设备。\n按表内数值复算，ADAPT-M RFT 相比 ADAPT-M SFT，BBH 高 20 个百分点，HMic 高 20 个百分点，STB 高 20 个百分点，PEC 高 20 个百分点，PPS 高 10 个百分点，MCP 高 20 个百分点，Average 高 18.4 个百分点。\n换一个问题看，若每个分项都允许其余 4 行中表现最好的一行出场，ADAPT-M RFT 在 6 项中有 4 项单独领先、1 项持平。PEC 上，OpenVLA-OFT RFT 给出的参照是 70%，ADAPT-M RFT 为 60%，两者相差 10 个百分点。STB 上，OpenVLA-OFT RFT、ADAPT-M SFT 给出的参照是 60%，ADAPT-M RFT 为 80%，两者相差 20 个百分点。\n原表平均列中，ADAPT-M RFT 为 61.7%，较 OpenVLA-OFT RFT 的 53.3%高 8.4 个百分点。",
+        "sources": [
+          {
+            "label": "arXiv 2612.25728v1 · S4.T5",
+            "url": "https://arxiv.org/html/2612.25728v1#S4.T5"
+          }
+        ]
+      }
+    ],
+    "coverage": {
+      "level": "deep",
+      "scope": "primary-methods-experiments",
+      "source": "https://arxiv.org/html/2612.25728v1"
+    },
+    "figures": [],
+    "tables": [
+      {
+        "title": "LIBERO · Table 1（%）",
+        "columns": [
+          "方法或配置",
+          "Spatial",
+          "Object",
+          "Goal",
+          "Long",
+          "Average"
+        ],
+        "rows": [
+          [
+            "OpenVLA",
+            "82.1",
+            "87.3",
+            "77.4",
+            "51.8",
+            "74.7"
+          ],
+          [
+            "SpatialVLA",
+            "88.2",
+            "89.9",
+            "78.6",
+            "55.5",
+            "78.1"
+          ],
+          [
+            "KI-VLA",
+            "96.6",
+            "97.2",
+            "94.6",
+            "84.8",
+            "93.3"
+          ],
+          [
+            "OpenVLA-OFT",
+            "97.7",
+            "98.0",
+            "96.1",
+            "95.3",
+            "96.8"
+          ],
+          [
+            "π0.5",
+            "98.8",
+            "98.2",
+            "98.0",
+            "92.4",
+            "96.9"
+          ],
+          [
+            "ADAPT-M 固定",
+            "95.4",
+            "96.2",
+            "95.8",
+            "91.8",
+            "94.8"
+          ],
+          [
+            "ADAPT-M 自适应",
+            "97.6",
+            "99.8",
+            "98.0",
+            "94.6",
+            "97.5"
+          ]
+        ],
+        "locator": "Table 1",
+        "caption": "四十项标准任务，过滤失败演示后训练，各套五百回合。"
+      },
+      {
+        "title": "RoboTwin · Table 2（%）",
+        "columns": [
+          "方法或配置",
+          "BBH",
+          "HMic",
+          "STB",
+          "PEC",
+          "PPS",
+          "MCP",
+          "Average"
+        ],
+        "rows": [
+          [
+            "π0",
+            "59",
+            "96",
+            "53",
+            "60",
+            "22",
+            "41",
+            "55.2"
+          ],
+          [
+            "RDT",
+            "22",
+            "95",
+            "42",
+            "42",
+            "18",
+            "33",
+            "42.0"
+          ],
+          [
+            "OpenVLA-OFT SFT",
+            "28",
+            "45",
+            "41",
+            "77",
+            "17",
+            "28",
+            "39.3"
+          ],
+          [
+            "OpenVLA-OFT RFT",
+            "72",
+            "89",
+            "76",
+            "94",
+            "40",
+            "61",
+            "72.0"
+          ],
+          [
+            "固定 SFT",
+            "54",
+            "94",
+            "76",
+            "42",
+            "40",
+            "44",
+            "58.3"
+          ],
+          [
+            "固定 RFT",
+            "68",
+            "98",
+            "84",
+            "68",
+            "65",
+            "62",
+            "74.2"
+          ],
+          [
+            "ADAPT-M SFT",
+            "59",
+            "98",
+            "84",
+            "54",
+            "44",
+            "56",
+            "65.8"
+          ],
+          [
+            "ADAPT-M RFT",
+            "75",
+            "99",
+            "93",
+            "77",
+            "63",
+            "70",
+            "79.5"
+          ]
+        ],
+        "locator": "Table 2",
+        "caption": "RoboTwin 2.0 六任务每项一百个种子，缩写沿用表二。"
+      },
+      {
+        "title": "LIBERO · Table 4（%）",
+        "columns": [
+          "方法或配置",
+          "Spatial",
+          "Object",
+          "Goal",
+          "Long",
+          "Average"
+        ],
+        "rows": [
+          [
+            "VLA-RL",
+            "90.2",
+            "91.8",
+            "82.2",
+            "59.8",
+            "81.0"
+          ],
+          [
+            "TGRPO",
+            "90.4",
+            "92.2",
+            "81.0",
+            "59.2",
+            "80.7"
+          ],
+          [
+            "OFT + SimpleVLA-RL",
+            "98.2",
+            "98.7",
+            "98.8",
+            "91.7",
+            "96.9"
+          ],
+          [
+            "OFT + RIPT-VLA",
+            "99.0",
+            "98.6",
+            "98.2",
+            "94.4",
+            "97.6"
+          ],
+          [
+            "OFT + RLinf",
+            "99.4",
+            "99.8",
+            "98.8",
+            "94.0",
+            "98.0"
+          ],
+          [
+            "ADAPT-M RFT",
+            "99.2",
+            "100.0",
+            "98.8",
+            "96.4",
+            "98.6"
+          ]
+        ],
+        "locator": "Table 4",
+        "caption": "强化更新后的标准任务，每套仍为五百回合。"
+      },
+      {
+        "title": "LIBERO · Table A1（%）",
+        "columns": [
+          "方法或配置",
+          "T0",
+          "T1",
+          "T2",
+          "T3",
+          "T4",
+          "T5",
+          "T6",
+          "T7",
+          "T8",
+          "T9",
+          "Average"
+        ],
+        "rows": [
+          [
+            "Diffusion",
+            "62",
+            "44",
+            "62",
+            "64",
+            "34",
+            "26",
+            "48",
+            "44",
+            "54",
+            "32",
+            "47.0"
+          ],
+          [
+            "Flow matching",
+            "48",
+            "58",
+            "54",
+            "72",
+            "50",
+            "38",
+            "72",
+            "54",
+            "56",
+            "38",
+            "54.0"
+          ],
+          [
+            "Normalizing flow",
+            "52",
+            "46",
+            "72",
+            "76",
+            "30",
+            "44",
+            "60",
+            "50",
+            "42",
+            "22",
+            "49.4"
+          ],
+          [
+            "按任务先验",
+            "84",
+            "88",
+            "90",
+            "86",
+            "88",
+            "84",
+            "90",
+            "46",
+            "82",
+            "48",
+            "78.6"
+          ],
+          [
+            "固定先验",
+            "94",
+            "94",
+            "92",
+            "90",
+            "94",
+            "90",
+            "92",
+            "42",
+            "84",
+            "52",
+            "82.4"
+          ],
+          [
+            "自适应先验",
+            "100",
+            "96",
+            "96",
+            "98",
+            "98",
+            "92",
+            "98",
+            "42",
+            "96",
+            "52",
+            "86.8"
+          ]
+        ],
+        "locator": "Table A1",
+        "caption": "只取空间套件，十项共五百回合。表内验证损失没有混入成功率。"
+      },
+      {
+        "title": "ADAPT-M real · Table 5（%）",
+        "columns": [
+          "方法或配置",
+          "BBH",
+          "HMic",
+          "STB",
+          "PEC",
+          "PPS",
+          "MCP",
+          "Average"
+        ],
+        "rows": [
+          [
+            "OpenVLA-OFT SFT",
+            "20",
+            "40",
+            "40",
+            "60",
+            "0",
+            "20",
+            "30"
+          ],
+          [
+            "OpenVLA-OFT RFT",
+            "50",
+            "70",
+            "60",
+            "70",
+            "20",
+            "50",
+            "53.3"
+          ],
+          [
+            "固定先验",
+            "30",
+            "50",
+            "50",
+            "30",
+            "20",
+            "30",
+            "35"
+          ],
+          [
+            "ADAPT-M SFT",
+            "30",
+            "70",
+            "60",
+            "40",
+            "20",
+            "40",
+            "43.3"
+          ],
+          [
+            "ADAPT-M RFT",
+            "50",
+            "90",
+            "80",
+            "60",
+            "30",
+            "60",
+            "61.7"
+          ]
+        ],
+        "locator": "Table 5",
+        "caption": "每项十次，将原表成功次数除以十再转为百分数，平均列沿用作者报告。"
+      }
+    ],
+    "benchmarkReview": {
+      "status": "extracted",
+      "checkedAt": "2026-12-22",
+      "note": "已核对 LIBERO、RoboTwin、ADAPT-M real 相关的原表与评测条件。固定后验下的理论界不保证最终闭环成功率，真机仅每项十次。"
+    }
+  }
+}
