@@ -1,0 +1,374 @@
+{
+  "schemaVersion": 2,
+  "paper": {
+    "id": "p178",
+    "name": "Native-RUA-9B",
+    "title": "Native-RUA: Learning to Use Robots Beyond Action Policies",
+    "team": "Zidong Wang, Bolun Wang, Zile Wang et al.",
+    "venue": "arXiv",
+    "publicationType": "preprint",
+    "publicationStatus": "arXiv v1 预印本",
+    "firstPublished": "2026-12-17",
+    "dateNote": "首次公开日期以 arXiv v1 为据。",
+    "collectionMonth": "2026-12",
+    "versionNote": "已核对 arXiv 2612.28879v1 方法与原表，首发日保留 v1 日期。",
+    "topics": [
+      "spatial",
+      "memory",
+      "action"
+    ],
+    "tags": [
+      "机器人代理",
+      "多视角三角化",
+      "事件反馈"
+    ],
+    "priority": "deep",
+    "contribution": "让模型用多视角图像标定三维锚点，逐轮生成可执行的机器人子目标，在状态变化或执行异常时重看现场。",
+    "findings": "RoboDojo 五维成功率 51.25%，RoboTwin 仅干净训练后随机场景 55.6%，LIBERO-Plus 83.3%。",
+    "limitations": "依赖标定、动作原语及模拟器奖励，真机展示没有足够多重复试验支持外推。",
+    "insight": "应把几何误差和计划失误分开，并保留一轮操作之后用于纠错的执行回执。",
+    "readingFocus": "RoboDojo、RoboTwin、LIBERO、LIBERO-Plus、LIBERO-PRO",
+    "evidence": "checked",
+    "evidenceNote": "作者报告及实验条件，未独立复现。",
+    "hasCautionaryResult": true,
+    "sources": [
+      {
+        "label": "首发版本",
+        "url": "https://arxiv.org/abs/2612.28879v1"
+      },
+      {
+        "label": "正文与实验 · v1",
+        "url": "https://arxiv.org/html/2612.28879v1"
+      }
+    ],
+    "paperUrl": "https://arxiv.org/abs/2612.28879v1",
+    "arxiv": "2612.28879",
+    "doi": ""
+  },
+  "publication": {
+    "firstArxivAt": "2026-12-17",
+    "firstArxivSource": "https://arxiv.org/abs/2612.28879v1",
+    "latestArxivVersion": "v1",
+    "latestArxivAt": "2026-12-17",
+    "status": "preprint",
+    "venue": "arXiv",
+    "doi": "",
+    "acceptedAt": null,
+    "publishedAt": null,
+    "lastCheckedAt": "2026-12-22",
+    "history": [
+      {
+        "kind": "arxiv_first",
+        "date": "2026-12-17",
+        "observedAt": "2026-12-22",
+        "venue": "arXiv",
+        "source": "https://arxiv.org/abs/2612.28879v1",
+        "note": "原始提交日期。"
+      }
+    ],
+    "alerts": []
+  },
+  "note": {
+    "status": "expanded",
+    "updatedAt": "2026-12-22",
+    "verifiedAt": "2026-12-22",
+    "version": "arXiv 2612.28879v1 · 方法与实验",
+    "sections": [
+      {
+        "id": "reading-1",
+        "title": "为什么要把任务切成可检查的子目标",
+        "body": "抓取失败之后再次复用最初的位姿，可能推走已经移动的物体。代理若把整个任务一次写完，只能在程序已有的分支中选择。这里让模型提交一个可以执行的子目标，待执行器返回现场变化再决定下一步。研究问题随之变成模型能否准确说出要操作的对象、给出尺度可靠的位置，以及在动作没有达到预期时换一种方案。",
+        "sources": [
+          {
+            "label": "arXiv 2612.28879v1 · S1",
+            "url": "https://arxiv.org/html/2612.28879v1#S1"
+          }
+        ]
+      },
+      {
+        "id": "reading-2",
+        "title": "从像素指认到相对运动",
+        "body": "模型读取带坐标网格的多视角 RGB，在各视图指认相同语义点。相机标定把它们变成基座坐标系中的射线，经三角化得到空间锚点。接近、下降和抓取可用相对锚点的偏移表示，方向敏感的偏移再按物体朝向旋转。移动物体时无需整段重猜绝对坐标。不同视角若指向了不同零件，几何解仍可能错误，所以要检查射线是否一致。",
+        "sources": [
+          {
+            "label": "arXiv 2612.28879v1 · S3.SS2",
+            "url": "https://arxiv.org/html/2612.28879v1#S3.SS2"
+          }
+        ]
+      },
+      {
+        "id": "reading-3",
+        "title": "为什么历史锚点要带版本",
+        "body": "物体被挪动后，旧图中的像素依然清晰却失去了时效。系统将记忆和场景状态绑定，让仍然有效的几何结果跨轮复用，需要刷新的观察则留下标记。这也避免把所有图像、代码与推理全部堆进有限上下文。可用一个简单干预检查记忆效果，在第一次抓取失败后悄悄移动物体，再观察下一轮是否重新定位。测试时还可以留下未移动的参照物，观察代理是否只刷新受影响的点，避免把每轮全量重算误当成正确的状态管理。",
+        "sources": [
+          {
+            "label": "arXiv 2612.28879v1 · S3.SS2",
+            "url": "https://arxiv.org/html/2612.28879v1#S3.SS2"
+          }
+        ]
+      },
+      {
+        "id": "reading-4",
+        "title": "训练目标怎样从写代码过渡到执行成功",
+        "body": "持续预训练把空间推理样本和机器人代码放在一起，使视觉语言模型熟悉网格读数及通用动作原语。之后用筛选过的多轮轨迹进行监督学习，再交替做在线组相对策略优化和生成轨迹的监督巩固。这样下一轮从已经看过执行结果的模型开始。收益同时依赖成功样本筛选与在线探索，不能把整段提升归给某一个损失项。",
+        "sources": [
+          {
+            "label": "arXiv 2612.28879v1 · S3.SS4",
+            "url": "https://arxiv.org/html/2612.28879v1#S3.SS4"
+          }
+        ]
+      },
+      {
+        "id": "reading-5",
+        "title": "十种子消融为何比主表高",
+        "body": "固定子集每个条件每项仅十个种子，两种场景名义合计一千回合。无网格代码监督得到随机场景 13.2%，坐标网格与三角化后为 38.8%。第四轮在固定桌高时为 48.3%，加入桌面标定后为 60.3%。主表是百种子一万回合，不能用最后一项消融覆盖主表。前两个版本的轨迹数也有约一百条差距。",
+        "sources": [
+          {
+            "label": "arXiv 2612.28879v1 · A2.T12",
+            "url": "https://arxiv.org/html/2612.28879v1#A2.T12"
+          }
+        ]
+      },
+      {
+        "id": "reading-6",
+        "title": "哪些场景会暴露接口的边界",
+        "body": "事件触发减少了持续运行视觉语言模型的次数，但追接快速运动物体需要低延迟更新。刚性锚点也难概括布料这一类持续形变的表面。并行仿真可以反复重置并自动给出奖励，真机的执行磨损与人工复位成本不同。文中物理双臂展示可作为接口运行实例，暂不能为跨硬件成功率提供分母。",
+        "sources": [
+          {
+            "label": "arXiv 2612.28879v1 · S6",
+            "url": "https://arxiv.org/html/2612.28879v1#S6"
+          }
+        ]
+      },
+      {
+        "id": "reading-7",
+        "title": "RoboDojo · Table 9 成功率",
+        "body": "RoboDojo 四十二项双臂任务，三个种子共 6300 回合，五维宏平均。\n三万二千上下文，记录附录均值，标准差为 0.32 个百分点。\n主表四舍五入成 51.3%，去掉开放任务的 52.85% 属于四维统计。\nNative-RUA-9B 的分项读数为 Generalization 41.61%、Precision 66.5%、Long Horizon 46.75%、Memory 56.56%、Open 44.83%。其中 Precision 与 Generalization 相差 24.89 个百分点。",
+        "sources": [
+          {
+            "label": "arXiv 2612.28879v1 · A2.T9",
+            "url": "https://arxiv.org/html/2612.28879v1#A2.T9"
+          }
+        ]
+      },
+      {
+        "id": "reading-8",
+        "title": "RoboDojo · Table 9 过程得分",
+        "body": "同一批任务的五维过程得分。\n三个种子等权，整体标准差为 0.12 分。\n长程任务的过程分与完整成功率数值相距较大，应检查后半段失败。两个量不能直接相除估计恢复概率。\nNative-RUA-9B 的分项读数为 Generalization 48.47分、Precision 73.04分、Long Horizon 66.78分、Memory 58.43分、Open 52.45分。其中 Precision 与 Generalization 相差 24.57 分。",
+        "sources": [
+          {
+            "label": "arXiv 2612.28879v1 · A2.T9",
+            "url": "https://arxiv.org/html/2612.28879v1#A2.T9"
+          }
+        ]
+      },
+      {
+        "id": "reading-9",
+        "title": "RoboTwin · Table 3 成功率",
+        "body": "RoboTwin 2.0 五十项，百种子主实验，干净和随机化场景。\n仅干净训练，320 × 240 RGB 加已标定几何，无额外分割器。\n与视觉动作基线在干净场景十分接近，差距主要来自随机条件。\n按表内数值复算，Native-RUA-9B 相比 π0.5，Clean 高 0.1 个百分点，Random 高 9.6 个百分点，Average 高 4.9 个百分点。",
+        "sources": [
+          {
+            "label": "arXiv 2612.28879v1 · S4.T3",
+            "url": "https://arxiv.org/html/2612.28879v1#S4.T3"
+          }
+        ]
+      },
+      {
+        "id": "reading-10",
+        "title": "LIBERO · Table 4 成功率",
+        "body": "标准四套 LIBERO，共两千回合。\n从原始任务学习，PEAR 使用更大的模型和上下文。\n对象组接近饱和，目标与长任务的差异更大。\n按表内数值复算，Native-RUA-9B 相比 PEAR，Spatial 高 9.6 个百分点，Object 高 2.2 个百分点，Goal 高 34.4 个百分点，Long 高 39.4 个百分点，Average 高 21.4 个百分点。",
+        "sources": [
+          {
+            "label": "arXiv 2612.28879v1 · S4.T4",
+            "url": "https://arxiv.org/html/2612.28879v1#S4.T4"
+          }
+        ]
+      },
+      {
+        "id": "reading-11",
+        "title": "LIBERO-Plus · Table 4 成功率",
+        "body": "标准训练迁移至 Plus 七类共 10030 回合，按回合加权。\n基线沿用各自发布协议。\n附表十中相机变化为 73.2%，机器人变化为 91.7%，不能对分项直接平均代替回合加权。\n按表内数值复算，Native-RUA-9B 相比 PEAR，Average 高 21.1 个百分点。",
+        "sources": [
+          {
+            "label": "arXiv 2612.28879v1 · S4.T4",
+            "url": "https://arxiv.org/html/2612.28879v1#S4.T4"
+          }
+        ]
+      },
+      {
+        "id": "reading-12",
+        "title": "LIBERO-PRO · Table 4 成功率",
+        "body": "标准训练迁移至四轴变化，7900 回合，四轴等权。\n保留每轴 40、40、39、39 个有效变体。\n附表十中任务与交换均约六成半，语言变化达 92.3%。跨三个基准均值 84.4% 没有作为新基准加入。\n按表内数值复算，Native-RUA-9B 相比 PEAR，Average 高 12.1 个百分点。",
+        "sources": [
+          {
+            "label": "arXiv 2612.28879v1 · S4.T4",
+            "url": "https://arxiv.org/html/2612.28879v1#S4.T4"
+          }
+        ]
+      }
+    ],
+    "coverage": {
+      "level": "deep",
+      "scope": "primary-methods-experiments",
+      "source": "https://arxiv.org/html/2612.28879v1"
+    },
+    "figures": [],
+    "tables": [
+      {
+        "title": "RoboDojo · Table 9（%）",
+        "columns": [
+          "方法或配置",
+          "Generalization",
+          "Precision",
+          "Long Horizon",
+          "Memory",
+          "Open",
+          "Average"
+        ],
+        "rows": [
+          [
+            "Native-RUA-9B",
+            "41.61",
+            "66.50",
+            "46.75",
+            "56.56",
+            "44.83",
+            "51.25"
+          ]
+        ],
+        "locator": "Table 9",
+        "caption": "RoboDojo 四十二项双臂任务，三个种子共 6300 回合，五维宏平均。"
+      },
+      {
+        "title": "RoboDojo · Table 9（分）",
+        "columns": [
+          "方法或配置",
+          "Generalization",
+          "Precision",
+          "Long Horizon",
+          "Memory",
+          "Open",
+          "Average"
+        ],
+        "rows": [
+          [
+            "Native-RUA-9B",
+            "48.47",
+            "73.04",
+            "66.78",
+            "58.43",
+            "52.45",
+            "59.83"
+          ]
+        ],
+        "locator": "Table 9",
+        "caption": "同一批任务的五维过程得分。"
+      },
+      {
+        "title": "RoboTwin · Table 3（%）",
+        "columns": [
+          "方法或配置",
+          "Clean",
+          "Random",
+          "Average"
+        ],
+        "rows": [
+          [
+            "EventVLA",
+            "65.6",
+            "15.7",
+            "40.7"
+          ],
+          [
+            "π0.5",
+            "70.7",
+            "46",
+            "58.3"
+          ],
+          [
+            "Native-RUA-9B",
+            "70.8",
+            "55.6",
+            "63.2"
+          ]
+        ],
+        "locator": "Table 3",
+        "caption": "RoboTwin 2.0 五十项，百种子主实验，干净和随机化场景。"
+      },
+      {
+        "title": "LIBERO · Table 4（%）",
+        "columns": [
+          "方法或配置",
+          "Spatial",
+          "Object",
+          "Goal",
+          "Long",
+          "Average"
+        ],
+        "rows": [
+          [
+            "PEAR",
+            "85.8",
+            "97",
+            "61.4",
+            "53.2",
+            "74.4"
+          ],
+          [
+            "Native-RUA-9B",
+            "95.4",
+            "99.2",
+            "95.8",
+            "92.6",
+            "95.8"
+          ]
+        ],
+        "locator": "Table 4",
+        "caption": "标准四套 LIBERO，共两千回合。"
+      },
+      {
+        "title": "LIBERO-Plus · Table 4（%）",
+        "columns": [
+          "方法或配置",
+          "Average"
+        ],
+        "rows": [
+          [
+            "PEAR",
+            "62.2"
+          ],
+          [
+            "Native-RUA-9B",
+            "83.3"
+          ]
+        ],
+        "locator": "Table 4",
+        "caption": "标准训练迁移至 Plus 七类共 10030 回合，按回合加权。"
+      },
+      {
+        "title": "LIBERO-PRO · Table 4（%）",
+        "columns": [
+          "方法或配置",
+          "Average"
+        ],
+        "rows": [
+          [
+            "PEAR",
+            "62.1"
+          ],
+          [
+            "Native-RUA-9B",
+            "74.2"
+          ]
+        ],
+        "locator": "Table 4",
+        "caption": "标准训练迁移至四轴变化，7900 回合，四轴等权。"
+      }
+    ],
+    "benchmarkReview": {
+      "status": "extracted",
+      "checkedAt": "2026-12-22",
+      "note": "已核对 RoboDojo、RoboTwin、LIBERO、LIBERO-Plus、LIBERO-PRO 相关的原表与评测条件。依赖标定、动作原语及模拟器奖励，真机展示没有足够多重复试验支持外推。"
+    }
+  }
+}

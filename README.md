@@ -8,12 +8,14 @@
 
 | 内容 | 数量 | 统计口径 |
 | --- | ---: | --- |
-| 论文与笔记 | 168 | 按论文去重，保留版本和首发日期 |
+| 论文与笔记 | 189 | 按论文去重，保留版本和首发日期 |
 | 精读 | 3 | 146 个段落、图表与批注定位单元 |
-| 评测条件 | 263 | 由 434 条原始赛道按任务、环境和指标归组 |
-| 结果 | 1,496 | 1,497 条来源记录中有 1 条已被有据可查的修订替代 |
+| 评测条件 | 283 | 公开榜单由 485 条展示赛道归组，目录保留 538 条来源赛道 |
+| 结果 | 1,553 | 公开榜单展示行。目录共 1,830 条来源记录，其中 1 条已被修订替代 |
 
-本次新增 WAMology、SwiftWAM、DirectAct、GoWAM、Web-VLA、LIBERO-Belt、AlignVLA、MiDiVLA 和 Gaia-VLA。详见[变更记录](CHANGELOG.md)和[检索审计](maintenance/audits/discovery/discovery-2026-11-18-2026-12-22-final.json)。候选论文不计入收录量。
+在 [917 条候选复筛](maintenance/audits/discovery/candidate-review-20261222.md) 中补录 21 篇论文、104 条评测赛道与 333 行结果。另附逐条筛选依据与原文定位。
+
+同日第一批新增 WAMology、SwiftWAM、DirectAct、GoWAM、Web-VLA、LIBERO-Belt、AlignVLA、MiDiVLA 和 Gaia-VLA。详见[变更记录](CHANGELOG.md)和[检索审计](maintenance/audits/discovery/discovery-2026-11-18-2026-12-22-final.json)。候选论文不计入收录量。
 
 ## 阅读和核验
 

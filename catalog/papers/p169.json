@@ -1,0 +1,404 @@
+{
+  "schemaVersion": 2,
+  "paper": {
+    "id": "p169",
+    "name": "SANA-Robot",
+    "title": "SANA-Robot: Efficient World Action Model with Hybrid Memory",
+    "team": "Yuyang Zhao, Zekai Li, Yicheng Pan et al.",
+    "venue": "arXiv",
+    "publicationType": "preprint",
+    "publicationStatus": "arXiv v1 预印本",
+    "firstPublished": "2026-11-21",
+    "dateNote": "首次公开日期以 arXiv v1 为据。",
+    "collectionMonth": "2026-12",
+    "versionNote": "已核对 arXiv 2611.28943v1 方法与原表，首发日保留 v1 日期。",
+    "topics": [
+      "memory",
+      "world",
+      "efficiency"
+    ],
+    "tags": [
+      "混合记忆",
+      "异步执行",
+      "低比特推理"
+    ],
+    "priority": "deep",
+    "contribution": "把线性递推记忆与局部注意力放进同一个世界动作模型，并为异步控制维护不同相位的历史。",
+    "findings": "RoboDojo 仿真得分 34.31，成功率 27.09%。RoboTwin 仅干净示范训练后随机场景 73.3%，LIBERO-Plus 94.0%。",
+    "limitations": "30 Hz 是异步执行频率，单次推理仍超过 100 ms。开放词汇任务成功率仅 4.58%。",
+    "insight": "先核对记忆是否与请求时间对齐，再讨论模型容量和算力。",
+    "readingFocus": "RoboDojo、RoboTwin、LIBERO-Plus、LIBERO-PRO",
+    "evidence": "checked",
+    "evidenceNote": "作者报告及实验条件，未独立复现。",
+    "hasCautionaryResult": true,
+    "sources": [
+      {
+        "label": "首发版本",
+        "url": "https://arxiv.org/abs/2611.28943v1"
+      },
+      {
+        "label": "正文与实验 · v1",
+        "url": "https://arxiv.org/html/2611.28943v1"
+      }
+    ],
+    "paperUrl": "https://arxiv.org/abs/2611.28943v1",
+    "arxiv": "2611.28943",
+    "doi": ""
+  },
+  "publication": {
+    "firstArxivAt": "2026-11-21",
+    "firstArxivSource": "https://arxiv.org/abs/2611.28943v1",
+    "latestArxivVersion": "v1",
+    "latestArxivAt": "2026-11-21",
+    "status": "preprint",
+    "venue": "arXiv",
+    "doi": "",
+    "acceptedAt": null,
+    "publishedAt": null,
+    "lastCheckedAt": "2026-12-22",
+    "history": [
+      {
+        "kind": "arxiv_first",
+        "date": "2026-11-21",
+        "observedAt": "2026-12-22",
+        "venue": "arXiv",
+        "source": "https://arxiv.org/abs/2611.28943v1",
+        "note": "原始提交日期。"
+      }
+    ],
+    "alerts": []
+  },
+  "note": {
+    "status": "expanded",
+    "updatedAt": "2026-12-22",
+    "verifiedAt": "2026-12-22",
+    "version": "arXiv 2611.28943v1 · 方法与实验",
+    "sections": [
+      {
+        "id": "reading-1",
+        "title": "任务为何需要两个时间尺度",
+        "body": "以按指定次数按下按钮为例，眼前的按钮位置能告诉策略如何接触，却不能告诉它已经按过几次。把最近几帧全部保存，可以解决前一种需求，但会在执行很久后丢失早期事件。把全部过去压成同一个向量又很难保留接触细节。论文对这两个问题分别安排计算路径，并把上限从已执行的总步数转移到最近的窗口大小。",
+        "sources": [
+          {
+            "label": "arXiv 2611.28943v1 · S1",
+            "url": "https://arxiv.org/html/2611.28943v1#S1"
+          }
+        ]
+      },
+      {
+        "id": "reading-2",
+        "title": "哪些状态应该跨块保存",
+        "body": "基础网络交替使用门控增量网络与常规注意力。前者更新固定容量的递归状态，后者在首帧和最近若干动作块中检索。首帧保留初始场景参照，滑动窗口携带较精细的局部内容，块之间遵守因果顺序。单次读取的开销不会随历史无限增长，但相同容量需要不断覆盖旧状态，不能从恒定开销推出任意长度的精确计数能力。",
+        "sources": [
+          {
+            "label": "arXiv 2611.28943v1 · S2.SS2",
+            "url": "https://arxiv.org/html/2611.28943v1#S2.SS2"
+          }
+        ]
+      },
+      {
+        "id": "reading-3",
+        "title": "视频、状态和动作如何一起训练",
+        "body": "以 Sana-Video 2 初始化，四分之一自注意力层使用 softmax。一个样本对应三十二个控制步，包含当前图像潜变量、本体感觉、动作序列和未来潜变量。先在单块上按八比一比一分配策略、正向与逆向动力学任务，训练十万步，全局批量 4096。联合训练允许模型利用观测变化学习动态关系，部署策略时没有真实的未来图像作为输入。",
+        "sources": [
+          {
+            "label": "arXiv 2611.28943v1 · S4.SS4",
+            "url": "https://arxiv.org/html/2611.28943v1#S4.SS4"
+          }
+        ]
+      },
+      {
+        "id": "reading-4",
+        "title": "记忆续训改变了什么",
+        "body": "第二阶段只继续训练策略，把最长八个块的窗口送入带历史的网络，峰值学习率降到0.00005，另训练五万步。训练按块提供真实历史，执行时看到的是自身动作造成的观测。由此产生的偏差在发生错误后尤其明显。要分离记忆结构的贡献，应比较相同初始化、同一批数据上改变记忆的对照，而非只比较基础模型和续训模型。",
+        "sources": [
+          {
+            "label": "arXiv 2611.28943v1 · S4.SS4",
+            "url": "https://arxiv.org/html/2611.28943v1#S4.SS4"
+          }
+        ]
+      },
+      {
+        "id": "reading-5",
+        "title": "异步执行为何需要多份缓存",
+        "body": "旧块尚未执行完就发起新请求，会让相邻请求间隔短于三十二步。若提前十六步启动，起始位置在两种余数间切换；提前八步则有四种。作者依相位分别维护历史，让请求能读取与训练时块边界一致的上下文。提前量还要对齐视频采样步长。延迟被旧动作的执行覆盖时，控制仍连续，但新观测对动作产生影响依然需要等待。",
+        "sources": [
+          {
+            "label": "arXiv 2611.28943v1 · S5.SS1",
+            "url": "https://arxiv.org/html/2611.28943v1#S5.SS1"
+          }
+        ]
+      },
+      {
+        "id": "reading-6",
+        "title": "同步耗时和闭环控制频率",
+        "body": "表二限定单请求和四次去噪，计入视频编码、预填充与去噪。RTX 5090 从直接运行的 607.8 毫秒降到优化后的 173.3 毫秒，加入 NVFP4 后为 115.0 毫秒。Jetson Thor 同一低比特列为 288.0 毫秒。边缘端能够按三十赫兹发送控制指令，依赖每次预测输出多个动作，不能据此宣称每秒做三十次独立视觉决策。",
+        "sources": [
+          {
+            "label": "arXiv 2611.28943v1 · S5.T2",
+            "url": "https://arxiv.org/html/2611.28943v1#S5.T2"
+          }
+        ]
+      },
+      {
+        "id": "reading-7",
+        "title": "同初始化下的记忆对照",
+        "body": "在 RoboDojo 记忆类实验中，改用 VPP2 与 InternW0-Δ 的记忆设计分别得到 28.3% 与 31.4%，作者方案为 48.8%。这是图九的结构对照，不能替换表三的正式记忆列。正文还报告按键计数任务的强差异，应优先检查是否必须保持跨块状态，而非把该项优势外推到每种操作。",
+        "sources": [
+          {
+            "label": "arXiv 2611.28943v1 · S8.SS1",
+            "url": "https://arxiv.org/html/2611.28943v1#S8.SS1"
+          }
+        ]
+      },
+      {
+        "id": "reading-8",
+        "title": "RoboDojo · Table 3 过程得分",
+        "body": "ARX X5 仿真共四十二项双臂任务，单元格左侧为过程得分。\nSANA-Robot-AR 采用块级混合记忆，GPT-6 Astra 是该论文列出的另一类控制方案。\n开放指令上模型明显落后，完整平均掩盖了语言开放性与精密控制的不同优势。\n按表内数值复算，SANA-Robot-AR 相比 GPT-6 Astra，Generalization 低 6.75 分，Precision 高 25.68 分，Long Horizon 高 27.23 分，Memory 高 9.69 分，Open 低 29.15 分，Average 高 5.34 分。两者在 Open 与 Long Horizon 上的优劣次序相反。",
+        "sources": [
+          {
+            "label": "arXiv 2611.28943v1 · S6.T3",
+            "url": "https://arxiv.org/html/2611.28943v1#S6.T3"
+          }
+        ]
+      },
+      {
+        "id": "reading-9",
+        "title": "RoboDojo · Table 3 成功率",
+        "body": "同一表右侧为完整任务成功率，五个能力维度按原表保留。\n训练使用历史窗口，表中基线取自作者汇总，未统一外部工具调用预算。\n长时任务得分 48.68 而成功率为 28.75%，执行了一部分步骤不等于完整交付。\n按表内数值复算，SANA-Robot-AR 相比 GPT-6 Astra，Generalization 低 9.39 个百分点，Precision 高 24.67 个百分点，Long Horizon 高 20.5 个百分点，Memory 高 13.66 个百分点，Open 低 26.42 个百分点，Average 高 4.61 个百分点。两者在 Open 与 Precision 上的优劣次序相反。",
+        "sources": [
+          {
+            "label": "arXiv 2611.28943v1 · S6.T3",
+            "url": "https://arxiv.org/html/2611.28943v1#S6.T3"
+          }
+        ]
+      },
+      {
+        "id": "reading-10",
+        "title": "RoboTwin · Table 4 成功率",
+        "body": "RoboTwin 2.0 五十项任务，同一检查点测试干净和随机环境。\n只用 2500 条干净示范后训练，头部和双腕相机观测。\n切换随机环境时作者方法下降 18.5 个百分点。比较前需先排除用随机场景示范共同训练的配置。\n按表内数值复算，SANA-Robot-AR 相比 InternW0-Δ，Clean 高 1.8 个百分点，Random 高 1.4 个百分点，Average 高 1.6 个百分点。",
+        "sources": [
+          {
+            "label": "arXiv 2611.28943v1 · S6.T4",
+            "url": "https://arxiv.org/html/2611.28943v1#S6.T4"
+          }
+        ]
+      },
+      {
+        "id": "reading-11",
+        "title": "LIBERO-Plus · Table 5 成功率",
+        "body": "LIBERO 四套示范联合训练后零样本测试七类扰动。\n外部及腕部相机均为 256 像素方图，后训练八千步，每步约 178 个块。\n总分接近饱和时，相机变化仍是有辨别力的一列。这里的 94.0% 是原表 Total，未用七列简单平均替换。\n按表内数值复算，SANA-Robot-AR 相比 InternW0-Δ，Camera 低 6.5 个百分点，Robot 高 7.3 个百分点，Language 高 1 个百分点，Light 高 3.9 个百分点，Background 低 0.6 个百分点，Noise 高 0.4 个百分点，Layout 高 3.4 个百分点，Average 高 1.2 个百分点。两者在 Camera 与 Robot 上的优劣次序相反。",
+        "sources": [
+          {
+            "label": "arXiv 2611.28943v1 · S6.T5",
+            "url": "https://arxiv.org/html/2611.28943v1#S6.T5"
+          }
+        ]
+      },
+      {
+        "id": "reading-12",
+        "title": "LIBERO-PRO · Table 6 成功率",
+        "body": "LIBERO-PRO 的物体、位置、语义和任务四项，使用并排表格的左表。\n同一 LIBERO 后训练策略，没有针对目标扰动继续训练。\n位置和任务两列都低于一半。与右侧 LIBERO-Max 的 Base 和 Dynamic 不能合成新的成功率。\nSANA-Robot-AR 的分项读数为 Object 88.95%、Position 47.65%、Semantic 98.1%、Task 37.65%。其中 Semantic 与 Task 相差 60.45 个百分点。",
+        "sources": [
+          {
+            "label": "arXiv 2611.28943v1 · S6.T7",
+            "url": "https://arxiv.org/html/2611.28943v1#S6.T7"
+          }
+        ]
+      }
+    ],
+    "coverage": {
+      "level": "deep",
+      "scope": "primary-methods-experiments",
+      "source": "https://arxiv.org/html/2611.28943v1"
+    },
+    "figures": [],
+    "tables": [
+      {
+        "title": "RoboDojo · Table 3（分）",
+        "columns": [
+          "方法或配置",
+          "Generalization",
+          "Precision",
+          "Long Horizon",
+          "Memory",
+          "Open",
+          "Average"
+        ],
+        "rows": [
+          [
+            "InternW0-Δ",
+            "30.09",
+            "31.98",
+            "46.29",
+            "34.67",
+            "10.84",
+            "30.77"
+          ],
+          [
+            "GPT-6 Astra",
+            "33.36",
+            "12.65",
+            "21.45",
+            "43.04",
+            "34.36",
+            "28.97"
+          ],
+          [
+            "SANA-Robot-AR",
+            "26.61",
+            "38.33",
+            "48.68",
+            "52.73",
+            "5.21",
+            "34.31"
+          ]
+        ],
+        "locator": "Table 3",
+        "caption": "ARX X5 仿真共四十二项双臂任务，单元格左侧为过程得分。"
+      },
+      {
+        "title": "RoboDojo · Table 3（%）",
+        "columns": [
+          "方法或配置",
+          "Generalization",
+          "Precision",
+          "Long Horizon",
+          "Memory",
+          "Open",
+          "Average"
+        ],
+        "rows": [
+          [
+            "InternW0-Δ",
+            "22.78",
+            "23.25",
+            "29.33",
+            "34",
+            "10.17",
+            "23.91"
+          ],
+          [
+            "GPT-6 Astra",
+            "30.50",
+            "4",
+            "8.25",
+            "38.67",
+            "31",
+            "22.48"
+          ],
+          [
+            "SANA-Robot-AR",
+            "21.11",
+            "28.67",
+            "28.75",
+            "52.33",
+            "4.58",
+            "27.09"
+          ]
+        ],
+        "locator": "Table 3",
+        "caption": "同一表右侧为完整任务成功率，五个能力维度按原表保留。"
+      },
+      {
+        "title": "RoboTwin · Table 4（%）",
+        "columns": [
+          "方法或配置",
+          "Clean",
+          "Random",
+          "Average"
+        ],
+        "rows": [
+          [
+            "OpenWAM-α",
+            "89.4",
+            "48.7",
+            "69"
+          ],
+          [
+            "InternW0-Δ",
+            "90",
+            "71.9",
+            "81"
+          ],
+          [
+            "SANA-Robot-AR",
+            "91.8",
+            "73.3",
+            "82.6"
+          ]
+        ],
+        "locator": "Table 4",
+        "caption": "RoboTwin 2.0 五十项任务，同一检查点测试干净和随机环境。"
+      },
+      {
+        "title": "LIBERO-Plus · Table 5（%）",
+        "columns": [
+          "方法或配置",
+          "Camera",
+          "Robot",
+          "Language",
+          "Light",
+          "Background",
+          "Noise",
+          "Layout",
+          "Average"
+        ],
+        "rows": [
+          [
+            "InternW0-Δ",
+            "90.6",
+            "91.1",
+            "92.9",
+            "95.8",
+            "99.4",
+            "94",
+            "88.4",
+            "92.8"
+          ],
+          [
+            "SANA-Robot-AR",
+            "84.1",
+            "98.4",
+            "93.9",
+            "99.7",
+            "98.8",
+            "94.4",
+            "91.8",
+            "94"
+          ]
+        ],
+        "locator": "Table 5",
+        "caption": "LIBERO 四套示范联合训练后零样本测试七类扰动。"
+      },
+      {
+        "title": "LIBERO-PRO · Table 6（%）",
+        "columns": [
+          "方法或配置",
+          "Object",
+          "Position",
+          "Semantic",
+          "Task",
+          "Average"
+        ],
+        "rows": [
+          [
+            "SANA-Robot-AR",
+            "88.95",
+            "47.65",
+            "98.10",
+            "37.65",
+            "68.09"
+          ]
+        ],
+        "locator": "Table 6",
+        "caption": "LIBERO-PRO 的物体、位置、语义和任务四项，使用并排表格的左表。"
+      }
+    ],
+    "benchmarkReview": {
+      "status": "extracted",
+      "checkedAt": "2026-12-22",
+      "note": "已核对 RoboDojo、RoboTwin、LIBERO-Plus、LIBERO-PRO 相关的原表与评测条件。30 Hz 是异步执行频率，单次推理仍超过 100 ms。开放词汇任务成功率仅 4.58%。"
+    }
+  }
+}

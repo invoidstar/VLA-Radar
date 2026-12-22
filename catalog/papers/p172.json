@@ -1,0 +1,332 @@
+{
+  "schemaVersion": 2,
+  "paper": {
+    "id": "p172",
+    "name": "Drift-WAM",
+    "title": "Drift-WAM: Tailoring Video and Action Objectives for One-Step World-Action Models",
+    "team": "Juil Koo, Jia-Wei Liu, Fu-Jen Chu et al.",
+    "venue": "arXiv",
+    "publicationType": "preprint",
+    "publicationStatus": "arXiv v1 预印本",
+    "firstPublished": "2026-12-18",
+    "dateNote": "首次公开日期以 arXiv v1 为据。",
+    "collectionMonth": "2026-12",
+    "versionNote": "已核对 arXiv 2612.29867v1 方法与原表，首发日保留 v1 日期。",
+    "topics": [
+      "efficiency",
+      "world",
+      "action"
+    ],
+    "tags": [
+      "单步生成",
+      "漂移场",
+      "未来特征对齐"
+    ],
+    "priority": "deep",
+    "contribution": "视频分支在训练时向带未来信息的慢更新目标对齐，动作分支直接学习一次生成整段控制量。",
+    "findings": "单张 H100 NVL 上每 32 步动作块 45.5 毫秒，RoboTwin 2.0 混合示范训练均值 92.6%，LIBERO-Plus 73.2%。",
+    "limitations": "计时不含一次性的文本编码。不同基准各自训练，不能当作单个通才模型的迁移。",
+    "insight": "比较同为单步的蒸馏基线和同结构十步基线，分别判断学习目标与推理步数的作用。",
+    "readingFocus": "RoboTwin、LIBERO、LIBERO-Plus",
+    "evidence": "checked",
+    "evidenceNote": "作者报告及实验条件，未独立复现。",
+    "hasCautionaryResult": true,
+    "sources": [
+      {
+        "label": "首发版本",
+        "url": "https://arxiv.org/abs/2612.29867v1"
+      },
+      {
+        "label": "正文与实验 · v1",
+        "url": "https://arxiv.org/html/2612.29867v1"
+      }
+    ],
+    "paperUrl": "https://arxiv.org/abs/2612.29867v1",
+    "arxiv": "2612.29867",
+    "doi": ""
+  },
+  "publication": {
+    "firstArxivAt": "2026-12-18",
+    "firstArxivSource": "https://arxiv.org/abs/2612.29867v1",
+    "latestArxivVersion": "v1",
+    "latestArxivAt": "2026-12-18",
+    "status": "preprint",
+    "venue": "arXiv",
+    "doi": "",
+    "acceptedAt": null,
+    "publishedAt": null,
+    "lastCheckedAt": "2026-12-22",
+    "history": [
+      {
+        "kind": "arxiv_first",
+        "date": "2026-12-18",
+        "observedAt": "2026-12-22",
+        "venue": "arXiv",
+        "source": "https://arxiv.org/abs/2612.29867v1",
+        "note": "原始提交日期。"
+      }
+    ],
+    "alerts": []
+  },
+  "note": {
+    "status": "expanded",
+    "updatedAt": "2026-12-22",
+    "verifiedAt": "2026-12-22",
+    "version": "arXiv 2612.29867v1 · 方法与实验",
+    "sections": [
+      {
+        "id": "reading-1",
+        "title": "动作预测需要视频的什么信息",
+        "body": "一个生成器可以合成清晰的桌面，却让夹爪在未来画面里落到错误位置。单次前向预算下，视频去噪既要处理图像外观又要为动作提供依据。图二将视频质量、未来信息对齐以及动作误差放在一起看。论文所支持的是，在这组训练目标间，未来特征的可用性对控制更有指示意义，不能把改善视觉质量本身当成任务终点。",
+        "sources": [
+          {
+            "label": "arXiv 2612.29867v1 · S1.F2",
+            "url": "https://arxiv.org/html/2612.29867v1#S1.F2"
+          }
+        ]
+      },
+      {
+        "id": "reading-2",
+        "title": "一次前向究竟指什么",
+        "body": "取样窗口包含当前 RGB、后续图像、指令以及可选的机器人本体状态，示范动作为连续序列。推理时视频网络从当前帧与噪声计算未来位置的特征，动作网络使用这些特征直接把另一组噪声变成动作。这里的单步指各分支的前向求值次数。控制器仍会执行一段动作并重新观察，整次任务并非只调用一次策略。",
+        "sources": [
+          {
+            "label": "arXiv 2612.29867v1 · S4.SS1",
+            "url": "https://arxiv.org/html/2612.29867v1#S4.SS1"
+          }
+        ]
+      },
+      {
+        "id": "reading-3",
+        "title": "为什么目标网络能看到未来",
+        "body": "训练时在线分支和执行时一样，从高斯噪声出发。参数做指数移动平均的目标分支可以读取真实未来加噪后的输入。学习信号落在动作分支实际读取的若干视频层，比较未来位置的键和值。因而目标分支知道的运动要以注意力可用的形式转移给在线分支。这里仍有教师信号，但不必另外训练一个多步动作生成器再将轨迹蒸馏过来。",
+        "sources": [
+          {
+            "label": "arXiv 2612.29867v1 · S4.SS2",
+            "url": "https://arxiv.org/html/2612.29867v1#S4.SS2"
+          }
+        ]
+      },
+      {
+        "id": "reading-4",
+        "title": "用样本之间的力学习分布",
+        "body": "固定同一份视频上下文，用多组独立噪声产生一组候选动作块。示范为候选提供吸引方向，其他生成样本提供排斥作用，训练期把当前样本往漂移场指定的方向移动。直接对所有控制量回归均值可能抹去多种可行路径的差异。保留排斥项有助于维护分布宽度，但并不意味着每个随机样本都能满足机械约束。",
+        "sources": [
+          {
+            "label": "arXiv 2612.29867v1 · S4.SS3",
+            "url": "https://arxiv.org/html/2612.29867v1#S4.SS3"
+          }
+        ]
+      },
+      {
+        "id": "reading-5",
+        "title": "按坐标计算的含义",
+        "body": "原表五比较整段动作一起计算距离，与按动作分量分别计算漂移。前者干净和随机环境分别为 91.4% 与 90.2%，后者为 93.5% 与 91.8%。分量拆开后仍比较这个分量随时间变化的整条轨迹。一条变化范围较大的关节轨迹不再独自决定所有维度的邻近关系，但维度间协调还要由共享生成器学习。",
+        "sources": [
+          {
+            "label": "arXiv 2612.29867v1 · S5.T5",
+            "url": "https://arxiv.org/html/2612.29867v1#S5.T5"
+          }
+        ]
+      },
+      {
+        "id": "reading-6",
+        "title": "直接把多步目标缩短到一步",
+        "body": "保持视频侧不变，只把动作侧改为流匹配后用一步推理，RoboTwin 平均为 69.7%，LIBERO-Plus 为 72.1%。前者相对完整方法的损失远大于后者。速度场在多个噪声位置都能给出局部方向，并不保证单次外推能走完弯曲路径。",
+        "sources": [
+          {
+            "label": "arXiv 2612.29867v1 · S5.SS4.SSS0.Px2.p1.1",
+            "url": "https://arxiv.org/html/2612.29867v1#S5.SS4.SSS0.Px2.p1.1"
+          }
+        ]
+      },
+      {
+        "id": "reading-7",
+        "title": "对齐目标决定正负收益",
+        "body": "LIBERO-Plus 不使用未来对齐时为 71.2%。两路都输入高斯噪声只得 60.6%，两路都以未来图像为基础调整噪声得到 69.4%。只有在线端保留部署条件，目标端读取噪声水平介于 0.5 与 0.75 的未来时，才到 73.2%。这组负面对照说明，把两路特征变得相似本身不足以解释增益。",
+        "sources": [
+          {
+            "label": "arXiv 2612.29867v1 · S5.T6",
+            "url": "https://arxiv.org/html/2612.29867v1#S5.T6"
+          }
+        ]
+      },
+      {
+        "id": "reading-8",
+        "title": "重新计算推理加速",
+        "body": "在一张 H100 NVL 上，以 BF16、批量一计时，预热三十次后平均五十次调用。计入当前帧的 VAE 编码，不含每个回合只运行一次的文本编码。十步 Faster-WAM 花 175.9 毫秒，除以 45.5 约为 3.87。因此动作去噪步数缩小十倍并没有换来十倍端到端加速，仍有图像与视频侧的固定开销。",
+        "sources": [
+          {
+            "label": "arXiv 2612.29867v1 · A2",
+            "url": "https://arxiv.org/html/2612.29867v1#A2"
+          }
+        ]
+      },
+      {
+        "id": "reading-9",
+        "title": "真机的时间分母",
+        "body": "Franka Research 3 上每项五十条遥操作示范，四项任务使用相同的初始摆放集合和六十秒截止时间。每块三十二个动作，执行前二十四个后重规划。作者给出的 24.7 秒是成功回合平均时长。失败回合被排除后，均值会受到成功任务构成的影响，所以还要同时报告每个方法的成功比例。",
+        "sources": [
+          {
+            "label": "arXiv 2612.29867v1 · S5.F4",
+            "url": "https://arxiv.org/html/2612.29867v1#S5.F4"
+          }
+        ]
+      },
+      {
+        "id": "reading-10",
+        "title": "RoboTwin · Table 1 成功率",
+        "body": "RoboTwin 2.0 五十项双臂任务，每项在干净与随机环境分别测试一百轮。\n使用 2500 条干净与 25000 条随机示范，按基准独立训练。\n同延迟的一步蒸馏模型是检验目标函数的关键对照。十步 Faster-WAM 平均仍高 0.5 个百分点，速度收益有相应的精度代价。\n按表内数值复算，Drift-WAM 相比 Faster-WAM-CD，Clean 高 2.5 个百分点，Random 高 1.2 个百分点，Average 高 1.8 个百分点。",
+        "sources": [
+          {
+            "label": "arXiv 2612.29867v1 · S5.T1",
+            "url": "https://arxiv.org/html/2612.29867v1#S5.T1"
+          }
+        ]
+      },
+      {
+        "id": "reading-11",
+        "title": "LIBERO · Table 2 成功率",
+        "body": "标准 LIBERO，四套各十项任务，取合并图表上半部分。\n每套五百条示范，使用 LIBERO 专用策略。\n套件分数都很接近上限。整体差距不到一个百分点时，更适合结合下半表中的域外条件判断泛化，而非据此挑选通用赢家。\n按表内数值复算，Drift-WAM 相比 Faster-WAM-CD，Spatial 高 0.2 个百分点，Object 低 0.4 个百分点，Goal 高 1 个百分点，Long 低 0.2 个百分点，Average 高 0.2 个百分点。两者在 Object 与 Goal 上的优劣次序相反。",
+        "sources": [
+          {
+            "label": "arXiv 2612.29867v1 · S5.T3",
+            "url": "https://arxiv.org/html/2612.29867v1#S5.T3"
+          }
+        ]
+      },
+      {
+        "id": "reading-12",
+        "title": "LIBERO-Plus · Table 3 成功率",
+        "body": "LIBERO-Plus 七类扰动，直接使用标准任务训练模型。\n零额外微调，比较相同单步预算下的两条路线。\n相机变化贡献了明显改善，噪声变化却略有回退。这有助于区分未来特征是否改善了空间预测与是否普遍抗噪。\n按表内数值复算，Drift-WAM 相比 Faster-WAM-CD，Camera 高 15.9 个百分点，Robot 高 0.3 个百分点，Language 高 0.3 个百分点，Light 高 1.8 个百分点，Background 高 1.6 个百分点，Noise 低 2.5 个百分点，Layout 高 2.5 个百分点，Average 高 3 个百分点。两者在 Noise 与 Camera 上的优劣次序相反。",
+        "sources": [
+          {
+            "label": "arXiv 2612.29867v1 · S5.T3",
+            "url": "https://arxiv.org/html/2612.29867v1#S5.T3"
+          }
+        ]
+      }
+    ],
+    "coverage": {
+      "level": "deep",
+      "scope": "primary-methods-experiments",
+      "source": "https://arxiv.org/html/2612.29867v1"
+    },
+    "figures": [],
+    "tables": [
+      {
+        "title": "RoboTwin · Table 1（%）",
+        "columns": [
+          "方法或配置",
+          "Clean",
+          "Random",
+          "Average"
+        ],
+        "rows": [
+          [
+            "Faster-WAM",
+            "93.2",
+            "93",
+            "93.1"
+          ],
+          [
+            "Fast-WAM-Joint-CD",
+            "87.1",
+            "88",
+            "87.6"
+          ],
+          [
+            "Faster-WAM-CD",
+            "91",
+            "90.6",
+            "90.8"
+          ],
+          [
+            "Drift-WAM",
+            "93.5",
+            "91.8",
+            "92.6"
+          ]
+        ],
+        "locator": "Table 1",
+        "caption": "RoboTwin 2.0 五十项双臂任务，每项在干净与随机环境分别测试一百轮。"
+      },
+      {
+        "title": "LIBERO · Table 2（%）",
+        "columns": [
+          "方法或配置",
+          "Spatial",
+          "Object",
+          "Goal",
+          "Long",
+          "Average"
+        ],
+        "rows": [
+          [
+            "Faster-WAM-CD",
+            "98.8",
+            "99.8",
+            "97.6",
+            "98.6",
+            "98.7"
+          ],
+          [
+            "Drift-WAM",
+            "99",
+            "99.4",
+            "98.6",
+            "98.4",
+            "98.9"
+          ]
+        ],
+        "locator": "Table 2",
+        "caption": "标准 LIBERO，四套各十项任务，取合并图表上半部分。"
+      },
+      {
+        "title": "LIBERO-Plus · Table 3（%）",
+        "columns": [
+          "方法或配置",
+          "Camera",
+          "Robot",
+          "Language",
+          "Light",
+          "Background",
+          "Noise",
+          "Layout",
+          "Average"
+        ],
+        "rows": [
+          [
+            "Faster-WAM-CD",
+            "37.2",
+            "69.5",
+            "93",
+            "93.4",
+            "59.4",
+            "63.4",
+            "80.1",
+            "70.2"
+          ],
+          [
+            "Drift-WAM",
+            "53.1",
+            "69.8",
+            "93.3",
+            "95.2",
+            "61",
+            "60.9",
+            "82.6",
+            "73.2"
+          ]
+        ],
+        "locator": "Table 3",
+        "caption": "LIBERO-Plus 七类扰动，直接使用标准任务训练模型。"
+      }
+    ],
+    "benchmarkReview": {
+      "status": "extracted",
+      "checkedAt": "2026-12-22",
+      "note": "已核对 RoboTwin、LIBERO、LIBERO-Plus 相关的原表与评测条件。计时不含一次性的文本编码。不同基准各自训练，不能当作单个通才模型的迁移。"
+    }
+  }
+}
