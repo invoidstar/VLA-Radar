@@ -11079,6 +11079,248 @@
         "Shared mean"
       ],
       "source": "https://arxiv.org/html/2612.31854v1#S5.T3"
+    },
+    {
+      "id": "twin-dagger-pick",
+      "dataset": "Twin-DAgger real",
+      "name": "Twin-DAgger real · Twin-DAgger · Table 1 · SR",
+      "version": "2612.33920v1",
+      "tasks": "RealMan 抓放，限两千步，无人接管完成才算成功。",
+      "split": "Table 1",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "RealMan 抓放，限两千步，无人接管完成才算成功。",
+      "trainingRegime": "基础一百条演示。两种消融和完整方案都用六条纠错生成一百条。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "ACT",
+        "π0"
+      ],
+      "source": "https://arxiv.org/html/2612.33920v1#S4.T1"
+    },
+    {
+      "id": "twin-dagger-peg",
+      "dataset": "Twin-DAgger real",
+      "name": "Twin-DAgger real · Twin-DAgger · Table S2 · SR",
+      "version": "2612.33920v1",
+      "tasks": "真机插孔，接触密集任务。",
+      "split": "Table S2",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "真机插孔，接触密集任务。",
+      "trainingRegime": "常规 DAgger 用五十条，目标增强用六条合成一百条。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "ACT",
+        "π0"
+      ],
+      "source": "https://arxiv.org/html/2612.33920v1#Pt0.A2.T2"
+    },
+    {
+      "id": "twin-dagger-sort",
+      "dataset": "Twin-DAgger real",
+      "name": "Twin-DAgger real · Twin-DAgger · Table S3 · SR",
+      "version": "2612.33920v1",
+      "tasks": "真机长程分类任务。",
+      "split": "Table S3",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "真机长程分类任务。",
+      "trainingRegime": "常规采集与数字孪生的最终轨迹数量不同，按原表列出。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "ACT",
+        "π0"
+      ],
+      "source": "https://arxiv.org/html/2612.33920v1#Pt0.A2.T3"
+    },
+    {
+      "id": "holobrain05-seven-score",
+      "dataset": "HoloBrain real",
+      "name": "HoloBrain real · HoloBrain-0.5 · Table 2 · Score",
+      "version": "2611.34449v3",
+      "tasks": "单本体七项真机任务，百分制进度，按同名行合并原表上下两段。",
+      "split": "Table 2",
+      "metric": "Progress Score",
+      "unit": "score",
+      "direction": "higher",
+      "protocol": "单本体七项真机任务，百分制进度，按同名行合并原表上下两段。",
+      "trainingRegime": "未适配与每任务两百条示范分别列出。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Shoes",
+        "Towel",
+        "Blocks",
+        "Bottles",
+        "Cup",
+        "Slot",
+        "Bowls",
+        "Average"
+      ],
+      "source": "https://arxiv.org/html/2611.34449v3#S4.T2"
+    },
+    {
+      "id": "holobrain05-multi-score",
+      "dataset": "HoloBrain real",
+      "name": "HoloBrain real · HoloBrain-0.5 · Table 3 · Score",
+      "version": "2611.34449v3",
+      "tasks": "两种双臂本体十一项真机进度，同名行上下拼接。",
+      "split": "Table 3",
+      "metric": "Progress Score",
+      "unit": "score",
+      "direction": "higher",
+      "protocol": "两种双臂本体十一项真机进度，同名行上下拼接。",
+      "trainingRegime": "Piper 与 Piper-X 共约三百小时，训练三十八项，选十一项评估。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Grasp",
+        "Box",
+        "Cabinet",
+        "Drawer",
+        "Bag",
+        "Sweep",
+        "Laptop",
+        "Pen",
+        "Slot",
+        "Phone",
+        "Drawstring",
+        "Average"
+      ],
+      "source": "https://arxiv.org/html/2611.34449v3#S4.T3"
+    },
+    {
+      "id": "holobrain05-piper-score",
+      "dataset": "HoloBrain real",
+      "name": "HoloBrain real · HoloBrain-0.5 · Table 4 · Score",
+      "version": "2611.34449v3",
+      "tasks": "Piper 示范到 Piper-X 五项留出迁移，任务等权。",
+      "split": "Table 4",
+      "metric": "Progress Score",
+      "unit": "score",
+      "direction": "higher",
+      "protocol": "Piper 示范到 Piper-X 五项留出迁移，任务等权。",
+      "trainingRegime": "目标本体在其他任务上有数据，排除特定任务和本体组合。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Bag",
+        "Drawer",
+        "Laptop",
+        "Basket",
+        "Phone",
+        "Average"
+      ],
+      "source": "https://arxiv.org/html/2611.34449v3#S4.T4"
+    },
+    {
+      "id": "holobrain05-franka-score",
+      "dataset": "HoloBrain real",
+      "name": "HoloBrain real · HoloBrain-0.5 · Table 5 · Score",
+      "version": "2611.34449v3",
+      "tasks": "单臂 Franka 五项真机进度。",
+      "split": "Table 5",
+      "metric": "Progress Score",
+      "unit": "score",
+      "direction": "higher",
+      "protocol": "单臂 Franka 五项真机进度。",
+      "trainingRegime": "相同 DROID 子集后训练，不使用专门采集的目标任务和评测环境数据。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Cup",
+        "Towel",
+        "Bowl",
+        "Plate",
+        "Marker",
+        "Average"
+      ],
+      "source": "https://arxiv.org/html/2611.34449v3#S4.T5"
+    },
+    {
+      "id": "holobrain05-mobile-score",
+      "dataset": "HoloBrain real",
+      "name": "HoloBrain real · HoloBrain-0.5 · Table 6 · Score",
+      "version": "2611.34449v3",
+      "tasks": "移动双臂电梯、放篮、挂衣三项。",
+      "split": "Table 6",
+      "metric": "Progress Score",
+      "unit": "score",
+      "direction": "higher",
+      "protocol": "移动双臂电梯、放篮、挂衣三项。",
+      "trainingRegime": "两种策略用匹配的目标本体数据后训练。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Elevator",
+        "Basket",
+        "Garment",
+        "Average"
+      ],
+      "source": "https://arxiv.org/html/2611.34449v3#S4.T6"
+    },
+    {
+      "id": "holobrain05-g1-score",
+      "dataset": "HoloBrain real",
+      "name": "HoloBrain real · HoloBrain-0.5 · Table 7 · Score",
+      "version": "2611.34449v3",
+      "tasks": "Unitree G1 三项平均进度。",
+      "split": "Table 7",
+      "metric": "Progress Score",
+      "unit": "score",
+      "direction": "higher",
+      "protocol": "Unitree G1 三项平均进度。",
+      "trainingRegime": "预训练未用 G1，后训练使用目标本体示范。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Drink",
+        "Table return",
+        "Handoff",
+        "Average"
+      ],
+      "source": "https://arxiv.org/html/2611.34449v3#S4.T7"
+    },
+    {
+      "id": "free-rua-small",
+      "dataset": "LIBERO",
+      "name": "LIBERO · Free-RUA · Table I · SR",
+      "version": "2612.32974v1",
+      "tasks": "仿真 Franka 三套各十任务，固定初态零和一，每套二十次，限三百秒。",
+      "split": "Table I",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "仿真 Franka 三套各十任务，固定初态零和一，每套二十次，限三百秒。",
+      "trainingRegime": "分项次数除以二十换算为百分比，总计使用原表 SR。没有 Goal 套件。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Spatial",
+        "Object",
+        "Long",
+        "Average"
+      ],
+      "source": "https://arxiv.org/html/2612.32974v1#S3.T1"
+    },
+    {
+      "id": "free-rua-object",
+      "dataset": "LIBERO-PRO",
+      "name": "LIBERO-PRO · Free-RUA · Table II · SR",
+      "version": "2612.32974v1",
+      "tasks": "仅 Object 套件，十项任务两种初态，四类扰动各二十次。",
+      "split": "Table II",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "仅 Object 套件，十项任务两种初态，四类扰动各二十次。",
+      "trainingRegime": "冻结主干，无额外训练。原表转置，分项除以二十，总项除以八十，均换算为百分比。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Position swap",
+        "Rephrased",
+        "Target",
+        "Object change",
+        "Average"
+      ],
+      "source": "https://arxiv.org/html/2612.32974v1#S4.T2"
     }
   ]
 }
