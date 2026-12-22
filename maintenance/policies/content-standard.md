@@ -18,15 +18,19 @@
 
 元数据检查不使笔记自动升级。`expanded`是限定版本的内容状态，不是整个领域的最新结论；新版本仍需复核。之前的浅笔记不会因模板上线而视作深入完成。每批记录实际处理ID，不声称未保存的本地工作已发布。
 
-## Leaderboard同步
+## 成功率主榜同步
 
-不再只检查LIBERO/RoboTwin/RoboCasa。每次检索与深读都检查已定义的所有数据集，并发现实质相关的新基准，包括CALVIN、RLBench、SimplerEnv、RoboMimic、Push-T、Franka Kitchen、ALOHA-Sim，以及后续有可核验数据的RoboDojo、RoboChallenge、Meta-World等。新增数据集必须有真实核验结果与协议，而不是空导航入口。
+新增论文或补充精读时，先查[成功率主榜规则](benchmark-content-policy.md)与[主榜名单](../../catalog/sr-leaderboards.json)。每个数据集只有一种评测口径。核对原论文的版本、主结果表、任务范围、测试条件、指标单位和方法身份。只为作者主模型明确报告的总体成功率新增记录，并同步更新名单中的入选结果。训练预算、输入、检查点和部署差异写在证据中。消融、配置扫描、非标子集、转引基线及其他指标保留在笔记或精读中，不建榜单记录。
 
-对每篇新论文或深化论文，在`maintenance/state/benchmark-review.json`记录三种结果之一：extracted（指向已核验结果ID）；deferred（说明缺少精确值、协议或可访问原文）；not-applicable（说明没有适用机器人基准）。缺项不得被简报表述为完成榜单维护。
+逐篇同步 `note.benchmarkReview` 与 `maintenance/state/benchmark-review.json`，说明理由并记录实际核对日期。
 
-分清：PH/MH、图像/状态、单/多视角、脚本/人类示范、clean/random、原版/Plus/PRO、最佳检查点/最后检查点/末多检查点平均，以及完整成功率/部分覆盖率/平均链长。同名方法在不同报告中的设置不能合并取最大值。相同协议有新版本用supersedes保留历史。
+| 论文笔记状态 | 台账状态 | 适用情况 |
+| --- | --- | --- |
+| `extracted` | `extracted` | 有已核验来源记录，台账引用实际 `resultIds` 和对应的 `trackIds`。历史记录继续保留，是否上榜另由主榜名单决定。 |
+| `protocol-unresolved` | `deferred` | 有望符合主榜范围，原表、版本、口径或精确分数暂时无法核实。 |
+| `not-applicable` | `not-applicable` | 论文没有符合主榜口径的总体成功率，例如只做配置消融或只报告链长。 |
 
-原文内部矛盾必须显式记录，例如表注与更正脚注的回合数不一致、示范数量冲突。训练或控制条件未统一时使用paper-table，不给公平排名。科学事实和原表定位由阅读核验，CI只能查结构、数值范围及引用/文件一致性。
+后两种状态不填结果与协议 ID。原文内部矛盾应保留相关证据，避免从冲突分数中挑选最大值。更正用 `supersedes` 保留旧报告，主榜引用同步更新。CI 检查结构、数值范围及引用，论文事实与原表定位仍需逐项核验。
 
 ## 论文关系
 
@@ -62,9 +66,9 @@ Project / Code 的基础可用性由现有 Resources registry 自动生成；若
 
 资源统一放在 `catalog/resources.json`，只允许 `project` / `code` 两类，与论文 Evidence `sources` 分离。找不到可靠官方资源时保持缺失，不写“暂无”占位，也不猜链接。旧论文在版本复核或发现新官方仓库时可通过内容批次增补；失效或误配链接可用 `null` 删除对应 kind，并保留其他已核验资源。
 
-## 周更
+## 维护范围
 
-沿用现有每周任务，检索新论文、追踪旧论文发表状态，同时按本标准补深读笔记、所有相关榜单和官方资源链接。新增论文在进入主库前检查 Project / Code；既有论文若出现新仓库或项目页，在当周同步更新资源 registry。
+依据 [MAINTENANCE.md](../../MAINTENANCE.md) 处理本次请求。新增论文入库前核验 Project / Code，相关旧论文有新仓库或项目页时更新资源记录。只对本次新增或指定的论文核对主榜，完整检索仅在明确要求时执行。
 
 文献发现从 2026-09-25 起使用 `maintenance/policies/discovery-policy.json` 与 `scripts/discovery/discovery_coverage.py`。每次先按 last successful checkpoint 回退14天生成扫描窗口，再分别完成 primary-preprints、academic-index、curated-robotics、reverse-discovery 四个 lane，并把实际 provider、query/scope、覆盖日期、结果数和 blocked/partial 状态写入 schema-v2 discovery audit。所有候选必须有 `selected / deferred / excluded / duplicate` disposition；deferred 不因当周未深读而丢失，历史 audit 会与新 audit 聚合成持续候选队列。
 

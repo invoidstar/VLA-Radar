@@ -23,8 +23,13 @@ def check(root=ROOT):
     if light>max(32000,n*1800):raise ValueError('Bootstrap per-paper budget exceeded')
     boards=json.loads((root/lib['boardIndexUrl']).read_text())
     if 'results' in boards:raise ValueError('All result rows leaked into board index')
-    for t in boards['tracks']:
-        shard=json.loads((root/t['resultUrl']).read_text())
-        if shard['trackId']!=t['id'] or any(r['trackId']!=t['id'] for r in shard['results']):raise ValueError('Protocol isolation failed')
+    settings=boards['settings']
+    if not 1<=len(settings)<=10 or len({s['dataset'] for s in settings})!=len(settings):
+        raise ValueError('Only one SR board per selected dataset is allowed')
+    for setting in settings:
+        shard=json.loads((root/setting['resultUrl']).read_text())
+        if (shard['settingId']!=setting['id'] or len(shard['results'])!=setting['resultCount']
+            or any(r['settingId']!=setting['id'] or r['trackId'] not in setting['trackIds'] for r in shard['results'])):
+            raise ValueError('SR protocol isolation failed')
     return {'papers':n,'budgets':'pass','payloads':sizes,'baseline':'catalog.json is the compatibility full-summary export; library.json is the new startup payload','networkTiming':'not measured; gzip sizes are analytical, actual server encoding may differ'}
 if __name__=='__main__':print(json.dumps(check(),ensure_ascii=False,indent=2))

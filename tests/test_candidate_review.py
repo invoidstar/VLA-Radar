@@ -4,7 +4,12 @@ from unittest import TestCase
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts/discovery'))
+sys.path.insert(0, str(ROOT / 'scripts/build'))
 from discovery_coverage import aggregate_candidates, candidate_key, load, reviewed_candidates, priority_review
+from catalog_core import read_catalog
+from build_catalog import curated_benchmark
+from benchmark_quality import apply_quality
+from benchmark_settings import build_settings
 
 
 class ReviewTests(TestCase):
@@ -50,9 +55,13 @@ class ReviewTests(TestCase):
         with self.assertRaisesRegex(ValueError, 'identity'):
             reviewed_candidates(ROOT, audit, review)
 
-    def test_display_protocols(self):
-        board = load(ROOT / 'data/leaderboards.json')
-        settings = {tid: setting for setting in board['settings'] for tid in setting['trackIds']}
+    def test_archived_protocols(self):
+        # Exercise all reviewed protocols, including latency and diagnostic tasks
+        # that are deliberately absent from the compact success-rate boards.
+        _, _, tracks, results = read_catalog(ROOT)
+        tracks, results = curated_benchmark(ROOT, tracks, results)
+        tracks, results, _ = apply_quality(ROOT, tracks, results)
+        settings = {tid: setting for setting in build_settings(tracks, results) for tid in setting['trackIds']}
         for a,b in [('roboram-rm', 'roboram-rm-recovery'), ('notevla-arena', 'notevla-arena-sub'),
                     ('atom05-wam-memory', 'atom05-wam-memory-csr'), ('loopq-one', 'loopq-two'),
                     ('democritus-memory', 'worldmemory-rm'), ('democritus-full', 'democritus-strategy'),

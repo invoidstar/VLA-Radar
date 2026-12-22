@@ -3,7 +3,10 @@ from pathlib import Path
 from unittest.mock import patch
 ROOT=Path(__file__).resolve().parents[1]
 from scripts.build.catalog_core import *
-from scripts.build.build_catalog import outputs,build
+from scripts.build.build_catalog import outputs,build,curated_benchmark
+from scripts.build.benchmark_quality import apply_quality
+from scripts.build.benchmark_settings import build_settings
+from scripts.build.benchmark_taxonomy import load_taxonomy
 from scripts.maintenance.sync_publications import parse_feed,apply_arxiv,apply_crossref,publisher_date,sync
 from scripts.discovery.extract_results import extract,number
 from scripts.discovery.discover_results import discover
@@ -60,7 +63,6 @@ class CatalogTests(unittest.TestCase):
                 self.assertNotIn(' / arXiv',r['paper']['venue'])
 
     def test_benchmark_method_curation_retains_source_evidence(self):
-        from scripts.build.build_catalog import curated_benchmark
         _,records,tracks,results=read_catalog(ROOT)
         shown_tracks,shown=curated_benchmark(ROOT,tracks,results)
         self.assertLess(len(shown),len(results))
@@ -75,15 +77,32 @@ class CatalogTests(unittest.TestCase):
         self.assertTrue(any(r['method']=='ActionCache' for r in shown))
         out=outputs(ROOT)
         leaderboard=json.loads(out['data/leaderboards.json'])
-        self.assertEqual(len(leaderboard['results']),len(shown))
-        self.assertEqual(len(leaderboard['tracks']),len(shown_tracks))
-        source_archive=next(json.loads(v) for k,v in out.items()
-                            if k.startswith('data/paper-results/p030.'))
+        # Reconstruct the broader evidence set in memory. Only the selected
+        # primary SR rows should be present in the public leaderboard export.
+        normalized,rows,_=apply_quality(ROOT,shown_tracks,shown)
+        self.assertEqual({r['id'] for r in shown},{r['id'] for r in rows})
+        self.assertEqual({t['id'] for t in shown_tracks},{t['id'] for t in normalized})
+        grouped=build_settings(normalized,rows)
+        archived={rid for s in grouped for rid in s['resultIds']}
+        published={r['id'] for r in leaderboard['results']}
+        self.assertTrue(published)
+        self.assertLess(published,archived)
+        self.assertEqual(len(published),len(leaderboard['results']))
+        source_by_id={r['id']:r for r in rows}
+        for row in leaderboard['results']:
+            source=source_by_id[row['id']]
+            self.assertEqual((row['paperId'],row['trackId']),(source['paperId'],source['trackId']))
+            self.assertEqual(row['values']['SR'],source['values'][row['sourceColumn']])
+        # All original evidence, including excluded ablations and superseded
+        # reports, remains available from the individual paper archives.
+        archives=[json.loads(v) for k,v in out.items() if k.startswith('data/paper-results/')]
+        self.assertCountEqual(((a['paperId'],r['id']) for a in archives for r in a['results']),
+                              ((r['paperId'],r['id']) for r in results))
+        source_archive=next(a for a in archives if a['paperId']=='p030')
         self.assertIn('r-adavla-v2-sr-pr-adp25',{r['id'] for r in source_archive['results']})
         self.assertNotIn('r-adavla-v2-sr-pr-adp25',{r['id'] for r in shown})
 
-    def test_isolated_single_method_datasets_only_hidden_from_public_comparison(self):
-        from scripts.build.build_catalog import curated_benchmark
+    def test_archival_coverage_and_public_sr_datasets(self):
         _,records,tracks,results=read_catalog(ROOT)
         shown_tracks,shown=curated_benchmark(ROOT,tracks,results)
         registry=load(ROOT/'catalog/benchmark-method-curation.json')
@@ -108,9 +127,28 @@ class CatalogTests(unittest.TestCase):
         lib=json.loads(out['data/library.json'])
         boards=json.loads(out['data/leaderboards.json'])
         index=json.loads(out[lib['boardIndexUrl']])
-        self.assertEqual(visible,{t['dataset'] for t in boards['tracks']})
-        self.assertEqual(visible,set(index['taxonomy']['benchmarks']))
-        self.assertEqual(visible,set(boards['taxonomy']['benchmarks']))
+        self.assertLessEqual(visible,set(load_taxonomy(ROOT,tracks)['benchmarks']))
+        self.assertNotIn('taxonomy',index)
+        self.assertNotIn('tracks',index)
+        self.assertNotIn('taxonomy',boards)
+        self.assertNotIn('tracks',boards)
+        datasets=[s['dataset'] for s in boards['settings']]
+        self.assertLessEqual(len(datasets),10)
+        self.assertEqual(len(datasets),len(set(datasets)))
+        self.assertLess(set(datasets),visible)
+        self.assertLessEqual({'LIBERO','RoboTwin'},set(datasets))
+        self.assertEqual(index['settingCount'],len(datasets))
+        self.assertEqual(index['resultCount'],len(boards['results']))
+        self.assertCountEqual(((s['id'],s['dataset']) for s in boards['settings']),
+                              ((s['id'],s['dataset']) for s in index['settings']))
+        for setting in index['settings']:
+            self.assertEqual((setting['metric'],setting['unit'],setting['columns'][0]),('SR','percent','SR'))
+            selected=[r for r in boards['results'] if r['settingId']==setting['id']]
+            self.assertEqual(len(selected),setting['resultCount'])
+            self.assertEqual(set(setting['trackIds']),{r['trackId'] for r in selected})
+            shard=json.loads(out[setting['resultUrl']])
+            self.assertEqual(shard['settingId'],setting['id'])
+            self.assertEqual(shard['results'],selected)
         exp=json.loads(out[lib['experienceUrl']])
         coverage=json.loads(out[exp['coverageUrl']])
         tools=json.loads(out[lib['toolsUrl']])

@@ -37,18 +37,18 @@
   }
   function overview(w,model){
     const {valid,setting,metric,unit}=model;
-    const rows=valid.slice(0,10),small=w<560,step=small?35:34;
+    const rows=model.expanded?valid:valid.slice(0,10),small=w<560,step=small?42:41;
     const h=step*rows.length+65;
     const columns=setting.columns.filter(c=>c!==metric&&rows.some(r=>Number.isFinite(r.values[c])))
       .sort((a,b)=>rows.filter(r=>Number.isFinite(r.values[b])).length-rows.filter(r=>Number.isFinite(r.values[a])).length)
       .slice(0,Math.min(5,Math.max(0,Math.floor((w-491)/74))));
     const cell=Math.min(94,Math.floor(w*.4/Math.max(1,columns.length)));
     const ranges=columns.map(c=>extent(rows.map(r=>r.values[c]).filter(Number.isFinite)));
-    const x0=Math.round(Math.min(265,w*(small ? .39 : .25))),x2=w-cell*columns.length;
-    const x1=x2-(small?88:114),width=x1-x0;
+    const x0=Math.round(Math.min(265,w*(small ? .47 : .29))),x2=w-cell*columns.length;
+    const x1=x2-(small?68:96),width=x1-x0;
     const raw=extent(rows.map(r=>r.values[metric])),domain=tickSpan(raw);
     const dx=width>320?4:width>160?2:1;
-    let plot=text(2,22,'方法','start',muted,12)+text(x2-12,22,small?'数值':compact(metric,11),'end',mint,12,650);
+    let plot=text(4,22,'#','start',muted,12)+text(35,22,'模型','start',muted,12)+text(x2-12,22,compact(metric,11),'end',mint,12,650);
     for(let i=0;i<=dx;i++){
       if(raw[0]===raw[1]&&i!==0)continue;
       const t=raw[0]===raw[1] ? .5 : i/dx,x=x0+t*width;
@@ -62,12 +62,13 @@
     let body='';
     rows.forEach((r,i)=>{
       const y=34+(i+.5)*step,v=r.values[metric],x=x0+scale(v,domain)*width;
-      const label=rows.some(o=>o!==r&&o.method===r.method)?r.method+' · '+r.paperId:r.method;
+      const label=r.method;
       const tip=[r.method,r.paperId,metric+' '+fmt(v,unit),...columns.map(c=>c+' '+fmt(r.values[c],meta(setting,c).unit))].join(' · ');
       body+=`<g data-report="${esc(r.id)}" role="button" tabindex="0" aria-label="${esc(tip)}"><title>${esc(tip)}</title><rect width="${w}" height="${step-1}" y="${y-step/2}" rx="5" class="bf-hit" fill="transparent"/>`;
-      body+=text(2,y+4,compact(label,Math.floor((x0-8)/(small?7:7.6))),'start',ink,small?11:13,550);
+      body+=text(4,y+4,r.rank??i+1,'start',r.rank<=3?mint:muted,12,600);
+      body+=text(35,y+4,compact(label,Math.floor((x0-41)/(small?6.7:7.6))),'start',ink,small?12:14,560);
       body+=rect(x0,y-1,width,2,'#e3eeef',1)+dot(x,y,mint,small?5:6);
-      body+=text(x2-12,y+4,fmt(v,unit),'end',mint,small?11:13,650);
+      body+=text(x2-12,y+4,fmt(v,unit),'end',mint,small?12:14,700);
       columns.forEach((c,j)=>{
         const m=meta(setting,c),v=r.values[c],filled=Number.isFinite(v);
         const rate=filled?(m.lower?1-scale(v,ranges[j]):scale(v,ranges[j])):0;
@@ -77,8 +78,8 @@
       });
       body+='</g>';
     });
-    const legend=columns.length?'分项按列着色，深色表示较优':'点击方法查看该条记录';
-    const footer=text(2,h-6,'当前排序 · '+rows.length+' 条','start',muted,11)+text(w-4,h-6,legend,'end',muted,11);
+    const legend=columns.length?'分项按列着色，深色表示较高的成功率':'';
+    const footer=text(2,h-6,'SR · 任务成功率','start',muted,11)+text(w-4,h-6,legend,'end',muted,11);
     return svg(w,h,setting.name+' · '+metric,plot+body+footer);
   }
   function distribution(w,model){
@@ -149,43 +150,44 @@
     return svg(w,h,setting.name+' · '+a.method+' / '+b.method,body);
   }
   function bind(host,model,ui){
-    const {rows,setting,metric,trainLabel,paperName}=model;
+    const {rows,setting,metric,paperName}=model;
     const valid=rows.filter(r=>Number.isFinite(r.values[metric]));
-    const {unit,lower}=meta(setting,metric);
+    const {unit}=meta(setting,metric);
     const data={...model,valid,unit};
     const mount=host.querySelector('#bf-plot'),info=host.querySelector('#bf-info');
     const buttons=[...host.querySelectorAll('[data-figure]')];
     const ids=new Map(rows.map(r=>[r.id,r]));
-    const baseLabel=r=>[r.method,paperName(r),r.paperId,fmt(r.values[metric],unit)].join(' · ');
-    const counts=new Map();
-    for(const r of rows)counts.set(baseLabel(r),(counts.get(baseLabel(r))||0)+1);
-    const label=r=>counts.get(baseLabel(r))===1?baseLabel(r):baseLabel(r)+' · '+trainLabel(r)+' · '+r.id;
+    const label=r=>r.method+' · '+fmt(r.values[metric],unit);
+    const more=host.querySelector('#sr-expand');
     const desc=host.querySelector('#bf-desc');
     const pair=host.querySelector('#bf-pair');
     const download=host.querySelector('#bf-save');
     const reports=rows.map(r=>`<option value="${esc(r.id)}">${esc(label(r))}</option>`).join('');
     const choose=(val,except)=>ids.has(val)&&val!==except?val:(valid.find(r=>r.id!==except)||rows.find(r=>r.id!==except))?.id;
     ui.a=choose(ui.a);ui.b=choose(ui.b,ui.a);
-    const caption=()=>ui.mode==='pair'?(new Set(setting.columns.filter(c=>[ui.a,ui.b].some(id=>Number.isFinite(ids.get(id)?.values[c]))).map(c=>meta(setting,c).unit)).size>1?'每项单独刻度 · pp 为百分点':'蓝色向左 B 较优，绿色向右 A 较优 · pp 为百分点'):ui.mode==='hist'?'每条报告计一次，缺失值不参与统计':'点选方法查看训练条件与来源';
+    const caption=()=>ui.mode==='pair'?'向左 B 较优，向右 A 较优 · pp 为百分点':ui.mode==='hist'?'每个模型计一次':'点选模型查看训练条件与论文';
     function draw(){
       if(!host.isConnected)return;
-      const w=Math.max(308,Math.floor(mount.getBoundingClientRect().width));
+      const w=Math.max(268,Math.floor(mount.getBoundingClientRect().width));
       if(!valid.length&&ui.mode!=='pair'){
-        mount.innerHTML='<p class="bf-empty">该指标没有可用数值，请切换指标或清除筛选。</p>';download.disabled=true;return;
+        mount.innerHTML='<p class="bf-empty">没有匹配的模型</p>';download.disabled=true;return;
       }
       download.disabled=false;
       if(ui.mode==='pair')mount.innerHTML=pairPlot(w,data,ids.get(ui.a),ids.get(ui.b));
       else if(ui.mode==='hist')mount.innerHTML=distribution(w,data);
-      else mount.innerHTML=overview(w,data);
+      else mount.innerHTML=overview(w,{...data,expanded:ui.expanded});
     }
     function paint(){
       if(rows.length<2&&ui.mode==='pair')ui.mode='overview';
       for(const b of buttons){
         b.setAttribute('aria-pressed',String(b.dataset.figure===ui.mode));
-        if(b.dataset.figure==='pair')b.disabled=rows.length<2;
+        if(b.dataset.figure==='pair')b.disabled=!rows.length;
       }
-      info.hidden=true;pair.hidden=ui.mode!=='pair';
-      desc.textContent=metric+' '+(lower?'↓ 越低越好':'↑ 越高越好')+'　·　'+valid.length+' / '+rows.length+' 条有值';
+      if(info.open)info.close();
+      pair.hidden=ui.mode!=='pair';
+      more.hidden=ui.mode!=='overview'||rows.length<=10;
+      more.textContent=ui.expanded?'收起排名 ↑':'查看全部 '+rows.length+' 个模型 ↓';
+      desc.textContent=valid.length+' 个模型';
       host.querySelector('#bf-caption').textContent=caption();
       if(ui.mode==='pair'){
         pair.innerHTML=['a','b'].map(k=>`<label><b>${k.toUpperCase()}</b><select aria-label="选择报告 ${k.toUpperCase()}" data-side="${k}">${reports}</select></label>`).join('');
@@ -200,24 +202,41 @@
     }
     function inspect(el){
       const r=ids.get(el?.dataset.report);if(!r)return;
-      info.hidden=false;
-      info.innerHTML=`<strong>${esc(r.method)}</strong> <span>${esc(trainLabel(r))}</span>
-        <button type="button" class="board-paper-link" data-paper="${esc(r.paperId)}">${esc(paperName(r))} ↗</button>
-        <button type="button" data-pair-start>加入对照</button><button type="button" aria-label="关闭选中报告" data-info-close>×</button>`;
-      info.querySelector('[data-pair-start]').disabled=rows.length<2;
-      info.querySelector('[data-pair-start]').onclick=()=>{ui.a=r.id;ui.b=choose(ui.b,ui.a);ui.mode='pair';paint();};
-      info.querySelector('[data-info-close]').onclick=()=>{info.hidden=true;};
+
+      const source=/^https?:\/\//i.test(r.source)?r.source:'#';
+      const details=setting.columns.filter(c=>Number.isFinite(r.values[c]));
+      info.innerHTML=`<button type="button" aria-label="关闭" data-info-close>×</button>
+        <h3 id="sr-method">${esc(r.method)}</h3>
+        <p>${esc(setting.name)}</p>
+        <div class="sr-numbers">${details.map(c=>`<span>${esc(c)} <b>${esc(fmt(r.values[c],unit))}</b></span>`).join('')}</div>
+        <h4>训练数据</h4><p>${esc(r.trainingData)}</p>
+        <h4>评测说明</h4><p>${esc(r.evaluationNotes)}</p>
+        <h4>结果出处</h4><p>${esc(r.sourceVersion)} · ${esc(r.locator)}</p>
+        <div class="sr-actions">
+          <button type="button" data-paper="${esc(r.paperId)}">${esc(paperName(r))} 笔记</button>
+          <a href="${esc(source)}" target="_blank" rel="noopener noreferrer">原文 ↗</a>
+          <button type="button" data-pair-start>加入对比</button>
+        </div>`;
+      info.querySelector('[data-pair-start]').onclick=()=>model.compare(r.id);
+      info.querySelector('[data-paper]').onclick=()=>info.close();
+      info.querySelector('[data-info-close]').onclick=()=>info.close();
+      info.showModal();
     }
+    more.onclick=()=>{
+      ui.expanded=!ui.expanded;paint();
+      if(!ui.expanded)host.querySelector('.sr-board').scrollIntoView({block:'start'});
+    };
     mount.onclick=e=>inspect(e.target.closest('[data-report]'));
     mount.onkeydown=e=>{if(e.target.dataset.report&&['Enter',' '].includes(e.key)){e.preventDefault();inspect(e.target);}};
-    buttons.forEach(b=>b.onclick=()=>{ui.mode=b.dataset.figure;paint();});
+    buttons.forEach(b=>b.onclick=()=>{
+      if(b.dataset.figure==='pair'&&model.query)return model.compare(ui.a);
+      ui.mode=b.dataset.figure;paint();
+    });
     download.onclick=()=>{
       const graphic=mount.querySelector('svg')?.cloneNode(true);if(!graphic)return;
       const width=Number(graphic.getAttribute('width')),height=Number(graphic.getAttribute('height'));
-      const filters=['#setting-train','#setting-method','#setting-source'].map(s=>host.querySelector(s))
-        .filter(el=>el&&el.value!=='all').map(el=>el.selectedOptions[0].textContent);
-      const scope=host.querySelector('[data-rows-mode][aria-pressed="true"]')?.textContent||'';
-      const header=[setting.name,[scope,...filters].filter(Boolean).join(' · '),desc.textContent,ui.mode==='overview'?'':caption(),ui.mode==='pair'?['A '+label(ids.get(ui.a)),'B '+label(ids.get(ui.b))]:[],host.querySelector('#bf-note').textContent].flat();
+      const scope=model.query?'筛选 · '+model.query:'';
+      const header=[setting.name,scope,desc.textContent,caption(),ui.mode==='pair'?['A '+label(ids.get(ui.a)),'B '+label(ids.get(ui.b))]:[],host.querySelector('#bf-note').textContent].flat();
       const lines=header.flatMap(s=>s.match(new RegExp('.{1,'+Math.max(18,Math.floor((width-12)/14))+'}','gu'))||[]);
       const offset=lines.length*22+22;
       const content=svg(width+32,height+offset+18,setting.name,

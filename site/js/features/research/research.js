@@ -14,9 +14,13 @@
   let boardPromise, boardToken=0, boardIndexUrl='data/leaderboards.json', boardPapers=[];
   const getJson=path=>Runtime.loadJson(path);
   function configure(catalog){boardPapers=Array.isArray(catalog.papers)?catalog.papers:[];boardIndexUrl=catalog.boardIndexUrl||'data/leaderboards.json';boardPromise=null;}
-  function loadBoards(){if(!boardPromise)boardPromise=getJson(boardIndexUrl).then(x=>{if(x.schemaVersion!==1||!Array.isArray(x.tracks))throw new Error('榜单格式不支持');return x;}).catch(e=>{boardPromise=null;throw e;});return boardPromise;}
-  async function loadTrack(t,data){if(Array.isArray(data.results))return data;const x=await getJson(t.resultUrl);if(x.trackId!==t.id||!Array.isArray(x.results))throw new Error('赛道数据不一致');return {...data,results:x.results};}
-  async function loadSetting(s,data){if(Array.isArray(data.results)&&Array.isArray(data.tracks))return data;const x=await getJson(s.resultUrl);if(x.settingId!==s.id||!Array.isArray(x.results)||!Array.isArray(x.tracks))throw new Error('Setting 数据不一致');return x;}
+  function loadBoards(){if(!boardPromise)boardPromise=getJson(boardIndexUrl).then(x=>{if(x.schemaVersion!==1||!Array.isArray(x.settings)||!x.settings.length)throw new Error('榜单格式不支持');return x;}).catch(e=>{boardPromise=null;throw e;});return boardPromise;}
+  async function loadSetting(s,data){
+    const x=Array.isArray(data.results)?{settingId:s.id,results:data.results.filter(r=>r.settingId===s.id)}:await getJson(s.resultUrl);
+    if(x.settingId!==s.id||!Array.isArray(x.results)||x.results.length!==s.resultCount||
+      x.results.some(r=>r.settingId!==s.id||!Number.isFinite(r.values?.SR)))throw new Error('主榜数据不一致');
+    return x;
+  }
   async function loadPaperResults(p){if(!p.resultUrl)return {tracks:[],results:[]};const x=await getJson(p.resultUrl);if(x.paperId!==p.id||!Array.isArray(x.results))throw new Error('论文结果不一致');return x;}
   function pageWindow(current,total){const pages=new Set([1,total]);for(let i=Math.max(1,current-2);i<=Math.min(total,current+2);i++)pages.add(i);let prev=0,out=[];for(const i of [...pages].filter(i=>i>0).sort((a,b)=>a-b)){if(prev&&i-prev>1)out.push(null);out.push(i);prev=i;}return out;}
   function visibleResults(data,trackId){const superseded=new Set([...(data.supersededIds||[]),...data.results.filter(r=>r.evidence==='checked'&&r.supersedes).map(r=>r.supersedes)]);return data.results.filter(r=>r.trackId===trackId&&r.evidence==='checked'&&!superseded.has(r.id));}
@@ -195,102 +199,11 @@
     const token=++boardToken;host.innerHTML='<p class="research-loading" role="status">正在载入经过核验的评测记录…</p>';
     try{
       const data=await loadBoards();if(token!==boardToken)return;
-      const query=new URLSearchParams(location.search),families=benchmarkFamilies(data);
-      if(!query.get('track')&&Array.isArray(data.settings)&&global.RadarBenchmarkSettings){
-        await global.RadarBenchmarkSettings.render(host,{data,query,token,isCurrent:()=>token===boardToken,papers:boardPapers,loadSetting});
-        return;
-      }
-      // Reading annotations link directly to a track, without a dataset query.
-      const requested=query.get('dataset')||data.tracks.find(t=>t.id===query.get('track'))?.dataset;
-      let dataset=families.includes(requested)?requested:(families.includes('LIBERO')?'LIBERO':families[0]);
-      let trackId=query.get('track')||'',metric=(query.get('lbMetric')||'').slice(0,160),page=1,drawVersion=0;
-      let order=['auto','asc','desc','source'].includes(query.get('lbOrder'))?query.get('lbOrder'):'auto';
-      let chartType=['bar','scatter'].includes(query.get('lbChart'))?query.get('lbChart'):'';
-      let dateBasis=query.get('lbTime')==='verifiedAt'?'verifiedAt':'firstPublished';
-      let browseAll=query.get('lbBrowse')==='all';
-      const selected=(v,x)=>v===x?'selected':'';
-      function updateUrl(){
-        if(token!==boardToken)return;
-        const u=new URL(location.href);u.searchParams.set('dataset',dataset);u.searchParams.set('track',trackId);
-        u.searchParams.set('lbMetric',metric);u.searchParams.set('lbOrder',order);
-        if(browseAll)u.searchParams.set('lbBrowse','all');else u.searchParams.delete('lbBrowse');
-        if(chartType)u.searchParams.set('lbChart',chartType);else u.searchParams.delete('lbChart');
-        if(chartType==='scatter')u.searchParams.set('lbTime',dateBasis);else u.searchParams.delete('lbTime');
-        history.replaceState({},'',u);
-      }
-      async function draw(focus){
-        const drawId=++drawVersion,scrollLeft=host.querySelector('.board-table-scroll')?.scrollLeft||0;
-        const tracks=data.tracks.filter(t=>t.dataset===dataset);if(!tracks.some(t=>t.id===trackId))trackId=tracks[0]?.id||'';
-        const groups=protocolGroups(tracks,boardPapers),group=groups.find(g=>g.tracks.some(x=>x.id===trackId));
-        const choices=browseAll?tracks:(group?.tracks||tracks);
-        const t=tracks.find(t=>t.id===trackId);if(!t){host.innerHTML='<p>暂时没有此数据集的已定义赛道。</p>';return;}
-        if(!t.columns.includes(metric))metric=t.columns.includes('Average')?'Average':t.columns[0];
-        let loaded;
-        try{loaded=await loadTrack(t,data);}catch(error){
-          if(drawId!==drawVersion||token!==boardToken)return;
-          host.innerHTML='<p class="research-warning">此赛道暂未载入，未载入不等于零分。</p><button id="retry-track" class="btn">重试当前赛道</button>';
-          host.querySelector('#retry-track').onclick=()=>draw();return;
-        }
-        if(drawId!==drawVersion||token!==boardToken)return;
-        const accepted=visibleResults(loaded,t.id),rows=boardRows(accepted,t,metric,order);
-        const size=20,pages=Math.max(1,Math.ceil(rows.length/size));page=Math.max(1,Math.min(page,pages));
-        const candidates=loaded.results.filter(r=>r.trackId===t.id&&r.evidence==='candidate').length;
-        const direction=sortDirection(t,metric,order),directionLabel=direction==='asc'?'升序':'降序';
-        const header=c=>`<th scope="col" ${c===metric&&order!=='source'?`aria-sort="${direction==='asc'?'ascending':'descending'}"`:''}><button class="board-sort-button" data-sort-column="${esc(c)}" aria-label="按 ${esc(c)} 排序，重复点击切换升降序">${esc(c)}${t.columnUnits?.[c]&&t.columnUnits[c]!==t.unit?' ('+esc(t.columnUnits[c])+')':''} <span aria-hidden="true">${c===metric&&order!=='source'?(direction==='asc'?'▲':'▼'):'↕'}</span></button></th>`;
-        const returnSetting=data.settings?.find(s=>s.trackIds.includes(t.id));
-        const back=new URLSearchParams({view:'leaderboards',dataset});
-        if(returnSetting)back.set('setting',returnSetting.id);
-        if(data.benchmarkRegistry?.benchmarks?.[dataset]?.kind==='case-study')back.set('lbType','cases');
-        host.innerHTML=`<a class="bf-back" href="?${esc(back.toString())}">← 返回 ${esc(dataset)} 对比图</a><div class="leaderboard-top"><div class="dataset-tabs" role="group" aria-label="数据集">${families.map(d=>`<button data-dataset="${esc(d)}" aria-pressed="${d===dataset}">${esc(d)}</button>`).join('')}</div><div class="board-update">目录更新 ${esc(data.updatedAt)} · <a href="data/leaderboards.json" download>公开 JSON ↗</a></div></div>
-          <div class="board-browse-card"><div class="board-browse-heading"><div><strong>${group?.explicit?'先选评测协议族，再选实验配置':'先选来源，再选设置'}</strong><p>${group?.explicit?`${tracks.length} 项配置 · ${groups.length} 个协议族`:`${tracks.length} 项设置 · ${groups.length} 组来源`}</p></div><button class="btn" id="lb-all" aria-pressed="${browseAll}">${browseAll?(group?.explicit?'返回协议族':'返回来源分组'):(group?.explicit?'高级：全部 '+tracks.length+' 个原始 track':'查看全部 '+tracks.length+' 项设置')}</button></div><div class="board-controls board-group-controls"><label>${group?.explicit?'评测协议族':'来源论文 / 官方榜单'}<select id="lb-group" ${browseAll?'disabled':''}>${groups.map((g,i)=>`<option value="${i}" ${selected(g.id,group?.id)}>${esc(g.label)} · ${g.tracks.length} ${g.explicit?(g.mode==='series'?'子协议':'recipes'):'项设置'} · ${esc(g.explicit?(g.mode==='series'?'系列':'协议族'):g.kind)}</option>`).join('')}</select></label><p class="board-group-help">${browseAll?'已列出全部原始赛道。':group?.explicit?(group.mode==='series'?'任务或部署条件不同，成绩分开展示。':'在下方展开方法，查看各项配置的来源和训练差异。'):'可切换预算、划分、版本和指标。'}</p></div></div>
-          <div class="board-controls board-sort-controls"><label>${browseAll?'全部原始 track':group?.explicit?(group.mode==='series'?'当前子协议 / 原始 track':'当前 Recipe / 原始 track'):'当前来源的具体设置'}<select id="lb-track">${choices.map(x=>`<option value="${esc(x.id)}" ${selected(x.id,trackId)}>${esc(x.recipeName||x.name)}</option>`).join('')}</select></label><label>排序 / 图表指标<select id="lb-metric">${t.columns.map(x=>`<option ${selected(x,metric)}>${esc(x)}</option>`).join('')}</select></label><label>排列方式<select id="lb-order"><option value="auto" ${selected(order,'auto')}>优先较优值（自动）</option><option value="desc" ${selected(order,'desc')}>数值降序 ↓</option><option value="asc" ${selected(order,'asc')}>数值升序 ↑</option><option value="source" ${selected(order,'source')}>原记录顺序</option></select></label></div>
-          <div class="protocol-card"><div><span class="note-badge">${t.comparisonScope==='protocol'?'协议内结果榜':'论文对照表 · 不给名次'}</span><h2>${esc(t.name)}</h2><p class="protocol-brief">${esc(t.version)} · ${esc(t.metric)} (${esc(t.columnUnits?.[metric]||t.unit)}) · ${esc(t.split)}</p></div><details class="protocol-details"><summary>协议、训练预算与来源</summary><p>${esc(t.protocol)}</p><div class="protocol-facts"><span>版本 <b>${esc(t.version)}</b></span><span>任务 <b>${esc(t.tasks)}</b></span><span>训练 <b>${esc(t.trainingRegime)}</b></span></div>${links([{label:'协议原始来源',url:t.source}])}</details></div>
-          <div class="research-warning">${t.comparisonScope==='protocol'?'仅按本赛道已核验的报告值排名。训练预算可能不同，差异未经显著性检验。':'训练预算或评测细节有差异，按原表数值展示。'}${candidates?' 已排除 '+candidates+' 条未核验记录。':''}</div>
-          <div class="board-visual-tools"><button class="btn" id="show-protocol-chart" aria-expanded="${chartType==='bar'}" aria-controls="protocol-chart">成绩条形图</button><button class="btn" id="show-time-scatter" aria-expanded="${chartType==='scatter'}" aria-controls="protocol-chart">时间散点图</button><button class="btn" id="export-protocol-csv">↓ CSV</button></div><div id="protocol-chart" hidden></div>
-          <p class="board-sort-status" role="status">${order==='source'?'按原记录顺序展示':`${esc(metric)} · ${directionLabel}`} · 指标${metricDirection(t,metric)==='lower'?'越低越好':'越高越好'} · 缺失值用 — 表示</p>
-          <div class="board-table-scroll" role="region" aria-label="可横向滚动的评测结果表" tabindex="0"><table class="board-table"><caption>${esc(t.name)} · ${rows.length} 条核验结果 · ${esc(t.metric)} (${esc(t.columnUnits?.[metric]||t.unit)}) · 点击指标列标题切换排序</caption><thead><tr><th scope="col">${t.comparisonScope==='protocol'?'名次':'记录'}</th><th scope="col">模型 / 来源论文</th>${t.columns.map(header).join('')}<th scope="col">证据与设置</th></tr></thead><tbody>${rows.slice((page-1)*size,page*size).map((r,i)=>`<tr data-result-id="${esc(r.id)}"><td class="rank-cell">${t.comparisonScope==='protocol'?(r.rank??'—'):(page-1)*size+i+1}</td><td><strong>${esc(r.method)}</strong><button class="board-paper-link" data-paper="${esc(r.paperId)}">${esc(r.paperId)} · 阅读来源论文 ↗</button><small>${esc(ATTR[r.attribution])}</small></td>${t.columns.map(c=>`<td class="numeric ${c===metric?'selected-metric':''}">${Number.isFinite(r.values[c])?esc(r.values[c]):'—'}</td>`).join('')}<td><details><summary>${esc(r.sourceVersion)} · ${esc(r.locator)}</summary><p>${esc(r.trainingData)}</p><p>${esc(r.evaluationNotes)}</p><p>核验：${esc(r.verifiedAt)}</p>${links([{label:'结果来源',url:r.source}])}</details></td></tr>`).join('')}</tbody></table>${rows.length?'':'<p class="research-empty">暂时没有此协议下已核验的结果。</p>'}</div><div class="pagination">${pageWindow(page,pages).map(n=>n===null?'<span>…</span>':`<button data-lb-page="${n}" class="${n===page?'active':''}">${n}</button>`).join('')}<span>每页 20 条 · 全部记录排序后分页</span></div>
-          ${group?.explicit&&!browseAll?'<div id="protocol-family-overview"><p class="research-loading">正在整理方法与 Recipe…</p></div>':''}`;
-        if(group?.explicit&&!browseAll){
-          const mount=host.querySelector('#protocol-family-overview');
-          Promise.all(group.tracks.map(async track=>({track,data:await loadTrack(track,data)}))).then(loadedFamily=>{
-            if(drawId!==drawVersion||token!==boardToken||!mount?.isConnected)return;
-            mount.innerHTML=familyMethodsHtml(group,loadedFamily);
-          }).catch(()=>{
-            if(drawId!==drawVersion||token!==boardToken||!mount?.isConnected)return;
-            mount.innerHTML='<p class="research-warning">协议族中的部分 Recipe 暂未载入；下方当前原始 track 仍可独立查看。</p>';
-          });
-        }
-        const toggleChart=type=>{chartType=chartType===type?'':type;draw('#show-'+(type==='bar'?'protocol-chart':'time-scatter'));};
-        host.querySelector('#show-protocol-chart').onclick=()=>toggleChart('bar');
-        host.querySelector('#show-time-scatter').onclick=()=>toggleChart('scatter');
-        host.querySelector('#export-protocol-csv').onclick=()=>global.RadarWorkspace.action('csv',{track:t,rows});
-        host.querySelectorAll('[data-dataset]').forEach(b=>b.onclick=()=>{dataset=b.dataset.dataset;trackId='';metric='';order='auto';page=1;draw();});
-        host.querySelector('#lb-all').onclick=()=>{browseAll=!browseAll;draw('#lb-all');};
-        host.querySelector('#lb-group').onchange=e=>{const g=groups[Number(e.target.value)];if(!g)return;trackId=(g.primaryTrackId&&g.tracks.some(t=>t.id===g.primaryTrackId)?g.primaryTrackId:g.tracks[0].id);metric='';order='auto';page=1;draw('#lb-group');};
-        host.querySelector('#lb-track').onchange=e=>{trackId=e.target.value;metric='';order='auto';page=1;draw('#lb-track');};
-        host.querySelector('#lb-metric').onchange=e=>{metric=e.target.value;if(order==='source')order='auto';page=1;draw('#lb-metric');};
-        host.querySelector('#lb-order').onchange=e=>{order=e.target.value;page=1;draw('#lb-order');};
-        host.querySelectorAll('[data-sort-column]').forEach(b=>b.onclick=()=>{
-          const c=b.dataset.sortColumn;order=c===metric&&order!=='source'?(direction==='asc'?'desc':'asc'):'auto';metric=c;page=1;draw({column:c});
-        });
-        host.querySelectorAll('[data-lb-page]').forEach(b=>b.onclick=()=>{page=Number(b.dataset.lbPage);draw();});
-        host.querySelector('.board-table-scroll').scrollLeft=scrollLeft;
-        updateUrl();
-        if(chartType){
-          await global.RadarWorkspace.action('chart',{track:t,rows,host:host.querySelector('#protocol-chart'),metric,chartType,dateBasis,toggle:false,onChange:change=>{
-            if(token!==boardToken||drawId!==drawVersion)return;
-            if(change.metric){metric=change.metric;if(order==='source')order='auto';page=1;}
-            if(change.chartType)chartType=change.chartType;if(change.dateBasis)dateBasis=change.dateBasis;
-            draw(change.focus);
-          }});
-        }
-        if(drawId!==drawVersion||token!==boardToken)return;
-        const target=typeof focus==='string'?host.querySelector(focus):focus?.column?[...host.querySelectorAll('[data-sort-column]')].find(b=>b.dataset.sortColumn===focus.column):null;
-        target?.focus({preventScroll:true});
-      }
-      await draw();
+      await global.RadarBenchmarkSettings.render(host,{
+        data,query:new URLSearchParams(location.search),isCurrent:()=>token===boardToken,papers:boardPapers,loadSetting
+      });
     }catch(err){if(token!==boardToken)return;host.innerHTML='<div class="research-empty"><h2>榜单暂未载入</h2><p>请刷新重试。未载入不代表没有结果或分数为零。</p><button id="retry-board" class="btn">重试</button></div>';host.querySelector('#retry-board').onclick=()=>renderBoards(host);console.warn('Leaderboard:',err.message);}
   }
-  global.RadarResearch={cancelBoards:()=>{boardToken++;},prefetchBoards:loadBoards,loadBoards,loadTrack,loadSetting,loadPaperResults,lifecycle,links,scopeNotice,configure,detail,enhance,renderBoards,sourceKey,boardGroups,protocolGroups,methodKey,methodGroups,familyMethodsHtml,pageWindow,rankRows,sortRows,boardRows,sortDirection,metricDirection,visibleResults,metricValue,benchmarkFamilies,richEvidence,datasetNames,formatScore,noteBlocks,richText:rich,richParagraphs:para};
+  global.RadarResearch={cancelBoards:()=>{boardToken++;},prefetchBoards:loadBoards,loadBoards,loadSetting,loadPaperResults,lifecycle,links,scopeNotice,configure,detail,enhance,renderBoards,sourceKey,boardGroups,protocolGroups,methodKey,methodGroups,familyMethodsHtml,pageWindow,rankRows,sortRows,boardRows,sortDirection,metricDirection,visibleResults,metricValue,benchmarkFamilies,richEvidence,datasetNames,formatScore,noteBlocks,richText:rich,richParagraphs:para};
   if(typeof module!=='undefined')module.exports=global.RadarResearch;
 })(typeof window!=='undefined'?window:globalThis);
