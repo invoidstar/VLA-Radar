@@ -13,24 +13,33 @@
   let doc = null;
   let inlineOriginal = new Map();
   let q = '';
-  let raf = 0;
-  let lastVisibleCount = 0;
   const allUnits = d => d.sections.reduce((n,s)=>n+s.units.length,0);
   const validUrl = u => {try{const x = new URL(u);return x.protocol==='https:'?x.href:'#'}catch{return '#'}};
   const htmlSource = () => doc ? validUrl(doc.pdfUrl.replace('/pdf/', '/html/').split('#')[0]) : '#';
   const articleHost=$('#original-html');
-  let loading=false, destination='', sourceReady=false;
+  let loading=false, sourceReady=false;
   const htmlTags=new Set('article section header div h1 h2 h3 h4 h5 h6 p span small strong b i em sup sub code pre blockquote abbr br hr cite a ul ol li dl dt dd figure figcaption img table caption thead tbody tfoot th tr td'.split(' '));
   const mathTags=new Set('math mi mn mo mtext ms mrow mfrac msqrt mroot msup msub msubsup mover munder munderover mmultiscripts mprescripts none mspace menclose mstyle mtable mtr mtd semantics mpadded mphantom'.split(' '));
   const skipped=new Set('script style template iframe form object embed svg annotation annotation-xml button noscript'.split(' '));
   function cleanSource(node,base){
     if(node.nodeType===3)return document.createTextNode(node.data);
+    if(node.nodeType===1&&node.localName==='object'&&node.getAttribute('type')==='image/svg+xml'){
+      // Load SVG strictly in image context, never as an embedded document.
+      const image=document.createElement('img');
+      image.setAttribute('src',node.getAttribute('data')||'');
+      image.alt='arXiv 矢量图';image.id=node.id;
+      for(const key of ['width','height'])if(node.hasAttribute(key))image.setAttribute(key,node.getAttribute(key));
+      return cleanSource(image,base);
+    }
     if(node.nodeType!==1||skipped.has(node.localName))return document.createDocumentFragment();
     const tag=node.localName,math=mathTags.has(tag);
     const el=math?document.createElementNS('http://www.w3.org/1998/Math/MathML',tag):
       htmlTags.has(tag)?document.createElement(tag):document.createDocumentFragment();
     if(el.nodeType===1){
       if(node.id)el.id='ax-'+node.id;
+      for(const key of ['tabular','tr','thead','tbody','th','td','caption','equation','equationgroup','abstract','authors','title_document']){
+        if(node.classList.contains('ltx_'+key))el.classList.add('ax-'+key);
+      }
       if(math)for(const k of ['display','mathvariant','stretchy','accent','fence','columnalign','rowspan','columnspan'])
         if(node.hasAttribute(k))el.setAttribute(k,node.getAttribute(k));
       if(['td','th'].includes(tag))for(const k of ['colspan','rowspan'])
@@ -45,6 +54,8 @@
             if(url.href.split('#')[0]===base&&url.hash)el.dataset.anchor=url.hash.slice(1);
           }
           if(tag==='img'&&url.origin==='https://arxiv.org'&&url.href.startsWith(base+'/')){
+            const width=Number(node.getAttribute('width')),height=Number(node.getAttribute('height'));
+            if(width>0&&height>0&&width/height<30&&height/width<30)el.style.aspectRatio='auto '+width+' / '+height;
             el.loading='lazy';el.decoding='async';el.referrerPolicy='no-referrer';
             el.alt=node.getAttribute('alt')||'arXiv 原图';el.src=url.href;
           }
@@ -54,28 +65,185 @@
     for(const child of node.childNodes)el.append(cleanSource(child,base));
     return el;
   }
-  function locate(anchor){
-    const target=document.getElementById('ax-'+anchor);
-    if(!target)return false;
-    articleHost.scrollTop+=target.getBoundingClientRect().top-articleHost.getBoundingClientRect().top-14;
-    articleHost.querySelector('.ax-active')?.classList.remove('ax-active');
-    target.classList.add('ax-active');
-    return true;
+const notes=$('#reading-units');
+  const status=$('.original-fallback');
+  const mobile=matchMedia('(max-width: 800px)');
+  const targets=new Map(), indexed=new Map(), chapterOf=new Map();
+  let active, all=[], visible=[], sourceMode='both', hold=0, scrollTimer, searchTimer;
+  const row=u=>u&&document.getElementById(u.id);
+  const tag=u=>u.kind==='figure'?'图 '+u.id.slice(3):u.kind==='table'?'表 '+u.id.slice(3):
+    /\.E\d+$/i.test(u.htmlAnchor)?'式 '+u.htmlAnchor.split('.E').pop():u.id;
+
+  // Shared LaTeXML paragraphs are split at a checked phrase, never at a guessed pixel offset.
+  function indexSource(){
+    const groups=new Map();
+    for(const u of all){
+      if(!groups.has(u.htmlAnchor))groups.set(u.htmlAnchor,[]);
+      groups.get(u.htmlAnchor).push(u);
+    }
+    for(const [anchor,units] of groups){
+      const target=document.getElementById('ax-'+anchor);
+      if(!target||!articleHost.contains(target))continue;
+      let pieces=[target];
+      if(units.length>1){
+        const phrase=units[1].splitBefore;
+        if(units.length!==2||!phrase||target.localName!=='p')continue;
+        const split=target.textContent.indexOf(phrase);
+        if(split<=0||target.textContent.lastIndexOf(phrase)!==split)continue;
+        let pos=0;
+        const walker=document.createTreeWalker(target,NodeFilter.SHOW_TEXT);
+        let n;
+        while((n=walker.nextNode())&&pos+n.length<=split)pos+=n.length;
+        if(!n)continue;
+        const tail=document.createRange();
+        tail.selectNodeContents(target);tail.setStart(n,split-pos);
+        pieces=[document.createElement('span'),document.createElement('span')];
+        pieces[1].append(tail.extractContents());
+        pieces[0].append(...target.childNodes);target.append(...pieces);
+      }
+      pieces.forEach((part,i)=>{
+        const u=units[i];
+        if(target.localName==='p'){
+          const ink=document.createElement('span');
+          ink.className='ink';ink.append(...part.childNodes);part.append(ink);
+        }
+        // A wrapper gives a table its own scrollport and keeps the equation intact.
+        if(part.localName==='table'){
+          const wrap=document.createElement('div');
+          part.before(wrap);wrap.append(part);part=wrap;
+        }
+        targets.set(u.id,part);
+        part.classList.add('linked');part.dataset.ref=u.id;
+        part.tabIndex=0;
+        part.title='查看中文批注 · '+u.title;
+      });
+    }
   }
-  function goToSource(){
-    const status=$('.original-fallback');
-    if(locate(destination)){
-      status.textContent='原文由 arXiv 提供 · '+doc.sourceVersion+' · 图表可横向滚动';
+  function align(el){
+    if(!el||articleHost.clientHeight===0)return;
+    articleHost.scrollTop+=el.getBoundingClientRect().top-articleHost.getBoundingClientRect().top-24;
+  }
+  function sourceExcerpt(){
+    const dest=row(active)?.querySelector('.excerpt');
+    if(!dest||!mobile.matches||sourceMode!=='both'||inlineOriginal.size||!sourceReady||dest.childNodes.length)return;
+    const target=targets.get(active.id);
+    if(!target){dest.textContent='没有匹配到精确段落，请打开 arXiv 核对。';return;}
+    const clone=target.cloneNode(true);
+    for(const el of [clone,...clone.querySelectorAll('[id],[data-ref]')]){
+      for(const k of ['id','data-ref','tabindex','title'])el.removeAttribute(k);
+      el.classList.remove('linked','ax-active');
+    }
+    dest.append(clone);
+    if(clone.querySelector('.ink')&&clone.getBoundingClientRect().height>240){
+      const expand=document.createElement('button');
+      expand.className='expand';expand.lang='zh-CN';
+      const toggle=opened=>{
+        clone.classList.toggle('short',!opened);
+        expand.setAttribute('aria-expanded',String(opened));
+        expand.textContent=opened?'收起原段 ↑':'展开完整原段 ↓';
+      };
+      toggle(false);
+      expand.onclick=()=>{toggle(clone.classList.contains('short'));reveal(active);};
+      dest.append(expand);
+    }
+  }
+  function goToSource(move=true){
+    const target=targets.get(active.id);
+    articleHost.querySelector('.ax-active')?.classList.remove('ax-active');
+    if(target){
+      target.classList.add('ax-active');
+      if(move)align(target);
+      for(const img of target.querySelectorAll('img'))img.loading='eager';
+      status.textContent=active.id+' · '+(target.querySelector('.ink')?'高亮文字对应当前批注':'已框选对应图表或公式')+' · 点选其他编号可反查批注';
+    }else{
+      const section=document.getElementById('ax-'+active.htmlAnchor.split('.')[0]);
+      if(move&&section)align(section);
+      status.textContent=section?'仅定位到所在章节，请在 arXiv 核对原文。':'未匹配到原文，请打开 arXiv 核对。';
+    }
+    sourceExcerpt();
+  }
+  function openSource(u,move=true){
+    $('#source-page').textContent=u.id+' · p.'+u.pdfPage;
+    $('#source-external').href=htmlSource()+'#'+u.htmlAnchor;
+    if(sourceReady)goToSource(move);
+    else if(!loading&&!status.querySelector('button'))loadArticle();
+  }
+  function handleSource(e){
+    const anchor=e.target.closest('a[data-anchor]')?.dataset.anchor;
+    if(anchor){
+      const target=document.getElementById('ax-'+anchor);
+      if(target){
+        e.preventDefault();
+        if(mobile.matches)setMode('source');
+        align(target);
+      }
       return;
     }
-    const section=destination.split('.')[0];
-    status.textContent=locate(section)?'段落定位不可用，已跳到所在章节。':'原文定位不可用，请搜索关键词或打开 arXiv。';
+    if(e.target.closest('a'))return;
+    if(e.target.closest('img')){
+      const image=e.target.closest('img').cloneNode();
+      image.removeAttribute('id');image.loading='eager';
+      image.onclick=()=>image.classList.toggle('large');
+      $('#image-scroll').replaceChildren(image);$('#zoom').showModal();
+      return;
+    }
+    const ref=e.target.closest('[data-ref]')?.dataset.ref;
+    if(ref&&window.getSelection().isCollapsed){
+      if(!visible.includes(indexed.get(ref)))clearQuery();
+      if(sourceMode==='source')setMode('both');
+      choose(indexed.get(ref),{moveSource:false});
+    }
   }
+  articleHost.addEventListener('click',handleSource);
+  articleHost.addEventListener('keydown',e=>{
+    if(e.key==='Enter'&&e.target.matches('[data-ref]'))handleSource(e);
+  });
+  $('#refocus').onclick=()=>{if(sourceReady)goToSource();else loadArticle();};
+
+  const find=$('#source-find');
+  let hits=[],hit=0;
+  function highlightHit(){
+    $('#source-hits').textContent=find.value.trim()?(hits.length?(hit+1)+' / '+hits.length:'无匹配'):'';
+    articleHost.querySelector('.hit-current')?.classList.remove('hit-current');
+    if(hits.length){
+      const {el,range}=hits[hit];
+      el.classList.add('hit-current');
+      if(window.Highlight&&CSS.highlights)CSS.highlights.set('current-find',new Highlight(range));
+      align(range);
+    }
+  }
+  function searchText(){
+    const query=find.value.trim().toLowerCase();
+    for(const h of hits)h.el.classList.remove('matched','hit-current');
+    hits=[];hit=0;
+    if(window.Highlight&&CSS.highlights)CSS.highlights.delete('current-find');
+    if(query){
+      const w=document.createTreeWalker(articleHost,NodeFilter.SHOW_TEXT);
+      let node;
+      while((node=w.nextNode())){
+        const s=node.data.toLowerCase();
+        if(s.length!==node.length)continue;
+        for(let from=0;(from=s.indexOf(query,from))!==-1;from+=query.length){
+          const range=document.createRange();
+          range.setStart(node,from);range.setEnd(node,from+query.length);
+          const el=node.parentElement.closest('p,figcaption,h1,h2,h3,tr,li')||node.parentElement;
+          el.classList.add('matched');hits.push({el,range});
+        }
+      }
+    }
+    highlightHit();
+  }
+  find.addEventListener('input',searchText);
+  function nextHit(delta){if(hits.length){hit=(hit+delta+hits.length)%hits.length;highlightHit();}}
+  $('#source-next').onclick=()=>nextHit(1);
+  $('#source-prev').onclick=()=>nextHit(-1);
+  find.onkeydown=e=>{if(e.key==='Enter')nextHit(e.shiftKey?-1:1);};
   async function loadArticle(){
     if(loading||sourceReady)return;
-    loading=true;
+    loading=true;document.body.classList.remove('unavailable');
     const status=$('.original-fallback'),base=htmlSource();
     status.textContent='正从 arXiv 读取对应版本…';
+    $('#mobile-load').textContent=status.textContent;
     const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),25000);
     try{
       if(!/^https:\/\/arxiv\.org\/html\/\d{4}\.\d{4,5}v\d+$/.test(base))throw Error('version');
@@ -84,60 +252,19 @@
       const template=document.createElement('template');
       template.innerHTML=await response.text();
       const article=template.content.querySelector('article.ltx_document');
-      if(!article?.querySelector('p')||!article.querySelector('h1')?.textContent.toLowerCase().includes(doc.title.split(/[: ·]/)[0].toLowerCase()))throw Error('identity');
+      if(!article?.querySelector('p')||!article.querySelector('h1')?.textContent.toLowerCase().replace(/-/g,'').includes(doc.title.split(/[: ·]/)[0].toLowerCase().replace(/-/g,'')))throw Error('identity');
       articleHost.replaceChildren(cleanSource(article,base));
-      sourceReady=true;
+      indexSource();sourceReady=true;$('#mobile-load').textContent='';
       $('#source-find').disabled=false;
       status.textContent='原文由 arXiv 提供 · '+doc.sourceVersion+' · 图表可横向滚动';
       if(document.body.classList.contains('source-open'))goToSource();
     }catch{
-      status.innerHTML='暂时无法读取 arXiv 原文。<button type="button">重试</button> 或从上方打开原文。中文批注仍可使用。';
+      document.body.classList.add('unavailable');status.innerHTML='暂时无法读取 arXiv 原文。<button type="button">重试</button> 或从上方打开原文。中文批注仍可使用。';
       status.querySelector('button').onclick=loadArticle;
+      $('#mobile-load').innerHTML='原文暂不可用。<button type="button">重试</button> 或 <a target="_blank" rel="noopener noreferrer" href="'+htmlSource()+'">查看 arXiv ↗</a>';
+      $('#mobile-load button').onclick=loadArticle;
     }finally{clearTimeout(timer);loading=false;}
   }
-  articleHost.addEventListener('click',e=>{
-    const anchor=e.target.closest('a[data-anchor]')?.dataset.anchor;
-    if(anchor&&locate(anchor))e.preventDefault();
-  });
-  const find=$('#source-find');
-  let hits=[],hit=0;
-  function highlightHit(){
-    $('#source-hits').textContent=find.value.trim()?(hits.length?(hit+1)+' / '+hits.length:'无匹配'):'';
-    if(hits.length)articleHost.scrollTop+=hits[hit].getBoundingClientRect().top-articleHost.getBoundingClientRect().top-32;
-  }
-  find.addEventListener('input',()=>{
-    const query=find.value.trim().toLowerCase();
-    for(const el of hits)el.classList.remove('matched');
-    hits=query?[...articleHost.querySelectorAll('p,figcaption,h2,h3,tr')].filter(el=>el.textContent.toLowerCase().includes(query)):[];
-    for(const el of hits)el.classList.add('matched');
-    hit=0;highlightHit();
-  });
-  function nextHit(delta){if(hits.length){hit=(hit+delta+hits.length)%hits.length;highlightHit();}}
-  $('#source-next').onclick=()=>nextHit(1);
-  $('#source-prev').onclick=()=>nextHit(-1);
-  find.onkeydown=e=>{if(e.key==='Enter')nextHit(e.shiftKey?-1:1);};
-
-  function setSourceOpen(open) {
-    document.body.classList.toggle('source-open', Boolean(open));
-    const button=$('#source-toggle');
-    button.setAttribute('aria-pressed',String(Boolean(open)));
-    button.setAttribute('aria-expanded',String(Boolean(open)));
-    button.textContent=open?'收起原文':'显示原文';
-  }
-  function jumpHtml(unit) {
-    if(!doc || !unit)return;
-    const url=htmlSource();
-    if(url==='#')return;
-    const section=doc.sections.find(s=>s.units.some(x=>x.id===unit.id));
-    destination=unit.htmlAnchor;
-    const target=url+'#'+destination;
-    $('#source-page').textContent=section ? section.englishTitle : '原文网页';
-    $('#source-external').href=target;
-    if(sourceReady)goToSource();else loadArticle();
-    for(const item of $('#reading-units').querySelectorAll('.source-jump'))
-      item.setAttribute('aria-pressed',String(item.dataset.unitId===unit.id));
-  }
-
   function allowedInline(node) {
     if(node.nodeType===3)return esc(node.textContent);
     if(node.nodeType!==1)return '';
@@ -161,13 +288,14 @@
     return '<div class="original-block" data-source-unit="'+esc(unit.id)+'">'+english+graphic+translation+'</div>';
   }
   async function importOriginal(file) {
-    if(!doc)throw new Error('精读索引尚未就绪。');
+    if(!doc||doc.paperId!=='p148')throw new Error('只支持 SLA 双语文件。');
     if(!file || !/\.html?$/i.test(file.name) || file.size>20*1024*1024)
       throw new Error('请选择不超过 20MB 的原始双语精读 HTML。');
-    const parsed=new DOMParser().parseFromString(await file.text(),'text/html');
+    const template=document.createElement('template');template.innerHTML=await file.text();
+    const parsed=template.content;
     const expected=new Set(doc.sections.flatMap(s=>s.units.map(u=>u.id)));
     const rows=[...parsed.querySelectorAll('article.reading-row[data-unit]')];
-    if(!parsed.title.includes('SLA') || rows.length!==expected.size)
+    if(!parsed.querySelector('title')?.textContent.includes('SLA') || rows.length!==expected.size)
       throw new Error('文件不是完整的 SLA 双语精读版，或段落数量不一致。');
     const loaded=new Map();
     for(const row of rows){
@@ -190,168 +318,211 @@
     }
     if(loaded.size!==expected.size)throw new Error('原文段落没有全部匹配，请使用完整原版文件。');
     inlineOriginal=loaded;
-    setSourceOpen(false);
+    setMode('notes');
     $('#clear-source').hidden=false;
-    $('#inline-source-status').textContent='已在本机载入 '+loaded.size+' 个逐段对照单元；英文、中文意译与右栏批注一一对应。';
+    $('#inline-source-status').textContent='已在本机载入 '+loaded.size+' 个逐段对照单元；英文、中文意译与研究批注一一对应。';
     renderUnits();
   }
 
-  function textIndex(unit) {
-    return [unit.id,unit.title,unit.function,unit.argumentRole,unit.criticalNote,unit.sourcePageLabel,
-      ...unit.englishKeywords.map(x=>x.text),...unit.evidenceTracks,inlineOriginal.get(unit.id)?.search||''].join(' ').normalize('NFKC').toLowerCase();
+const showMeta=u=>[u.id,u.title,u.argumentRole,u.function,u.criticalNote,u.sourcePageLabel,
+    ...u.englishKeywords.map(t=>t.text),...u.evidenceTracks,inlineOriginal.get(u.id)?.search||''].join(' ').normalize('NFKC').toLowerCase();
+  function unitHtml(u){
+    const evidence=u.evidenceTracks.map((t,i)=>'<a href="'+prefix+'index.html?view=leaderboards&track='+encodeURIComponent(t)+'" title="'+esc(t)+'">榜单'+(u.evidenceTracks.length>1?' '+(i+1):'')+' ↗</a>').join('');
+    const terms=u.englishKeywords.map(t=>'<mark class="'+esc(t.dimension)+'">'+esc(t.text)+'</mark>').join('');
+    const detail=u.function!==u.title&&u.function!==u.argumentRole?u.function:'';
+    const role=detail&&detail.length<=14?detail:named[u.dimension];
+    const lead=[u.argumentRole,detail!==role?detail:''].filter(s=>s&&s!==u.title);
+    return '<article class="reading-row'+(inlineOriginal.has(u.id)?' has-inline-original':'')+'" id="'+u.id+'" data-unit="'+u.id+'">'+
+      '<div class="unit-meta"><a class="unit-id" href="#'+u.id+'">'+esc(tag(u))+'</a><span>'+esc(role)+'</span>'+
+      '<a class="source-link" target="_blank" rel="noopener noreferrer" href="'+validUrl(u.sourceUrl)+'">PDF p.'+u.pdfPage+' ↗</a></div>'+
+      '<h3>'+esc(u.title)+'</h3><div class="excerpt" lang="en"></div>'+originalBlock(u)+
+      lead.map(s=>'<p class="lead">'+esc(s)+'</p>').join('')+
+      '<aside class="annotation" aria-label="'+u.id+' 中文论证批注"><p>'+esc(u.criticalNote)+'</p></aside>'+
+      (terms?'<div class="keywords" lang="en">'+terms+'</div>':'')+
+      '<div class="source-button-row"><button class="source-jump" data-unit-id="'+u.id+'" aria-pressed="false">定位原文</button>'+
+      evidence+'<button class="copy" title="复制这条批注的链接">复制链接</button></div></article>';
   }
-  function keywords(unit) {
-    const terms=unit.englishKeywords||[];
-    if(!terms.length)return '<span class="empty">请导入个人双语 HTML 或使用官方 HTML 查看对应原文。</span>';
-    return terms.map(t=>'<mark class="'+esc(t.dimension)+'">'+esc(t.text)+'</mark>').join('');
-  }
-  function unitHtml(unit) {
-    const isAsset=unit.kind!=='paragraph';
-    const sourceLink=validUrl(unit.sourceUrl);
-    const evidence=(unit.evidenceTracks||[]).map(t=>'<a href="'+prefix+'index.html?view=leaderboards&track='+encodeURIComponent(t)+'" title="打开相关 Benchmark 赛道">核对评测 · '+esc(t)+'</a>').join('');
-    return '<article class="reading-row'+(inlineOriginal.has(unit.id)?' has-inline-original':'')+'" id="'+esc(unit.id)+'" data-unit="'+esc(unit.id)+'">'+
-      '<div class="reading-main">'+
-        '<div class="unit-meta"><a href="#'+esc(unit.id)+'" class="unit-id">'+esc(unit.id)+'</a>'+
-        '<span>'+esc(unit.sourcePageLabel)+'</span><span>'+ (isAsset?'原始'+(unit.kind==='table'?'表格':'图像')+'定位':'段落级论证批注')+'</span>'+
-        '<a class="source-link" target="_blank" rel="noopener noreferrer" href="'+sourceLink+'">PDF 原稿 ↗</a></div>'+
-        '<h3>'+esc(unit.title)+'</h3>'+originalBlock(unit)+
-        '<div class="kicker enlabel">技术关键词</div>'+
-        '<div class="keywords" lang="en">'+keywords(unit)+'</div>'+
-        '<div class="cn"><div class="kicker">中文 · 论证导读</div>'+
-          '<div class="cn-box"><p>'+esc(unit.argumentRole)+'</p></div></div>'+
-        (isAsset&&!inlineOriginal.has(unit.id)?'<div class="figure-note">原稿'+(unit.kind==='table'?'表格':'图片')+'可在原文栏中定位。</div>':'')+
-        '<div class="source-button-row"><button type="button" class="source-jump" data-unit-id="'+esc(unit.id)+'" aria-pressed="false" aria-label="打开 '+esc(unit.id)+' 对应原文">'+(inlineOriginal.has(unit.id)?'定位本地原文 · '+esc(unit.id):'定位原文')+'</button><a href="'+sourceLink+'" target="_blank" rel="noopener noreferrer">PDF 原稿 p.'+Number(unit.pdfPage)+' ↗</a>'+evidence+'</div>'+
-      '</div>'+
-      '<aside class="annotation '+esc(unit.dimension)+'" aria-label="'+esc(unit.id)+' 中文论证批注">'+
-        '<div class="annotation-top"><strong>'+esc(unit.id)+' · 批判性阅读</strong><span>'+esc(named[unit.dimension]||'论证分析')+'</span></div>'+
-        '<dl><dt>段落功能</dt><dd>'+esc(unit.function)+'</dd>'+
-        '<dt>在全文中的逻辑角色</dt><dd>'+esc(unit.argumentRole)+'</dd>'+
-        '<dt class="critical">论证技巧 / 潜在漏洞</dt><dd>'+esc(unit.criticalNote)+'</dd></dl>'+
-      '</aside></article>';
-  }
-  function matches(unit) {
-    return !q || q.trim().toLowerCase().split(/\s+/).every(k=>textIndex(unit).includes(k));
-  }
-  function renderUnits() {
-    if(!doc)return;
-    const container=$('#reading-units');
-    let total=0;
-    const pieces=[];
-    doc.sections.forEach((section,si)=>{
-      const found=section.units.filter(matches);
-      if(!found.length)return;
-      total+=found.length;
-      pieces.push('<section class="paper-section" id="chapter-'+esc(section.id)+'">'+
-        '<header class="section-heading"><span class="number">'+String(si+1).padStart(2,'0')+'</span>'+
-        '<div><h2>'+esc(section.title)+'</h2><p lang="en">'+esc(section.englishTitle)+'</p></div></header>'+
-        found.map(unitHtml).join('')+'</section>');
-    });
-    lastVisibleCount=total;
-    container.innerHTML=pieces.join('')||'<div class="loading">没有找到匹配的论证单元。清空关键词可恢复全文。</div>';
-    $('#search-status').textContent=q?('匹配 '+total+' / '+allUnits(doc)+' 单元'):allUnits(doc)+' 单元';
-    requestProgress();
-  }
-  function renderOutline(d) {
-    const localEdition=d.origin?.kind==='user-provided-bilingual-annotation-HTML';
-    if(!localEdition){
-      $('.source-import').style.display='none';
-      $('#notice').textContent='逐段核对所选原文。点击单元的来源按钮可定位官方网页，PDF 链接保留印刷页位置。';
-
-      $('.column-heading span').textContent='原文定位与阅读线索';
+  function renderUnits(){
+    const words=q.normalize('NFKC').toLowerCase().trim().split(/\s+/);
+    visible=[];
+    notes.innerHTML=doc.sections.map((s,i)=>{
+      const found=s.units.filter(u=>!q||words.every(w=>showMeta(u).includes(w)));
+      visible.push(...found);
+      return found.length?'<section class="paper-section" id="chapter-'+s.id+'"><h2><span>'+String(i+1).padStart(2,'0')+'</span>'+esc(s.title)+'</h2>'+
+        found.map(unitHtml).join('')+'</section>':'';
+    }).join('')||'<div class="loading">未找到批注。<button id="reset">清除搜索</button></div>';
+    $('#search-status').textContent=q?visible.length+' 条':'';
+    if(!visible.length){
+      clearTimeout(scrollTimer);
+      $('#position').textContent='0 / 0';$('#prev').disabled=$('#next').disabled=true;
     }
+    notes.scrollTop=0;
+  }
+  function renderOutline(){
+    const d=doc;
     $('#paper-title').textContent=d.title;
-    $('#paper-subtitle').textContent=d.subtitle;
-    $('#paper-id').textContent=d.paperId;
-    $('#version').textContent=d.sourceVersion;
-    $('#reading-count').textContent=d.totals.paragraphs+' 段 / '+(d.totals.tables+d.totals.figures)+' 图表';
-    $('#paper-source').href=validUrl(d.sourceUrl);
-    document.title=d.title+' | VLA-Radar 论文精读';
-    const sum=$('#summary');
-    sum.innerHTML='<section class="summary-card"><span class="small">CENTRAL CLAIM</span>'+
-      '<h2>核心研究命题</h2><p>'+esc(d.argument.claim)+'</p></section>'+
-      '<section class="summary-card"><span class="small">SOURCE-ANCHORED READING</span>'+
-      '<h2>原稿定位索引</h2><div class="summary-counts">'+
-      '<div><strong>'+d.totals.paragraphs+'</strong><span>段落</span></div>'+
-      '<div><strong>'+d.totals.tables+'</strong><span>表格</span></div>'+
-      '<div><strong>'+d.totals.figures+'</strong><span>图片</span></div></div>'+
-      (localEdition?'<p>支持导入原有双语 HTML，逐行对照。</p>':'<p>精选段落、图表均链接官方原文及 PDF 页码。</p>')+'</section>';
-    $('#chapter-nav').innerHTML=d.sections.map((section,i)=>
-      '<a href="#chapter-'+esc(section.id)+'"><span aria-hidden="true">'+String(i+1).padStart(2,'0')+' </span>'+esc(section.title)+'</a>'
-    ).join('')+'<a href="#argument-map">论证总览</a>';
-    $('#overview-content').innerHTML='<p class="claim">'+esc(d.argument.claim)+'</p>'+
-      '<div class="chain">'+d.argument.chain.map((c,i)=>'<article><span>'+String(i+1).padStart(2,'0')+'</span>'+
-        '<h3>'+esc(c.step)+'</h3><p>'+esc(c.detail)+'</p></article>').join('')+'</div>'+
-      '<div class="judgments"><article><h3>论证最强处</h3><p>'+esc(d.argument.strength)+'</p></article>'+
-      '<article><h3>证据最弱处 / 适用边界</h3><p>'+esc(d.argument.weakness)+'</p></article></div>';
+    document.title=d.title+' · VLA-Radar 精读';
+    $('.source-import').hidden=d.origin.kind!=='user-provided-bilingual-annotation-HTML';
+    $('#chapter-nav').innerHTML=d.sections.map((s,i)=>'<a href="#chapter-'+s.id+'"><span>'+String(i+1).padStart(2,'0')+'</span>'+esc(s.title)+'<small>'+s.units.length+'</small></a>').join('');
+    $('#assets').innerHTML=all.filter(u=>u.kind!=='paragraph'||tag(u)!==u.id).map(u=>'<a href="#'+u.id+'" title="'+esc(u.title)+'">'+esc(tag(u))+'</a>').join('');
+    $('#overview-content').innerHTML='<h3>'+esc(d.title)+'</h3><p>'+esc(d.subtitle)+'</p><small>'+esc(d.sourceVersion)+' · '+d.totals.paragraphs+' 条正文与公式批注 · '+(d.totals.tables+d.totals.figures)+' 个图表</small>'+
+      '<p class="claim">'+esc(d.argument.claim)+'</p>'+
+      d.argument.chain.map((c,i)=>'<h3>'+(i+1)+'　'+esc(c.step)+'</h3><p>'+esc(c.detail)+'</p>').join('')+
+      '<h3>最强证据</h3><p>'+esc(d.argument.strength)+'</p><h3>适用边界</h3><p>'+esc(d.argument.weakness)+'</p>'+
+      '<a href="'+validUrl(d.sourceUrl)+'" target="_blank" rel="noopener noreferrer">原始论文 ↗</a>　<a href="../../index.html#paper='+pid+'">文献库笔记 ↗</a>';
   }
-  function updateProgress() {
-    raf=0;
-    const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);
-    $('#progress-bar').style.width=Math.min(100,Math.max(0,scrollY/max*100)).toFixed(1)+'%';
-    const blocks=[...document.querySelectorAll('.paper-section')];
-    let current=null;
-    for(const block of blocks)if(block.getBoundingClientRect().top<180)current=block.id;
-    for(const a of $('#chapter-nav').querySelectorAll('a'))a.classList.toggle('current',current&&a.hash==='#'+current);
+  function setMode(mode){
+    sourceMode=mode;
+    clearTimeout(scrollTimer);
+    document.body.classList.toggle('source-open',mode!=='notes');
+    document.body.classList.toggle('original-only',mode==='source');
+    $('#source-toggle').setAttribute('aria-pressed',String(mode!=='notes'));
+    $('#source-toggle').setAttribute('aria-expanded',String(mode!=='notes'));
+    $('#source-toggle').textContent=mode==='notes'?'对照阅读':'只看批注';
+    $('#full-source').setAttribute('aria-pressed',String(mode==='source'));
+    $('#full-source').textContent=mode==='source'?'返回对照':'原文全屏';
+    if(!active)return;
+    if(mode!=='notes')openSource(active);
+    if(mode!=='source')reveal(active);
   }
-  function requestProgress(){if(!raf)raf=requestAnimationFrame(updateProgress);}
-  function attachControls() {
-    let debounce;
-    $('#unit-search').addEventListener('input',e=>{
-      clearTimeout(debounce);
-      debounce=setTimeout(()=>{q=e.target.value.slice(0,200);renderUnits();},140);
-    });
-    $('#language-mode').addEventListener('change',e=>{
-      document.body.classList.toggle('only-chinese',e.target.value==='zh');
-    });
-    $('#notes-toggle').addEventListener('change',e=>{
-      document.body.classList.toggle('no-notes',!e.target.checked);
-    });
-    $('#print-button').addEventListener('click',()=>window.print());
-    $('#source-toggle').addEventListener('click',()=>{
-      const open=!document.body.classList.contains('source-open');
-      setSourceOpen(open);
-      if(open)jumpHtml(doc?.sections[0]?.units[0]);
-    });
-    $('#original-html-file').addEventListener('change',async e=>{
-      try{if(e.target.files?.[0])await importOriginal(e.target.files[0]);}
-      catch(error){$('#inline-source-status').textContent='导入失败：'+error.message;}
+  function reveal(u){
+    const r=row(u);
+    if(!r)return;
+    hold=performance.now()+210;
+    const anchor=r.previousElementSibling?.matches('h2')?r.previousElementSibling:r;
+    notes.scrollTop+=anchor.getBoundingClientRect().top-notes.getBoundingClientRect().top-12;
+  }
+  function choose(u,{moveSource=true,moveNotes=true,hash=true}={}){
+    if(!u||!row(u))return;
+    clearTimeout(scrollTimer);
+    const old=row(active);
+    if(old&&active!==u){
+      old.classList.remove('selected');
+      old.querySelector('.source-jump').setAttribute('aria-pressed','false');
+      old.querySelector('.excerpt').replaceChildren();
+    }
+    active=u;
+    const r=row(u);
+    r.classList.add('selected');r.querySelector('.source-jump').setAttribute('aria-pressed','true');
+    const i=visible.indexOf(u);
+    $('#prev').disabled=i<=0;$('#next').disabled=i>=visible.length-1;
+    $('#position').textContent=(i+1)+' / '+visible.length;
+    $('#progress-bar').style.width=100*(i+1)/visible.length+'%';
+    $('#chapter-name').textContent=chapterOf.get(u).title;
+    for(const a of document.querySelectorAll('#chapter-nav a'))a.classList.toggle('current',a.hash==='#chapter-'+chapterOf.get(u).id);
+    if(sourceMode!=='notes')openSource(u,moveSource);
+    if(moveNotes)reveal(u);
+    if(hash)history.replaceState(null,'','#'+u.id);
+  }
+  function clearQuery(){
+    clearTimeout(searchTimer);
+    if(!q&&!$('#unit-search').value)return;
+    q='';$('#unit-search').value='';renderUnits();
+  }
+  function navigate(hash){
+    clearQuery();
+    if(hash==='#argument-map'){$('#argument-map').showModal();return;}
+    const u=indexed.get(hash.slice(1))||doc.sections.find(s=>hash==='#chapter-'+s.id)?.units[0];
+    if(u)choose(u);
+  }
+  function step(delta){
+    const u=visible[visible.indexOf(active)+delta];
+    if(u)choose(u);
+  }
+  async function copyLink(btn,id){
+    const url=new URL(location.href);url.hash=id;
+    try{
+      await navigator.clipboard.writeText(url.href);btn.textContent='已复制';
+      setTimeout(()=>btn.textContent='复制链接',1700);
+    }catch{window.prompt('复制批注链接',url.href);}
+  }
+  function attachControls(){
+    for(const [id,dialog] of [['chapters','contents'],['overview','argument-map'],['settings','preferences']])
+      $('#'+id).onclick=()=>$('#'+dialog).showModal();
+    for(const dlg of document.querySelectorAll('dialog')){
+      dlg.querySelector('.dialog-head button').onclick=()=>dlg.close();
+      dlg.addEventListener('click',e=>{if(e.target===dlg&&e.target.getBoundingClientRect){
+        const b=dlg.getBoundingClientRect();
+        if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dlg.close();
+      }});
+    }
+    $('#contents').onclick=e=>{
+      const a=e.target.closest('a[href^="#"]');if(!a)return;
+      e.preventDefault();$('#contents').close();navigate(a.hash);
+    };
+    $('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
+    $('#source-toggle').onclick=()=>setMode(sourceMode==='notes'?'both':'notes');
+    $('#full-source').onclick=()=>setMode(sourceMode==='source'?'both':'source');
+    $('#unit-search').oninput=e=>{
+      clearTimeout(searchTimer);
+      searchTimer=setTimeout(()=>{
+        q=e.target.value.slice(0,200).trim();renderUnits();
+        choose(visible.includes(active)?active:visible[0]);
+      },140);
+    };
+    $('#language-mode').onchange=e=>document.body.classList.toggle('only-chinese',e.target.value==='zh');
+    $('#notes-toggle').onchange=e=>document.body.classList.toggle('no-notes',!e.target.checked);
+    $('#print-button').onclick=()=>{$('#preferences').close();window.print();};
+    $('#type-size').onchange=e=>{
+      document.documentElement.style.setProperty('--size',e.target.value+'px');
+      if(active){reveal(active);if(sourceReady)goToSource();}
+    };
+    $('#original-html-file').onchange=async e=>{
+      try{if(e.target.files?.[0]){
+        await importOriginal(e.target.files[0]);$('#preferences').close();choose(visible[0]);
+      }}catch(error){$('#inline-source-status').textContent='导入失败 · '+error.message;}
       finally{e.target.value='';}
-    });
-    $('#clear-source').addEventListener('click',()=>{
+    };
+    $('#clear-source').onclick=()=>{
       inlineOriginal.clear();$('#clear-source').hidden=true;
-      $('#inline-source-status').textContent='已退出本地原文模式；可重新导入此前的双语 HTML。';
-      renderUnits();setSourceOpen(true);jumpHtml(doc?.sections[0]?.units[0]);
-    });
-    $('#reading-units').addEventListener('click',e=>{
-      const jump=e.target.closest('.source-jump');
-      if(!jump)return;
-      const id=jump.dataset.unitId;
-      const unit=doc?.sections.flatMap(s=>s.units).find(x=>x.id===id);
-      if(inlineOriginal.has(id)){
-        setSourceOpen(false);
-        document.querySelector('#'+id+' .original-block')?.scrollIntoView({block:'center',behavior:'smooth'});
-      }else{
-        setSourceOpen(true);jumpHtml(unit);
-        if(matchMedia('(max-width: 1050px)').matches)$('#original-panel').scrollIntoView({block:'center'});
+      $('#inline-source-status').textContent='已退出本地原文模式。';
+      clearQuery();renderUnits();setMode('both');choose(active);
+    };
+    notes.onclick=e=>{
+      if(e.target.closest('#reset')){clearQuery();choose(active);return;}
+      if(e.target.closest('.excerpt')){handleSource(e);return;}
+      const id=e.target.closest('[data-unit]')?.dataset.unit;
+      if(!id||!window.getSelection().isCollapsed)return;
+      const u=indexed.get(id),copy=e.target.closest('.copy');
+      if(copy){copyLink(copy,id);return;}
+      if(e.target.closest('.unit-id')){e.preventDefault();choose(u);return;}
+      if(e.target.closest('a'))return;
+      if(e.target.closest('.source-jump')){
+        if(inlineOriginal.has(id)){setMode('notes');choose(u);return;}
+        if(sourceMode==='notes')setMode('both');
+        find.value='';searchText();choose(u);
+        if(mobile.matches)row(u).querySelector('.expand[aria-expanded="false"]')?.click();
+        return;
+      }
+      choose(u,{moveNotes:mobile.matches});
+    };
+    for(const b of document.querySelectorAll('[data-dimension]'))b.onclick=()=>{
+      const enabled=b.getAttribute('aria-pressed')==='true';
+      b.setAttribute('aria-pressed',String(!enabled));
+      document.body.classList.toggle('hide-'+b.dataset.dimension,enabled);
+    };
+    notes.addEventListener('scroll',()=>{
+      clearTimeout(scrollTimer);
+      if(performance.now()<hold||mobile.matches||!$('#follow').checked||sourceMode!=='both')return;
+      scrollTimer=setTimeout(()=>{
+        const line=notes.getBoundingClientRect().top+Math.min(150,notes.clientHeight*.3);
+        const u=visible.find(x=>row(x).getBoundingClientRect().bottom>line);
+        if(u&&active!==u)choose(u,{moveNotes:false});
+      },145);
+    },{passive:true});
+    addEventListener('keydown',e=>{
+      if(e.altKey||e.ctrlKey||e.metaKey||document.querySelector('dialog[open]')||e.target.matches('input,select,textarea'))return;
+      if(e.key==='Escape'&&sourceMode==='source')setMode('both');
+      if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+        if(e.target.closest('figure,table,.linked')?.scrollWidth>e.target.clientWidth)return;
+        e.preventDefault();step(e.key==='ArrowRight'?1:-1);
       }
     });
-    for(const b of document.querySelectorAll('[data-dimension]'))b.addEventListener('click',()=>{
-      const type=b.dataset.dimension,enabled=b.getAttribute('aria-pressed')==='true';
-      b.setAttribute('aria-pressed',String(!enabled));
-      document.body.classList.toggle('hide-'+type,enabled);
-    });
-    addEventListener('scroll',requestProgress,{passive:true});
-    addEventListener('resize',requestProgress,{passive:true});
-    $('#chapter-nav').addEventListener('click',e=>{
-      const link=e.target.closest('a');
-      if(!link)return;
-      const chapter=doc.sections.find(s=>link.hash==='#chapter-'+s.id);
-      if(chapter&&document.body.classList.contains('source-open'))jumpHtml(chapter.units[0]);
-      if(q){q='';$('#unit-search').value='';renderUnits();}
-    });
+    addEventListener('hashchange',()=>navigate(location.hash));
+    mobile.addEventListener('change',()=>setMode(sourceMode));
   }
   async function init() {
-    attachControls();
+
     try {
       if(!validId)throw new Error('无效论文编号，请从 VLA-Radar 精读列表打开。');
       const response=await fetch(prefix+'data/close-readings/'+pid+'.json',{credentials:'omit',cache:'no-cache'});
@@ -361,11 +532,13 @@
          data.copyright?.originalFullTextRepublished!==false || data.copyright?.figuresMirrored!==false)
         throw new Error('精读内容校验未通过。');
       doc=data;
-      renderOutline(data);renderUnits();setSourceOpen(true);jumpHtml(data.sections[0]?.units[0]);requestProgress();
-      if(location.hash&&/^#(?:P\d{3}|TAB\d+|FIG\d+|chapter-[a-z0-9-]+|argument-map)$/.test(location.hash)){
-        document.getElementById(location.hash.slice(1))?.scrollIntoView();
+      for(const sec of data.sections)for(const u of sec.units){
+        indexed.set(u.id,u);chapterOf.set(u,sec);all.push(u);
       }
-      window.RadarCloseReadingTest={paperId:pid,units:allUnits(doc),sections:doc.sections.length,visible:()=>lastVisibleCount};
+      renderOutline();renderUnits();attachControls();
+      if(location.hash)navigate(location.hash);
+      if(!active)choose(all[0],{hash:false});
+      window.RadarCloseReadingTest={paperId:pid,units:allUnits(doc),sections:doc.sections.length,visible:()=>visible.length};
     }catch(error){
       $('#reading-units').innerHTML='';
       $('#error').hidden=false;

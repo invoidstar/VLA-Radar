@@ -3644,6 +3644,72 @@
       }
     },
     {
+      "id": "p218",
+      "name": "La-JEPA",
+      "title": "La-JEPA: Compact Robot Policies with Latent World Modeling",
+      "team": "Mateo Clémente, George Z. Xue, Amin Abyaneh et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v2 预印本",
+      "firstPublished": "2026-11-05",
+      "dateNote": "首次公开日期以 arXiv v1 为据。",
+      "collectionMonth": "2026-12",
+      "versionNote": "核读 2611.08156v2，含 RoboTwin 全量训练及 XL 结果。",
+      "topics": [
+        "world",
+        "efficiency",
+        "evaluation"
+      ],
+      "tags": [
+        "LaJEPA",
+        "V-JEPA 2.1",
+        "潜空间世界模型",
+        "未来特征预测",
+        "指令污染"
+      ],
+      "priority": "deep",
+      "contribution": "在预训练视觉特征空间从头学习策略，用未来预测监督观测表示，执行时只生成动作。",
+      "findings": "La-JEPA L 在 LIBERO-Plus 发布指令下为 84.1%，恢复非语言变体的原任务指令后为 88.0%。RoboTwin 全量训练的 XL 两环境均值为 93.7%。",
+      "limitations": "全量训练 RoboTwin 只运行一个种子。真机评估仅含一个平台的四项任务。",
+      "insight": "用同一组视觉扰动更换指令，能分离策略对文本污染的敏感性，部分模型的相对次序也会改变。",
+      "readingFocus": "预测训练与动作推理、LIBERO-Plus 指令、RoboTwin 训练规模及单次调用成本",
+      "evidence": "checked",
+      "evidenceNote": "作者报告及实验条件，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "首发版本",
+          "url": "https://arxiv.org/abs/2611.08156v1"
+        },
+        {
+          "label": "正文与实验 · v2",
+          "url": "https://arxiv.org/html/2611.08156v2"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2611.08156v2",
+      "arxiv": "2611.08156",
+      "doi": "",
+      "detailUrl": "data/details/p218.json?v=d861976dfc0b54ed",
+      "resultUrl": "data/paper-results/p218.e5a556cf02165f56.json",
+      "noteStatus": "expanded",
+      "resources": {
+        "project": "https://mt-clemente.github.io/lajepa/",
+        "code": "https://github.com/mt-clemente/lajepa"
+      },
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p218.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-11-05",
+        "latestArxivVersion": "v2",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-22"
+      }
+    },
+    {
       "id": "p159",
       "name": "EmbodiedEvo",
       "title": "EmbodiedEvo: Self-improving Coding Agents for Physical Intelligence",

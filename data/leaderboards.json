@@ -30928,6 +30928,389 @@
         "Blocks": "percent",
         "Average": "percent"
       }
+    },
+    {
+      "id": "lajepa-libero",
+      "dataset": "LIBERO",
+      "name": "LIBERO · La-JEPA · 四套任务",
+      "version": "2611.08156v2",
+      "tasks": "标准四套任务总体成功率，La-JEPA 使用 MuJoCo 3.3.2，先静置 10 步，再按套件采用 220、280、300、520 步上限。",
+      "split": "Table 1 · 四套任务",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "标准四套任务总体成功率，La-JEPA 使用 MuJoCo 3.3.2，先静置 10 步，再按套件采用 220、280、300、520 步上限。",
+      "trainingRegime": "La-JEPA 使用 1,777 条示范，15 万次更新后取三个种子均值。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Average"
+      ],
+      "source": "https://arxiv.org/html/2611.08156v2#S4.T1",
+      "qualityKind": "benchmark",
+      "columnSpecs": {
+        "Average": {
+          "unit": "percent",
+          "direction": "higher"
+        }
+      },
+      "columnDirections": {
+        "Average": "higher"
+      },
+      "columnUnits": {
+        "Average": "percent"
+      }
+    },
+    {
+      "id": "lajepa-plus-released",
+      "dataset": "LIBERO-Plus",
+      "name": "LIBERO-Plus · La-JEPA · 发布指令",
+      "version": "2611.08156v2",
+      "tasks": "按发布脚本读取指令，非语言变体带扰动参数。MuJoCo 3.3.2，种子 0，首个初态，静置 10 步后按上游各套件步数上限评测，按回合加权。",
+      "split": "Table 15 · 发布指令",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "按发布脚本读取指令，非语言变体带扰动参数。MuJoCo 3.3.2，种子 0，首个初态，静置 10 步后按上游各套件步数上限评测，按回合加权。",
+      "trainingRegime": "La-JEPA 使用 1,777 条示范，15 万次更新后取三个种子均值。 其余按各自模型的训练来源区分。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Average"
+      ],
+      "source": "https://arxiv.org/html/2611.08156v2#A2.T15",
+      "qualityKind": "benchmark",
+      "evaluationScope": "released-instructions",
+      "columnSpecs": {
+        "Average": {
+          "unit": "percent",
+          "direction": "higher"
+        }
+      },
+      "columnDirections": {
+        "Average": "higher"
+      },
+      "columnUnits": {
+        "Average": "percent"
+      }
+    },
+    {
+      "id": "lajepa-plus-corrected",
+      "dataset": "LIBERO-Plus",
+      "name": "LIBERO-Plus · La-JEPA · 修正指令",
+      "version": "2611.08156v2",
+      "tasks": "8,493 个非语言变体恢复原任务指令，保留 1,537 个语言变体。MuJoCo 3.3.2，种子 0，首个初态，静置 10 步后按上游各套件步数上限评测，按回合加权。",
+      "split": "Table 15 · 修正指令",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "8,493 个非语言变体恢复原任务指令，保留 1,537 个语言变体。MuJoCo 3.3.2，种子 0，首个初态，静置 10 步后按上游各套件步数上限评测，按回合加权。",
+      "trainingRegime": "La-JEPA 使用 1,777 条示范，15 万次更新后取三个种子均值。 其余按各自模型的训练来源区分。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Average"
+      ],
+      "source": "https://arxiv.org/html/2611.08156v2#A2.T15",
+      "qualityKind": "benchmark",
+      "evaluationScope": "original-instructions",
+      "columnSpecs": {
+        "Average": {
+          "unit": "percent",
+          "direction": "higher"
+        }
+      },
+      "columnDirections": {
+        "Average": "higher"
+      },
+      "columnUnits": {
+        "Average": "percent"
+      }
+    },
+    {
+      "id": "lajepa-twin-clean",
+      "dataset": "RoboTwin",
+      "name": "RoboTwin · La-JEPA · 仅干净示范",
+      "version": "2611.08156v2",
+      "tasks": "RoboTwin 2.0，50 个任务，干净与随机场景等权平均。La-JEPA 每个种子每种环境评测 5,000 回合。",
+      "split": "Table 2 · 仅干净示范",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "RoboTwin 2.0，50 个任务，干净与随机场景等权平均。La-JEPA 每个种子每种环境评测 5,000 回合。",
+      "trainingRegime": "仅用干净示范。La-JEPA 保留 2,438 条，在独立的干净场景验证集选择检查点，三种子均值。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Clean",
+        "Random",
+        "Average"
+      ],
+      "source": "https://arxiv.org/html/2611.08156v2#S4.T2",
+      "qualityKind": "benchmark",
+      "columnSpecs": {
+        "Clean": {
+          "unit": "percent",
+          "direction": "higher"
+        },
+        "Random": {
+          "unit": "percent",
+          "direction": "higher"
+        },
+        "Average": {
+          "unit": "percent",
+          "direction": "higher"
+        }
+      },
+      "columnDirections": {
+        "Clean": "higher",
+        "Random": "higher",
+        "Average": "higher"
+      },
+      "columnUnits": {
+        "Clean": "percent",
+        "Random": "percent",
+        "Average": "percent"
+      }
+    },
+    {
+      "id": "lajepa-twin-full",
+      "dataset": "RoboTwin",
+      "name": "RoboTwin · La-JEPA · 全量示范",
+      "version": "2611.08156v2",
+      "tasks": "RoboTwin 2.0，50 个任务，干净与随机场景等权平均。La-JEPA 每个种子每种环境评测 5,000 回合。",
+      "split": "Table 2 · 全量示范",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "RoboTwin 2.0，50 个任务，干净与随机场景等权平均。La-JEPA 每个种子每种环境评测 5,000 回合。",
+      "trainingRegime": "干净与随机化示范联合训练，La-JEPA 各规模只用一个训练种子。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Clean",
+        "Random",
+        "Average"
+      ],
+      "source": "https://arxiv.org/html/2611.08156v2#S4.T2",
+      "qualityKind": "benchmark",
+      "columnSpecs": {
+        "Clean": {
+          "unit": "percent",
+          "direction": "higher"
+        },
+        "Random": {
+          "unit": "percent",
+          "direction": "higher"
+        },
+        "Average": {
+          "unit": "percent",
+          "direction": "higher"
+        }
+      },
+      "columnDirections": {
+        "Clean": "higher",
+        "Random": "higher",
+        "Average": "higher"
+      },
+      "columnUnits": {
+        "Clean": "percent",
+        "Random": "percent",
+        "Average": "percent"
+      }
+    },
+    {
+      "id": "lajepa-twin-20",
+      "dataset": "RoboTwin",
+      "name": "RoboTwin · La-JEPA · JEPA-WAM 二十项子集",
+      "version": "2611.08156v2",
+      "tasks": "仅 JEPA-WAM 的 20 个任务，按干净与随机化场景分别报告。",
+      "split": "Table 3 · JEPA-WAM 二十项子集",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "仅 JEPA-WAM 的 20 个任务，按干净与随机化场景分别报告。",
+      "trainingRegime": "表三下半部及 §5.3 指明两者均按 20 项干净示范训练。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Clean",
+        "Random"
+      ],
+      "source": "https://arxiv.org/html/2611.08156v2#S5.T3",
+      "qualityKind": "benchmark",
+      "evaluationScope": "jepa-wam-20",
+      "columnSpecs": {
+        "Clean": {
+          "unit": "percent",
+          "direction": "higher"
+        },
+        "Random": {
+          "unit": "percent",
+          "direction": "higher"
+        }
+      },
+      "columnDirections": {
+        "Clean": "higher",
+        "Random": "higher"
+      },
+      "columnUnits": {
+        "Clean": "percent",
+        "Random": "percent"
+      }
+    },
+    {
+      "id": "lajepa-real",
+      "dataset": "La-JEPA real",
+      "name": "La-JEPA real · La-JEPA · 每 20 次中完成的次数",
+      "version": "2611.08156v2",
+      "tasks": "四项任务各 20 次，摆盘按 Position 列计完整成功，四任务等权平均成功次数，满分 20。",
+      "split": "Table 5 · 每 20 次中完成的次数",
+      "metric": "Completed trials out of 20",
+      "unit": "score",
+      "direction": "higher",
+      "protocol": "四项任务各 20 次，摆盘按 Position 列计完整成功，四任务等权平均成功次数，满分 20。",
+      "trainingRegime": "Franka Panda 双相机平台，每项 100 条示范共四项。La-JEPA B 使用编码器 LoRA，不使用图像增强。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Fruit",
+        "Cube",
+        "Push T",
+        "Dish",
+        "Average"
+      ],
+      "source": "https://arxiv.org/html/2611.08156v2#S5.T5",
+      "qualityKind": "case-study",
+      "evaluationScope": "franka-4-count",
+      "columnSpecs": {
+        "Fruit": {
+          "unit": "score",
+          "direction": "higher"
+        },
+        "Cube": {
+          "unit": "score",
+          "direction": "higher"
+        },
+        "Push T": {
+          "unit": "score",
+          "direction": "higher"
+        },
+        "Dish": {
+          "unit": "score",
+          "direction": "higher"
+        },
+        "Average": {
+          "unit": "score",
+          "direction": "higher"
+        }
+      },
+      "columnDirections": {
+        "Fruit": "higher",
+        "Cube": "higher",
+        "Push T": "higher",
+        "Dish": "higher",
+        "Average": "higher"
+      },
+      "columnUnits": {
+        "Fruit": "score",
+        "Cube": "score",
+        "Push T": "score",
+        "Dish": "score",
+        "Average": "score"
+      }
+    },
+    {
+      "id": "lajepa-duration",
+      "dataset": "La-JEPA real",
+      "name": "La-JEPA real · La-JEPA · 成功试次平均用时",
+      "version": "2611.08156v2",
+      "tasks": "仅统计各任务完整成功的试次，单位秒，保留原表均值。",
+      "split": "Table 18 · 成功试次平均用时",
+      "metric": "Mean completion time on completed trials",
+      "unit": "seconds",
+      "direction": "lower",
+      "protocol": "仅统计各任务完整成功的试次，单位秒，保留原表均值。",
+      "trainingRegime": "Franka Panda 双相机平台，每项 100 条示范共四项。La-JEPA B 使用编码器 LoRA，不使用图像增强。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Fruit",
+        "Cube",
+        "Push T",
+        "Dish"
+      ],
+      "source": "https://arxiv.org/html/2611.08156v2#A4.T18",
+      "qualityKind": "case-study",
+      "evaluationScope": "franka-4-time",
+      "columnSpecs": {
+        "Fruit": {
+          "unit": "seconds",
+          "direction": "lower"
+        },
+        "Cube": {
+          "unit": "seconds",
+          "direction": "lower"
+        },
+        "Push T": {
+          "unit": "seconds",
+          "direction": "lower"
+        },
+        "Dish": {
+          "unit": "seconds",
+          "direction": "lower"
+        }
+      },
+      "columnDirections": {
+        "Fruit": "lower",
+        "Cube": "lower",
+        "Push T": "lower",
+        "Dish": "lower"
+      },
+      "columnUnits": {
+        "Fruit": "seconds",
+        "Cube": "seconds",
+        "Push T": "seconds",
+        "Dish": "seconds"
+      }
+    },
+    {
+      "id": "lajepa-latency",
+      "dataset": "La-JEPA inference",
+      "name": "La-JEPA inference · La-JEPA · 十步去噪 · 32 动作",
+      "version": "2611.08156v2",
+      "tasks": "预测 32 步动作，十步去噪。单张消费级 GPU，批量 1，预热 20 次后取 100 次调用中位数。计入输入准备、传输、编码和主机端输出，不含机器人通信。原表毫秒除以 1,000 换成秒。",
+      "split": "Table 16 · 十步去噪 · 32 动作",
+      "metric": "Median policy call latency",
+      "unit": "seconds",
+      "direction": "lower",
+      "protocol": "预测 32 步动作，十步去噪。单张消费级 GPU，批量 1，预热 20 次后取 100 次调用中位数。计入输入准备、传输、编码和主机端输出，不含机器人通信。原表毫秒除以 1,000 换成秒。",
+      "trainingRegime": "保留各自的原生输入、编码器和推理精度。La-JEPA L 计时版采用最后八层 LoRA。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Optimized",
+        "CUDA graphs",
+        "Eager"
+      ],
+      "source": "https://arxiv.org/html/2611.08156v2#A3.T16",
+      "qualityKind": "case-study",
+      "evaluationScope": "latency",
+      "columnSpecs": {
+        "Optimized": {
+          "unit": "seconds",
+          "direction": "lower"
+        },
+        "CUDA graphs": {
+          "unit": "seconds",
+          "direction": "lower"
+        },
+        "Eager": {
+          "unit": "seconds",
+          "direction": "lower"
+        }
+      },
+      "columnDirections": {
+        "Optimized": "lower",
+        "CUDA graphs": "lower",
+        "Eager": "lower"
+      },
+      "columnUnits": {
+        "Optimized": "seconds",
+        "CUDA graphs": "seconds",
+        "Eager": "seconds"
+      }
     }
   ],
   "settings": [
@@ -30973,7 +31356,9 @@
         "native-rua-twin",
         "waim-twin",
         "steer-s1-twin",
-        "l1ft-twin"
+        "l1ft-twin",
+        "lajepa-twin-clean",
+        "lajepa-twin-full"
       ],
       "resultIds": [
         "r-cosmos-latent-clean-1",
@@ -30999,6 +31384,21 @@
         "r-l1ft-twin-4",
         "r-l1ft-twin-5",
         "r-l1ft-twin-6",
+        "r-lajepa-twin-clean-1",
+        "r-lajepa-twin-clean-2",
+        "r-lajepa-twin-clean-3",
+        "r-lajepa-twin-clean-4",
+        "r-lajepa-twin-clean-5",
+        "r-lajepa-twin-clean-6",
+        "r-lajepa-twin-clean-7",
+        "r-lajepa-twin-full-1",
+        "r-lajepa-twin-full-2",
+        "r-lajepa-twin-full-3",
+        "r-lajepa-twin-full-4",
+        "r-lajepa-twin-full-5",
+        "r-lajepa-twin-full-6",
+        "r-lajepa-twin-full-7",
+        "r-lajepa-twin-full-8",
         "r-lawam-v1-robotwin-lawam",
         "r-meco-v1-rt-fast",
         "r-meco-v1-rt-meco",
@@ -31056,14 +31456,15 @@
         "r-webvla-c2r-4",
         "r-webvla-c2r-5"
       ],
-      "resultCount": 79,
-      "paperCount": 28,
+      "resultCount": 94,
+      "paperCount": 29,
       "paperIds": [
         "p175",
         "p162",
         "p172",
         "p171",
         "p184",
+        "p218",
         "p111",
         "p008",
         "p133",
@@ -31088,7 +31489,7 @@
         "p180",
         "p164"
       ],
-      "methodCount": 61,
+      "methodCount": 67,
       "primaryTrackId": "robotwin2-selfwam-27500",
       "trainingOptions": [
         {
@@ -31138,6 +31539,30 @@
           "label": "训练数据未完整披露 · p184",
           "known": false,
           "count": 6
+        },
+        {
+          "id": "data-4be41ccad1d5",
+          "label": "仅干净示范",
+          "known": true,
+          "count": 4
+        },
+        {
+          "id": "data-a50782ef1a33",
+          "label": "仅用干净示范",
+          "known": true,
+          "count": 3
+        },
+        {
+          "id": "data-6998fb7eda67",
+          "label": "全量示范",
+          "known": true,
+          "count": 4
+        },
+        {
+          "id": "data-a4f5f6e2d353",
+          "label": "干净与随机化示范联合训练",
+          "known": true,
+          "count": 4
         },
         {
           "id": "data-e68810aa7ede",
@@ -31296,6 +31721,21 @@
         "r-l1ft-twin-4": "unknown-p184",
         "r-l1ft-twin-5": "unknown-p184",
         "r-l1ft-twin-6": "unknown-p184",
+        "r-lajepa-twin-clean-1": "data-4be41ccad1d5",
+        "r-lajepa-twin-clean-2": "data-4be41ccad1d5",
+        "r-lajepa-twin-clean-3": "data-4be41ccad1d5",
+        "r-lajepa-twin-clean-4": "data-4be41ccad1d5",
+        "r-lajepa-twin-clean-5": "data-a50782ef1a33",
+        "r-lajepa-twin-clean-6": "data-a50782ef1a33",
+        "r-lajepa-twin-clean-7": "data-a50782ef1a33",
+        "r-lajepa-twin-full-1": "data-6998fb7eda67",
+        "r-lajepa-twin-full-2": "data-6998fb7eda67",
+        "r-lajepa-twin-full-3": "data-6998fb7eda67",
+        "r-lajepa-twin-full-4": "data-6998fb7eda67",
+        "r-lajepa-twin-full-5": "data-a4f5f6e2d353",
+        "r-lajepa-twin-full-6": "data-a4f5f6e2d353",
+        "r-lajepa-twin-full-7": "data-a4f5f6e2d353",
+        "r-lajepa-twin-full-8": "data-a4f5f6e2d353",
         "r-lawam-v1-robotwin-lawam": "data-e68810aa7ede",
         "r-meco-v1-rt-fast": "unknown-p008",
         "r-meco-v1-rt-meco": "unknown-p008",
@@ -31368,8 +31808,8 @@
         }
       },
       "qualityKind": "benchmark",
-      "primaryResultCount": 77,
-      "primaryPaperCount": 28,
+      "primaryResultCount": 92,
+      "primaryPaperCount": 29,
       "latestReportVerifiedAt": "2026-12-22",
       "methodNames": [
         "Cosmos3-Nano",
@@ -31393,8 +31833,14 @@
         "L1FT ImageWAM",
         "FasterWAM",
         "L1FT FasterWAM",
-        "LaWAM",
+        "Qwen-RobotManip-scratch",
+        "StarVLA",
         "Fast-WAM",
+        "La-JEPA S",
+        "La-JEPA B",
+        "La-JEPA L",
+        "La-JEPA XL",
+        "LaWAM",
         "MECo-WAM",
         "ME-Dex-1.0",
         "EventVLA",
@@ -31517,7 +31963,8 @@
         "l1ft-libero",
         "geo-first-origin",
         "reopd-libero",
-        "simvla-2-libero"
+        "simvla-2-libero",
+        "lajepa-libero"
       ],
       "resultIds": [
         "r-actprune-v1-libero-oft-grid-ablation-grid0",
@@ -31618,6 +32065,19 @@
         "r-l1ft-libero-4",
         "r-l1ft-libero-5",
         "r-l1ft-libero-6",
+        "r-lajepa-libero-1",
+        "r-lajepa-libero-10",
+        "r-lajepa-libero-11",
+        "r-lajepa-libero-12",
+        "r-lajepa-libero-13",
+        "r-lajepa-libero-2",
+        "r-lajepa-libero-3",
+        "r-lajepa-libero-4",
+        "r-lajepa-libero-5",
+        "r-lajepa-libero-6",
+        "r-lajepa-libero-7",
+        "r-lajepa-libero-8",
+        "r-lajepa-libero-9",
         "r-lawam-v1-libero-lawam",
         "r-leanwam-libero",
         "r-libero-actioncache-v2-pi05-cache-one",
@@ -31724,8 +32184,8 @@
         "r-waim-libero-2",
         "r-xiaomi0-v2-libero-xiaomi-robotics-0"
       ],
-      "resultCount": 203,
-      "paperCount": 47,
+      "resultCount": 216,
+      "paperCount": 48,
       "paperIds": [
         "p154",
         "p030",
@@ -31744,6 +32204,7 @@
         "p009",
         "p151",
         "p184",
+        "p218",
         "p111",
         "p155",
         "p028",
@@ -31775,7 +32236,7 @@
         "p180",
         "p112"
       ],
-      "methodCount": 180,
+      "methodCount": 189,
       "primaryTrackId": "libero-oft-single-view",
       "trainingOptions": [
         {
@@ -31897,6 +32358,24 @@
           "label": "训练数据未完整披露 · p184",
           "known": false,
           "count": 6
+        },
+        {
+          "id": "data-d297154c0e6f",
+          "label": "按各自训练配方，表一对照方法不使用目标示范以外的机器人数据",
+          "known": true,
+          "count": 8
+        },
+        {
+          "id": "data-05a1e72d0ce4",
+          "label": "La-JEPA 使用 1,777 条示范",
+          "known": true,
+          "count": 3
+        },
+        {
+          "id": "unknown-p218",
+          "label": "训练数据未完整披露 · p218",
+          "known": false,
+          "count": 2
         },
         {
           "id": "data-75e1fd415c00",
@@ -32220,6 +32699,19 @@
         "r-l1ft-libero-4": "unknown-p184",
         "r-l1ft-libero-5": "unknown-p184",
         "r-l1ft-libero-6": "unknown-p184",
+        "r-lajepa-libero-1": "data-d297154c0e6f",
+        "r-lajepa-libero-10": "data-05a1e72d0ce4",
+        "r-lajepa-libero-11": "data-05a1e72d0ce4",
+        "r-lajepa-libero-12": "unknown-p218",
+        "r-lajepa-libero-13": "unknown-p218",
+        "r-lajepa-libero-2": "data-d297154c0e6f",
+        "r-lajepa-libero-3": "data-d297154c0e6f",
+        "r-lajepa-libero-4": "data-d297154c0e6f",
+        "r-lajepa-libero-5": "data-d297154c0e6f",
+        "r-lajepa-libero-6": "data-d297154c0e6f",
+        "r-lajepa-libero-7": "data-d297154c0e6f",
+        "r-lajepa-libero-8": "data-d297154c0e6f",
+        "r-lajepa-libero-9": "data-05a1e72d0ce4",
         "r-lawam-v1-libero-lawam": "data-75e1fd415c00",
         "r-leanwam-libero": "data-e3fc811c804f",
         "r-libero-actioncache-v2-pi05-cache-one": "data-3783e97e1263",
@@ -32365,8 +32857,8 @@
         }
       },
       "qualityKind": "benchmark",
-      "primaryResultCount": 147,
-      "primaryPaperCount": 41,
+      "primaryResultCount": 160,
+      "primaryPaperCount": 42,
       "latestReportVerifiedAt": "2026-12-22",
       "methodNames": [
         "OpenVLA-OFT context grid0",
@@ -32464,10 +32956,20 @@
         "L1FT ImageWAM",
         "FasterWAM",
         "L1FT FasterWAM",
+        "Qwen-RobotManip-scratch",
+        "La-JEPA B",
+        "La-JEPA L",
+        "LDA-1B",
+        "LeapBot-WA",
+        "StarVLA",
+        "JEPA-WAM",
+        "Faster-WAM",
+        "Cosmos Policy",
+        "NowWAM",
+        "La-JEPA S",
         "LaWAM",
         "LeanWAM",
         "ActionCache",
-        "Cosmos Policy",
         "FastV",
         "VLA-InfoEntropy",
         "SP-VLA",
@@ -32544,7 +33046,6 @@
         "VR4WAM · 预训练 Wan VAE",
         "VR4WAM · 预训练 V-JEPA 2.1",
         "VR4WAM · 预训练 组合",
-        "StarVLA",
         "W2-VLA",
         "Cosmos-Policy",
         "WAIM",
@@ -52455,9 +52956,22 @@
       "protocol": "同一 Evaluation Setting；来源论文的回合数、种子或报告细节可能不同，详见各行 Evidence。",
       "trackIds": [
         "vr4wam-original",
-        "vr4wam-plus"
+        "vr4wam-plus",
+        "lajepa-plus-corrected"
       ],
       "resultIds": [
+        "r-lajepa-plus-corrected-1",
+        "r-lajepa-plus-corrected-10",
+        "r-lajepa-plus-corrected-11",
+        "r-lajepa-plus-corrected-12",
+        "r-lajepa-plus-corrected-2",
+        "r-lajepa-plus-corrected-3",
+        "r-lajepa-plus-corrected-4",
+        "r-lajepa-plus-corrected-5",
+        "r-lajepa-plus-corrected-6",
+        "r-lajepa-plus-corrected-7",
+        "r-lajepa-plus-corrected-8",
+        "r-lajepa-plus-corrected-9",
         "r-vr4wam-original-1",
         "r-vr4wam-original-2",
         "r-vr4wam-original-3",
@@ -52471,14 +52985,27 @@
         "r-vr4wam-plus-5",
         "r-vr4wam-plus-6"
       ],
-      "resultCount": 12,
-      "paperCount": 1,
+      "resultCount": 24,
+      "paperCount": 2,
       "paperIds": [
+        "p218",
         "p177"
       ],
-      "methodCount": 12,
+      "methodCount": 24,
       "primaryTrackId": "vr4wam-original",
       "trainingOptions": [
+        {
+          "id": "data-05a1e72d0ce4",
+          "label": "La-JEPA 使用 1,777 条示范",
+          "known": true,
+          "count": 3
+        },
+        {
+          "id": "unknown-p218",
+          "label": "训练数据未完整披露 · p218",
+          "known": false,
+          "count": 9
+        },
         {
           "id": "unknown-p177",
           "label": "训练数据未完整披露 · p177",
@@ -52493,6 +53020,18 @@
         }
       ],
       "trainingByResult": {
+        "r-lajepa-plus-corrected-1": "data-05a1e72d0ce4",
+        "r-lajepa-plus-corrected-10": "unknown-p218",
+        "r-lajepa-plus-corrected-11": "unknown-p218",
+        "r-lajepa-plus-corrected-12": "unknown-p218",
+        "r-lajepa-plus-corrected-2": "data-05a1e72d0ce4",
+        "r-lajepa-plus-corrected-3": "data-05a1e72d0ce4",
+        "r-lajepa-plus-corrected-4": "unknown-p218",
+        "r-lajepa-plus-corrected-5": "unknown-p218",
+        "r-lajepa-plus-corrected-6": "unknown-p218",
+        "r-lajepa-plus-corrected-7": "unknown-p218",
+        "r-lajepa-plus-corrected-8": "unknown-p218",
+        "r-lajepa-plus-corrected-9": "unknown-p218",
         "r-vr4wam-original-1": "unknown-p177",
         "r-vr4wam-original-2": "unknown-p177",
         "r-vr4wam-original-3": "unknown-p177",
@@ -52541,10 +53080,22 @@
         }
       },
       "qualityKind": "benchmark",
-      "primaryResultCount": 12,
-      "primaryPaperCount": 1,
+      "primaryResultCount": 24,
+      "primaryPaperCount": 2,
       "latestReportVerifiedAt": "2026-12-22",
       "methodNames": [
+        "La-JEPA S",
+        "π0.5",
+        "π-JEPA-WAM",
+        "LeapBot-WA",
+        "La-JEPA B",
+        "La-JEPA L",
+        "NowWAM",
+        "Cosmos Policy",
+        "ImageWAM",
+        "JEPA-WAM",
+        "StarVLA",
+        "Fast-WAM",
         "VR4WAM · Wan VAE",
         "VR4WAM · FLUX.2 AE",
         "VR4WAM · SigLIP 2",
@@ -52565,7 +53116,7 @@
       "evalId": "auto:released-instructions",
       "name": "LIBERO-Plus · 随包发布指令 · Success Rate",
       "tasks": "使用 Plus 随包发布的指令，其余按表一。",
-      "split": "Table 10",
+      "split": "多来源评测描述；详见各行 Evidence",
       "metric": "Task success rate",
       "unit": "percent",
       "direction": "higher",
@@ -52579,11 +53130,27 @@
         "Language",
         "Average"
       ],
-      "protocol": "使用 Plus 随包发布的指令，其余按表一。",
+      "protocol": "同一 Evaluation Setting；来源论文的回合数、种子或报告细节可能不同，详见各行 Evidence。",
       "trackIds": [
-        "vr4wam-released"
+        "vr4wam-released",
+        "lajepa-plus-released"
       ],
       "resultIds": [
+        "r-lajepa-plus-released-1",
+        "r-lajepa-plus-released-10",
+        "r-lajepa-plus-released-11",
+        "r-lajepa-plus-released-12",
+        "r-lajepa-plus-released-13",
+        "r-lajepa-plus-released-14",
+        "r-lajepa-plus-released-15",
+        "r-lajepa-plus-released-2",
+        "r-lajepa-plus-released-3",
+        "r-lajepa-plus-released-4",
+        "r-lajepa-plus-released-5",
+        "r-lajepa-plus-released-6",
+        "r-lajepa-plus-released-7",
+        "r-lajepa-plus-released-8",
+        "r-lajepa-plus-released-9",
         "r-vr4wam-released-1",
         "r-vr4wam-released-2",
         "r-vr4wam-released-3",
@@ -52591,14 +53158,33 @@
         "r-vr4wam-released-5",
         "r-vr4wam-released-6"
       ],
-      "resultCount": 6,
-      "paperCount": 1,
+      "resultCount": 21,
+      "paperCount": 2,
       "paperIds": [
+        "p218",
         "p177"
       ],
-      "methodCount": 6,
+      "methodCount": 21,
       "primaryTrackId": "vr4wam-released",
       "trainingOptions": [
+        {
+          "id": "data-05a1e72d0ce4",
+          "label": "La-JEPA 使用 1,777 条示范",
+          "known": true,
+          "count": 3
+        },
+        {
+          "id": "unknown-p218",
+          "label": "训练数据未完整披露 · p218",
+          "known": false,
+          "count": 10
+        },
+        {
+          "id": "data-d297154c0e6f",
+          "label": "按各自训练配方，表一对照方法不使用目标示范以外的机器人数据",
+          "known": true,
+          "count": 2
+        },
         {
           "id": "unknown-p177",
           "label": "训练数据未完整披露 · p177",
@@ -52607,6 +53193,21 @@
         }
       ],
       "trainingByResult": {
+        "r-lajepa-plus-released-1": "data-05a1e72d0ce4",
+        "r-lajepa-plus-released-10": "unknown-p218",
+        "r-lajepa-plus-released-11": "unknown-p218",
+        "r-lajepa-plus-released-12": "unknown-p218",
+        "r-lajepa-plus-released-13": "data-d297154c0e6f",
+        "r-lajepa-plus-released-14": "data-d297154c0e6f",
+        "r-lajepa-plus-released-15": "unknown-p218",
+        "r-lajepa-plus-released-2": "data-05a1e72d0ce4",
+        "r-lajepa-plus-released-3": "data-05a1e72d0ce4",
+        "r-lajepa-plus-released-4": "unknown-p218",
+        "r-lajepa-plus-released-5": "unknown-p218",
+        "r-lajepa-plus-released-6": "unknown-p218",
+        "r-lajepa-plus-released-7": "unknown-p218",
+        "r-lajepa-plus-released-8": "unknown-p218",
+        "r-lajepa-plus-released-9": "unknown-p218",
         "r-vr4wam-released-1": "unknown-p177",
         "r-vr4wam-released-2": "unknown-p177",
         "r-vr4wam-released-3": "unknown-p177",
@@ -52649,10 +53250,25 @@
         }
       },
       "qualityKind": "benchmark",
-      "primaryResultCount": 6,
-      "primaryPaperCount": 1,
+      "primaryResultCount": 21,
+      "primaryPaperCount": 2,
       "latestReportVerifiedAt": "2026-12-22",
       "methodNames": [
+        "La-JEPA S",
+        "π0.5",
+        "π-JEPA-WAM",
+        "LeapBot-WA",
+        "Qwen-RobotManip-scratch",
+        "Faster-WAM",
+        "LDA-1B",
+        "La-JEPA B",
+        "La-JEPA L",
+        "NowWAM",
+        "Cosmos Policy",
+        "ImageWAM",
+        "JEPA-WAM",
+        "StarVLA",
+        "Fast-WAM",
         "VR4WAM · Wan VAE",
         "VR4WAM · FLUX.2 AE",
         "VR4WAM · SigLIP 2",
@@ -64582,6 +65198,312 @@
         "Interval FM only",
         "Interval Motion Supervision"
       ]
+    },
+    {
+      "id": "setting-robotwin-jepa-wam-20-f839f36dd8eb",
+      "dataset": "RoboTwin",
+      "evalId": "auto:jepa-wam-20",
+      "name": "RoboTwin · JEPA-WAM · 20 项子集 · Clean + Random · Success Rate",
+      "tasks": "仅 JEPA-WAM 的 20 个任务，按干净与随机化场景分别报告。",
+      "split": "Table 3 · JEPA-WAM 二十项子集",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "columns": [
+        "Clean",
+        "Random"
+      ],
+      "protocol": "仅 JEPA-WAM 的 20 个任务，按干净与随机化场景分别报告。",
+      "trackIds": [
+        "lajepa-twin-20"
+      ],
+      "resultIds": [
+        "r-lajepa-twin-20-1",
+        "r-lajepa-twin-20-2"
+      ],
+      "resultCount": 2,
+      "paperCount": 1,
+      "paperIds": [
+        "p218"
+      ],
+      "methodCount": 2,
+      "primaryTrackId": "lajepa-twin-20",
+      "trainingOptions": [
+        {
+          "id": "data-9c253ff278cb",
+          "label": "表三下半部及 §5.3 指明两者均按 20 项干净示范训练",
+          "known": true,
+          "count": 2
+        }
+      ],
+      "trainingByResult": {
+        "r-lajepa-twin-20-1": "data-9c253ff278cb",
+        "r-lajepa-twin-20-2": "data-9c253ff278cb"
+      },
+      "columnMeta": {
+        "Clean": {
+          "unit": "percent",
+          "direction": "higher"
+        },
+        "Random": {
+          "unit": "percent",
+          "direction": "higher"
+        }
+      },
+      "qualityKind": "benchmark",
+      "primaryResultCount": 2,
+      "primaryPaperCount": 1,
+      "latestReportVerifiedAt": "2026-12-22",
+      "methodNames": [
+        "JEPA-WAM",
+        "La-JEPA B"
+      ]
+    },
+    {
+      "id": "setting-la-jepa-real-franka-4-count-75ce22fea8c5",
+      "dataset": "La-JEPA real",
+      "evalId": "auto:franka-4-count",
+      "name": "La-JEPA real · Fruit / Cube / Push T / … · Completed trials out of 20",
+      "tasks": "四项任务各 20 次，摆盘按 Position 列计完整成功，四任务等权平均成功次数，满分 20。",
+      "split": "Table 5 · 每 20 次中完成的次数",
+      "metric": "Completed trials out of 20",
+      "unit": "score",
+      "direction": "higher",
+      "columns": [
+        "Fruit",
+        "Cube",
+        "Push T",
+        "Dish",
+        "Average"
+      ],
+      "protocol": "四项任务各 20 次，摆盘按 Position 列计完整成功，四任务等权平均成功次数，满分 20。",
+      "trackIds": [
+        "lajepa-real"
+      ],
+      "resultIds": [
+        "r-lajepa-real-1",
+        "r-lajepa-real-2",
+        "r-lajepa-real-3",
+        "r-lajepa-real-4"
+      ],
+      "resultCount": 4,
+      "paperCount": 1,
+      "paperIds": [
+        "p218"
+      ],
+      "methodCount": 4,
+      "primaryTrackId": "lajepa-real",
+      "trainingOptions": [
+        {
+          "id": "data-25e117fa4ecc",
+          "label": "Franka Panda 双相机，四项任务各 100 条示范",
+          "known": true,
+          "count": 3
+        },
+        {
+          "id": "data-6f96e9e3a7b8",
+          "label": "Franka Panda 双相机平台，每项 100 条示范共四项",
+          "known": true,
+          "count": 1
+        }
+      ],
+      "trainingByResult": {
+        "r-lajepa-real-1": "data-25e117fa4ecc",
+        "r-lajepa-real-2": "data-25e117fa4ecc",
+        "r-lajepa-real-3": "data-25e117fa4ecc",
+        "r-lajepa-real-4": "data-6f96e9e3a7b8"
+      },
+      "columnMeta": {
+        "Fruit": {
+          "unit": "score",
+          "direction": "higher"
+        },
+        "Cube": {
+          "unit": "score",
+          "direction": "higher"
+        },
+        "Push T": {
+          "unit": "score",
+          "direction": "higher"
+        },
+        "Dish": {
+          "unit": "score",
+          "direction": "higher"
+        },
+        "Average": {
+          "unit": "score",
+          "direction": "higher"
+        }
+      },
+      "qualityKind": "case-study",
+      "primaryResultCount": 0,
+      "primaryPaperCount": 0,
+      "latestReportVerifiedAt": "2026-12-22",
+      "methodNames": [
+        "π0.5",
+        "Fast-WAM",
+        "Faster-WAM",
+        "La-JEPA B"
+      ]
+    },
+    {
+      "id": "setting-la-jepa-real-franka-4-time-fcd8e8e2727c",
+      "dataset": "La-JEPA real",
+      "evalId": "auto:franka-4-time",
+      "name": "La-JEPA real · Fruit / Cube / Push T / … · Mean completion time on completed trials",
+      "tasks": "仅统计各任务完整成功的试次，单位秒，保留原表均值。",
+      "split": "Table 18 · 成功试次平均用时",
+      "metric": "Mean completion time on completed trials",
+      "unit": "seconds",
+      "direction": "lower",
+      "columns": [
+        "Fruit",
+        "Cube",
+        "Push T",
+        "Dish"
+      ],
+      "protocol": "仅统计各任务完整成功的试次，单位秒，保留原表均值。",
+      "trackIds": [
+        "lajepa-duration"
+      ],
+      "resultIds": [
+        "r-lajepa-duration-1",
+        "r-lajepa-duration-2",
+        "r-lajepa-duration-3",
+        "r-lajepa-duration-4",
+        "r-lajepa-duration-5"
+      ],
+      "resultCount": 5,
+      "paperCount": 1,
+      "paperIds": [
+        "p218"
+      ],
+      "methodCount": 5,
+      "primaryTrackId": "lajepa-duration",
+      "trainingOptions": [
+        {
+          "id": "data-25e117fa4ecc",
+          "label": "Franka Panda 双相机，四项任务各 100 条示范",
+          "known": true,
+          "count": 4
+        },
+        {
+          "id": "data-6f96e9e3a7b8",
+          "label": "Franka Panda 双相机平台，每项 100 条示范共四项",
+          "known": true,
+          "count": 1
+        }
+      ],
+      "trainingByResult": {
+        "r-lajepa-duration-1": "data-25e117fa4ecc",
+        "r-lajepa-duration-2": "data-25e117fa4ecc",
+        "r-lajepa-duration-3": "data-25e117fa4ecc",
+        "r-lajepa-duration-4": "data-25e117fa4ecc",
+        "r-lajepa-duration-5": "data-6f96e9e3a7b8"
+      },
+      "columnMeta": {
+        "Fruit": {
+          "unit": "seconds",
+          "direction": "lower"
+        },
+        "Cube": {
+          "unit": "seconds",
+          "direction": "lower"
+        },
+        "Push T": {
+          "unit": "seconds",
+          "direction": "lower"
+        },
+        "Dish": {
+          "unit": "seconds",
+          "direction": "lower"
+        }
+      },
+      "qualityKind": "case-study",
+      "primaryResultCount": 0,
+      "primaryPaperCount": 0,
+      "latestReportVerifiedAt": "2026-12-22",
+      "methodNames": [
+        "π0.5",
+        "LingBot-VA",
+        "Fast-WAM",
+        "Faster-WAM",
+        "La-JEPA B"
+      ]
+    },
+    {
+      "id": "setting-la-jepa-inference-latency-f7ce8372633b",
+      "dataset": "La-JEPA inference",
+      "evalId": "auto:latency",
+      "name": "La-JEPA inference · Optimized / CUDA graphs / Eager · Latency",
+      "tasks": "预测 32 步动作，十步去噪。单张消费级 GPU，批量 1，预热 20 次后取 100 次调用中位数。计入输入准备、传输、编码和主机端输出，不含机器人通信。原表毫秒除以 1,000 换成秒。",
+      "split": "Table 16 · 十步去噪 · 32 动作",
+      "metric": "Median policy call latency",
+      "unit": "seconds",
+      "direction": "lower",
+      "columns": [
+        "Optimized",
+        "CUDA graphs",
+        "Eager"
+      ],
+      "protocol": "预测 32 步动作，十步去噪。单张消费级 GPU，批量 1，预热 20 次后取 100 次调用中位数。计入输入准备、传输、编码和主机端输出，不含机器人通信。原表毫秒除以 1,000 换成秒。",
+      "trackIds": [
+        "lajepa-latency"
+      ],
+      "resultIds": [
+        "r-lajepa-latency-1",
+        "r-lajepa-latency-2",
+        "r-lajepa-latency-3",
+        "r-lajepa-latency-4",
+        "r-lajepa-latency-5"
+      ],
+      "resultCount": 5,
+      "paperCount": 1,
+      "paperIds": [
+        "p218"
+      ],
+      "methodCount": 5,
+      "primaryTrackId": "lajepa-latency",
+      "trainingOptions": [
+        {
+          "id": "unknown-p218",
+          "label": "训练数据未完整披露 · p218",
+          "known": false,
+          "count": 5
+        }
+      ],
+      "trainingByResult": {
+        "r-lajepa-latency-1": "unknown-p218",
+        "r-lajepa-latency-2": "unknown-p218",
+        "r-lajepa-latency-3": "unknown-p218",
+        "r-lajepa-latency-4": "unknown-p218",
+        "r-lajepa-latency-5": "unknown-p218"
+      },
+      "columnMeta": {
+        "Optimized": {
+          "unit": "seconds",
+          "direction": "lower"
+        },
+        "CUDA graphs": {
+          "unit": "seconds",
+          "direction": "lower"
+        },
+        "Eager": {
+          "unit": "seconds",
+          "direction": "lower"
+        }
+      },
+      "qualityKind": "case-study",
+      "primaryResultCount": 0,
+      "primaryPaperCount": 0,
+      "latestReportVerifiedAt": "2026-12-22",
+      "methodNames": [
+        "La-JEPA S",
+        "La-JEPA B",
+        "La-JEPA L",
+        "Fast-WAM",
+        "Faster-WAM"
+      ]
     }
   ],
   "taxonomy": {
@@ -65576,6 +66498,21 @@
         "tags": [
           "tabletop"
         ]
+      },
+      "La-JEPA real": {
+        "focus": "general-manipulation",
+        "environment": "real",
+        "tags": [
+          "tabletop",
+          "multi-task"
+        ]
+      },
+      "La-JEPA inference": {
+        "focus": "efficiency-deployment",
+        "environment": "mixed",
+        "tags": [
+          "latency-efficiency"
+        ]
       }
     }
   },
@@ -66114,13 +67051,23 @@
         "kind": "case-study",
         "officialUrl": null,
         "auditSummary": "Interval Motion Supervision 2611.27171v1 Table 7 · 真机五任务每项五十回合，作者按任务等权。 仅作论文内部对照。"
+      },
+      "La-JEPA real": {
+        "kind": "case-study",
+        "officialUrl": null,
+        "auditSummary": "La-JEPA v2 表五和表十八，Franka Panda 四任务，成功次数和成功用时分开。"
+      },
+      "La-JEPA inference": {
+        "kind": "case-study",
+        "officialUrl": null,
+        "auditSummary": "La-JEPA v2 表十六，单块消费级 GPU 的批量一策略调用，不含实际控制环。"
       }
     },
     "legacySettingTracks": {
       "setting-libero-plus-d7a11d009077": "libero-plus-rldx-v2"
     },
-    "primaryResultCount": 1409,
-    "archivedResultCount": 806
+    "primaryResultCount": 1466,
+    "archivedResultCount": 820
   },
   "officialBoards": {
     "RoboTwin": {
@@ -85783,6 +86730,1570 @@
       "evaluationNotes": "RoboTwin 单 H100 批量一，原生执行，毫秒除以一千换成秒，越小越好。 数值来自论文，未独立复现。",
       "supersedes": "",
       "methodId": "l1ftfasterwam",
+      "displayTier": "primary",
+      "sourceClass": "paper-reported"
+    },
+    {
+      "id": "r-lajepa-duration-1",
+      "paperId": "p218",
+      "method": "π0.5",
+      "trackId": "lajepa-duration",
+      "values": {
+        "Fruit": 24.4,
+        "Cube": 10.8,
+        "Push T": 22.8,
+        "Dish": 39.0
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2611.08156v2#A4.T18",
+      "sourceVersion": "arXiv 2611.08156v2",
+      "locator": "Table 18 · 列 π0.5",
+      "attribution": "reported-baseline",
+      "trainingData": "Franka Panda 双相机，四项任务各 100 条示范。该基线已有额外具身预训练。",
+      "evaluationNotes": "仅统计各任务完整成功的试次，单位秒，保留原表均值。 各列标准差（秒）依次为 2.7、0.5、14.7、3.4。 数据取自论文，未独立复现。",
+      "supersedes": "",
+      "methodId": "pi05",
+      "displayTier": "case-study",
+      "sourceClass": "cited-baseline"
+    },
+    {
+      "id": "r-lajepa-duration-2",
+      "paperId": "p218",
+      "method": "LingBot-VA",
+      "trackId": "lajepa-duration",
+      "values": {
+        "Fruit": 175.3,
+        "Cube": 117.8,
+        "Push T": 112.5,
+        "Dish": 269.0
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2611.08156v2#A4.T18",
+      "sourceVersion": "arXiv 2611.08156v2",
+      "locator": "Table 18 · 列 LingBot-VA",
+      "attribution": "reported-baseline",
+      "trainingData": "Franka Panda 双相机，四项任务各 100 条示范。该基线已有额外具身预训练。",
+      "evaluationNotes": "仅统计各任务完整成功的试次，单位秒，保留原表均值。 各列标准差（秒）依次为 41.0、50.9、9.1、未报告（仅成功一次）。 数据取自论文，未独立复现。",
+      "supersedes": "",
+      "methodId": "lingbotva",
+      "displayTier": "case-study",
+      "sourceClass": "cited-baseline"
+    },
+    {
+      "id": "r-lajepa-duration-3",
+      "paperId": "p218",
+      "method": "Fast-WAM",
+      "trackId": "lajepa-duration",
+      "values": {
+        "Fruit": 36.7,
+        "Cube": 21.9,
+        "Push T": 24.6,
+        "Dish": 85.0
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2611.08156v2#A4.T18",
+      "sourceVersion": "arXiv 2611.08156v2",
+      "locator": "Table 18 · 列 Fast-WAM",
+      "attribution": "reported-baseline",
+      "trainingData": "Franka Panda 双相机，四项任务各 100 条示范。该基线无额外具身预训练，训练 30 轮。",
+      "evaluationNotes": "仅统计各任务完整成功的试次，单位秒，保留原表均值。 各列标准差（秒）依次为 9.0、7.6、6.6、15.3。 数据取自论文，未独立复现。",
+      "supersedes": "",
+      "methodId": "fastwam",
+      "displayTier": "case-study",
+      "sourceClass": "cited-baseline"
+    },
+    {
+      "id": "r-lajepa-duration-4",
+      "paperId": "p218",
+      "method": "Faster-WAM",
+      "trackId": "lajepa-duration",
+      "values": {
+        "Fruit": 35.1,
+        "Cube": 18.2,
+        "Push T": 23.8,
+        "Dish": 72.0
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2611.08156v2#A4.T18",
+      "sourceVersion": "arXiv 2611.08156v2",
+      "locator": "Table 18 · 列 Faster-WAM",
+      "attribution": "reported-baseline",
+      "trainingData": "Franka Panda 双相机，四项任务各 100 条示范。该基线无额外具身预训练，训练 30 轮。",
+      "evaluationNotes": "仅统计各任务完整成功的试次，单位秒，保留原表均值。 各列标准差（秒）依次为 9.5、4.6、12.1、8.8。 数据取自论文，未独立复现。",
+      "supersedes": "",
+      "methodId": "fasterwam",
+      "displayTier": "case-study",
+      "sourceClass": "cited-baseline"
+    },
+    {
+      "id": "r-lajepa-duration-5",
+      "paperId": "p218",
+      "method": "La-JEPA B",
+      "trackId": "lajepa-duration",
+      "values": {
+        "Fruit": 21.4,
+        "Cube": 11.5,
+        "Push T": 21.1,
+        "Dish": 58.1
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2611.08156v2#A4.T18",
+      "sourceVersion": "arXiv 2611.08156v2",
+      "locator": "Table 18 · 列 La-JEPA B",
+      "attribution": "author-reported",
+      "trainingData": "Franka Panda 双相机平台，每项 100 条示范共四项。La-JEPA B 使用编码器 LoRA，不使用图像增强。",
+      "evaluationNotes": "仅统计各任务完整成功的试次，单位秒，保留原表均值。 各列标准差（秒）依次为 0.8、3.2、4.1、8.7。 数据取自论文，未独立复现。",
+      "supersedes": "",
+      "methodId": "lajepab",
+      "displayTier": "case-study",
+      "sourceClass": "paper-reported"
+    },
+    {
+      "id": "r-lajepa-latency-1",
+      "paperId": "p218",
+      "method": "La-JEPA S",
+      "trackId": "lajepa-latency",
+      "values": {
+        "Optimized": 0.01778,
+        "CUDA graphs": 0.0342,
+        "Eager": 0.09996
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2611.08156v2#A3.T16",
+      "sourceVersion": "arXiv 2611.08156v2",
+      "locator": "Table 16 · La-JEPA S · 十步去噪 · 32 动作",
+      "attribution": "author-reported",
+      "trainingData": "保留各自的原生输入、编码器和推理精度。La-JEPA L 计时版采用最后八层 LoRA。",
+      "evaluationNotes": "预测 32 步动作，十步去噪。单张消费级 GPU，批量 1，预热 20 次后取 100 次调用中位数。计入输入准备、传输、编码和主机端输出，不含机器人通信。原表毫秒除以 1,000 换成秒。 原表毫秒读数为 17.78、34.20、99.96。 数据取自论文，未独立复现。",
+      "supersedes": "",
+      "methodId": "lajepas",
+      "displayTier": "case-study",
+      "sourceClass": "paper-reported"
+    },
+    {
+      "id": "r-lajepa-latency-2",
+      "paperId": "p218",
+      "method": "La-JEPA B",
+      "trackId": "lajepa-latency",
+      "values": {
+        "Optimized": 0.02516,
+        "CUDA graphs": 0.04235,
+        "Eager": 0.09821
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2611.08156v2#A3.T16",
+      "sourceVersion": "arXiv 2611.08156v2",
+      "locator": "Table 16 · La-JEPA B · 十步去噪 · 32 动作",
+      "attribution": "author-reported",
+      "trainingData": "保留各自的原生输入、编码器和推理精度。La-JEPA L 计时版采用最后八层 LoRA。",
+      "evaluationNotes": "预测 32 步动作，十步去噪。单张消费级 GPU，批量 1，预热 20 次后取 100 次调用中位数。计入输入准备、传输、编码和主机端输出，不含机器人通信。原表毫秒除以 1,000 换成秒。 原表毫秒读数为 25.16、42.35、98.21。 数据取自论文，未独立复现。",
+      "supersedes": "",
+      "methodId": "lajepab",
+      "displayTier": "case-study",
+      "sourceClass": "paper-reported"
+    },
+    {
+      "id": "r-lajepa-latency-3",
+      "paperId": "p218",
+      "method": "La-JEPA L",
+      "trackId": "lajepa-latency",
+      "values": {
+        "Optimized": 0.05972,
+        "CUDA graphs": 0.08887,
+        "Eager": 0.16793
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2611.08156v2#A3.T16",
+      "sourceVersion": "arXiv 2611.08156v2",
+      "locator": "Table 16 · La-JEPA L · 十步去噪 · 32 动作",
+      "attribution": "author-reported",
+      "trainingData": "保留各自的原生输入、编码器和推理精度。La-JEPA L 计时版采用最后八层 LoRA。",
+      "evaluationNotes": "预测 32 步动作，十步去噪。单张消费级 GPU，批量 1，预热 20 次后取 100 次调用中位数。计入输入准备、传输、编码和主机端输出，不含机器人通信。原表毫秒除以 1,000 换成秒。 原表毫秒读数为 59.72、88.87、167.93。 数据取自论文，未独立复现。",
+      "supersedes": "",
+      "methodId": "lajepal",
+      "displayTier": "case-study",
+      "sourceClass": "paper-reported"
+    },
+    {
+      "id": "r-lajepa-latency-4",
+      "paperId": "p218",
+      "method": "Fast-WAM",
+      "trackId": "lajepa-latency",
+      "values": {
+        "Optimized": 0.08809,
+        "CUDA graphs": null,
+        "Eager": 0.19344
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2611.08156v2#A3.T16",
+      "sourceVersion": "arXiv 2611.08156v2",
+      "locator": "Table 16 · Fast-WAM · 十步去噪 · 32 动作",
+      "attribution": "reported-baseline",
+      "trainingData": "保留各自的原生输入、编码器和推理精度。La-JEPA L 计时版采用最后八层 LoRA。",
+      "evaluationNotes": "预测 32 步动作，十步去噪。单张消费级 GPU，批量 1，预热 20 次后取 100 次调用中位数。计入输入准备、传输、编码和主机端输出，不含机器人通信。原表毫秒除以 1,000 换成秒。 原生内核 CUDA graphs 显存不足，保留缺值。原表毫秒读数为 88.09、OOM、193.44。 数据取自论文，未独立复现。",
+      "supersedes": "",
+      "methodId": "fastwam",
+      "displayTier": "case-study",
+      "sourceClass": "cited-baseline"
+    },
+    {
+      "id": "r-lajepa-latency-5",
+      "paperId": "p218",
+      "method": "Faster-WAM",
+      "trackId": "lajepa-latency",
+      "values": {
+        "Optimized": 0.05096,
+        "CUDA graphs": null,
+        "Eager": 0.0627
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2611.08156v2#A3.T16",
+      "sourceVersion": "arXiv 2611.08156v2",
+      "locator": "Table 16 · Faster-WAM · 十步去噪 · 32 动作",
+      "attribution": "reported-baseline",
+      "trainingData": "保留各自的原生输入、编码器和推理精度。La-JEPA L 计时版采用最后八层 LoRA。",
+      "evaluationNotes": "预测 32 步动作，十步去噪。单张消费级 GPU，批量 1，预热 20 次后取 100 次调用中位数。计入输入准备、传输、编码和主机端输出，不含机器人通信。原表毫秒除以 1,000 换成秒。 原生内核 CUDA graphs 显存不足，保留缺值。原表毫秒读数为 50.96、OOM、62.70。 数据取自论文，未独立复现。",
+      "supersedes": "",
+      "methodId": "fasterwam",
+      "displayTier": "case-study",
+      "sourceClass": "cited-baseline"
+    },
+    {
+      "id": "r-lajepa-libero-1",
+      "paperId": "p218",
+      "method": "Qwen-RobotManip-scratch",
+      "trackId": "lajepa-libero",
+      "values": {
+        "Average": 98.2
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2611.08156v2#S4.T1",
+      "sourceVersion": "arXiv 2611.08156v2",
+      "locator": "Table 1 · Qwen-RobotManip-scratch",
+      "attribution": "reported-baseline",
+      "trainingData": "按各自训练配方，表一对照方法不使用目标示范以外的机器人数据。",
+      "evaluationNotes": "标准四套任务总体成功率，La-JEPA 使用 MuJoCo 3.3.2，先静置 10 步，再按套件采用 220、280、300、520 步上限。 原表转引的基线，来源见附录 B。 数据取自论文，未独立复现。",
+      "supersedes": "",
+      "methodId": "qwenrobotmanipscratch",
+      "displayTier": "primary",
+      "sourceClass": "cited-baseline"
+    },
+    {
+      "id": "r-lajepa-libero-10",
+      "paperId": "p218",
+      "method": "La-JEPA B",
+      "trackId": "lajepa-libero",
+      "values": {
+        "Average": 98.0
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2611.08156v2#S4.T1",
+      "sourceVersion": "arXiv 2611.08156v2",
+      "locator": "Table 1 · La-JEPA B",
+      "attribution": "author-reported",
+      "trainingData": "La-JEPA 使用 1,777 条示范，15 万次更新后取三个种子均值。",
+      "evaluationNotes": "标准四套任务总体成功率，La-JEPA 使用 MuJoCo 3.3.2，先静置 10 步，再按套件采用 220、280、300、520 步上限。 三种子均值。 数据取自论文，未独立复现。",
+      "supersedes": "",
+      "methodId": "lajepab",
+      "displayTier": "primary",
+      "sourceClass": "paper-reported"
+    },
+    {
+      "id": "r-lajepa-libero-11",
+      "paperId": "p218",
+      "method": "La-JEPA L",
+      "trackId": "lajepa-libero",
+      "values": {
+        "Average": 98.1
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2611.08156v2#S4.T1",
+      "sourceVersion": "arXiv 2611.08156v2",
+      "locator": "Table 1 · La-JEPA L",
+      "attribution": "author-reported",
+      "trainingData": "La-JEPA 使用 1,777 条示范，15 万次更新后取三个种子均值。",
+      "evaluationNotes": "标准四套任务总体成功率，La-JEPA 使用 MuJoCo 3.3.2，先静置 10 步，再按套件采用 220、280、300、520 步上限。 三种子均值。 数据取自论文，未独立复现。",
+      "supersedes": "",
+      "methodId": "lajepal",
+      "displayTier": "primary",
+      "sourceClass": "paper-reported"
+    },
+    {
+      "id": "r-lajepa-libero-12",
+      "paperId": "p218",
+      "method": "LDA-1B",
+      "trackId": "lajepa-libero",
+      "values": {
+        "Average": 90.6
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2611.08156v2#S5.T3",
+      "sourceVersion": "arXiv 2611.08156v2",
+      "locator": "Table 3 · LDA-1B",
+      "attribution": "reported-baseline",
+      "trainingData": "包含额外机器人预训练，与表一训练预算不同。",
+      "evaluationNotes": "标准四套任务总体成功率，La-JEPA 使用 MuJoCo 3.3.2，先静置 10 步，再按套件采用 220、280、300、520 步上限。 表三补充比较，LDA-1B 来自 Yan 等转引。 数据取自论文，未独立复现。",
+      "supersedes": "",
+      "methodId": "lda1b",
+      "displayTier": "primary",
+      "sourceClass": "cited-baseline"
+    },
+    {
+      "id": "r-lajepa-libero-13",
+      "paperId": "p218",
+      "method": "LeapBot-WA",
+      "trackId": "lajepa-libero",
+      "values": {
+        "Average": 97.3
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2611.08156v2#S5.T3",
+      "sourceVersion": "arXiv 2611.08156v2",
+      "locator": "Table 3 · LeapBot-WA",
+      "attribution": "reported-baseline",
+      "trainingData": "包含额外机器人预训练，与表一训练预算不同。",
+      "evaluationNotes": "标准四套任务总体成功率，La-JEPA 使用 MuJoCo 3.3.2，先静置 10 步，再按套件采用 220、280、300、520 步上限。 表三补充比较，LDA-1B 来自 Yan 等转引。 数据取自论文，未独立复现。",
+      "supersedes": "",
+      "methodId": "leapbotwa",
+      "displayTier": "primary",
+      "sourceClass": "cited-baseline"
+    },
+    {
+      "id": "r-lajepa-libero-2",
+      "paperId": "p218",
+      "method": "StarVLA",
+      "trackId": "lajepa-libero",
+      "values": {
+        "Average": 96.9
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2611.08156v2#S4.T1",
+      "sourceVersion": "arXiv 2611.08156v2",
+      "locator": "Table 1 · StarVLA",
+      "attribution": "reported-baseline",
+      "trainingData": "按各自训练配方，表一对照方法不使用目标示范以外的机器人数据。",
+      "evaluationNotes": "标准四套任务总体成功率，La-JEPA 使用 MuJoCo 3.3.2，先静置 10 步，再按套件采用 220、280、300、520 步上限。 作者重评公开检查点。 数据取自论文，未独立复现。",
+      "supersedes": "",
+      "methodId": "starvla",
+      "displayTier": "primary",
+      "sourceClass": "cited-baseline"
+    },
+    {
+      "id": "r-lajepa-libero-3",
+      "paperId": "p218",
+      "method": "JEPA-WAM",
+      "trackId": "lajepa-libero",
+      "values": {
+        "Average": 96.7
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2611.08156v2#S4.T1",
+      "sourceVersion": "arXiv 2611.08156v2",
+      "locator": "Table 1 · JEPA-WAM",
+      "attribution": "reported-baseline",
+      "trainingData": "按各自训练配方，表一对照方法不使用目标示范以外的机器人数据。",
+      "evaluationNotes": "标准四套任务总体成功率，La-JEPA 使用 MuJoCo 3.3.2，先静置 10 步，再按套件采用 220、280、300、520 步上限。 原表转引的基线，来源见附录 B。 数据取自论文，未独立复现。",
+      "supersedes": "",
+      "methodId": "jepawam",
+      "displayTier": "primary",
+      "sourceClass": "cited-baseline"
+    },
+    {
+      "id": "r-lajepa-libero-4",
+      "paperId": "p218",
+      "method": "Fast-WAM",
+      "trackId": "lajepa-libero",
+      "values": {
+        "Average": 97.6
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2611.08156v2#S4.T1",
+      "sourceVersion": "arXiv 2611.08156v2",
+      "locator": "Table 1 · Fast-WAM",
+      "attribution": "reported-baseline",
+      "trainingData": "按各自训练配方，表一对照方法不使用目标示范以外的机器人数据。",
+      "evaluationNotes": "标准四套任务总体成功率，La-JEPA 使用 MuJoCo 3.3.2，先静置 10 步，再按套件采用 220、280、300、520 步上限。 原表转引的基线，来源见附录 B。 数据取自论文，未独立复现。",
+      "supersedes": "",
+      "methodId": "fastwam",
+      "displayTier": "primary",
+      "sourceClass": "cited-baseline"
+    },
+    {
+      "id": "r-lajepa-libero-5",
+      "paperId": "p218",
+      "method": "Faster-WAM",
+      "trackId": "lajepa-libero",
+      "values": {
+        "Average": 98.5
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2611.08156v2#S4.T1",
+      "sourceVersion": "arXiv 2611.08156v2",
+      "locator": "Table 1 · Faster-WAM",
+      "attribution": "reported-baseline",
+      "trainingData": "按各自训练配方，表一对照方法不使用目标示范以外的机器人数据。",
+      "evaluationNotes": "标准四套任务总体成功率，La-JEPA 使用 MuJoCo 3.3.2，先静置 10 步，再按套件采用 220、280、300、520 步上限。 原表转引的基线，来源见附录 B。 数据取自论文，未独立复现。",
+      "supersedes": "",
+      "methodId": "fasterwam",
+      "displayTier": "primary",
+      "sourceClass": "cited-baseline"
+    },
+    {
+      "id": "r-lajepa-libero-6",
+      "paperId": "p218",
+      "method": "Cosmos Policy",
+      "trackId": "lajepa-libero",
+      "values": {
+        "Average": 98.5
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2611.08156v2#S4.T1",
+      "sourceVersion": "arXiv 2611.08156v2",
+      "locator": "Table 1 · Cosmos Policy",
+      "attribution": "reported-baseline",
+      "trainingData": "按各自训练配方，表一对照方法不使用目标示范以外的机器人数据。",
+      "evaluationNotes": "标准四套任务总体成功率，La-JEPA 使用 MuJoCo 3.3.2，先静置 10 步，再按套件采用 220、280、300、520 步上限。 原表转引的基线，来源见附录 B。 数据取自论文，未独立复现。",
+      "supersedes": "",
+      "methodId": "cosmospolicy",
+      "displayTier": "primary",
+      "sourceClass": "cited-baseline"
+    },
+    {
+      "id": "r-lajepa-libero-7",
+      "paperId": "p218",
+      "method": "ImageWAM",
+      "trackId": "lajepa-libero",
+      "values": {
+        "Average": 98.4
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2611.08156v2#S4.T1",
+      "sourceVersion": "arXiv 2611.08156v2",
+      "locator": "Table 1 · ImageWAM",
+      "attribution": "reported-baseline",
+      "trainingData": "按各自训练配方，表一对照方法不使用目标示范以外的机器人数据。",
+      "evaluationNotes": "标准四套任务总体成功率，La-JEPA 使用 MuJoCo 3.3.2，先静置 10 步，再按套件采用 220、280、300、520 步上限。 原表转引的基线，来源见附录 B。 数据取自论文，未独立复现。",
+      "supersedes": "",
+      "methodId": "imagewam",
+      "displayTier": "primary",
+      "sourceClass": "cited-baseline"
+    },
+    {
+      "id": "r-lajepa-libero-8",
+      "paperId": "p218",
+      "method": "NowWAM",
+      "trackId": "lajepa-libero",
+      "values": {
+        "Average": 98.4
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2611.08156v2#S4.T1",
+      "sourceVersion": "arXiv 2611.08156v2",
+      "locator": "Table 1 · NowWAM",
+      "attribution": "reported-baseline",
+      "trainingData": "按各自训练配方，表一对照方法不使用目标示范以外的机器人数据。",
+      "evaluationNotes": "标准四套任务总体成功率，La-JEPA 使用 MuJoCo 3.3.2，先静置 10 步，再按套件采用 220、280、300、520 步上限。 作者重评公开检查点。 数据取自论文，未独立复现。",
+      "supersedes": "",
+      "methodId": "nowwam",
+      "displayTier": "primary",
+      "sourceClass": "cited-baseline"
+    },
+    {
+      "id": "r-lajepa-libero-9",
+      "paperId": "p218",
+      "method": "La-JEPA S",
+      "trackId": "lajepa-libero",
+      "values": {
+        "Average": 97.9
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2611.08156v2#S4.T1",
+      "sourceVersion": "arXiv 2611.08156v2",
+      "locator": "Table 1 · La-JEPA S",
+      "attribution": "author-reported",
+      "trainingData": "La-JEPA 使用 1,777 条示范，15 万次更新后取三个种子均值。",
+      "evaluationNotes": "标准四套任务总体成功率，La-JEPA 使用 MuJoCo 3.3.2，先静置 10 步，再按套件采用 220、280、300、520 步上限。 三种子均值。 数据取自论文，未独立复现。",
+      "supersedes": "",
+      "methodId": "lajepas",
+      "displayTier": "primary",
+      "sourceClass": "paper-reported"
+    },
+    {
+      "id": "r-lajepa-plus-corrected-1",
+      "paperId": "p218",
+      "method": "La-JEPA S",
+      "trackId": "lajepa-plus-corrected",
+      "values": {
+        "Average": 86.3
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2611.08156v2#A2.T15",
+      "sourceVersion": "arXiv 2611.08156v2",
+      "locator": "Table 15 · La-JEPA S",
+      "attribution": "author-reported",
+      "trainingData": "La-JEPA 使用 1,777 条示范，15 万次更新后取三个种子均值。",
+      "evaluationNotes": "8,493 个非语言变体恢复原任务指令，保留 1,537 个语言变体。MuJoCo 3.3.2，种子 0，首个初态，静置 10 步后按上游各套件步数上限评测，按回合加权。 n=10,030。三种子均值。 数据取自论文，未独立复现。",
+      "supersedes": "",
+      "methodId": "lajepas",
+      "displayTier": "primary",
+      "sourceClass": "paper-reported"
+    },
+    {
+      "id": "r-lajepa-plus-corrected-10",
+      "paperId": "p218",
+      "method": "π0.5",
+      "trackId": "lajepa-plus-corrected",
+      "values": {
+        "Average": 85.7
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2611.08156v2#A2.T15",
+      "sourceVersion": "arXiv 2611.08156v2",
+      "locator": "Table 15 · π0.5",
+      "attribution": "reported-baseline",
+      "trainingData": "含额外机器人预训练。",
+      "evaluationNotes": "8,493 个非语言变体恢复原任务指令，保留 1,537 个语言变体。MuJoCo 3.3.2，种子 0，首个初态，静置 10 步后按上游各套件步数上限评测，按回合加权。 n=10,029。作者重评基线检查点。一项变体无法实例化。运行间约波动 ±0.5 个百分点。 数据取自论文，未独立复现。",
+      "supersedes": "",
+      "methodId": "pi05",
+      "displayTier": "primary",
+      "sourceClass": "cited-baseline"
+    },
+    {
+      "id": "r-lajepa-plus-corrected-11",
+      "paperId": "p218",
+      "method": "π-JEPA-WAM",
+      "trackId": "lajepa-plus-corrected",
+      "values": {
+        "Average": 85.2
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2611.08156v2#A2.T15",
+      "sourceVersion": "arXiv 2611.08156v2",
+      "locator": "Table 15 · π-JEPA-WAM",
+      "attribution": "reported-baseline",
+      "trainingData": "含额外机器人预训练。",
+      "evaluationNotes": "8,493 个非语言变体恢复原任务指令，保留 1,537 个语言变体。MuJoCo 3.3.2，种子 0，首个初态，静置 10 步后按上游各套件步数上限评测，按回合加权。 n=10,029。作者重评基线检查点。一项变体无法实例化。运行间约波动 ±0.5 个百分点。 数据取自论文，未独立复现。",
+      "supersedes": "",
+      "methodId": "pijepawam",
+      "displayTier": "primary",
+      "sourceClass": "cited-baseline"
+    },
+    {
+      "id": "r-lajepa-plus-corrected-12",
+      "paperId": "p218",
+      "method": "LeapBot-WA",
+      "trackId": "lajepa-plus-corrected",
+      "values": {
+        "Average": 79.7
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2611.08156v2#A2.T15",
+      "sourceVersion": "arXiv 2611.08156v2",
+      "locator": "Table 15 · LeapBot-WA",
+      "attribution": "reported-baseline",
+      "trainingData": "含额外机器人预训练。",
+      "evaluationNotes": "8,493 个非语言变体恢复原任务指令，保留 1,537 个语言变体。MuJoCo 3.3.2，种子 0，首个初态，静置 10 步后按上游各套件步数上限评测，按回合加权。 n=10,029。作者重评基线检查点。一项变体无法实例化。 数据取自论文，未独立复现。",
+      "supersedes": "",
+      "methodId": "leapbotwa",
+      "displayTier": "primary",
+      "sourceClass": "cited-baseline"
+    },
+    {
+      "id": "r-lajepa-plus-corrected-2",
+      "paperId": "p218",
+      "method": "La-JEPA B",
+      "trackId": "lajepa-plus-corrected",
+      "values": {
+        "Average": 87.3
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2611.08156v2#A2.T15",
+      "sourceVersion": "arXiv 2611.08156v2",
+      "locator": "Table 15 · La-JEPA B",
+      "attribution": "author-reported",
+      "trainingData": "La-JEPA 使用 1,777 条示范，15 万次更新后取三个种子均值。",
+      "evaluationNotes": "8,493 个非语言变体恢复原任务指令，保留 1,537 个语言变体。MuJoCo 3.3.2，种子 0，首个初态，静置 10 步后按上游各套件步数上限评测，按回合加权。 n=10,030。三种子均值。 数据取自论文，未独立复现。",
+      "supersedes": "",
+      "methodId": "lajepab",
+      "displayTier": "primary",
+      "sourceClass": "paper-reported"
+    },
+    {
+      "id": "r-lajepa-plus-corrected-3",
+      "paperId": "p218",
+      "method": "La-JEPA L",
+      "trackId": "lajepa-plus-corrected",
+      "values": {
+        "Average": 88.0
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2611.08156v2#A2.T15",
+      "sourceVersion": "arXiv 2611.08156v2",
+      "locator": "Table 15 · La-JEPA L",
+      "attribution": "author-reported",
+      "trainingData": "La-JEPA 使用 1,777 条示范，15 万次更新后取三个种子均值。",
+      "evaluationNotes": "8,493 个非语言变体恢复原任务指令，保留 1,537 个语言变体。MuJoCo 3.3.2，种子 0，首个初态，静置 10 步后按上游各套件步数上限评测，按回合加权。 n=10,030。三种子均值。 数据取自论文，未独立复现。",
+      "supersedes": "",
+      "methodId": "lajepal",
+      "displayTier": "primary",
+      "sourceClass": "paper-reported"
+    },
+    {
+      "id": "r-lajepa-plus-corrected-4",
+      "paperId": "p218",
+      "method": "NowWAM",
+      "trackId": "lajepa-plus-corrected",
+      "values": {
+        "Average": 86.2
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2611.08156v2#A2.T15",
+      "sourceVersion": "arXiv 2611.08156v2",
+      "locator": "Table 15 · NowWAM",
+      "attribution": "reported-baseline",
+      "trainingData": "无额外机器人预训练。",
+      "evaluationNotes": "8,493 个非语言变体恢复原任务指令，保留 1,537 个语言变体。MuJoCo 3.3.2，种子 0，首个初态，静置 10 步后按上游各套件步数上限评测，按回合加权。 n=10,030。作者重评基线检查点。 数据取自论文，未独立复现。",
+      "supersedes": "",
+      "methodId": "nowwam",
+      "displayTier": "primary",
+      "sourceClass": "cited-baseline"
+    },
+    {
+      "id": "r-lajepa-plus-corrected-5",
+      "paperId": "p218",
+      "method": "Cosmos Policy",
+      "trackId": "lajepa-plus-corrected",
+      "values": {
+        "Average": 84.9
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2611.08156v2#A2.T15",
+      "sourceVersion": "arXiv 2611.08156v2",
+      "locator": "Table 15 · Cosmos Policy",
+      "attribution": "reported-baseline",
+      "trainingData": "无额外机器人预训练。",
+      "evaluationNotes": "8,493 个非语言变体恢复原任务指令，保留 1,537 个语言变体。MuJoCo 3.3.2，种子 0，首个初态，静置 10 步后按上游各套件步数上限评测，按回合加权。 n=10,029。作者重评基线检查点。一项变体无法实例化。 数据取自论文，未独立复现。",
+      "supersedes": "",
+      "methodId": "cosmospolicy",
+      "displayTier": "primary",
+      "sourceClass": "cited-baseline"
+    },
+    {
+      "id": "r-lajepa-plus-corrected-6",
+      "paperId": "p218",
+      "method": "ImageWAM",
+      "trackId": "lajepa-plus-corrected",
+      "values": {
+        "Average": 80.4
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2611.08156v2#A2.T15",
+      "sourceVersion": "arXiv 2611.08156v2",
+      "locator": "Table 15 · ImageWAM",
+      "attribution": "reported-baseline",
+      "trainingData": "无额外机器人预训练。",
+      "evaluationNotes": "8,493 个非语言变体恢复原任务指令，保留 1,537 个语言变体。MuJoCo 3.3.2，种子 0，首个初态，静置 10 步后按上游各套件步数上限评测，按回合加权。 n=10,030。作者重评基线检查点。 数据取自论文，未独立复现。",
+      "supersedes": "",
+      "methodId": "imagewam",
+      "displayTier": "primary",
+      "sourceClass": "cited-baseline"
+    },
+    {
+      "id": "r-lajepa-plus-corrected-7",
+      "paperId": "p218",
+      "method": "JEPA-WAM",
+      "trackId": "lajepa-plus-corrected",
+      "values": {
+        "Average": 77.8
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2611.08156v2#A2.T15",
+      "sourceVersion": "arXiv 2611.08156v2",
+      "locator": "Table 15 · JEPA-WAM",
+      "attribution": "reported-baseline",
+      "trainingData": "无额外机器人预训练。",
+      "evaluationNotes": "8,493 个非语言变体恢复原任务指令，保留 1,537 个语言变体。MuJoCo 3.3.2，种子 0，首个初态，静置 10 步后按上游各套件步数上限评测，按回合加权。 n=10,029。作者重评基线检查点。一项变体无法实例化。 数据取自论文，未独立复现。",
+      "supersedes": "",
+      "methodId": "jepawam",
+      "displayTier": "primary",
+      "sourceClass": "cited-baseline"
+    },
+    {
+      "id": "r-lajepa-plus-corrected-8",
+      "paperId": "p218",
+      "method": "StarVLA",
+      "trackId": "lajepa-plus-corrected",
+      "values": {
+        "Average": 77.6
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2611.08156v2#A2.T15",
+      "sourceVersion": "arXiv 2611.08156v2",
+      "locator": "Table 15 · StarVLA",
+      "attribution": "reported-baseline",
+      "trainingData": "无额外机器人预训练。",
+      "evaluationNotes": "8,493 个非语言变体恢复原任务指令，保留 1,537 个语言变体。MuJoCo 3.3.2，种子 0，首个初态，静置 10 步后按上游各套件步数上限评测，按回合加权。 n=10,029。作者重评基线检查点。一项变体无法实例化。 数据取自论文，未独立复现。",
+      "supersedes": "",
+      "methodId": "starvla",
+      "displayTier": "primary",
+      "sourceClass": "cited-baseline"
+    },
+    {
+      "id": "r-lajepa-plus-corrected-9",
+      "paperId": "p218",
+      "method": "Fast-WAM",
+      "trackId": "lajepa-plus-corrected",
+      "values": {
+        "Average": 70.8
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2611.08156v2#A2.T15",
+      "sourceVersion": "arXiv 2611.08156v2",
+      "locator": "Table 15 · Fast-WAM",
+      "attribution": "reported-baseline",
+      "trainingData": "无额外机器人预训练。",
+      "evaluationNotes": "8,493 个非语言变体恢复原任务指令，保留 1,537 个语言变体。MuJoCo 3.3.2，种子 0，首个初态，静置 10 步后按上游各套件步数上限评测，按回合加权。 n=10,030。作者重评基线检查点。 数据取自论文，未独立复现。",
+      "supersedes": "",
+      "methodId": "fastwam",
+      "displayTier": "primary",
+      "sourceClass": "cited-baseline"
+    },
+    {
+      "id": "r-lajepa-plus-released-1",
+      "paperId": "p218",
+      "method": "La-JEPA S",
+      "trackId": "lajepa-plus-released",
+      "values": {
+        "Average": 80.0
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2611.08156v2#A2.T15",
+      "sourceVersion": "arXiv 2611.08156v2",
+      "locator": "Table 15 · La-JEPA S",
+      "attribution": "author-reported",
+      "trainingData": "La-JEPA 使用 1,777 条示范，15 万次更新后取三个种子均值。",
+      "evaluationNotes": "按发布脚本读取指令，非语言变体带扰动参数。MuJoCo 3.3.2，种子 0，首个初态，静置 10 步后按上游各套件步数上限评测，按回合加权。 n=10,030。三种子均值。 数据取自论文，未独立复现。",
+      "supersedes": "",
+      "methodId": "lajepas",
+      "displayTier": "primary",
+      "sourceClass": "paper-reported"
+    },
+    {
+      "id": "r-lajepa-plus-released-10",
+      "paperId": "p218",
+      "method": "π0.5",
+      "trackId": "lajepa-plus-released",
+      "values": {
+        "Average": 84.3
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2611.08156v2#A2.T15",
+      "sourceVersion": "arXiv 2611.08156v2",
+      "locator": "Table 15 · π0.5",
+      "attribution": "reported-baseline",
+      "trainingData": "含额外机器人预训练。",
+      "evaluationNotes": "按发布脚本读取指令，非语言变体带扰动参数。MuJoCo 3.3.2，种子 0，首个初态，静置 10 步后按上游各套件步数上限评测，按回合加权。 n=10,029。作者重评基线检查点。一项变体无法实例化。运行间约波动 ±0.5 个百分点。 数据取自论文，未独立复现。",
+      "supersedes": "",
+      "methodId": "pi05",
+      "displayTier": "primary",
+      "sourceClass": "cited-baseline"
+    },
+    {
+      "id": "r-lajepa-plus-released-11",
+      "paperId": "p218",
+      "method": "π-JEPA-WAM",
+      "trackId": "lajepa-plus-released",
+      "values": {
+        "Average": 84.5
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2611.08156v2#A2.T15",
+      "sourceVersion": "arXiv 2611.08156v2",
+      "locator": "Table 15 · π-JEPA-WAM",
+      "attribution": "reported-baseline",
+      "trainingData": "含额外机器人预训练。",
+      "evaluationNotes": "按发布脚本读取指令，非语言变体带扰动参数。MuJoCo 3.3.2，种子 0，首个初态，静置 10 步后按上游各套件步数上限评测，按回合加权。 n=10,029。作者重评基线检查点。一项变体无法实例化。运行间约波动 ±0.5 个百分点。 数据取自论文，未独立复现。",
+      "supersedes": "",
+      "methodId": "pijepawam",
+      "displayTier": "primary",
+      "sourceClass": "cited-baseline"
+    },
+    {
+      "id": "r-lajepa-plus-released-12",
+      "paperId": "p218",
+      "method": "LeapBot-WA",
+      "trackId": "lajepa-plus-released",
+      "values": {
+        "Average": 71.7
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2611.08156v2#A2.T15",
+      "sourceVersion": "arXiv 2611.08156v2",
+      "locator": "Table 15 · LeapBot-WA",
+      "attribution": "reported-baseline",
+      "trainingData": "含额外机器人预训练。",
+      "evaluationNotes": "按发布脚本读取指令，非语言变体带扰动参数。MuJoCo 3.3.2，种子 0，首个初态，静置 10 步后按上游各套件步数上限评测，按回合加权。 n=10,029。作者重评基线检查点。一项变体无法实例化。 数据取自论文，未独立复现。",
+      "supersedes": "",
+      "methodId": "leapbotwa",
+      "displayTier": "primary",
+      "sourceClass": "cited-baseline"
+    },
+    {
+      "id": "r-lajepa-plus-released-13",
+      "paperId": "p218",
+      "method": "Qwen-RobotManip-scratch",
+      "trackId": "lajepa-plus-released",
+      "values": {
+        "Average": 78.3
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2611.08156v2#S4.T1",
+      "sourceVersion": "arXiv 2611.08156v2",
+      "locator": "Table 1 · Qwen-RobotManip-scratch",
+      "attribution": "reported-baseline",
+      "trainingData": "按各自训练配方，表一对照方法不使用目标示范以外的机器人数据。",
+      "evaluationNotes": "LIBERO-Plus 发布指令，按论文报告的回合加权汇总值。该基线未列入表十五的统一重评，模拟器参数及步数上限可能不同。未独立复现。",
+      "supersedes": "",
+      "methodId": "qwenrobotmanipscratch",
+      "displayTier": "primary",
+      "sourceClass": "cited-baseline"
+    },
+    {
+      "id": "r-lajepa-plus-released-14",
+      "paperId": "p218",
+      "method": "Faster-WAM",
+      "trackId": "lajepa-plus-released",
+      "values": {
+        "Average": 75.1
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2611.08156v2#S4.T1",
+      "sourceVersion": "arXiv 2611.08156v2",
+      "locator": "Table 1 · Faster-WAM",
+      "attribution": "reported-baseline",
+      "trainingData": "按各自训练配方，表一对照方法不使用目标示范以外的机器人数据。",
+      "evaluationNotes": "LIBERO-Plus 发布指令，按论文报告的回合加权汇总值。该基线未列入表十五的统一重评，模拟器参数及步数上限可能不同。未独立复现。",
+      "supersedes": "",
+      "methodId": "fasterwam",
+      "displayTier": "primary",
+      "sourceClass": "cited-baseline"
+    },
+    {
+      "id": "r-lajepa-plus-released-15",
+      "paperId": "p218",
+      "method": "LDA-1B",
+      "trackId": "lajepa-plus-released",
+      "values": {
+        "Average": 45.5
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2611.08156v2#S5.T3",
+      "sourceVersion": "arXiv 2611.08156v2",
+      "locator": "Table 3 · LDA-1B",
+      "attribution": "reported-baseline",
+      "trainingData": "含具身预训练。",
+      "evaluationNotes": "LIBERO-Plus 发布指令，按论文报告的回合加权汇总值。LDA-1B 数字经 Yan 等转引，具体语言处理未获单独证实。该基线未列入表十五的统一重评，模拟器参数及步数上限可能不同。未独立复现。",
+      "supersedes": "",
+      "methodId": "lda1b",
+      "displayTier": "primary",
+      "sourceClass": "cited-baseline"
+    },
+    {
+      "id": "r-lajepa-plus-released-2",
+      "paperId": "p218",
+      "method": "La-JEPA B",
+      "trackId": "lajepa-plus-released",
+      "values": {
+        "Average": 82.5
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2611.08156v2#A2.T15",
+      "sourceVersion": "arXiv 2611.08156v2",
+      "locator": "Table 15 · La-JEPA B",
+      "attribution": "author-reported",
+      "trainingData": "La-JEPA 使用 1,777 条示范，15 万次更新后取三个种子均值。",
+      "evaluationNotes": "按发布脚本读取指令，非语言变体带扰动参数。MuJoCo 3.3.2，种子 0，首个初态，静置 10 步后按上游各套件步数上限评测，按回合加权。 n=10,030。三种子均值。 数据取自论文，未独立复现。",
+      "supersedes": "",
+      "methodId": "lajepab",
+      "displayTier": "primary",
+      "sourceClass": "paper-reported"
+    },
+    {
+      "id": "r-lajepa-plus-released-3",
+      "paperId": "p218",
+      "method": "La-JEPA L",
+      "trackId": "lajepa-plus-released",
+      "values": {
+        "Average": 84.1
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2611.08156v2#A2.T15",
+      "sourceVersion": "arXiv 2611.08156v2",
+      "locator": "Table 15 · La-JEPA L",
+      "attribution": "author-reported",
+      "trainingData": "La-JEPA 使用 1,777 条示范，15 万次更新后取三个种子均值。",
+      "evaluationNotes": "按发布脚本读取指令，非语言变体带扰动参数。MuJoCo 3.3.2，种子 0，首个初态，静置 10 步后按上游各套件步数上限评测，按回合加权。 n=10,030。三种子均值。 数据取自论文，未独立复现。",
+      "supersedes": "",
+      "methodId": "lajepal",
+      "displayTier": "primary",
+      "sourceClass": "paper-reported"
+    },
+    {
+      "id": "r-lajepa-plus-released-4",
+      "paperId": "p218",
+      "method": "NowWAM",
+      "trackId": "lajepa-plus-released",
+      "values": {
+        "Average": 86.2
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2611.08156v2#A2.T15",
+      "sourceVersion": "arXiv 2611.08156v2",
+      "locator": "Table 15 · NowWAM",
+      "attribution": "reported-baseline",
+      "trainingData": "无额外机器人预训练。",
+      "evaluationNotes": "按发布脚本读取指令，非语言变体带扰动参数。MuJoCo 3.3.2，种子 0，首个初态，静置 10 步后按上游各套件步数上限评测，按回合加权。 n=10,030。作者重评基线检查点。 数据取自论文，未独立复现。",
+      "supersedes": "",
+      "methodId": "nowwam",
+      "displayTier": "primary",
+      "sourceClass": "cited-baseline"
+    },
+    {
+      "id": "r-lajepa-plus-released-5",
+      "paperId": "p218",
+      "method": "Cosmos Policy",
+      "trackId": "lajepa-plus-released",
+      "values": {
+        "Average": 80.8
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2611.08156v2#A2.T15",
+      "sourceVersion": "arXiv 2611.08156v2",
+      "locator": "Table 15 · Cosmos Policy",
+      "attribution": "reported-baseline",
+      "trainingData": "无额外机器人预训练。",
+      "evaluationNotes": "按发布脚本读取指令，非语言变体带扰动参数。MuJoCo 3.3.2，种子 0，首个初态，静置 10 步后按上游各套件步数上限评测，按回合加权。 n=10,029。作者重评基线检查点。一项变体无法实例化。 数据取自论文，未独立复现。",
+      "supersedes": "",
+      "methodId": "cosmospolicy",
+      "displayTier": "primary",
+      "sourceClass": "cited-baseline"
+    },
+    {
+      "id": "r-lajepa-plus-released-6",
+      "paperId": "p218",
+      "method": "ImageWAM",
+      "trackId": "lajepa-plus-released",
+      "values": {
+        "Average": 79.7
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2611.08156v2#A2.T15",
+      "sourceVersion": "arXiv 2611.08156v2",
+      "locator": "Table 15 · ImageWAM",
+      "attribution": "reported-baseline",
+      "trainingData": "无额外机器人预训练。",
+      "evaluationNotes": "按发布脚本读取指令，非语言变体带扰动参数。MuJoCo 3.3.2，种子 0，首个初态，静置 10 步后按上游各套件步数上限评测，按回合加权。 n=10,030。作者重评基线检查点。 数据取自论文，未独立复现。",
+      "supersedes": "",
+      "methodId": "imagewam",
+      "displayTier": "primary",
+      "sourceClass": "cited-baseline"
+    },
+    {
+      "id": "r-lajepa-plus-released-7",
+      "paperId": "p218",
+      "method": "JEPA-WAM",
+      "trackId": "lajepa-plus-released",
+      "values": {
+        "Average": 77.1
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2611.08156v2#A2.T15",
+      "sourceVersion": "arXiv 2611.08156v2",
+      "locator": "Table 15 · JEPA-WAM",
+      "attribution": "reported-baseline",
+      "trainingData": "无额外机器人预训练。",
+      "evaluationNotes": "按发布脚本读取指令，非语言变体带扰动参数。MuJoCo 3.3.2，种子 0，首个初态，静置 10 步后按上游各套件步数上限评测，按回合加权。 n=10,029。作者重评基线检查点。一项变体无法实例化。 数据取自论文，未独立复现。",
+      "supersedes": "",
+      "methodId": "jepawam",
+      "displayTier": "primary",
+      "sourceClass": "cited-baseline"
+    },
+    {
+      "id": "r-lajepa-plus-released-8",
+      "paperId": "p218",
+      "method": "StarVLA",
+      "trackId": "lajepa-plus-released",
+      "values": {
+        "Average": 76.7
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2611.08156v2#A2.T15",
+      "sourceVersion": "arXiv 2611.08156v2",
+      "locator": "Table 15 · StarVLA",
+      "attribution": "reported-baseline",
+      "trainingData": "无额外机器人预训练。",
+      "evaluationNotes": "按发布脚本读取指令，非语言变体带扰动参数。MuJoCo 3.3.2，种子 0，首个初态，静置 10 步后按上游各套件步数上限评测，按回合加权。 n=10,029。作者重评基线检查点。一项变体无法实例化。 数据取自论文，未独立复现。",
+      "supersedes": "",
+      "methodId": "starvla",
+      "displayTier": "primary",
+      "sourceClass": "cited-baseline"
+    },
+    {
+      "id": "r-lajepa-plus-released-9",
+      "paperId": "p218",
+      "method": "Fast-WAM",
+      "trackId": "lajepa-plus-released",
+      "values": {
+        "Average": 51.5
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2611.08156v2#A2.T15",
+      "sourceVersion": "arXiv 2611.08156v2",
+      "locator": "Table 15 · Fast-WAM",
+      "attribution": "reported-baseline",
+      "trainingData": "无额外机器人预训练。",
+      "evaluationNotes": "按发布脚本读取指令，非语言变体带扰动参数。MuJoCo 3.3.2，种子 0，首个初态，静置 10 步后按上游各套件步数上限评测，按回合加权。 n=10,030。作者重评基线检查点。 数据取自论文，未独立复现。",
+      "supersedes": "",
+      "methodId": "fastwam",
+      "displayTier": "primary",
+      "sourceClass": "cited-baseline"
+    },
+    {
+      "id": "r-lajepa-real-1",
+      "paperId": "p218",
+      "method": "π0.5",
+      "trackId": "lajepa-real",
+      "values": {
+        "Fruit": 20.0,
+        "Cube": 20.0,
+        "Push T": 11.0,
+        "Dish": 18.0,
+        "Average": 17.25
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2611.08156v2#S5.T5",
+      "sourceVersion": "arXiv 2611.08156v2",
+      "locator": "Table 5 · π0.5",
+      "attribution": "reported-baseline",
+      "trainingData": "Franka Panda 双相机，四项任务各 100 条示范。该基线已有额外具身预训练。",
+      "evaluationNotes": "四项任务各 20 次，摆盘按 Position 列计完整成功，四任务等权平均成功次数，满分 20。 未把餐具中间步骤当独立任务。该基线使用了额外具身预训练。 数据取自论文，未独立复现。",
+      "supersedes": "",
+      "methodId": "pi05",
+      "displayTier": "case-study",
+      "sourceClass": "cited-baseline"
+    },
+    {
+      "id": "r-lajepa-real-2",
+      "paperId": "p218",
+      "method": "Fast-WAM",
+      "trackId": "lajepa-real",
+      "values": {
+        "Fruit": 19.0,
+        "Cube": 19.0,
+        "Push T": 14.0,
+        "Dish": 12.0,
+        "Average": 16.0
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2611.08156v2#S5.T5",
+      "sourceVersion": "arXiv 2611.08156v2",
+      "locator": "Table 5 · Fast-WAM",
+      "attribution": "reported-baseline",
+      "trainingData": "Franka Panda 双相机，四项任务各 100 条示范。该基线无额外具身预训练，训练 30 轮。",
+      "evaluationNotes": "四项任务各 20 次，摆盘按 Position 列计完整成功，四任务等权平均成功次数，满分 20。 未把餐具中间步骤当独立任务。无额外具身预训练。 数据取自论文，未独立复现。",
+      "supersedes": "",
+      "methodId": "fastwam",
+      "displayTier": "case-study",
+      "sourceClass": "cited-baseline"
+    },
+    {
+      "id": "r-lajepa-real-3",
+      "paperId": "p218",
+      "method": "Faster-WAM",
+      "trackId": "lajepa-real",
+      "values": {
+        "Fruit": 18.0,
+        "Cube": 20.0,
+        "Push T": 13.0,
+        "Dish": 14.0,
+        "Average": 16.25
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2611.08156v2#S5.T5",
+      "sourceVersion": "arXiv 2611.08156v2",
+      "locator": "Table 5 · Faster-WAM",
+      "attribution": "reported-baseline",
+      "trainingData": "Franka Panda 双相机，四项任务各 100 条示范。该基线无额外具身预训练，训练 30 轮。",
+      "evaluationNotes": "四项任务各 20 次，摆盘按 Position 列计完整成功，四任务等权平均成功次数，满分 20。 未把餐具中间步骤当独立任务。无额外具身预训练。 数据取自论文，未独立复现。",
+      "supersedes": "",
+      "methodId": "fasterwam",
+      "displayTier": "case-study",
+      "sourceClass": "cited-baseline"
+    },
+    {
+      "id": "r-lajepa-real-4",
+      "paperId": "p218",
+      "method": "La-JEPA B",
+      "trackId": "lajepa-real",
+      "values": {
+        "Fruit": 19.0,
+        "Cube": 20.0,
+        "Push T": 15.0,
+        "Dish": 16.0,
+        "Average": 17.5
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2611.08156v2#S5.T5",
+      "sourceVersion": "arXiv 2611.08156v2",
+      "locator": "Table 5 · La-JEPA",
+      "attribution": "author-reported",
+      "trainingData": "Franka Panda 双相机平台，每项 100 条示范共四项。La-JEPA B 使用编码器 LoRA，不使用图像增强。",
+      "evaluationNotes": "四项任务各 20 次，摆盘按 Position 列计完整成功，四任务等权平均成功次数，满分 20。 未把餐具中间步骤当独立任务。无额外具身预训练。 数据取自论文，未独立复现。",
+      "supersedes": "",
+      "methodId": "lajepab",
+      "displayTier": "case-study",
+      "sourceClass": "paper-reported"
+    },
+    {
+      "id": "r-lajepa-twin-20-1",
+      "paperId": "p218",
+      "method": "JEPA-WAM",
+      "trackId": "lajepa-twin-20",
+      "values": {
+        "Clean": 79.9,
+        "Random": 36.9
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2611.08156v2#S5.T3",
+      "sourceVersion": "arXiv 2611.08156v2",
+      "locator": "Table 3 · JEPA-WAM",
+      "attribution": "reported-baseline",
+      "trainingData": "表三下半部及 §5.3 指明两者均按 20 项干净示范训练。",
+      "evaluationNotes": "仅 JEPA-WAM 的 20 个任务，按干净与随机化场景分别报告。 采用表三训练任务数列。附录 B 泛称五十项训练，正文另报五十项训练后在此子集随机场景为 49.9%，此处不混用。 数据取自论文，未独立复现。",
+      "supersedes": "",
+      "methodId": "jepawam",
+      "displayTier": "primary",
+      "sourceClass": "cited-baseline"
+    },
+    {
+      "id": "r-lajepa-twin-20-2",
+      "paperId": "p218",
+      "method": "La-JEPA B",
+      "trackId": "lajepa-twin-20",
+      "values": {
+        "Clean": 95.2,
+        "Random": 56.5
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2611.08156v2#S5.T3",
+      "sourceVersion": "arXiv 2611.08156v2",
+      "locator": "Table 3 · La-JEPA B",
+      "attribution": "author-reported",
+      "trainingData": "表三下半部及 §5.3 指明两者均按 20 项干净示范训练。",
+      "evaluationNotes": "仅 JEPA-WAM 的 20 个任务，按干净与随机化场景分别报告。 采用表三训练任务数列。附录 B 泛称五十项训练，正文另报五十项训练后在此子集随机场景为 49.9%，此处不混用。 数据取自论文，未独立复现。",
+      "supersedes": "",
+      "methodId": "lajepab",
+      "displayTier": "primary",
+      "sourceClass": "paper-reported"
+    },
+    {
+      "id": "r-lajepa-twin-clean-1",
+      "paperId": "p218",
+      "method": "Qwen-RobotManip-scratch",
+      "trackId": "lajepa-twin-clean",
+      "values": {
+        "Clean": 71.6,
+        "Random": 22.6,
+        "Average": 47.1
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2611.08156v2#S4.T2",
+      "sourceVersion": "arXiv 2611.08156v2",
+      "locator": "Table 2 · 仅干净示范 · Qwen-RobotManip-scratch",
+      "attribution": "reported-baseline",
+      "trainingData": "仅干净示范，无额外具身预训练。",
+      "evaluationNotes": "RoboTwin 2.0，50 个任务，干净与随机场景等权平均。La-JEPA 每个种子每种环境评测 5,000 回合。 均值取自原表，分项已四舍五入。论文引述基线。 数据取自论文，未独立复现。",
+      "supersedes": "",
+      "methodId": "qwenrobotmanipscratch",
+      "displayTier": "primary",
+      "sourceClass": "cited-baseline"
+    },
+    {
+      "id": "r-lajepa-twin-clean-2",
+      "paperId": "p218",
+      "method": "StarVLA",
+      "trackId": "lajepa-twin-clean",
+      "values": {
+        "Clean": 58.1,
+        "Random": 10.6,
+        "Average": 34.4
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2611.08156v2#S4.T2",
+      "sourceVersion": "arXiv 2611.08156v2",
+      "locator": "Table 2 · 仅干净示范 · StarVLA",
+      "attribution": "reported-baseline",
+      "trainingData": "仅干净示范，无额外具身预训练。",
+      "evaluationNotes": "RoboTwin 2.0，50 个任务，干净与随机场景等权平均。La-JEPA 每个种子每种环境评测 5,000 回合。 均值取自原表，分项已四舍五入。论文引述基线。 数据取自论文，未独立复现。",
+      "supersedes": "",
+      "methodId": "starvla",
+      "displayTier": "primary",
+      "sourceClass": "cited-baseline"
+    },
+    {
+      "id": "r-lajepa-twin-clean-3",
+      "paperId": "p218",
+      "method": "Fast-WAM",
+      "trackId": "lajepa-twin-clean",
+      "values": {
+        "Clean": 77.8,
+        "Random": 1.9,
+        "Average": 39.9
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2611.08156v2#S4.T2",
+      "sourceVersion": "arXiv 2611.08156v2",
+      "locator": "Table 2 · 仅干净示范 · Fast-WAM",
+      "attribution": "reported-baseline",
+      "trainingData": "仅干净示范，无额外具身预训练。",
+      "evaluationNotes": "RoboTwin 2.0，50 个任务，干净与随机场景等权平均。La-JEPA 每个种子每种环境评测 5,000 回合。 均值取自原表，分项已四舍五入。论文引述基线。 数据取自论文，未独立复现。",
+      "supersedes": "",
+      "methodId": "fastwam",
+      "displayTier": "primary",
+      "sourceClass": "cited-baseline"
+    },
+    {
+      "id": "r-lajepa-twin-clean-4",
+      "paperId": "p218",
+      "method": "Faster-WAM",
+      "trackId": "lajepa-twin-clean",
+      "values": {
+        "Clean": 68.6,
+        "Random": 2.2,
+        "Average": 35.4
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2611.08156v2#S4.T2",
+      "sourceVersion": "arXiv 2611.08156v2",
+      "locator": "Table 2 · 仅干净示范 · Faster-WAM",
+      "attribution": "reported-baseline",
+      "trainingData": "仅干净示范，无额外具身预训练。",
+      "evaluationNotes": "RoboTwin 2.0，50 个任务，干净与随机场景等权平均。La-JEPA 每个种子每种环境评测 5,000 回合。 均值取自原表，分项已四舍五入。作者在干净示范上另行训练该对照。 数据取自论文，未独立复现。",
+      "supersedes": "",
+      "methodId": "fasterwam",
+      "displayTier": "primary",
+      "sourceClass": "cited-baseline"
+    },
+    {
+      "id": "r-lajepa-twin-clean-5",
+      "paperId": "p218",
+      "method": "La-JEPA S",
+      "trackId": "lajepa-twin-clean",
+      "values": {
+        "Clean": 85.5,
+        "Random": 33.9,
+        "Average": 59.7
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2611.08156v2#S4.T2",
+      "sourceVersion": "arXiv 2611.08156v2",
+      "locator": "Table 2 · 仅干净示范 · La-JEPA S",
+      "attribution": "author-reported",
+      "trainingData": "仅用干净示范。La-JEPA 保留 2,438 条，在独立的干净场景验证集选择检查点，三种子均值。",
+      "evaluationNotes": "RoboTwin 2.0，50 个任务，干净与随机场景等权平均。La-JEPA 每个种子每种环境评测 5,000 回合。 均值取自原表，分项已四舍五入。 数据取自论文，未独立复现。",
+      "supersedes": "",
+      "methodId": "lajepas",
+      "displayTier": "primary",
+      "sourceClass": "paper-reported"
+    },
+    {
+      "id": "r-lajepa-twin-clean-6",
+      "paperId": "p218",
+      "method": "La-JEPA B",
+      "trackId": "lajepa-twin-clean",
+      "values": {
+        "Clean": 86.2,
+        "Random": 35.4,
+        "Average": 60.8
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2611.08156v2#S4.T2",
+      "sourceVersion": "arXiv 2611.08156v2",
+      "locator": "Table 2 · 仅干净示范 · La-JEPA B",
+      "attribution": "author-reported",
+      "trainingData": "仅用干净示范。La-JEPA 保留 2,438 条，在独立的干净场景验证集选择检查点，三种子均值。",
+      "evaluationNotes": "RoboTwin 2.0，50 个任务，干净与随机场景等权平均。La-JEPA 每个种子每种环境评测 5,000 回合。 均值取自原表，分项已四舍五入。 数据取自论文，未独立复现。",
+      "supersedes": "",
+      "methodId": "lajepab",
+      "displayTier": "primary",
+      "sourceClass": "paper-reported"
+    },
+    {
+      "id": "r-lajepa-twin-clean-7",
+      "paperId": "p218",
+      "method": "La-JEPA L",
+      "trackId": "lajepa-twin-clean",
+      "values": {
+        "Clean": 86.0,
+        "Random": 32.1,
+        "Average": 59.0
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2611.08156v2#S4.T2",
+      "sourceVersion": "arXiv 2611.08156v2",
+      "locator": "Table 2 · 仅干净示范 · La-JEPA L",
+      "attribution": "author-reported",
+      "trainingData": "仅用干净示范。La-JEPA 保留 2,438 条，在独立的干净场景验证集选择检查点，三种子均值。",
+      "evaluationNotes": "RoboTwin 2.0，50 个任务，干净与随机场景等权平均。La-JEPA 每个种子每种环境评测 5,000 回合。 均值取自原表，分项已四舍五入。 数据取自论文，未独立复现。",
+      "supersedes": "",
+      "methodId": "lajepal",
+      "displayTier": "primary",
+      "sourceClass": "paper-reported"
+    },
+    {
+      "id": "r-lajepa-twin-full-1",
+      "paperId": "p218",
+      "method": "Qwen-RobotManip-scratch",
+      "trackId": "lajepa-twin-full",
+      "values": {
+        "Clean": 88.7,
+        "Random": 88.4,
+        "Average": 88.6
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2611.08156v2#S4.T2",
+      "sourceVersion": "arXiv 2611.08156v2",
+      "locator": "Table 2 · 全量示范 · Qwen-RobotManip-scratch",
+      "attribution": "reported-baseline",
+      "trainingData": "全量示范，无额外具身预训练。",
+      "evaluationNotes": "RoboTwin 2.0，50 个任务，干净与随机场景等权平均。La-JEPA 每个种子每种环境评测 5,000 回合。 均值取自原表，分项已四舍五入。论文引述基线。 数据取自论文，未独立复现。",
+      "supersedes": "",
+      "methodId": "qwenrobotmanipscratch",
+      "displayTier": "primary",
+      "sourceClass": "cited-baseline"
+    },
+    {
+      "id": "r-lajepa-twin-full-2",
+      "paperId": "p218",
+      "method": "Fast-WAM",
+      "trackId": "lajepa-twin-full",
+      "values": {
+        "Clean": 91.9,
+        "Random": 91.8,
+        "Average": 91.8
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2611.08156v2#S4.T2",
+      "sourceVersion": "arXiv 2611.08156v2",
+      "locator": "Table 2 · 全量示范 · Fast-WAM",
+      "attribution": "reported-baseline",
+      "trainingData": "全量示范，无额外具身预训练。",
+      "evaluationNotes": "RoboTwin 2.0，50 个任务，干净与随机场景等权平均。La-JEPA 每个种子每种环境评测 5,000 回合。 均值取自原表，分项已四舍五入。论文引述基线。 数据取自论文，未独立复现。",
+      "supersedes": "",
+      "methodId": "fastwam",
+      "displayTier": "primary",
+      "sourceClass": "cited-baseline"
+    },
+    {
+      "id": "r-lajepa-twin-full-3",
+      "paperId": "p218",
+      "method": "Faster-WAM",
+      "trackId": "lajepa-twin-full",
+      "values": {
+        "Clean": 90.4,
+        "Random": 90.6,
+        "Average": 90.5
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2611.08156v2#S4.T2",
+      "sourceVersion": "arXiv 2611.08156v2",
+      "locator": "Table 2 · 全量示范 · Faster-WAM",
+      "attribution": "reported-baseline",
+      "trainingData": "全量示范，无额外具身预训练。",
+      "evaluationNotes": "RoboTwin 2.0，50 个任务，干净与随机场景等权平均。La-JEPA 每个种子每种环境评测 5,000 回合。 均值取自原表，分项已四舍五入。论文引述基线。 数据取自论文，未独立复现。",
+      "supersedes": "",
+      "methodId": "fasterwam",
+      "displayTier": "primary",
+      "sourceClass": "cited-baseline"
+    },
+    {
+      "id": "r-lajepa-twin-full-4",
+      "paperId": "p218",
+      "method": "ImageWAM",
+      "trackId": "lajepa-twin-full",
+      "values": {
+        "Clean": 93.2,
+        "Random": 93.6,
+        "Average": 93.4
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2611.08156v2#S4.T2",
+      "sourceVersion": "arXiv 2611.08156v2",
+      "locator": "Table 2 · 全量示范 · ImageWAM",
+      "attribution": "reported-baseline",
+      "trainingData": "全量示范，无额外具身预训练。",
+      "evaluationNotes": "RoboTwin 2.0，50 个任务，干净与随机场景等权平均。La-JEPA 每个种子每种环境评测 5,000 回合。 均值取自原表，分项已四舍五入。论文引述基线。 数据取自论文，未独立复现。",
+      "supersedes": "",
+      "methodId": "imagewam",
+      "displayTier": "primary",
+      "sourceClass": "cited-baseline"
+    },
+    {
+      "id": "r-lajepa-twin-full-5",
+      "paperId": "p218",
+      "method": "La-JEPA S",
+      "trackId": "lajepa-twin-full",
+      "values": {
+        "Clean": 89.2,
+        "Random": 89.4,
+        "Average": 89.3
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2611.08156v2#S4.T2",
+      "sourceVersion": "arXiv 2611.08156v2",
+      "locator": "Table 2 · 全量示范 · La-JEPA S",
+      "attribution": "author-reported",
+      "trainingData": "干净与随机化示范联合训练，La-JEPA 各规模只用一个训练种子。",
+      "evaluationNotes": "RoboTwin 2.0，50 个任务，干净与随机场景等权平均。La-JEPA 每个种子每种环境评测 5,000 回合。 均值取自原表，分项已四舍五入。 数据取自论文，未独立复现。",
+      "supersedes": "",
+      "methodId": "lajepas",
+      "displayTier": "primary",
+      "sourceClass": "paper-reported"
+    },
+    {
+      "id": "r-lajepa-twin-full-6",
+      "paperId": "p218",
+      "method": "La-JEPA B",
+      "trackId": "lajepa-twin-full",
+      "values": {
+        "Clean": 92.6,
+        "Random": 91.5,
+        "Average": 92.0
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2611.08156v2#S4.T2",
+      "sourceVersion": "arXiv 2611.08156v2",
+      "locator": "Table 2 · 全量示范 · La-JEPA B",
+      "attribution": "author-reported",
+      "trainingData": "干净与随机化示范联合训练，La-JEPA 各规模只用一个训练种子。",
+      "evaluationNotes": "RoboTwin 2.0，50 个任务，干净与随机场景等权平均。La-JEPA 每个种子每种环境评测 5,000 回合。 均值取自原表，分项已四舍五入。 数据取自论文，未独立复现。",
+      "supersedes": "",
+      "methodId": "lajepab",
+      "displayTier": "primary",
+      "sourceClass": "paper-reported"
+    },
+    {
+      "id": "r-lajepa-twin-full-7",
+      "paperId": "p218",
+      "method": "La-JEPA L",
+      "trackId": "lajepa-twin-full",
+      "values": {
+        "Clean": 93.3,
+        "Random": 92.7,
+        "Average": 93.0
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2611.08156v2#S4.T2",
+      "sourceVersion": "arXiv 2611.08156v2",
+      "locator": "Table 2 · 全量示范 · La-JEPA L",
+      "attribution": "author-reported",
+      "trainingData": "干净与随机化示范联合训练，La-JEPA 各规模只用一个训练种子。",
+      "evaluationNotes": "RoboTwin 2.0，50 个任务，干净与随机场景等权平均。La-JEPA 每个种子每种环境评测 5,000 回合。 均值取自原表，分项已四舍五入。 数据取自论文，未独立复现。",
+      "supersedes": "",
+      "methodId": "lajepal",
+      "displayTier": "primary",
+      "sourceClass": "paper-reported"
+    },
+    {
+      "id": "r-lajepa-twin-full-8",
+      "paperId": "p218",
+      "method": "La-JEPA XL",
+      "trackId": "lajepa-twin-full",
+      "values": {
+        "Clean": 94.2,
+        "Random": 93.2,
+        "Average": 93.7
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2611.08156v2#S4.T2",
+      "sourceVersion": "arXiv 2611.08156v2",
+      "locator": "Table 2 · 全量示范 · La-JEPA XL",
+      "attribution": "author-reported",
+      "trainingData": "干净与随机化示范联合训练，La-JEPA 各规模只用一个训练种子。",
+      "evaluationNotes": "RoboTwin 2.0，50 个任务，干净与随机场景等权平均。La-JEPA 每个种子每种环境评测 5,000 回合。 均值取自原表，分项已四舍五入。 数据取自论文，未独立复现。",
+      "supersedes": "",
+      "methodId": "lajepaxl",
       "displayTier": "primary",
       "sourceClass": "paper-reported"
     },

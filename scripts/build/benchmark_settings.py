@@ -236,6 +236,7 @@ def scope_label(track,scope):
     ds=track['dataset'];kind=metric_label(track['metric'])
     special={
       ('RoboTwin','50-clean-random'):'50 Tasks · Clean + Random',
+      ('RoboTwin','jepa-wam-20'):'JEPA-WAM · 20 项子集 · Clean + Random',
       ('RoboTwin','50-clean-only'):'50 Tasks · Clean-only',
       ('RoboTwin','50-easy-hard'):'50 Tasks · Easy / Hard',
       ('LIBERO','standard40'):'Standard 40 Tasks · Four Suites',

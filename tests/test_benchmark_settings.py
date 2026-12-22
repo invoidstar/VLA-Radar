@@ -47,14 +47,21 @@ def test_settings_are_evaluation_protocols_not_training_buckets():
     extra = {r['trackId'] for r in results if r['paperId'] in priority}
     assert len(extra) == 138 and extra <= trackmap.keys()
     assert all((r['paperId'] in priority) == (r['trackId'] in extra) for r in results)
-    old_tracks = [t for t in tracks if t['id'] not in extra]
-    old_results = [r for r in results if r['trackId'] not in extra]
+    # Count the later La-JEPA source tables independently of the frozen review cohorts.
+    la = {t['id'] for t in tracks if t['id'].startswith('lajepa-')}
+    assert len(la) == 15
+    assert all((r['paperId'] == 'p218') == (r['trackId'] in la) for r in results)
+    reviewed = build_settings([t for t in tracks if t['id'] not in la],
+                              [r for r in results if r['trackId'] not in la])
+    assert 0 <= len(settings) - len(reviewed) <= len(la)
+    old_tracks = [t for t in tracks if t['id'] not in extra | la]
+    old_results = [r for r in results if r['trackId'] not in extra | la]
     old_settings = build_settings(old_tracks, old_results)
-    assert 0 <= len(settings) - len(old_settings) <= len(extra)
+    assert 0 <= len(reviewed) - len(old_settings) <= len(extra)
     prior = build_settings([t for t in old_tracks if t['id'] not in additions],
                            [r for r in old_results if r['trackId'] not in additions])
     assert 0 <= len(old_settings) - len(prior) <= len(additions)
-    before = backfill | additions | extra
+    before = backfill | additions | extra | la
     previous = build_settings([t for t in tracks if t['id'] not in before],
                               [r for r in results if r['trackId'] not in before])
     assert 0 <= len(prior) - len(previous) <= len(backfill)
@@ -99,6 +106,16 @@ def test_settings_are_evaluation_protocols_not_training_buckets():
         assert all(trackmap[resultmap[rid]['trackId']]['direction']==s['direction'] for rid in s['resultIds'])
         assert len(s['trainingByResult'])==len(s['resultIds'])
         assert sum(x['count'] for x in s['trainingOptions'])==len(s['resultIds'])
+
+def test_lajepa_published_scopes():
+    import json
+    library = json.loads((ROOT/'data/library.json').read_text(encoding='utf-8'))
+    board = json.loads((ROOT/library['boardIndexUrl']).read_text(encoding='utf-8'))
+    profile = {tid:s['evalId'] for s in board['settings'] for tid in s['trackIds']}
+    assert profile['lajepa-twin-20'] == 'auto:jepa-wam-20'
+    assert profile['lajepa-twin-clean'] == profile['lajepa-twin-full'] == 'auto:50-clean-random'
+    assert profile['lajepa-plus-corrected'] == 'auto:original-instructions'
+    assert profile['lajepa-plus-released'] == 'auto:released-instructions'
 
 def test_robotwin_training_regimes_share_clean_random_setting():
     _,_,settings=catalog()
