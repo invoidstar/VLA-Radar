@@ -11321,6 +11321,466 @@
         "Average"
       ],
       "source": "https://arxiv.org/html/2612.32974v1#S4.T2"
+    },
+    {
+      "id": "democritus-libero",
+      "dataset": "LIBERO",
+      "name": "LIBERO · Democritus · Table 1 · SR",
+      "version": "2612.33364v1",
+      "tasks": "标准四套共四十项，每项五十次，取表中总体完成率。",
+      "split": "Table 1",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "标准四套共四十项，每项五十次，取表中总体完成率。",
+      "trainingRegime": "使用 1,693 条示范，OpenWAM-α 为同起点对照。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Average"
+      ],
+      "source": "https://arxiv.org/html/2612.33364v1#S4.T1"
+    },
+    {
+      "id": "democritus-full",
+      "dataset": "RoboTwin",
+      "name": "RoboTwin · Democritus · Table 1 · SR",
+      "version": "2612.33364v1",
+      "tasks": "RoboTwin 2.0 Full 在干净和随机场景各评五千次，取两种条件的汇总值。",
+      "split": "Table 1",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "RoboTwin 2.0 Full 在干净和随机场景各评五千次，取两种条件的汇总值。",
+      "trainingRegime": "每任务含五百条随机化示范，训练总量 27,500。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Average"
+      ],
+      "source": "https://arxiv.org/html/2612.33364v1#S4.T1"
+    },
+    {
+      "id": "democritus-strategy",
+      "dataset": "RoboTwin",
+      "name": "RoboTwin · Democritus · Table 2 · SR",
+      "version": "2612.33364v1",
+      "tasks": "五十项任务，干净与随机两种条件每项各一百次。此表按训练策略分行。",
+      "split": "Table 2",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "五十项任务，干净与随机两种条件每项各一百次。此表按训练策略分行。",
+      "trainingRegime": "统一初始化和 2,500 条干净示范，改变语义粒度和训练顺序。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Clean",
+        "Random",
+        "Average"
+      ],
+      "source": "https://arxiv.org/html/2612.33364v1#S4.T2"
+    },
+    {
+      "id": "democritus-memory",
+      "dataset": "RMBench",
+      "name": "RMBench · Democritus · Table 1 · SR",
+      "version": "2612.33364v1",
+      "tasks": "十项记忆任务，每项二十次试验，记录整个任务是否完成。",
+      "split": "Table 1",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "十项记忆任务，每项二十次试验，记录整个任务是否完成。",
+      "trainingRegime": "沿用 OpenWAM-α 的示范配置，其他模型为原表引述。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Average"
+      ],
+      "source": "https://arxiv.org/html/2612.33364v1#S4.T1"
+    },
+    {
+      "id": "democritus-ling",
+      "dataset": "RoboTwin",
+      "name": "RoboTwin · Democritus · Table 4 · SR",
+      "version": "2612.33364v1",
+      "tasks": "换成 LingBot-VA，取 Clean2Random 的两个条件，排除表中另一个训练集的 Full 均值。",
+      "split": "Table 4",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "换成 LingBot-VA，取 Clean2Random 的两个条件，排除表中另一个训练集的 Full 均值。",
+      "trainingRegime": "比较标准监督微调与两阶段语义训练。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Clean",
+        "Random"
+      ],
+      "source": "https://arxiv.org/html/2612.33364v1#A2.T4"
+    },
+    {
+      "id": "par-replay-libero",
+      "dataset": "LIBERO",
+      "name": "LIBERO · PAR · Table 3 · SR",
+      "version": "2612.33305v1",
+      "tasks": "每项五十次，DINOv3 与 Pixels 均取三条演示，PAR 分别列出一至三条。",
+      "split": "Table 3",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "每项五十次，DINOv3 与 Pixels 均取三条演示，PAR 分别列出一至三条。",
+      "trainingRegime": "测试期逐任务建库，PAR 无参数训练。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Spatial",
+        "Object",
+        "Goal",
+        "Long",
+        "Average"
+      ],
+      "source": "https://arxiv.org/html/2612.33305v1#S3.T3"
+    },
+    {
+      "id": "par-replay-twin",
+      "dataset": "RoboTwin",
+      "name": "RoboTwin · PAR · Table 4 · SR",
+      "version": "2612.33305v1",
+      "tasks": "demo_clean 下每项十次，按四类任务报告，末列沿用作者全任务汇总。",
+      "split": "Table 4",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "demo_clean 下每项十次，按四类任务报告，末列沿用作者全任务汇总。",
+      "trainingRegime": "每任务一至五条演示，其余使用默认检索方案。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Direct",
+        "Sequential",
+        "Bimanual",
+        "Functional",
+        "Average"
+      ],
+      "source": "https://arxiv.org/html/2612.33305v1#S3.T4"
+    },
+    {
+      "id": "par-replay-abl",
+      "dataset": "LIBERO",
+      "name": "LIBERO · PAR · Table 5 · SR",
+      "version": "2612.33305v1",
+      "tasks": "改为每任务十次，保留相同的 32×32 分辨率，分别开关减均值和历史匹配。",
+      "split": "Table 5",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "改为每任务十次，保留相同的 32×32 分辨率，分别开关减均值和历史匹配。",
+      "trainingRegime": "默认三条演示，控制检索分辨率和候选数。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Spatial",
+        "Object",
+        "Goal",
+        "Long",
+        "Average"
+      ],
+      "source": "https://arxiv.org/html/2612.33305v1#S3.T5"
+    },
+    {
+      "id": "par-replay-four",
+      "dataset": "RoboTwin",
+      "name": "RoboTwin · PAR · Table 6 · SR",
+      "version": "2612.33305v1",
+      "tasks": "仅选四个代表任务，各十次。依次为移罐、放篮、递麦克风、按闹钟。",
+      "split": "Table 6",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "仅选四个代表任务，各十次。依次为移罐、放篮、递麦克风、按闹钟。",
+      "trainingRegime": "与上一项一样限制为 32×32，比较检索组件。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Pot",
+        "Basket",
+        "Mic",
+        "Clock",
+        "Average"
+      ],
+      "source": "https://arxiv.org/html/2612.33305v1#S3.T6"
+    },
+    {
+      "id": "notevla-arena",
+      "dataset": "RoboMemArena",
+      "name": "RoboMemArena · NoteVLA · Table I · SR",
+      "version": "2612.33253v1",
+      "tasks": "26 项任务的整项完成率，按多物转移、遮挡、计数和顺序执行等能力设计。",
+      "split": "Table I",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "26 项任务的整项完成率，按多物转移、遮挡、计数和顺序执行等能力设计。",
+      "trainingRegime": "每项提供一百条示范。基线引自榜单，附加代理复用原策略。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Average"
+      ],
+      "source": "https://arxiv.org/html/2612.33253v1#S4.T1"
+    },
+    {
+      "id": "notevla-arena-sub",
+      "dataset": "RoboMemArena",
+      "name": "RoboMemArena · NoteVLA · Table I · Subtasks",
+      "version": "2612.33253v1",
+      "tasks": "同一张表单列子任务完成率 CSR。部分子任务成功时可以得分，未要求整个回合完成。",
+      "split": "Table I",
+      "metric": "Subtask completion rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "同一张表单列子任务完成率 CSR。部分子任务成功时可以得分，未要求整个回合完成。",
+      "trainingRegime": "同一批二十六项任务，外部代理只在执行阶段介入。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Average"
+      ],
+      "source": "https://arxiv.org/html/2612.33253v1#S4.T1"
+    },
+    {
+      "id": "notevla-ablation",
+      "dataset": "LIBERO-Mem",
+      "name": "LIBERO-Mem · NoteVLA · Table II · SR",
+      "version": "2612.33253v1",
+      "tasks": "十项任务的平均完成率。分别移除画面上的轨迹或语言记忆的输入与预测。",
+      "split": "Table II",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "十项任务的平均完成率。分别移除画面上的轨迹或语言记忆的输入与预测。",
+      "trainingRegime": "三个版本在相同数据上训练，评估流程一致。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Average"
+      ],
+      "source": "https://arxiv.org/html/2612.33253v1#S4.T2"
+    },
+    {
+      "id": "notevla-real",
+      "dataset": "NoteVLA real",
+      "name": "NoteVLA real · NoteVLA · Table III · SR",
+      "version": "2612.33253v1",
+      "tasks": "计数、换碗、重复举起各二十次，逐任务报告。",
+      "split": "Table III",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "计数、换碗、重复举起各二十次，逐任务报告。",
+      "trainingRegime": "原表比较 π0.5 与基础记忆策略，未单列外部代理。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Cup counting",
+        "Bowl swap",
+        "Lift 3 times"
+      ],
+      "source": "https://arxiv.org/html/2612.33253v1#S4.T3"
+    },
+    {
+      "id": "crossmemvla-nine",
+      "dataset": "RMBench",
+      "name": "RMBench · CrossMemVLA · Table I · SR",
+      "version": "2612.30283v1",
+      "tasks": "九项官方任务各一百次，五项单记忆、四项多记忆，末列为所有任务汇总。",
+      "split": "Table I",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "九项官方任务各一百次，五项单记忆、四项多记忆，末列为所有任务汇总。",
+      "trainingRegime": "一个策略执行全部九项。表内不同模型沿用各自训练和记忆设计。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Single",
+        "Multi",
+        "Overall"
+      ],
+      "source": "https://arxiv.org/html/2612.30283v1#S3.T1"
+    },
+    {
+      "id": "crossmemvla-multi",
+      "dataset": "RMBench",
+      "name": "RMBench · CrossMemVLA · Table I · SR",
+      "version": "2612.30283v1",
+      "tasks": "从九任务主表中单独摘出四个多记忆任务。该切片与上一项共享执行记录。",
+      "split": "Table I",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "从九任务主表中单独摘出四个多记忆任务。该切片与上一项共享执行记录。",
+      "trainingRegime": "覆盖不同事件读取和视觉锚点方案，只对照同一列。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Battery",
+        "Blocks ranking",
+        "Cover",
+        "Press",
+        "Average"
+      ],
+      "source": "https://arxiv.org/html/2612.30283v1#S3.T1"
+    },
+    {
+      "id": "crossmemvla-mem",
+      "dataset": "RoboTwin-MeM",
+      "name": "RoboTwin-MeM · CrossMemVLA · Table II · SR",
+      "version": "2612.30283v1",
+      "tasks": "八项双臂记忆任务，使用作者汇总的每任务平均成功率。",
+      "split": "Table II",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "八项双臂记忆任务，使用作者汇总的每任务平均成功率。",
+      "trainingRegime": "EventVLA 分别保留 VA 与 VA+KEM 两个配置。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Average"
+      ],
+      "source": "https://arxiv.org/html/2612.30283v1#S4.T2"
+    },
+    {
+      "id": "crossmemvla-ablation",
+      "dataset": "RMBench",
+      "name": "RMBench · CrossMemVLA · Table III · SR",
+      "version": "2612.30283v1",
+      "tasks": "九项之外加入 Place Block Mat，每项一百次，合计一千次。",
+      "split": "Table III",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "九项之外加入 Place Block Mat，每项一百次，合计一千次。",
+      "trainingRegime": "固定候选数量、切断读取路径或移除动作前缀中的一种条件。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Average"
+      ],
+      "source": "https://arxiv.org/html/2612.30283v1#S4.T3"
+    },
+    {
+      "id": "crossmemvla-real",
+      "dataset": "CrossMemVLA real",
+      "name": "CrossMemVLA real · CrossMemVLA · Table IV · SR",
+      "version": "2612.30283v1",
+      "tasks": "同一双臂平台每项五十次，按遮盖、放回与抽屉搜索分别报告。",
+      "split": "Table IV",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "同一双臂平台每项五十次，按遮盖、放回与抽屉搜索分别报告。",
+      "trainingRegime": "三项示范数依次为 150、150、250，按轨迹切分训练与验证。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Cover",
+        "Put back",
+        "Drawer",
+        "Average"
+      ],
+      "source": "https://arxiv.org/html/2612.30283v1#S4.T4"
+    },
+    {
+      "id": "geo-first-origin",
+      "dataset": "LIBERO",
+      "name": "LIBERO · GC-WAM · Table 1 · SR",
+      "version": "2612.29886v1",
+      "tasks": "标准四套，表内 Embodied PT. 标记区分是否做过具身预训练。",
+      "split": "Table 1",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "标准四套，表内 Embodied PT. 标记区分是否做过具身预训练。",
+      "trainingRegime": "两行 GC-WAM 均保留，其他骨干有各自的数据预算。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Spatial",
+        "Object",
+        "Goal",
+        "Long",
+        "Average"
+      ],
+      "source": "https://arxiv.org/html/2612.29886v1#S4.T1"
+    },
+    {
+      "id": "geo-first-plus",
+      "dataset": "LIBERO-Plus",
+      "name": "LIBERO-Plus · GC-WAM · Table 1 · SR",
+      "version": "2612.29886v1",
+      "tasks": "七类扰动按原文顺序。Sensor 保留作者的传感器列定义。",
+      "split": "Table 1",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "七类扰动按原文顺序。Sensor 保留作者的传感器列定义。",
+      "trainingRegime": "与常规主表同一对配置，参照模型仅取原表有完整扰动结果的行。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Layout",
+        "Camera",
+        "Robot",
+        "Language",
+        "Light",
+        "Background",
+        "Sensor",
+        "Average"
+      ],
+      "source": "https://arxiv.org/html/2612.29886v1#S4.T1"
+    },
+    {
+      "id": "geo-first-twin",
+      "dataset": "RoboTwin",
+      "name": "RoboTwin · GC-WAM · Table 2 · SR",
+      "version": "2612.29886v1",
+      "tasks": "RoboTwin 2.0 仅干净数据训练，分别在干净与随机化两类环境测试。",
+      "split": "Table 2",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "RoboTwin 2.0 仅干净数据训练，分别在干净与随机化两类环境测试。",
+      "trainingRegime": "是否有具身预训练与下游清洁数据的限制分开记录。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Clean",
+        "Random",
+        "Average"
+      ],
+      "source": "https://arxiv.org/html/2612.29886v1#S4.T2"
+    },
+    {
+      "id": "geo-first-steps",
+      "dataset": "LIBERO-Plus",
+      "name": "LIBERO-Plus · GC-WAM · Table 4 · SR",
+      "version": "2612.29886v1",
+      "tasks": "比较从头联合训练两万步、四万步和两阶段各两万步。",
+      "split": "Table 4",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "比较从头联合训练两万步、四万步和两阶段各两万步。",
+      "trainingRegime": "两阶段的第一段仅训练深度，第二段再联合动作。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Average"
+      ],
+      "source": "https://arxiv.org/html/2612.29886v1#S4.T4"
+    },
+    {
+      "id": "geo-first-component",
+      "dataset": "LIBERO-Plus",
+      "name": "LIBERO-Plus · GC-WAM · Table 5 · SR",
+      "version": "2612.29886v1",
+      "tasks": "将七类扰动重组为几何、外观和语言三类。沿用原表 M0 至 M4 编号。",
+      "split": "Table 5",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "将七类扰动重组为几何、外观和语言三类。沿用原表 M0 至 M4 编号。",
+      "trainingRegime": "M1 加扰动视角，M2 加几何一致性，M3 合并二者，M4 把投影维数从 64 改为 128。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Geometry",
+        "Appearance",
+        "Language",
+        "Average"
+      ],
+      "source": "https://arxiv.org/html/2612.29886v1#S4.T5"
     }
   ]
 }
