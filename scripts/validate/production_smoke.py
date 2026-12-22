@@ -17,17 +17,23 @@ def main(base:str):
     base=base.rstrip('/')+'/'
     expected=hashlib.sha256((ROOT/'site/js/core/math.js').read_bytes()).hexdigest()[:12]
     wanted=f'math.js?v={expected}'
+    source=(ROOT/'site/index.html').read_text(encoding='utf-8')
+    title=re.search(r'<title>VLA Research Radar · [^<]+</title>',source)
+    assert title, 'Missing VLA Radar title in site/index.html'
     last=''
     for _ in range(8):
         try:
             html=fetch(base);last=html
-            if wanted in html: break
+            if wanted in html and title.group() in html: break
         except Exception as exc:
             last=str(exc)
         time.sleep(4)
     else:
-        raise SystemExit(f'Pages did not expose current math asset after retries: expected {wanted}; last={last[:300]!r}')
-    assert '<title>VLA Research Radar · 从论文读到结论</title>' in html
+        raise SystemExit(f'Pages did not expose current title and math asset: expected {title.group()} and {wanted}; last={last[:300]!r}')
+    assert 'data-view="news"' not in html and 'data-view="timeline"' not in html
+    actual=json.loads(fetch(base+'data/library.json'))
+    library=json.loads((ROOT/'data/library.json').read_text(encoding='utf-8'))
+    assert actual == library, 'Live library differs from the published commit'
     refs=re.findall(r'(?:src|href)="([^"]+\.(?:js|css)\?v=[0-9a-f]{12})"',html)
     assert len(refs)>=10,refs
     math=fetch(urljoin(base,wanted))
@@ -35,6 +41,7 @@ def main(base:str):
     deep=fetch(base+'?view=reader&paper=p001')
     assert wanted in deep and 'id="reader-section"' in deep
     close=fetch(base+'close-reading/p148/')
+    assert 'id="original-html"' in close and '<iframe' not in close
     assert 'id="original-panel"' in close and 'id="original-html"' in close and 'id="original-html-file"' in close and 'id="source-toggle"' in close
     assert re.search(r'reader\.js\?v=[0-9a-f]{12}',close), 'missing versioned original-paper reader'
     original=json.loads(fetch(base+'data/close-readings/p148.json'))
