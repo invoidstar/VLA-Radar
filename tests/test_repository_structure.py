@@ -89,3 +89,14 @@ def test_paper_close_reading_staged_route_is_hash_pinned():
         edition=out/'data'/'close-readings'/'p148.json'
         assert edition.is_file() and edition.stat().st_size < 300_000
         assert (out/'data'/'close-readings'/'index.json').is_file()
+        # Run the production assertions against the same staged pages before merge.
+        from unittest.mock import patch
+        from urllib.parse import urlsplit
+        from scripts.validate import production_smoke
+        def staged_page(url):
+            path=out/urlsplit(url).path.lstrip('/')
+            if path.is_dir():
+                path=path/'index.html'
+            return path.read_text(encoding='utf-8')
+        with patch.object(production_smoke,'fetch',side_effect=staged_page):
+            production_smoke.main('https://example.invalid/')

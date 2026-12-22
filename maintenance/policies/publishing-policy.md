@@ -24,4 +24,4 @@
 - main push 不重复上述完整测试。它只执行 `build_catalog.py --check`，确认合并后的 canonical/generated 文件一致，然后 stage、上传 Pages artifact 并部署。
 - production smoke 保留，用真实 Pages URL 检查当前资产与 deep link，作为“已上线”的最终证据。
 - 直接 push main 仍不是常规发布路径；精简 main CI 的前提是正常变更已经经过 PR exact-head 完整门禁。
-- merged-branch housekeeping 不再由每次 Pages workflow 自动触发，只在每周 schedule 或维护者手动 dispatch 时执行；它不是网站发布成功的组成部分。
+- 合并分支清理已停用定时执行。仅在维护者明确要求后手动触发，独立于 Pages 发布。
