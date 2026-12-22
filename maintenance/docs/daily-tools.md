@@ -18,7 +18,7 @@
 
 ## 引用导出
 
-单篇、当前筛选和对比清单统一支持 BibTeX、RIS、CSL-JSON（item数组）、完整 Markdown 笔记；保留复制BibTeX及权限受限时的手动复制。引用最多200篇，全文笔记最多100篇，加载并发4；超限明确拒绝、不静默截断。失败或取消不生成缺篇文件。
+单篇、当前筛选和对比清单统一支持 BibTeX、RIS、CSL-JSON（item数组）、完整 Markdown 笔记；保留复制BibTeX及权限受限时的手动复制。引用最多200篇，全文笔记最多100篇。超过100篇可按每组100篇导出，超过200篇须明确选择分组。加载并发4，超限明确拒绝、不静默截断。失败或取消不生成缺篇文件。
 
 `catalog/bibliography.json` 是可选的来源核验书目扩展，按稳定paper ID维护 item/sources/verifiedAt。item采用明确的CSL字段：type、title、author（family/given或literal）、issued（date-parts）、container-title、volume、issue、page、publisher、DOI、URL。源标签、URL、实际核对日期及标题身份必须通过校验。正式刊会引用必须有其自己的出版日期；不拿首次arXiv日期冒充正式出版日期。缺少核验书目时只导出原库已知的基础元数据，保留阅读版本与核验范围，并明确作者/最终刊会未核验。团队字段永不冒充作者。本次未声称已补全全库作者或正式书目信息；空扩展库不影响现有已知字段导出。
 

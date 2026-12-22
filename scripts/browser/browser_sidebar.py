@@ -85,6 +85,17 @@ try:
         topic_panel.locator('summary').click()
         page.locator('[data-nav-action="export"]').click(); page.wait_for_selector('#workspace-export[open]')
         yes('workspace export opens from sidebar without navigation', page.locator('#workspace-export').get_attribute('aria-labelledby') == 'export-title')
+        total = len(json.loads((PUBLIC_ROOT/'data/library.json').read_text(encoding='utf-8'))['papers'])
+        if total > 200:
+            ranges = page.locator('#export-range')
+            yes('large exports require an explicit batch', page.locator('#export-csl').is_disabled() and page.locator('#export-md').is_disabled())
+            yes('all batches are selectable', ranges.locator('option').evaluate_all('(opts)=>opts.slice(1).map(o=>Number(o.value))') == list(range(0,total,100)))
+            last = (total-1)//100*100
+            ranges.select_option(str(last))
+            with page.expect_download() as download:
+                page.locator('#export-csl').click()
+            records = json.loads(download.value.path().read_text(encoding='utf-8-sig'))
+            yes('export includes the complete final batch', len(records)==total-last and download.value.suggested_filename==f'vla-radar-{last+1}-{total}.csl.json')
         page.locator('#export-close').click(); yes('workspace export closes normally', page.locator('#workspace-export[open]').count() == 0)
         yes('accessible separator', page.locator('#sidebar-resizer').get_attribute('role') == 'separator')
         reading = page.evaluate('localStorage.getItem("vla-radar.reading.v1")')
