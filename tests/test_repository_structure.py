@@ -46,7 +46,7 @@ def test_public_asset_urls_are_stable():
     expected={
         'index.html','favicon.svg','styles.css','sidebar.css','research.css','experience.css','tools.css',
         'app.js','research.js','benchmark-settings.js','dates.js','runtime.js','math.js','search-core.js','search-client.js','search-worker.js',
-        'sidebar.js','experience-loader.js','experience-core.js','experience.js',
+        'benchmark-figures.js','sidebar.js','experience-loader.js','experience-core.js','experience.js',
         'tools-loader.js','tools-core.js','tools.js',
         'close-reading-list.css','close-reading-list.js','close-reading/reader.css','close-reading/reader.js'
     }
@@ -68,7 +68,7 @@ def test_staged_assets_use_content_hash_cache_busting():
         for name in ['styles.css','research.css','experience.css','app.js','research.js','math.js','experience-loader.js','tools-loader.js','close-reading-list.css','close-reading-list.js']:
             digest=hashlib.sha256((out/name).read_bytes()).hexdigest()[:12]
             assert f'{name}?v={digest}' in index,name
-        for loader,refs in {'experience-loader.js':['experience-core.js','experience.js'],'tools-loader.js':['tools.css','tools-core.js','tools.js']}.items():
+        for loader,refs in {'benchmark-settings.js':['benchmark-figures.js'],'experience-loader.js':['experience-core.js','experience.js'],'tools-loader.js':['tools.css','tools-core.js','tools.js']}.items():
             text=(out/loader).read_text()
             for name in refs:
                 digest=hashlib.sha256((out/name).read_bytes()).hexdigest()[:12]

@@ -9,9 +9,13 @@
 | 内容 | 数量 | 统计口径 |
 | --- | ---: | --- |
 | 论文与笔记 | 218 | 按论文去重，保留版本和首发日期 |
-| 精读 | 5 | 362 个段落、图表与批注定位单元 |
+| 精读 | 5 | 588 个段落、公式、图表与算法定位单元 |
 | 评测条件 | 396 | 公开榜单由 607 条展示赛道归组，目录保留 691 条来源赛道 |
 | 结果 | 2,286 | 公开榜单展示行。目录共 2,706 条来源记录，其中 1 条已被修订替代 |
+
+[LeanWAM](https://invoidstar.github.io/VLA-Radar/close-reading/p155/) 与 [TurboVLA](https://invoidstar.github.io/VLA-Radar/close-reading/p027/) 已补齐逐段精读，含附录、16 个编号公式、1 个算法、15 幅图与 26 张表。试读 [LeanWAM 表 7](https://invoidstar.github.io/VLA-Radar/close-reading/p155/#TAB7) 或 [TurboVLA 算法 1](https://invoidstar.github.io/VLA-Radar/close-reading/p027/#P069)。
+
+榜单在同一评测条件内提供成绩对照、分布和两两比较。对照图显示当前排序中前 10 条有值记录，分布图统计筛选后全部有效报告。两两比较显示 A 减 B 的原始差值，百分比之差以百分点表示。图表可保存为 SVG，完整筛选结果可导出 CSV。
 
 新增 [La-JEPA](https://invoidstar.github.io/VLA-Radar/close-reading/p218/) 和 [Fast-VLA](https://invoidstar.github.io/VLA-Radar/close-reading/p136/) 精读。选中中文批注即可高亮英文原段，点击原文编号可反查批注。
 

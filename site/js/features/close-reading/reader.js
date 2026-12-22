@@ -71,7 +71,7 @@ const notes=$('#reading-units');
   const targets=new Map(), indexed=new Map(), chapterOf=new Map();
   let active, all=[], visible=[], sourceMode='both', hold=0, scrollTimer, searchTimer;
   const row=u=>u&&document.getElementById(u.id);
-  const tag=u=>u.kind==='figure'?'图 '+u.id.slice(3):u.kind==='table'?'表 '+u.id.slice(3):
+  const tag=u=>/^alg\d+$/i.test(u.htmlAnchor)?'算法 '+u.htmlAnchor.slice(3):u.kind==='figure'?'图 '+u.id.slice(3):u.kind==='table'?'表 '+u.id.slice(3):
     /\.E\d+$/i.test(u.htmlAnchor)?'式 '+u.htmlAnchor.split('.E').pop():u.id;
 
   // Shared LaTeXML paragraphs are split at a checked phrase, never at a guessed pixel offset.

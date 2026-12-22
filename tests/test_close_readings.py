@@ -46,6 +46,21 @@ class CloseReadingTests(unittest.TestCase):
         self.assertTrue(all(u["sourceUrl"].endswith("#page="+str(u["pdfPage"])) for u in units))
 
 
+    def test_full_leanwam_and_turbovla_readings(self):
+        for pid,sections,prose,equations,figures,tables,algorithms in (
+            ("p027",17,68,9,9,13,1),("p155",16,123,7,6,13,0)
+        ):
+            with self.subTest(paper=pid):
+                doc=json.loads((ROOT/f"catalog/close-readings/{pid}.json").read_text(encoding="utf-8"))
+                self.assertEqual(len(doc["sections"]),sections)
+                counts=validate_reading(doc,self.paper_ids,self.track_ids)
+                self.assertEqual(counts,dict(paragraphs=prose+equations+algorithms,figures=figures,tables=tables))
+                anchors=[u["htmlAnchor"] for s in doc["sections"] for u in s["units"]]
+                self.assertEqual(len(set(anchors)),sum(counts.values()))
+                self.assertEqual({x.split(".")[-1] for x in anchors if ".E" in x},
+                                 {f"E{n}" for n in range(1,equations+1)})
+                self.assertEqual(anchors.count("alg1"),algorithms)
+
     def test_distinct_highlight_ranges(self):
         changed=copy.deepcopy(self.doc)
         units={u["id"]:u for s in changed["sections"] for u in s["units"]}
