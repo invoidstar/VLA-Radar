@@ -254,6 +254,36 @@ def scope_label(track,scope):
       ('CALVIN','chain-average-length-enriched'):'Five-task Chain · Enriched Instructions',
       ('RLBench','18-main'):'18 Tasks',
       ('RLBench','74-single'):'74 Tasks',
+      ('CALVIN','hard-100-length'):'harD 困难子集 · 平均完成长度',
+      ('CALVIN','hard-100-prefix'):'harD 困难子集 · 100 条序列',
+      ('DexJoCo','dual-5'):'双臂 · 5 项',
+      ('DexJoCo','single-6'):'单臂 · 6 项',
+      ('LIBERO','h100-p50-eager-bs1'):'H100 · Batch 1 · P50',
+      ('LIBERO','three-suites-60'):'Spatial / Object / Long · 60 回合',
+      ('LIBERO-PRO','macro-1510'):'四类宏平均 · 1,510 回合',
+      ('LIBERO-PRO','macro-7900'):'四类宏平均 · 7,900 回合',
+      ('LIBERO-PRO','object-80'):'Object 子集 · 80 回合',
+      ('LIBERO-Plus','balanced-1400'):'七类均衡 · 1,400 回合',
+      ('LIBERO-Plus','original-instructions'):'原任务指令',
+      ('LIBERO-Plus','plus-sft'):'专项微调 · 七类扰动',
+      ('LIBERO-Plus','released-instructions'):'随包发布指令',
+      ('LIBERO-Plus','seven-dimension-target-trained'):'专项训练 · 七类宏平均',
+      ('LIBERO-Plus','weighted-10030'):'按回合加权 · 10,030 回合',
+      ('LIBERO-Plus','zero-seven-macro'):'直接迁移 · 七类宏平均',
+      ('RoboCasa365','atomic-composite-split-training'):'原子与组合 · 分组训练',
+      ('RoboCasa365','composite-32-h5'):'组合任务 · 32 项',
+      ('RoboDojo','54-unseen-layout-zero'):'54 项 · 留出布局',
+      ('RoboDojo','core-34-one-shot'):'单例示范 · 核心 34 项',
+      ('RoboDojo','open8-and-five'):'开放 8 项与五类平均',
+      ('RoboDojo','shared-22'):'交集 · 22 项',
+      ('RoboDojo','two-task-328'):'两项双臂 · 328 回合',
+      ('RoboTwin','diagnostic-10-clean'):'10 项诊断 · Clean',
+      ('RoboTwin','discrete-2b-ablation'):'离散 2B 对照',
+      ('RoboTwin','h100-p50-eager-bs1'):'H100 · Batch 1 · P50',
+      ('RoboTwin','held-out-five'):'跨本体留出 · 5 项',
+      ('Twin-DAgger real','peg'):'插孔',
+      ('Twin-DAgger real','pick'):'抓放',
+      ('Twin-DAgger real','sort'):'分类',
     }
     base=special.get((ds,scope))
     if base:
@@ -263,7 +293,7 @@ def scope_label(track,scope):
     if count:return f'{ds} · {count} Tasks · {kind}'
     cols=[str(c) for c in track['columns'] if canon_col(c) not in {'average','total','overall'}]
     detail=' / '.join(cols[:3])+((' / …') if len(cols)>3 else '')
-    return f'{ds} · {detail or kind} · {kind}'
+    return f'{ds} · {detail} · {kind}' if detail else f'{ds} · {kind}'
 
 def training_identity(value):
     raw=str(value or '').strip();n=norm(raw)

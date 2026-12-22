@@ -1,0 +1,318 @@
+{
+  "schemaVersion": 2,
+  "paper": {
+    "id": "p186",
+    "name": "MXI-RoboICL",
+    "title": "MXI-RoboICL: Geometry-Aware Embodied In-Context Learning",
+    "team": "Yicheng Sun, Fangcheng Liu, Dejie Yang et al.",
+    "venue": "arXiv",
+    "publicationType": "preprint",
+    "publicationStatus": "arXiv v1 预印本",
+    "firstPublished": "2026-12-19",
+    "dateNote": "首次公开日期以 arXiv v1 为据。",
+    "collectionMonth": "2026-12",
+    "versionNote": "已核对 arXiv 2612.31854v1 方法与原表，首发日保留 v1 日期。",
+    "topics": [
+      "spatial",
+      "memory",
+      "evaluation"
+    ],
+    "tags": [
+      "单例示范",
+      "相机外参",
+      "几何提示"
+    ],
+    "priority": "deep",
+    "contribution": "冻结视觉语言模型，将示范与在线观察分别绑定到拍摄时的相机姿态，用投影标记和数值补齐抓取中心信息。",
+    "findings": "RoboDojo 核心三十四项四类均分 75.93，加入八项无示范的开放任务后为 75.37 分。",
+    "limitations": "核心评测有七次没有分数，单条示范选择显著影响结果。依赖相机同步和理想手指几何。",
+    "insight": "上下文长度相同时，应该分别控制示范采样、在线历史保留和坐标参照变化。",
+    "readingFocus": "RoboDojo",
+    "evidence": "checked",
+    "evidenceNote": "作者报告及实验条件，未独立复现。",
+    "hasCautionaryResult": true,
+    "sources": [
+      {
+        "label": "首发版本",
+        "url": "https://arxiv.org/abs/2612.31854v1"
+      },
+      {
+        "label": "正文与实验 · v1",
+        "url": "https://arxiv.org/html/2612.31854v1"
+      }
+    ],
+    "paperUrl": "https://arxiv.org/abs/2612.31854v1",
+    "arxiv": "2612.31854",
+    "doi": ""
+  },
+  "publication": {
+    "firstArxivAt": "2026-12-19",
+    "firstArxivSource": "https://arxiv.org/abs/2612.31854v1",
+    "latestArxivVersion": "v1",
+    "latestArxivAt": "2026-12-19",
+    "status": "preprint",
+    "venue": "arXiv",
+    "doi": "",
+    "acceptedAt": null,
+    "publishedAt": null,
+    "lastCheckedAt": "2026-12-22",
+    "history": [
+      {
+        "kind": "arxiv_first",
+        "date": "2026-12-19",
+        "observedAt": "2026-12-22",
+        "venue": "arXiv",
+        "source": "https://arxiv.org/abs/2612.31854v1",
+        "note": "原始提交日期。"
+      }
+    ],
+    "alerts": []
+  },
+  "note": {
+    "status": "expanded",
+    "updatedAt": "2026-12-22",
+    "verifiedAt": "2026-12-22",
+    "version": "arXiv 2612.31854v1 · 方法与实验",
+    "sections": [
+      {
+        "id": "reading-1",
+        "title": "看懂示范不等于找到了执行位置",
+        "body": "示范中的笔尖出现在腕部相机的左上角，换一个腕部姿态后，相同的像素偏移可能对应不同的基座运动方向。即使模型能说出需要握住笔并放进笔筒，仍要把这段观察和当前实体夹爪的中心联系起来。本文保持模型参数冻结，从分配视觉上下文和增加几何参照两个方面减少在线推断负担。",
+        "sources": [
+          {
+            "label": "arXiv 2612.31854v1 · S1",
+            "url": "https://arxiv.org/html/2612.31854v1#S1"
+          }
+        ]
+      },
+      {
+        "id": "reading-2",
+        "title": "二十四段上下文如何分配",
+        "body": "原方案在单条示范和在线交互间各留十二段，本文改给示范十八段，当前回合最多保留六段。每段有动作前后的三相机拼图，所以去重前这部分最多四十八张拼图，初始和当前画面另算。示范在时间上均匀采样，在线历史保留时间锚点、间隔标记和最近执行片段。示范更密的代价是较早的现场偏差可能被挤出窗口。",
+        "sources": [
+          {
+            "label": "arXiv 2612.31854v1 · S3.SS1",
+            "url": "https://arxiv.org/html/2612.31854v1#S3.SS1"
+          }
+        ]
+      },
+      {
+        "id": "reading-3",
+        "title": "相机姿态为什么必须跟图像一起保存",
+        "body": "腕部相机随机械臂移动。若把最新外参拿去解释较早的图片，即使指认像素完全正确，反投影出的射线仍指向错误方向。每次保存图片同时写入当时的相机位姿和机器人状态，才能在正确的坐标关系下比较示范、历史和当前观测。这个细节也适用于异步推理系统，动作返回时的姿态可能已偏离相机曝光时的姿态。",
+        "sources": [
+          {
+            "label": "arXiv 2612.31854v1 · S3.SS2",
+            "url": "https://arxiv.org/html/2612.31854v1#S3.SS2"
+          }
+        ]
+      },
+      {
+        "id": "reading-4",
+        "title": "从图二读出抓取中心",
+        "body": "腕部连杆是运动命令的参考原点，真正夹住物体的是两指内侧之间的空间。红色十字画出名义抓取中心，青色线段标示内侧指垫。模型同时拿到中心三维坐标、像素位置、边界端点与指垫间隔，可以结合平面偏差和实际开口判断是否适合下降。头部视角的额外标记属于扩展实验，不能将它当作所有结果共有的输入。",
+        "sources": [
+          {
+            "label": "arXiv 2612.31854v1 · S3.F2",
+            "url": "https://arxiv.org/html/2612.31854v1#S3.F2"
+          }
+        ]
+      },
+      {
+        "id": "reading-5",
+        "title": "几何工具什么时候参与执行",
+        "body": "对于精确插入，可以借助多个视角改善位置估计。对于长距离搬运，可在执行前预览运动学路径再决定是否沿给定路线转移。这两个工具处理的问题不同，一个减少定位偏差，一个检查路线。将它们归为同一种模型能力会高估冻结主干独立完成操作的程度。对比时应核实允许调用的接口和获得反馈的次数。",
+        "sources": [
+          {
+            "label": "arXiv 2612.31854v1 · S3.SS4",
+            "url": "https://arxiv.org/html/2612.31854v1#S3.SS4"
+          }
+        ]
+      },
+      {
+        "id": "reading-6",
+        "title": "少量布局里的干预并不一致",
+        "body": "加入头部标记和三角化后，插管在标准布局零的得分保持一百，布局一从一百降至四十。推 T 形物体有两种布局从零升至一百，另一种维持一百。每个条件对每个场景只运行一次，不能把这一变化当成稳定的成功概率。腕部版本之间还同时更换过提示与示范，独立归因需要重新固定这些变量。",
+        "sources": [
+          {
+            "label": "arXiv 2612.31854v1 · A3.T9",
+            "url": "https://arxiv.org/html/2612.31854v1#A3.T9"
+          }
+        ]
+      },
+      {
+        "id": "reading-7",
+        "title": "示范选择是容易漏报的实验变量",
+        "body": "在五个笔筒布局上更换六条示范，跨布局均分从二十五到七十一。总体最好的第 47 条示范在第四号布局只得四十分，另一条能得到满分。复现实验应在看到测试结果之前固定示范编号，或者按多条示范报告平均与最差表现。若每个布局事后选最优示范，实际引入的是一套知道答案的选择器。",
+        "sources": [
+          {
+            "label": "arXiv 2612.31854v1 · S5.SS4",
+            "url": "https://arxiv.org/html/2612.31854v1#S5.SS4"
+          }
+        ]
+      },
+      {
+        "id": "reading-8",
+        "title": "投影标记无法判断接触",
+        "body": "固定安装关系和标定能给出理想的手指边界，却无法保证指垫没有受力变形。物体正在滑落时，名义夹爪开度甚至可以完全不变。可在有轻微外参漂移、不同材质和重复抓放的实验中，对照理想投影和真实接触点，分别记录目标指认失败、末端对齐失败和夹持后滑落，确定应改模型输入还是增加感知。",
+        "sources": [
+          {
+            "label": "arXiv 2612.31854v1 · S6",
+            "url": "https://arxiv.org/html/2612.31854v1#S6"
+          }
+        ]
+      },
+      {
+        "id": "reading-9",
+        "title": "提示长度与实际推理成本怎样区分",
+        "body": "图四统计三十四项任务中的静态文本，核心方案中位数为 7018 个字符，包含动作接口和任务说明，不包含可选工具、逐轮新画面和执行记录。比较这个数可以判断上线前需要准备多少固定说明，却无法据此换算每次调用的视觉词元或费用。尤其是把更多预算给示范后，不同的图像去重方式可能改变实际输入规模。若要比较运行成本，还应固定示范和布局，记录每回合模型调用次数、累计图像数及等待时间，并把无分数的异常退出也纳入统计。",
+        "sources": [
+          {
+            "label": "arXiv 2612.31854v1 · S5.F4",
+            "url": "https://arxiv.org/html/2612.31854v1#S5.F4"
+          }
+        ]
+      },
+      {
+        "id": "reading-10",
+        "title": "RoboDojo · Table 1 过程得分",
+        "body": "核心三十四项单条示范，按十二、八、八、六项分成四组，再等权平均。\n冻结 GPT-6 Astra。604 次中 597 次有分数，每任务八至二十个布局，七个缺失未补零。\n记忆类很高，泛化仍低于 Q0。四组等权与直接对所有布局求平均有差别。\n按表内数值复算，MXI-RoboICL 相比 Q0-Preview，Generalization 低 2.05 分，Precision 高 6.83 分，Long Horizon 高 1.68 分，Memory 高 4.47 分，Average 高 2.73 分。两者在 Generalization 与 Precision 上的优劣次序相反。",
+        "sources": [
+          {
+            "label": "arXiv 2612.31854v1 · S5.T1",
+            "url": "https://arxiv.org/html/2612.31854v1#S5.T1"
+          }
+        ]
+      },
+      {
+        "id": "reading-11",
+        "title": "RoboDojo · Table 2 过程得分",
+        "body": "开放八项用零示范和二十五段在线预算，与核心四类一起算五类等权得分。\n保留原表最后两行，不将混合条件误作全程单例学习。\n方程与按语言堆块满分，工具入箱只有十分。开放类低于 Q0，加入前四类后顺序反转。\n按表内数值复算，MXI-RoboICL 相比 Q0-Preview，Open 低 5.07 分，Five category mean 高 1.17 分。两者在 Open 与 Five category mean 上的优劣次序相反。",
+        "sources": [
+          {
+            "label": "arXiv 2612.31854v1 · S5.T2",
+            "url": "https://arxiv.org/html/2612.31854v1#S5.T2"
+          }
+        ]
+      },
+      {
+        "id": "reading-12",
+        "title": "RoboDojo · Table 3 过程得分",
+        "body": "与 RoboICL 报告共有二十二项，去掉泛化和开放类。\n旧报告包含五项未经测试即赋零的任务，三类等权。\n作者用舍入前数据得到 29.71 分提升，显示均值相减是 29.70。旧版零填充会影响对差距的解释。\n按表内数值复算，MXI-RoboICL 相比 RoboICL Report，Precision 高 33.6 分，Long Horizon 高 27.37 分，Memory 高 28.15 分，Shared mean 高 29.7 分。",
+        "sources": [
+          {
+            "label": "arXiv 2612.31854v1 · S5.T3",
+            "url": "https://arxiv.org/html/2612.31854v1#S5.T3"
+          }
+        ]
+      }
+    ],
+    "coverage": {
+      "level": "deep",
+      "scope": "primary-methods-experiments",
+      "source": "https://arxiv.org/html/2612.31854v1"
+    },
+    "figures": [],
+    "tables": [
+      {
+        "title": "RoboDojo · Table 1（分）",
+        "columns": [
+          "方法或配置",
+          "Generalization",
+          "Precision",
+          "Long Horizon",
+          "Memory",
+          "Average"
+        ],
+        "rows": [
+          [
+            "Auriga",
+            "52.90",
+            "46.30",
+            "62.10",
+            "93.40",
+            "63.68"
+          ],
+          [
+            "Q0-Preview",
+            "64",
+            "65.30",
+            "69.80",
+            "93.68",
+            "73.20"
+          ],
+          [
+            "MXI-RoboICL",
+            "61.95",
+            "72.13",
+            "71.48",
+            "98.15",
+            "75.93"
+          ]
+        ],
+        "locator": "Table 1",
+        "caption": "核心三十四项单条示范，按十二、八、八、六项分成四组，再等权平均。"
+      },
+      {
+        "title": "RoboDojo · Table 2（分）",
+        "columns": [
+          "方法或配置",
+          "Open",
+          "Five category mean"
+        ],
+        "rows": [
+          [
+            "Auriga",
+            "65.40",
+            "64"
+          ],
+          [
+            "Q0-Preview",
+            "78.20",
+            "74.20"
+          ],
+          [
+            "MXI-RoboICL",
+            "73.13",
+            "75.37"
+          ]
+        ],
+        "locator": "Table 2",
+        "caption": "开放八项用零示范和二十五段在线预算，与核心四类一起算五类等权得分。"
+      },
+      {
+        "title": "RoboDojo · Table 3（分）",
+        "columns": [
+          "方法或配置",
+          "Precision",
+          "Long Horizon",
+          "Memory",
+          "Shared mean"
+        ],
+        "rows": [
+          [
+            "RoboICL Report",
+            "38.53",
+            "44.11",
+            "70",
+            "50.88"
+          ],
+          [
+            "MXI-RoboICL",
+            "72.13",
+            "71.48",
+            "98.15",
+            "80.58"
+          ]
+        ],
+        "locator": "Table 3",
+        "caption": "与 RoboICL 报告共有二十二项，去掉泛化和开放类。"
+      }
+    ],
+    "benchmarkReview": {
+      "status": "extracted",
+      "checkedAt": "2026-12-22",
+      "note": "已核对 RoboDojo 相关的原表与评测条件。核心评测有七次没有分数，单条示范选择显著影响结果。依赖相机同步和理想手指几何。"
+    }
+  }
+}

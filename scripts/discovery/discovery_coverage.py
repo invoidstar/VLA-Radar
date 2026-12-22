@@ -177,6 +177,39 @@ def _merge_queue_row(queue,c,seen_at,source_count,audit_ref):
     row["sourceCount"]=max(row["sourceCount"],source_count)
     if audit_ref not in row["audits"]:row["audits"].append(audit_ref)
 
+def reviewed_candidates(root, audit, review):
+    """Apply a full, keyed follow-up to its own discovery snapshot only."""
+    records = audit['candidates']
+    if review is None:
+        return records
+    require(review.get('schemaVersion') == 1 and day(review['asOf']) >= day(audit['window']['to']),
+            'invalid candidate review version or date')
+    pending = [item for item in records if item['status'] == 'deferred']
+    require(len(review['records']) == len(pending), 'candidate review coverage mismatch')
+    updates, counts = {}, {}
+    known = {candidate_key(item) for item in records}
+    for index, (item, row) in enumerate(zip(pending, review['records']), 1):
+        key = candidate_key(item)
+        require(row['index'] == index and row['key'] == key and key not in updates,
+                'unexpected candidate review identity')
+        status, pid = row['status'], row['paperId']
+        require(status in {'selected', 'deferred', 'excluded', 'duplicate'} and row['reason'].strip(),
+                'missing review disposition')
+        if status == 'selected':
+            require(isinstance(pid, str) and re.fullmatch(r'p[0-9]+', pid), 'bad paper ID')
+            paper = load(Path(root) / 'catalog/papers' / (pid + '.json'))['paper']
+            require(paper['id'] == pid and candidate_key(paper) == key, 'review selected wrong paper')
+        else:
+            require(pid is None, 'unselected candidate has paper ID')
+        if status == 'duplicate':
+            require(row['duplicateOf'] in known and row['duplicateOf'] != key, 'invalid duplicate target')
+        counts[row['group']] = counts.get(row['group'], 0) + 1
+        updates[key] = dict(item, title=row['title'], status=status, paperId=pid,
+                            duplicateOf=row.get('duplicateOf'), reason=row['reason'])
+    require(counts == review['groups'], 'review totals do not match')
+    return [updates.get(candidate_key(item), item) for item in records]
+
+
 def aggregate_candidates(root,audits):
     """Build one durable candidate queue from legacy and v2 discovery audits."""
     root=Path(root);queue={}
@@ -197,10 +230,30 @@ def aggregate_candidates(root,audits):
               "reason":item.get("reason") or "legacy discovery audit",
             }
             _merge_queue_row(queue,candidate,seen_at,len(set(item.get("sources") or [])),rel)
+    reviews = {}
+    for source in (root / AUDIT_DIR).glob('candidate-review-*.json'):
+        review = load(source)
+        name = review['source']
+        require(name not in reviews and Path(name).name == name and name.startswith('discovery-')
+                and source.with_name(name).is_file(), 'duplicate or missing candidate review source')
+        reviews[name] = review
+    decisions = {}
     for path,audit,_ in audits:
         seen_at=audit["window"]["to"];rel=str(path.relative_to(root)).replace("\\","/")
-        for item in audit["candidates"]:
+        review = reviews.get(path.name)
+        keys = {r['key'] for r in review['records']} if review else set()
+        for item in reviewed_candidates(root, audit, review):
             _merge_queue_row(queue,item,seen_at,len(set(item["sourceIds"])),rel)
+            key = candidate_key(item)
+            if key in keys and item['status'] in {'duplicate', 'excluded'}:
+                if key not in decisions or decisions[key][0] < seen_at:
+                    decisions[key] = (seen_at, item)
+    # A later review can retire an old deferral without hiding a subsequent
+    # discovery or a paper already admitted in a different snapshot.
+    for key, (seen_at, item) in decisions.items():
+        row = queue[key]
+        if row['status'] == 'deferred' and row['lastSeenAt'] <= seen_at:
+            row.update(status=item['status'], reason=item['reason'])
     return queue
 
 def next_window(state,policy,to_value):

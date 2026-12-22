@@ -37,19 +37,29 @@ def test_settings_are_evaluation_protocols_not_training_buckets():
     # The Dec 22 source cohort adds 27 tracks. Preserve the earlier bound independently.
     backfill = {'wamology-rl120', 'wamology-molmo', 'wamology-real', 'swiftwam-c2r', 'swiftwam-libero', 'swiftwam-plus', 'swiftwam-memory', 'directact-twin', 'directact-libero', 'directact-routes', 'directact-real', 'gowam-plus', 'gowam-dojo-score', 'gowam-dojo-sr', 'webvla-c2r', 'webvla-piper', 'webvla-sharpa', 'belt-moving', 'belt-repeat','alignvla-libero','alignvla-plus','alignvla-widowx','alignvla-perturbed','midivla-simpler','midivla-franka','gaia-shift','gaia-real'}
     assert len(backfill)==27 and backfill <= trackmap.keys()
-    previous = build_settings([t for t in tracks if t['id'] not in backfill],
-                              [r for r in results if r['trackId'] not in backfill])
-    assert 0 <= len(settings)-len(previous) <= len(backfill)
+    # The 917-candidate follow-up is distinct from the initial Dec 22 additions.
+    cohort = {f'p{i}' for i in range(169, 190)}
+    additions = {r['trackId'] for r in results if r['paperId'] in cohort}
+    assert len(additions) == 104 and additions <= trackmap.keys()
+    assert all((r['paperId'] in cohort) == (r['trackId'] in additions) for r in results)
+    prior = build_settings([t for t in tracks if t['id'] not in additions],
+                           [r for r in results if r['trackId'] not in additions])
+    assert 0 <= len(settings) - len(prior) <= len(additions)
+    before = backfill | additions
+    previous = build_settings([t for t in tracks if t['id'] not in before],
+                              [r for r in results if r['trackId'] not in before])
+    assert 0 <= len(prior) - len(previous) <= len(backfill)
+
     groups = {tid: i for i,s in enumerate(settings) for tid in s['trackIds'] if tid in backfill}
     assert groups.keys()==backfill
     assert groups['belt-moving'] != groups['belt-repeat']
     assert groups['gowam-dojo-score'] != groups['gowam-dojo-sr']
     assert groups['swiftwam-c2r'] != groups['webvla-c2r']
-    december_ids |= backfill
+    december_ids |= before
     historical_tracks = [track for track in tracks if track['id'] not in december_ids]
     historical_results = [result for result in results if result['trackId'] not in december_ids]
     historical_settings = build_settings(historical_tracks, historical_results)
-    assert 0 <= len(previous) - len(historical_settings) <= len(december_ids - backfill)
+    assert 0 <= len(previous) - len(historical_settings) <= len(december_ids - before)
     actprune_tracks=[t for t in tracks if t['id'].startswith('actprune-v1-')]
     prior_tracks=[t for t in historical_tracks if not t['id'].startswith('actprune-v1-')]
     prior_results=[r for r in historical_results if not r['id'].startswith('r-actprune-v1-')]
