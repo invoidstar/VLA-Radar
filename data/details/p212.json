@@ -1,0 +1,445 @@
+{
+  "schemaVersion": 2,
+  "paper": {
+    "id": "p212",
+    "name": "DeRail",
+    "title": "DeRail: Escaping Trajectory Priors via Counterfactual Action Steering for Mid-Execution Instruction Switching",
+    "team": "Yitong Hong, Xiangdong Feng, Xiaoxi Sun et al.",
+    "venue": "arXiv",
+    "publicationType": "preprint",
+    "publicationStatus": "arXiv v1 预印本",
+    "firstPublished": "2026-11-21",
+    "dateNote": "首次公开日期以 arXiv v1 为据。",
+    "collectionMonth": "2026-12",
+    "versionNote": "已核对 arXiv 2611.28803v1 方法与原表，首发日保留 v1 日期。",
+    "topics": [
+      "evaluation",
+      "action"
+    ],
+    "tags": [
+      "执行中改指令",
+      "反事实引导",
+      "自训练"
+    ],
+    "priority": "deep",
+    "contribution": "在执行中切换目标，用同一策略在反事实指令下预测的动作估计旧轨迹的干扰方向。",
+    "findings": "π0.5 在 LIBERO-Goal-Switch 第 25 步切换时从 34.4% 提高至 44.4%，CALVIN 中段从 5.8% 到 54.6%。",
+    "limitations": "完整引导需已有候选任务轨迹，还需额外查询策略。",
+    "insight": "稳定跟随一条指令与途中及时放弃旧计划需要分别评估。",
+    "readingFocus": "LIBERO-Goal-Switch、CALVIN-Custom-Switch、DeRail AIRBOT real",
+    "evidence": "checked",
+    "evidenceNote": "作者报告及实验条件，未独立复现。",
+    "hasCautionaryResult": true,
+    "sources": [
+      {
+        "label": "首发版本",
+        "url": "https://arxiv.org/abs/2611.28803v1"
+      },
+      {
+        "label": "正文与实验 · v1",
+        "url": "https://arxiv.org/html/2611.28803v1"
+      }
+    ],
+    "paperUrl": "https://arxiv.org/abs/2611.28803v1",
+    "arxiv": "2611.28803",
+    "doi": ""
+  },
+  "publication": {
+    "firstArxivAt": "2026-11-21",
+    "firstArxivSource": "https://arxiv.org/abs/2611.28803v1",
+    "latestArxivVersion": "v1",
+    "latestArxivAt": "2026-11-21",
+    "status": "preprint",
+    "venue": "arXiv",
+    "doi": "",
+    "acceptedAt": null,
+    "publishedAt": null,
+    "lastCheckedAt": "2026-12-22",
+    "history": [
+      {
+        "kind": "arxiv_first",
+        "date": "2026-11-21",
+        "observedAt": "2026-12-22",
+        "venue": "arXiv",
+        "source": "https://arxiv.org/abs/2611.28803v1",
+        "note": "原始提交日期。"
+      }
+    ],
+    "alerts": []
+  },
+  "note": {
+    "status": "expanded",
+    "updatedAt": "2026-12-22",
+    "verifiedAt": "2026-12-22",
+    "version": "arXiv 2611.28803v1 · 方法与实验",
+    "sections": [
+      {
+        "id": "reading-1",
+        "title": "换掉语言输入以后为什么还在走原路",
+        "body": "策略执行到一半时，夹爪位置和物体排列已经与最初任务高度相关。即使把文本换成另一个目标，视觉状态仍像旧任务演示中的某个中间步骤。若模型过分依赖这种相关性，就会继续靠近原目标。越晚切换，既有运动惯性与剩余预算也越难区分。",
+        "sources": [
+          {
+            "label": "arXiv 2611.28803v1 · S1",
+            "url": "https://arxiv.org/html/2611.28803v1#S1"
+          }
+        ]
+      },
+      {
+        "id": "reading-2",
+        "title": "找到哪些任务在干扰当前动作",
+        "body": "作者按任务收集示范中的末端位置点云，通过近邻关系找到与当前位置相关的非目标任务。干扰源可能包括与当前动作相似的第三种技能。如果只把上一句指令当作反例，可以节省轨迹准备，但也可能遗漏正在吸引策略的其他惯常行为。",
+        "sources": [
+          {
+            "label": "arXiv 2611.28803v1 · S3.SS2",
+            "url": "https://arxiv.org/html/2611.28803v1#S3.SS2"
+          }
+        ]
+      },
+      {
+        "id": "reading-3",
+        "title": "反事实查询怎样改变输出",
+        "body": "固定当前观察，分别以新目标及可能混淆的指令查询同一个策略。利用候选动作与目标动作之间的差别构造引导，并随状态调整强度。整个过程可以冻结策略，但推理开销会随查询数增加。指令不同却共享一段必要动作时，过强的排斥还可能损害共同前缀。",
+        "sources": [
+          {
+            "label": "arXiv 2611.28803v1 · S3",
+            "url": "https://arxiv.org/html/2611.28803v1#S3"
+          }
+        ]
+      },
+      {
+        "id": "reading-4",
+        "title": "哪些改善来自选择干扰源",
+        "body": "消融中基础切换成功率为 6.7%，仅用源任务可到 35.4%，对所有非目标任务固定处理只有 23.3%，完整方法为 45.4%。两个固定版本都在多个权重中选优。完整系统同时改变任务集合与权重，末两项差距不能全部计作自适应权重的贡献。",
+        "sources": [
+          {
+            "label": "arXiv 2611.28803v1 · S4.T5",
+            "url": "https://arxiv.org/html/2611.28803v1#S4.T5"
+          }
+        ]
+      },
+      {
+        "id": "reading-5",
+        "title": "LIBERO-Goal-Switch · Table 1 成功率",
+        "body": "执行开始后在四个固定时间点切换目标，只看新目标完成情况。\n五个策略分别比较冻结基线和 CAS，免训练不代表免查询。\n最早切换时有的骨干已超过九成，到最后一档即使加引导仍有大幅回落。保留相同骨干配对，避免把不同任务熟练度误作引导效果。\n按表内数值复算，π0.5 + CAS 相比 π0.5，Step 10 高 6.7 个百分点，Step 15 高 12.3 个百分点，Step 20 高 10 个百分点，Step 25 高 10 个百分点。\n换一个问题看，若每个分项都允许其余 9 行中表现最好的一行出场，π0.5 + CAS 在 4 项中有 0 项单独领先、1 项持平。Step 25 上，LingBot-VA + CAS 给出的参照是 65.6%，π0.5 + CAS 为 44.4%，两者相差 21.2 个百分点。Step 10 上，LingBot-VA + CAS 给出的参照是 96.7%，π0.5 + CAS 为 96.7%，两者数值一致。",
+        "sources": [
+          {
+            "label": "arXiv 2611.28803v1 · S4.T1",
+            "url": "https://arxiv.org/html/2611.28803v1#S4.T1"
+          }
+        ]
+      },
+      {
+        "id": "reading-6",
+        "title": "CALVIN-Custom-Switch · Table 1 成功率",
+        "body": "自定义任务按切换区间统计新目标成功率，区别于连续五项的平均链长。\n先用单指令示范适配任务，再比较推理期是否引导。\n早期切换多数模型可以大幅恢复，晚期 Fast-WAM 仍只有 0.4%。说明改变动作方向不足以保证在已经偏离的状态完成新任务。\n按表内数值复算，π0.5 + CAS 相比 π0.5，Steps 9-15 高 53.8 个百分点，Steps 15-21 高 48.8 个百分点，Steps 21-27 高 13.4 个百分点。\n换一个问题看，若每个分项都允许其余 9 行中表现最好的一行出场，π0.5 + CAS 在 3 项中有 2 项单独领先、0 项持平。Steps 21-27 上，π0 + CAS 给出的参照是 20.4%，π0.5 + CAS 为 14.2%，两者相差 6.2 个百分点。Steps 15-21 上，π0 + CAS 给出的参照是 45.4%，π0.5 + CAS 为 54.6%，两者相差 9.2 个百分点。",
+        "sources": [
+          {
+            "label": "arXiv 2611.28803v1 · S4.T1",
+            "url": "https://arxiv.org/html/2611.28803v1#S4.T1"
+          }
+        ]
+      },
+      {
+        "id": "reading-7",
+        "title": "LIBERO-Goal-Switch · Table 2 成功率",
+        "body": "只取 LIBERO 的数据采集时点与未见的更晚切换时点。\n普通自训练和引导自训练使用等量成功轨迹。\n固定成功样本量后仍有差异，说明如何获得成功轨迹可能影响学到的纠偏行为。获得这些样本实际需要多少失败尝试是另一个成本问题。\n按表内数值复算，CAS-ST 相比 Vanilla-ST，π05 collect 高 3.3 个百分点，Fast collect 高 3.4 个百分点，π05 late 高 7.8 个百分点，Fast late 高 6.7 个百分点。\n换一个问题看，若每个分项都允许其余 2 行中表现最好的一行出场，CAS-ST 在 4 项中有 4 项单独领先、0 项持平。π05 collect 上，Vanilla-ST 给出的参照是 48.9%，CAS-ST 为 52.2%，两者相差 3.3 个百分点。π05 late 上，Vanilla-ST 给出的参照是 32.2%，CAS-ST 为 40%，两者相差 7.8 个百分点。",
+        "sources": [
+          {
+            "label": "arXiv 2611.28803v1 · S4.T2",
+            "url": "https://arxiv.org/html/2611.28803v1#S4.T2"
+          }
+        ]
+      },
+      {
+        "id": "reading-8",
+        "title": "LIBERO-Goal-Switch · Table 4 成功率",
+        "body": "并排表格中的表四，π0.5 在更晚的三个时点切换。\n比较原策略、一轮和两轮引导自训练。\n两轮在三档都有提高，但到第六十步仍不足四成。多轮训练改变了累计监督量，不能与只在推理期运行的版本混为一次增量。\n按表内数值复算，CAS-ST 两轮 相比 CAS-ST 一轮，Step 40 高 10 个百分点，Step 50 高 10 个百分点，Step 60 高 8.9 个百分点。\n换一个问题看，若每个分项都允许其余 2 行中表现最好的一行出场，CAS-ST 两轮 在 3 项中有 3 项单独领先、0 项持平。Step 60 上，CAS-ST 一轮 给出的参照是 28.9%，CAS-ST 两轮 为 37.8%，两者相差 8.9 个百分点。Step 50 上，CAS-ST 一轮 给出的参照是 32.2%，CAS-ST 两轮 为 42.2%，两者相差 10 个百分点。",
+        "sources": [
+          {
+            "label": "arXiv 2611.28803v1 · S4.SS3.tab1",
+            "url": "https://arxiv.org/html/2611.28803v1#S4.SS3.tab1"
+          }
+        ]
+      },
+      {
+        "id": "reading-9",
+        "title": "DeRail AIRBOT real · Table 3 成功率",
+        "body": "表三 AIRBOT Play 改抓不同颜色方块，按方向和切换时点各二十次，换算为百分数。\nπ0 预测关节增量，基线与 CAS 使用配对摆放。\n第三十步蓝转红从两次到十次，反方向六次到十四次。虽然增量相同，两个方向原有难度不同，保留方向可以帮助检查颜色或初始位置偏好。\n按表内数值复算，π0 CAS t30 相比 π0 t30，Blue to red 高 40 个百分点，Red to blue 高 40 个百分点。\n换一个问题看，若每个分项都允许其余 3 行中表现最好的一行出场，π0 CAS t30 在 2 项中有 0 项单独领先、0 项持平。Blue to red 上，π0 CAS t20 给出的参照是 65%，π0 CAS t30 为 50%，两者相差 15 个百分点。Red to blue 上，π0 CAS t20 给出的参照是 75%，π0 CAS t30 为 70%，两者相差 5 个百分点。",
+        "sources": [
+          {
+            "label": "arXiv 2611.28803v1 · S4.SS3.tab1",
+            "url": "https://arxiv.org/html/2611.28803v1#S4.SS3.tab1"
+          }
+        ]
+      }
+    ],
+    "coverage": {
+      "level": "deep",
+      "scope": "primary-methods-experiments",
+      "source": "https://arxiv.org/html/2611.28803v1"
+    },
+    "figures": [],
+    "tables": [
+      {
+        "title": "LIBERO-Goal-Switch · Table 1（%）",
+        "columns": [
+          "方法或配置",
+          "Step 10",
+          "Step 15",
+          "Step 20",
+          "Step 25"
+        ],
+        "rows": [
+          [
+            "OFT",
+            "41.1",
+            "22.2",
+            "12.2",
+            "12.2"
+          ],
+          [
+            "OFT + CAS",
+            "65.6",
+            "31.1",
+            "21.1",
+            "15.6"
+          ],
+          [
+            "π0",
+            "72.2",
+            "32.2",
+            "30",
+            "13.3"
+          ],
+          [
+            "π0 + CAS",
+            "77.8",
+            "51.1",
+            "37.8",
+            "23.3"
+          ],
+          [
+            "Fast-WAM",
+            "82.2",
+            "56.7",
+            "33.3",
+            "20"
+          ],
+          [
+            "Fast-WAM + CAS",
+            "93.3",
+            "67.8",
+            "44.4",
+            "34.4"
+          ],
+          [
+            "LingBot-VA",
+            "94.4",
+            "82.2",
+            "67.8",
+            "58.9"
+          ],
+          [
+            "LingBot-VA + CAS",
+            "96.7",
+            "90",
+            "75.6",
+            "65.6"
+          ],
+          [
+            "π0.5",
+            "90",
+            "73.3",
+            "52.2",
+            "34.4"
+          ],
+          [
+            "π0.5 + CAS",
+            "96.7",
+            "85.6",
+            "62.2",
+            "44.4"
+          ]
+        ],
+        "locator": "Table 1",
+        "caption": "执行开始后在四个固定时间点切换目标，只看新目标完成情况。"
+      },
+      {
+        "title": "CALVIN-Custom-Switch · Table 1（%）",
+        "columns": [
+          "方法或配置",
+          "Steps 9-15",
+          "Steps 15-21",
+          "Steps 21-27"
+        ],
+        "rows": [
+          [
+            "OFT",
+            "11.3",
+            "5.4",
+            "0"
+          ],
+          [
+            "OFT + CAS",
+            "25.4",
+            "13.8",
+            "4.6"
+          ],
+          [
+            "π0",
+            "22.1",
+            "6.7",
+            "0"
+          ],
+          [
+            "π0 + CAS",
+            "73.8",
+            "45.4",
+            "20.4"
+          ],
+          [
+            "Fast-WAM",
+            "16.7",
+            "0.4",
+            "0"
+          ],
+          [
+            "Fast-WAM + CAS",
+            "49.6",
+            "19.6",
+            "0.4"
+          ],
+          [
+            "LingBot-VA",
+            "25",
+            "9.6",
+            "0"
+          ],
+          [
+            "LingBot-VA + CAS",
+            "40",
+            "25",
+            "17.1"
+          ],
+          [
+            "π0.5",
+            "23.3",
+            "5.8",
+            "0.8"
+          ],
+          [
+            "π0.5 + CAS",
+            "77.1",
+            "54.6",
+            "14.2"
+          ]
+        ],
+        "locator": "Table 1",
+        "caption": "自定义任务按切换区间统计新目标成功率，区别于连续五项的平均链长。"
+      },
+      {
+        "title": "LIBERO-Goal-Switch · Table 2（%）",
+        "columns": [
+          "方法或配置",
+          "π05 collect",
+          "Fast collect",
+          "π05 late",
+          "Fast late"
+        ],
+        "rows": [
+          [
+            "Base",
+            "34.4",
+            "20.0",
+            "27.8",
+            "16.7"
+          ],
+          [
+            "Vanilla-ST",
+            "48.9",
+            "24.4",
+            "32.2",
+            "21.1"
+          ],
+          [
+            "CAS-ST",
+            "52.2",
+            "27.8",
+            "40.0",
+            "27.8"
+          ]
+        ],
+        "locator": "Table 2",
+        "caption": "只取 LIBERO 的数据采集时点与未见的更晚切换时点。"
+      },
+      {
+        "title": "LIBERO-Goal-Switch · Table 4（%）",
+        "columns": [
+          "方法或配置",
+          "Step 40",
+          "Step 50",
+          "Step 60"
+        ],
+        "rows": [
+          [
+            "Base",
+            "28.9",
+            "24.4",
+            "17.8"
+          ],
+          [
+            "CAS-ST 一轮",
+            "36.7",
+            "32.2",
+            "28.9"
+          ],
+          [
+            "CAS-ST 两轮",
+            "46.7",
+            "42.2",
+            "37.8"
+          ]
+        ],
+        "locator": "Table 4",
+        "caption": "并排表格中的表四，π0.5 在更晚的三个时点切换。"
+      },
+      {
+        "title": "DeRail AIRBOT real · Table 3（%）",
+        "columns": [
+          "方法或配置",
+          "Blue to red",
+          "Red to blue"
+        ],
+        "rows": [
+          [
+            "π0 t20",
+            "35",
+            "35"
+          ],
+          [
+            "π0 CAS t20",
+            "65",
+            "75"
+          ],
+          [
+            "π0 t30",
+            "10",
+            "30"
+          ],
+          [
+            "π0 CAS t30",
+            "50",
+            "70"
+          ]
+        ],
+        "locator": "Table 3",
+        "caption": "表三 AIRBOT Play 改抓不同颜色方块，按方向和切换时点各二十次，换算为百分数。"
+      }
+    ],
+    "benchmarkReview": {
+      "status": "extracted",
+      "checkedAt": "2026-12-22",
+      "note": "已核对 LIBERO-Goal-Switch、CALVIN-Custom-Switch、DeRail AIRBOT real 相关的原表与评测条件。完整引导需已有候选任务轨迹，还需额外查询策略。"
+    }
+  }
+}

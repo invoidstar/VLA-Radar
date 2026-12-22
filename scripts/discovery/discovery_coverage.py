@@ -210,6 +210,26 @@ def reviewed_candidates(root, audit, review):
     return [updates.get(candidate_key(item), item) for item in records]
 
 
+def priority_review(review, followup):
+    """Replace only the named subset, keeping both source ledgers immutable."""
+    from collections import Counter
+    expected = [r for r in review['records'] if r['group'] == '优先复核']
+    rows = followup['records']
+    require(followup.get('schemaVersion') == 1 and day(followup['asOf']) >= day(review['asOf']),
+            'invalid priority review version or date')
+    require(expected and len(expected) == len(rows), 'priority review coverage mismatch')
+    for old, row in zip(expected, rows):
+        require(old['status'] == 'deferred' and old['index'] == row['index']
+                and old['key'] == row['key'], 'priority review identity mismatch')
+        require(row['locator'].startswith('https://') and row['comparison'].strip()
+                and row['status'] in {'selected', 'excluded', 'deferred'}, 'invalid priority evidence')
+    require(Counter(r['group'] for r in rows) == followup['groups'], 'priority review totals mismatch')
+    replacements = {r['key']: r for r in rows}
+    combined = [replacements.get(r['key'], r) for r in review['records']]
+    return dict(review, records=combined, asOf=followup['asOf'],
+                groups=dict(Counter(r['group'] for r in combined)))
+
+
 def aggregate_candidates(root,audits):
     """Build one durable candidate queue from legacy and v2 discovery audits."""
     root=Path(root);queue={}
@@ -237,6 +257,15 @@ def aggregate_candidates(root,audits):
         require(name not in reviews and Path(name).name == name and name.startswith('discovery-')
                 and source.with_name(name).is_file(), 'duplicate or missing candidate review source')
         reviews[name] = review
+    followups = set()
+    for path in (root / AUDIT_DIR).glob('priority-review-*.json'):
+        followup = load(path)
+        parent = followup['source']
+        require(Path(parent).name == parent and parent.startswith('candidate-review-')
+                and parent not in followups, 'invalid priority review source')
+        followups.add(parent)
+        name = load(path.with_name(parent))['source']
+        reviews[name] = priority_review(reviews[name], followup)
     decisions = {}
     for path,audit,_ in audits:
         seen_at=audit["window"]["to"];rel=str(path.relative_to(root)).replace("\\","/")

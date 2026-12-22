@@ -1,0 +1,413 @@
+{
+  "schemaVersion": 2,
+  "paper": {
+    "id": "p193",
+    "name": "CrossMemVLA",
+    "title": "CrossMemVLA: Anchor-Event Memory Coupling for Vision-Language-Action Models",
+    "team": "Wei Chai, Jiahao Zhu, Hongqing Liu et al.",
+    "venue": "arXiv",
+    "publicationType": "preprint",
+    "publicationStatus": "arXiv v1 预印本",
+    "firstPublished": "2026-12-18",
+    "dateNote": "首次公开日期以 arXiv v1 为据。",
+    "collectionMonth": "2026-12",
+    "versionNote": "已核对 arXiv 2612.30283v1 方法与原表，首发日保留 v1 日期。",
+    "topics": [
+      "memory",
+      "action"
+    ],
+    "tags": [
+      "事件预测",
+      "视觉锚点",
+      "稀疏检索"
+    ],
+    "priority": "deep",
+    "contribution": "事件进度参与历史图像检索，取回的局部证据又用于识别当前阶段和预测后续事件。",
+    "findings": "RMBench 九项任务成功 749/900，RoboTwin-MeM 八项均值 84.0%。",
+    "limitations": "扩展十任务消融与九任务主表的分母不同。",
+    "insight": "保留过去的哪些像素取决于当前任务还缺少哪条证据。",
+    "readingFocus": "RMBench、RoboTwin-MeM、CrossMemVLA real",
+    "evidence": "checked",
+    "evidenceNote": "作者报告及实验条件，未独立复现。",
+    "hasCautionaryResult": true,
+    "sources": [
+      {
+        "label": "首发版本",
+        "url": "https://arxiv.org/abs/2612.30283v1"
+      },
+      {
+        "label": "正文与实验 · v1",
+        "url": "https://arxiv.org/html/2612.30283v1"
+      }
+    ],
+    "paperUrl": "https://arxiv.org/abs/2612.30283v1",
+    "arxiv": "2612.30283",
+    "doi": ""
+  },
+  "publication": {
+    "firstArxivAt": "2026-12-18",
+    "firstArxivSource": "https://arxiv.org/abs/2612.30283v1",
+    "latestArxivVersion": "v1",
+    "latestArxivAt": "2026-12-18",
+    "status": "preprint",
+    "venue": "arXiv",
+    "doi": "",
+    "acceptedAt": null,
+    "publishedAt": null,
+    "lastCheckedAt": "2026-12-22",
+    "history": [
+      {
+        "kind": "arxiv_first",
+        "date": "2026-12-18",
+        "observedAt": "2026-12-22",
+        "venue": "arXiv",
+        "source": "https://arxiv.org/abs/2612.30283v1",
+        "note": "原始提交日期。"
+      }
+    ],
+    "alerts": []
+  },
+  "note": {
+    "status": "expanded",
+    "updatedAt": "2026-12-22",
+    "verifiedAt": "2026-12-22",
+    "version": "arXiv 2612.30283v1 · 方法与实验",
+    "sections": [
+      {
+        "id": "reading-1",
+        "title": "记忆中的循环依赖",
+        "body": "找到曾经出现过的目标需要知道正在执行哪个阶段，确认阶段又可能要读回目标出现时的画面。一个固定检索器很难在整段操作中始终把相关目标排在最前。论文将这两步耦合，让历史画面的保留与读取成为两个可以分别优化的决策。",
+        "sources": [
+          {
+            "label": "arXiv 2612.30283v1 · S1",
+            "url": "https://arxiv.org/html/2612.30283v1#S1"
+          }
+        ]
+      },
+      {
+        "id": "reading-2",
+        "title": "保留候选，再决定用哪一块",
+        "body": "视觉分支联合学习挑选关键帧与压缩表示，局部候选和来源帧的摘要一起存储。这样既能找到早先出现过的细节，又保留这些细节属于哪个场景的上下文。若写入时已经丢弃关键区域，再准确的随后检索也无法恢复，这构成稀疏存储的硬限制。",
+        "sources": [
+          {
+            "label": "arXiv 2612.30283v1 · S3",
+            "url": "https://arxiv.org/html/2612.30283v1#S3"
+          }
+        ]
+      },
+      {
+        "id": "reading-3",
+        "title": "从阶段状态回到控制",
+        "body": "语义分支把之前的执行组织成阶段与状态记录，再与新观测构造查询。取回的局部特征帮助识别阶段并预测多个未来跨度的事件。预测分布和视觉证据最终作为有长度上限的前缀交给动作策略。预测在这里提供控制条件，不能拿未来真实事件当作部署输入。",
+        "sources": [
+          {
+            "label": "arXiv 2612.30283v1 · S3",
+            "url": "https://arxiv.org/html/2612.30283v1#S3"
+          }
+        ]
+      },
+      {
+        "id": "reading-4",
+        "title": "总体分数掩盖了最简单的反例",
+        "body": "常规九项共九百次。Observe and Pick Up 只有十七次成功，Battery Try 却达到七十八次。前者在单记忆组中明显落后于部分对照，后者在多记忆组贡献较大。按记忆次数分组改善了描述，但单项差距提示任务对视觉定位与搜索的要求也很关键。",
+        "sources": [
+          {
+            "label": "arXiv 2612.30283v1 · S4.SS1",
+            "url": "https://arxiv.org/html/2612.30283v1#S4.SS1"
+          }
+        ]
+      },
+      {
+        "id": "reading-5",
+        "title": "RMBench · Table I 成功率",
+        "body": "九项官方任务各一百次，五项单记忆、四项多记忆，末列为所有任务汇总。\n一个策略执行全部九项。表内不同模型沿用各自训练和记忆设计。\n单记忆组仍略低于 EvoMem-VLA，多记忆组反超。总体值应按五比四加权，直接给两个组同等权重会改变分母。\n按表内数值复算，CrossMemVLA 相比 EvoMem-VLA，Single 低 1 个百分点，Multi 高 7 个百分点，Overall 高 2.5 个百分点。两者在 Single 与 Multi 上的优劣次序相反。\n换一个问题看，若每个分项都允许其余 6 行中表现最好的一行出场，CrossMemVLA 在 2 项中有 1 项单独领先、0 项持平。Single 上，EvoMem-VLA 给出的参照是 84%，CrossMemVLA 为 83%，两者相差 1 个百分点。Multi 上，EvoMem-VLA 给出的参照是 76.5%，CrossMemVLA 为 83.5%，两者相差 7 个百分点。",
+        "sources": [
+          {
+            "label": "arXiv 2612.30283v1 · S3.T1",
+            "url": "https://arxiv.org/html/2612.30283v1#S3.T1"
+          }
+        ]
+      },
+      {
+        "id": "reading-6",
+        "title": "RMBench · Table I 成功率",
+        "body": "从九任务主表中单独摘出四个多记忆任务。该切片与上一项共享执行记录。\n覆盖不同事件读取和视觉锚点方案，只对照同一列。\n电池任务改善最明显，但按钮任务并没有超过所有对照。若只看多记忆均值，很容易误以为进步均匀分布于所有需要反复读取历史的操作。\n按表内数值复算，CrossMemVLA 相比 EvoMem-VLA，Battery 高 34 个百分点，Blocks ranking 相同，Cover 高 3 个百分点，Press 低 9 个百分点，Average 高 7 个百分点。两者在 Press 与 Battery 上的优劣次序相反。\n换一个问题看，若每个分项都允许其余 5 行中表现最好的一行出场，CrossMemVLA 在 4 项中有 1 项单独领先、1 项持平。Press 上，EvoMem-VLA 给出的参照是 70%，CrossMemVLA 为 61%，两者相差 9 个百分点。Battery 上，EvoMem-VLA 给出的参照是 44%，CrossMemVLA 为 78%，两者相差 34 个百分点。\n原表平均列中，CrossMemVLA 为 83.5%，较 EvoMem-VLA 的 76.5%高 7 个百分点。",
+        "sources": [
+          {
+            "label": "arXiv 2612.30283v1 · S3.T1",
+            "url": "https://arxiv.org/html/2612.30283v1#S3.T1"
+          }
+        ]
+      },
+      {
+        "id": "reading-7",
+        "title": "RoboTwin-MeM · Table II 成功率",
+        "body": "八项双臂记忆任务，使用作者汇总的每任务平均成功率。\nEventVLA 分别保留 VA 与 VA+KEM 两个配置。\n选哪个参照会彻底改变增益的量级。仅用 VA 与联合 KEM 的差距已经大于继续改进的空间，应优先与具备记忆能力的版本比较。\n按表内数值复算，CrossMemVLA 相比 EventVLA VA+KEM，Average 高 8.8 个百分点。\n在所摘录的 7 个条件里，Average 的两端分别是 CrossMemVLA（84%）和 Mem-0（0%），跨度 84 个百分点。处于两端之间的读数包括EventVLA VA+KEM 的 75.2%、EventVLA VA 的 18%、MemoryVLA 的 10.8%。",
+        "sources": [
+          {
+            "label": "arXiv 2612.30283v1 · S4.T2",
+            "url": "https://arxiv.org/html/2612.30283v1#S4.T2"
+          }
+        ]
+      },
+      {
+        "id": "reading-8",
+        "title": "RMBench · Table III 成功率",
+        "body": "九项之外加入 Place Block Mat，每项一百次，合计一千次。\n固定候选数量、切断读取路径或移除动作前缀中的一种条件。\n固定选三十二个候选低于动态读取；移除动作入口的视觉标记损失更大。两个位置的操作改变了不同的信息通路，差值不能等同于视觉与语义信息各自的独立贡献。\n按表内数值复算，CrossMemVLA 相比 无视觉锚点标记，Average 高 19.4 个百分点。\n在所摘录的 5 个条件里，Average 的两端分别是 CrossMemVLA（84.9%）和 无视觉锚点标记（65.5%），跨度 19.4 个百分点。处于两端之间的读数包括固定 Top-32 的 76.8%、事件预测不读锚点 的 70.6%、无事件预测标记 的 67.6%。",
+        "sources": [
+          {
+            "label": "arXiv 2612.30283v1 · S4.T3",
+            "url": "https://arxiv.org/html/2612.30283v1#S4.T3"
+          }
+        ]
+      },
+      {
+        "id": "reading-9",
+        "title": "CrossMemVLA real · Table IV 成功率",
+        "body": "同一双臂平台每项五十次，按遮盖、放回与抽屉搜索分别报告。\n三项示范数依次为 150、150、250，按轨迹切分训练与验证。\n搜索获得最多示范，仍只有二十一次完整成功，说明额外示范不能直接抹平搜索分支带来的困难。需要知道失败前已打开过哪些抽屉，才可把机械操作失败和重复访问分开。\n按表内数值复算，CrossMemVLA 相比 EventVLA，Cover 高 32 个百分点，Put back 高 24 个百分点，Drawer 高 24 个百分点，Average 高 26.7 个百分点。\n换一个问题看，若每个分项都允许其余 2 行中表现最好的一行出场，CrossMemVLA 在 3 项中有 3 项单独领先、0 项持平。Put back 上，EventVLA 给出的参照是 68%，CrossMemVLA 为 92%，两者相差 24 个百分点。Cover 上，EventVLA 给出的参照是 46%，CrossMemVLA 为 78%，两者相差 32 个百分点。\n原表平均列中，CrossMemVLA 为 70.7%，较 EventVLA 的 44%高 26.7 个百分点。",
+        "sources": [
+          {
+            "label": "arXiv 2612.30283v1 · S4.T4",
+            "url": "https://arxiv.org/html/2612.30283v1#S4.T4"
+          }
+        ]
+      }
+    ],
+    "coverage": {
+      "level": "deep",
+      "scope": "primary-methods-experiments",
+      "source": "https://arxiv.org/html/2612.30283v1"
+    },
+    "figures": [],
+    "tables": [
+      {
+        "title": "RMBench · Table I（%）",
+        "columns": [
+          "方法或配置",
+          "Single",
+          "Multi",
+          "Overall"
+        ],
+        "rows": [
+          [
+            "π0.5",
+            "14.4",
+            "5.5",
+            "10.4"
+          ],
+          [
+            "Mem-0",
+            "52.8",
+            "28.5",
+            "42.0"
+          ],
+          [
+            "KeyMemVLA",
+            "76.6",
+            "49.5",
+            "64.6"
+          ],
+          [
+            "EventVLA VA",
+            "79.0",
+            "54.0",
+            "67.8"
+          ],
+          [
+            "IMPRINT recurrent",
+            "81.0",
+            "62.5",
+            "72.8"
+          ],
+          [
+            "EvoMem-VLA",
+            "84.0",
+            "76.5",
+            "80.7"
+          ],
+          [
+            "CrossMemVLA",
+            "83.0",
+            "83.5",
+            "83.2"
+          ]
+        ],
+        "locator": "Table I",
+        "caption": "九项官方任务各一百次，五项单记忆、四项多记忆，末列为所有任务汇总。"
+      },
+      {
+        "title": "RMBench · Table I（%）",
+        "columns": [
+          "方法或配置",
+          "Battery",
+          "Blocks ranking",
+          "Cover",
+          "Press",
+          "Average"
+        ],
+        "rows": [
+          [
+            "π0.5",
+            "16",
+            "6",
+            "0",
+            "0",
+            "5.5"
+          ],
+          [
+            "KeyMemVLA",
+            "36",
+            "66",
+            "70",
+            "26",
+            "49.5"
+          ],
+          [
+            "EventVLA VA",
+            "35",
+            "81",
+            "97",
+            "3",
+            "54.0"
+          ],
+          [
+            "IMPRINT recurrent",
+            "35",
+            "84",
+            "100",
+            "31",
+            "62.5"
+          ],
+          [
+            "EvoMem-VLA",
+            "44",
+            "96",
+            "96",
+            "70",
+            "76.5"
+          ],
+          [
+            "CrossMemVLA",
+            "78",
+            "96",
+            "99",
+            "61",
+            "83.5"
+          ]
+        ],
+        "locator": "Table I",
+        "caption": "从九任务主表中单独摘出四个多记忆任务。该切片与上一项共享执行记录。"
+      },
+      {
+        "title": "RoboTwin-MeM · Table II（%）",
+        "columns": [
+          "方法或配置",
+          "Average"
+        ],
+        "rows": [
+          [
+            "Mem-0",
+            "0.0"
+          ],
+          [
+            "π0.5",
+            "7.8"
+          ],
+          [
+            "MemER",
+            "10.5"
+          ],
+          [
+            "MemoryVLA",
+            "10.8"
+          ],
+          [
+            "EventVLA VA",
+            "18.0"
+          ],
+          [
+            "EventVLA VA+KEM",
+            "75.2"
+          ],
+          [
+            "CrossMemVLA",
+            "84.0"
+          ]
+        ],
+        "locator": "Table II",
+        "caption": "八项双臂记忆任务，使用作者汇总的每任务平均成功率。"
+      },
+      {
+        "title": "RMBench · Table III（%）",
+        "columns": [
+          "方法或配置",
+          "Average"
+        ],
+        "rows": [
+          [
+            "固定 Top-32",
+            "76.8"
+          ],
+          [
+            "事件预测不读锚点",
+            "70.6"
+          ],
+          [
+            "无事件预测标记",
+            "67.6"
+          ],
+          [
+            "无视觉锚点标记",
+            "65.5"
+          ],
+          [
+            "CrossMemVLA",
+            "84.9"
+          ]
+        ],
+        "locator": "Table III",
+        "caption": "九项之外加入 Place Block Mat，每项一百次，合计一千次。"
+      },
+      {
+        "title": "CrossMemVLA real · Table IV（%）",
+        "columns": [
+          "方法或配置",
+          "Cover",
+          "Put back",
+          "Drawer",
+          "Average"
+        ],
+        "rows": [
+          [
+            "π0.5",
+            "0",
+            "4",
+            "0",
+            "1.3"
+          ],
+          [
+            "EventVLA",
+            "46",
+            "68",
+            "18",
+            "44"
+          ],
+          [
+            "CrossMemVLA",
+            "78",
+            "92",
+            "42",
+            "70.7"
+          ]
+        ],
+        "locator": "Table IV",
+        "caption": "同一双臂平台每项五十次，按遮盖、放回与抽屉搜索分别报告。"
+      }
+    ],
+    "benchmarkReview": {
+      "status": "extracted",
+      "checkedAt": "2026-12-22",
+      "note": "已核对 RMBench、RoboTwin-MeM、CrossMemVLA real 相关的原表与评测条件。扩展十任务消融与九任务主表的分母不同。"
+    }
+  }
+}
