@@ -1,0 +1,459 @@
+{
+  "schemaVersion": 2,
+  "paper": {
+    "id": "p198",
+    "name": "TacInno-VLA",
+    "title": "TacInno: Teaching Vision-Language-Action Models the Contact Dynamics Beyond Vision and Action",
+    "team": "Weile Li, Yunfan Lou, Muqing Shi et al.",
+    "venue": "arXiv",
+    "publicationType": "preprint",
+    "publicationStatus": "arXiv v3 预印本",
+    "firstPublished": "2026-11-19",
+    "dateNote": "首次公开日期以 arXiv v1 为据。",
+    "collectionMonth": "2026-12",
+    "versionNote": "已核对 arXiv 2611.26405v3 方法与原表，首发日保留 v1 日期。",
+    "topics": [
+      "tactile",
+      "action"
+    ],
+    "tags": [
+      "触觉残差",
+      "接触动力学",
+      "传感器消融"
+    ],
+    "priority": "deep",
+    "contribution": "在已知视觉和动作的条件下编码未来触觉变化，把剩余信息作为训练目标。",
+    "findings": "UniVTAC 六项 87.5%，四项真机平均 70.5%，测试时关闭触觉后为 40.0%。",
+    "limitations": "策略与分词器可见的仿真示范数量不同，触觉故障会显著影响执行。",
+    "insight": "区分新增触觉信息、训练目标和部署时传感器依赖。",
+    "readingFocus": "UniVTAC、TacInno real",
+    "evidence": "checked",
+    "evidenceNote": "作者报告及实验条件，未独立复现。",
+    "hasCautionaryResult": true,
+    "sources": [
+      {
+        "label": "首发版本",
+        "url": "https://arxiv.org/abs/2611.26405v1"
+      },
+      {
+        "label": "正文与实验 · v3",
+        "url": "https://arxiv.org/html/2611.26405v3"
+      }
+    ],
+    "paperUrl": "https://arxiv.org/abs/2611.26405v3",
+    "arxiv": "2611.26405",
+    "doi": ""
+  },
+  "publication": {
+    "firstArxivAt": "2026-11-19",
+    "firstArxivSource": "https://arxiv.org/abs/2611.26405v1",
+    "latestArxivVersion": "v3",
+    "latestArxivAt": "2026-11-25",
+    "status": "preprint",
+    "venue": "arXiv",
+    "doi": "",
+    "acceptedAt": null,
+    "publishedAt": null,
+    "lastCheckedAt": "2026-12-22",
+    "history": [
+      {
+        "kind": "arxiv_first",
+        "date": "2026-11-19",
+        "observedAt": "2026-12-22",
+        "venue": "arXiv",
+        "source": "https://arxiv.org/abs/2611.26405v1",
+        "note": "原始提交日期。"
+      },
+      {
+        "kind": "arxiv_version",
+        "date": "2026-11-25",
+        "observedAt": "2026-12-22",
+        "venue": "arXiv",
+        "source": "https://arxiv.org/abs/2611.26405v3",
+        "note": "按最新 v3 核对正文与对应原表。"
+      }
+    ],
+    "alerts": []
+  },
+  "note": {
+    "status": "expanded",
+    "updatedAt": "2026-12-22",
+    "verifiedAt": "2026-12-22",
+    "version": "arXiv 2611.26405v3 · 方法与实验",
+    "sections": [
+      {
+        "id": "reading-1",
+        "title": "夹爪闭合时的变化有多少是新信息",
+        "body": "当夹爪执行闭合命令，触觉传感器的形变有一部分从动作本身就能猜到。若直接预测整张未来触觉图，模型可以主要学习这种共性，忽略对抓持特别关键的细微滑动。作者把问题改成在已知画面和动作后，还有什么接触变化需要额外解释。",
+        "sources": [
+          {
+            "label": "arXiv 2611.26405v3 · S1",
+            "url": "https://arxiv.org/html/2611.26405v3#S1"
+          }
+        ]
+      },
+      {
+        "id": "reading-2",
+        "title": "条件编码发生在训练端",
+        "body": "分词器以视觉和已执行的动作作为条件，把随后的触觉变化压成离散标签。策略学习控制的同时预测这些标签，并接受接触状态辅助监督。这里的额外目标用于引导表示学习，执行时仍读取当前触觉，无须等到未来触觉到来才能决定当前动作。",
+        "sources": [
+          {
+            "label": "arXiv 2611.26405v3 · S3",
+            "url": "https://arxiv.org/html/2611.26405v3#S3"
+          }
+        ]
+      },
+      {
+        "id": "reading-3",
+        "title": "相同示范预算的适用范围",
+        "body": "六个模拟任务各有一百条轨迹。策略训练只看前五十条，分词器利用前九十条，最后十条留出。真机两者每项共同使用四十五条。距离结尾不足十五步时无法用完整未来窗口构造标签。若按系统核算数据成本，应同时计入预先训练分词器使用的轨迹。",
+        "sources": [
+          {
+            "label": "arXiv 2611.26405v3 · A2.SS2",
+            "url": "https://arxiv.org/html/2611.26405v3#A2.SS2"
+          }
+        ]
+      },
+      {
+        "id": "reading-4",
+        "title": "重新训练后优势还在吗",
+        "body": "另外三个训练种子的六项均值依次为 85.7%、91.1%、86.7%，均超过主表最好的外部基线。这里重新训练了新方法，不能假定所有基线也拥有同样数量的训练重复。还要区分随机初始化造成的差异和单个检查点上更换评估场景的差异。",
+        "sources": [
+          {
+            "label": "arXiv 2611.26405v3 · A4.SS2",
+            "url": "https://arxiv.org/html/2611.26405v3#A4.SS2"
+          }
+        ]
+      },
+      {
+        "id": "reading-5",
+        "title": "UniVTAC · Table 1 成功率",
+        "body": "Isaac Sim 中的六项任务，插孔、插管、提瓶、提罐、拔钥匙与放瓶。\n每个策略每项五十条示范，模拟视觉触觉传感器由 Taxim 渲染。\n拔钥匙贡献明显，放瓶仍低于 FTP-1。将触觉作为监督目标的收益依赖任务，尤其要检查执行长度不同是否使策略获得不同的纠正机会。\n按表内数值复算，TacInno-VLA 相比 SimpleTouch，Hole 高 1 个百分点，Tube 高 2 个百分点，Lift bottle 低 4 个百分点，Lift can 高 23 个百分点，Key 高 40 个百分点，Shelf 高 2 个百分点，Average 高 10.7 个百分点。两者在 Lift bottle 与 Key 上的优劣次序相反。\n换一个问题看，若每个分项都允许其余 6 行中表现最好的一行出场，TacInno-VLA 在 6 项中有 1 项单独领先、0 项持平。Shelf 上，FTP-π0.5、FTP-1 给出的参照是 88%，TacInno-VLA 为 75%，两者相差 13 个百分点。Key 上，N0-VTLA 给出的参照是 77%，TacInno-VLA 为 94%，两者相差 17 个百分点。\n原表平均列中，TacInno-VLA 为 87.5%，较 SimpleTouch 的 76.8%高 10.7 个百分点。",
+        "sources": [
+          {
+            "label": "arXiv 2611.26405v3 · S3.T1",
+            "url": "https://arxiv.org/html/2611.26405v3#S3.T1"
+          }
+        ]
+      },
+      {
+        "id": "reading-6",
+        "title": "UniVTAC · Table 2 成功率",
+        "body": "仅两个提起任务，各一百个评估种子。无触觉输入行对应 π0.5。\n逐个改变分词条件、编码、掩码或训练损失。\n完全不提供触觉与仅移除标签损失产生的下降不同。后者仍能依靠原始传感输入工作，前者同时更换为视觉基线，不能作为单一损失的消融。\n按表内数值复算，TacInno-VLA 相比 无编码损失，Can 高 4 个百分点，Bottle 高 10 个百分点，Average 高 7 个百分点。\n换一个问题看，若每个分项都允许其余 4 行中表现最好的一行出场，TacInno-VLA 在 2 项中有 2 项单独领先、0 项持平。Can 上，无编码损失 给出的参照是 84%，TacInno-VLA 为 88%，两者相差 4 个百分点。Bottle 上，双帧编码 给出的参照是 72%，TacInno-VLA 为 78%，两者相差 6 个百分点。\n原表平均列中，TacInno-VLA 为 83%，较 双帧编码 的 76.5%高 6.5 个百分点。",
+        "sources": [
+          {
+            "label": "arXiv 2611.26405v3 · S4.T2",
+            "url": "https://arxiv.org/html/2611.26405v3#S4.T2"
+          }
+        ]
+      },
+      {
+        "id": "reading-7",
+        "title": "UniVTAC · Table 9 成功率",
+        "body": "在相同提起任务上专门改变分词器的条件信息，重用表二的评估种子。\n保留无条件、仅视觉、仅动作和联合条件四行。\n仅有视觉时提瓶几乎恢复到完整表现，但提罐仍相差二十六点。视觉和动作各自能解释多少未来接触变化取决于物体。\n按表内数值复算，TacInno-VLA 相比 仅动作，Can 高 16 个百分点，Bottle 高 14 个百分点，Average 高 15 个百分点。\n换一个问题看，若每个分项都允许其余 3 行中表现最好的一行出场，TacInno-VLA 在 2 项中有 2 项单独领先、0 项持平。Bottle 上，仅视觉 给出的参照是 77%，TacInno-VLA 为 78%，两者相差 1 个百分点。Can 上，仅动作 给出的参照是 72%，TacInno-VLA 为 88%，两者相差 16 个百分点。\n原表平均列中，TacInno-VLA 为 83%，较 仅视觉 的 69.5%高 13.5 个百分点。",
+        "sources": [
+          {
+            "label": "arXiv 2611.26405v3 · A4.T9",
+            "url": "https://arxiv.org/html/2611.26405v3#A4.T9"
+          }
+        ]
+      },
+      {
+        "id": "reading-8",
+        "title": "UniVTAC · Table 8 成功率",
+        "body": "两项提起任务，分别取消编码损失与接触状态损失。\n共享同一百个评估种子，重复的完整行只作参照。\n去掉接触状态监督后提罐下降三十四点，提瓶反而高一点。把所有收益都归给新编码会低估另一项辅助目标的贡献。\n按表内数值复算，TacInno-VLA 相比 无编码损失，Can 高 4 个百分点，Bottle 高 10 个百分点，Average 高 7 个百分点。\n换一个问题看，若每个分项都允许其余 2 行中表现最好的一行出场，TacInno-VLA 在 2 项中有 1 项单独领先、0 项持平。Bottle 上，无接触状态损失 给出的参照是 79%，TacInno-VLA 为 78%，两者相差 1 个百分点。Can 上，无编码损失 给出的参照是 84%，TacInno-VLA 为 88%，两者相差 4 个百分点。\n原表平均列中，TacInno-VLA 为 83%，较 无编码损失 的 76%高 7 个百分点。",
+        "sources": [
+          {
+            "label": "arXiv 2611.26405v3 · A4.T8",
+            "url": "https://arxiv.org/html/2611.26405v3#A4.T8"
+          }
+        ]
+      },
+      {
+        "id": "reading-9",
+        "title": "TacInno real · Table 4 成功率",
+        "body": "Franka FR3 真机擦板、插头、提罐、旋盖各五十次。\n相同示范。测试时关闭传感器和训练时移除触觉输入分列。\n关闭传感器比从头不带触觉训练更差。模型确实学会依赖触觉，但这也意味着传感器异常时不能指望它自动回到视觉策略的水平。\n按表内数值复算，TacInno-VLA 相比 无触觉输入，Board 高 26 个百分点，Plug 高 24 个百分点，Can 高 22 个百分点，Cap 高 4 个百分点，Average 高 19 个百分点。\n换一个问题看，若每个分项都允许其余 5 行中表现最好的一行出场，TacInno-VLA 在 4 项中有 3 项单独领先、1 项持平。Board 上，FTP-1 给出的参照是 88%，TacInno-VLA 为 88%，两者数值一致。Plug 上，SimpleTouch 给出的参照是 28%，TacInno-VLA 为 38%，两者相差 10 个百分点。\n原表平均列中，TacInno-VLA 为 70.5%，较 SimpleTouch 的 61.5%高 9 个百分点。",
+        "sources": [
+          {
+            "label": "arXiv 2611.26405v3 · S4.T4",
+            "url": "https://arxiv.org/html/2611.26405v3#S4.T4"
+          }
+        ]
+      }
+    ],
+    "coverage": {
+      "level": "deep",
+      "scope": "primary-methods-experiments",
+      "source": "https://arxiv.org/html/2611.26405v3"
+    },
+    "figures": [],
+    "tables": [
+      {
+        "title": "UniVTAC · Table 1（%）",
+        "columns": [
+          "方法或配置",
+          "Hole",
+          "Tube",
+          "Lift bottle",
+          "Lift can",
+          "Key",
+          "Shelf",
+          "Average"
+        ],
+        "rows": [
+          [
+            "UniVTAC-ACT",
+            "46",
+            "55",
+            "49",
+            "27",
+            "41",
+            "25",
+            "40.5"
+          ],
+          [
+            "π0.5",
+            "88",
+            "70",
+            "26",
+            "25",
+            "36",
+            "40",
+            "47.5"
+          ],
+          [
+            "FTP-π0.5",
+            "77",
+            "99",
+            "45",
+            "33",
+            "19",
+            "88",
+            "60.2"
+          ],
+          [
+            "FTP-1",
+            "63",
+            "99",
+            "61",
+            "94",
+            "40",
+            "88",
+            "74.2"
+          ],
+          [
+            "N0-VTLA",
+            "99",
+            "90",
+            "24",
+            "81",
+            "77",
+            "81",
+            "75.3"
+          ],
+          [
+            "SimpleTouch",
+            "94",
+            "93",
+            "82",
+            "65",
+            "54",
+            "73",
+            "76.8"
+          ],
+          [
+            "TacInno-VLA",
+            "95",
+            "95",
+            "78",
+            "88",
+            "94",
+            "75",
+            "87.5"
+          ]
+        ],
+        "locator": "Table 1",
+        "caption": "Isaac Sim 中的六项任务，插孔、插管、提瓶、提罐、拔钥匙与放瓶。"
+      },
+      {
+        "title": "UniVTAC · Table 2（%）",
+        "columns": [
+          "方法或配置",
+          "Can",
+          "Bottle",
+          "Average"
+        ],
+        "rows": [
+          [
+            "π0.5",
+            "25",
+            "26",
+            "25.5"
+          ],
+          [
+            "双帧编码",
+            "81",
+            "72",
+            "76.5"
+          ],
+          [
+            "无注意力掩码",
+            "66",
+            "70",
+            "68.0"
+          ],
+          [
+            "无编码损失",
+            "84",
+            "68",
+            "76.0"
+          ],
+          [
+            "TacInno-VLA",
+            "88",
+            "78",
+            "83.0"
+          ]
+        ],
+        "locator": "Table 2",
+        "caption": "仅两个提起任务，各一百个评估种子。无触觉输入行对应 π0.5。"
+      },
+      {
+        "title": "UniVTAC · Table 9（%）",
+        "columns": [
+          "方法或配置",
+          "Can",
+          "Bottle",
+          "Average"
+        ],
+        "rows": [
+          [
+            "无条件",
+            "63",
+            "61",
+            "62.0"
+          ],
+          [
+            "仅视觉",
+            "62",
+            "77",
+            "69.5"
+          ],
+          [
+            "仅动作",
+            "72",
+            "64",
+            "68.0"
+          ],
+          [
+            "TacInno-VLA",
+            "88",
+            "78",
+            "83.0"
+          ]
+        ],
+        "locator": "Table 9",
+        "caption": "在相同提起任务上专门改变分词器的条件信息，重用表二的评估种子。"
+      },
+      {
+        "title": "UniVTAC · Table 8（%）",
+        "columns": [
+          "方法或配置",
+          "Can",
+          "Bottle",
+          "Average"
+        ],
+        "rows": [
+          [
+            "无接触状态损失",
+            "54",
+            "79",
+            "66.5"
+          ],
+          [
+            "无编码损失",
+            "84",
+            "68",
+            "76.0"
+          ],
+          [
+            "TacInno-VLA",
+            "88",
+            "78",
+            "83.0"
+          ]
+        ],
+        "locator": "Table 8",
+        "caption": "两项提起任务，分别取消编码损失与接触状态损失。"
+      },
+      {
+        "title": "TacInno real · Table 4（%）",
+        "columns": [
+          "方法或配置",
+          "Board",
+          "Plug",
+          "Can",
+          "Cap",
+          "Average"
+        ],
+        "rows": [
+          [
+            "FTP-1",
+            "88",
+            "16",
+            "66",
+            "64",
+            "58.5"
+          ],
+          [
+            "SimpleTouch",
+            "82",
+            "28",
+            "62",
+            "74",
+            "61.5"
+          ],
+          [
+            "TacInno-VLA 测试关触觉",
+            "52",
+            "10",
+            "46",
+            "52",
+            "40.0"
+          ],
+          [
+            "无编码损失",
+            "62",
+            "22",
+            "50",
+            "56",
+            "47.5"
+          ],
+          [
+            "无触觉输入",
+            "62",
+            "14",
+            "52",
+            "78",
+            "51.5"
+          ],
+          [
+            "TacInno-VLA",
+            "88",
+            "38",
+            "74",
+            "82",
+            "70.5"
+          ]
+        ],
+        "locator": "Table 4",
+        "caption": "Franka FR3 真机擦板、插头、提罐、旋盖各五十次。"
+      }
+    ],
+    "benchmarkReview": {
+      "status": "extracted",
+      "checkedAt": "2026-12-22",
+      "note": "已核对 UniVTAC、TacInno real 相关的原表与评测条件。策略与分词器可见的仿真示范数量不同，触觉故障会显著影响执行。"
+    }
+  }
+}
