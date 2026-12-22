@@ -33,6 +33,40 @@ ok('different real dates remain distinct',()=>a.equal(C.scatterData(track,[row('
 ok('zero score domain percent',()=>{let z=C.scatterData(track,[row('a',0)],'Average',pp);a.equal(z.min,0);a.equal(z.max,100);});
 ok('score unit and negative values not percent-converted',()=>{let z=C.scatterData({...track,unit:'score'},[row('a',-1),row('b',0.3)],'Average',pp);a.equal(z.min,-1);a.equal(z.groups[1].value,0.3);});
 ok('metric fallback safe',()=>a.equal(C.scatterData(track,rows,'unknown',pp).metric,'Average'));
+const mixed={...track,unit:'score',columnUnits:{Task:'percent',Loss:'seconds'}};
+ok('mixed metrics use the same unit and direction in bars and scatter',()=>{
+ for(const [metric,unit,direction,max] of [['Task','percent','higher',100],['Average','score','higher',90],['Loss','seconds','lower',90]]){
+  const bar=C.chartData(mixed,rows,metric),scatter=C.scatterData(mixed,rows,metric,pp);
+  for(const v of [bar,scatter])a.deepEqual([v.unit,v.direction,v.max],[unit,direction,max]);
+ }
+});
+ok('tiny positive seconds retain a meaningful zero baseline and precision',()=>{
+ const x=[row('zero',0),row('fast',.003171),row('slow',.006342),row('missing',null)];
+ const bar=C.chartData(mixed,x,'Loss'),scatter=C.scatterData(mixed,x,'Loss',pp);
+ a.deepEqual(bar.rows.map(r=>r.width),[0,50,100]);a.equal(bar.missing,1);
+ a.equal(scatter.min,0);a.equal(scatter.max,.006342);a.equal(scatter.groups[1].value,.003171);
+ for(const subset of [[],[row('nil',null)],[row('zero',0)]]){
+  const scale=C.chartData(mixed,subset,'Loss');
+  a.equal(scale.min,0);a.equal(scale.max,1);a(scale.rows.every(r=>r.width===0));
+  a.equal(C.scatterData(mixed,subset,'Loss',pp).max,1);
+ }
+});
+ok('mixed CSV labels each metric, preserves values and keeps date basis at its original index',()=>{
+ const x=[row('trial',0,45)];
+ const csv=C.csv(mixed,x);
+ a(csv.includes('"0","45","0","Average=score | Task=percent | Loss=seconds"'));
+ a(csv.includes('"Average=higher | Task=higher | Loss=lower"'));
+ const line=C.scatterCSV(mixed,x,'Loss',pp,'verifiedAt').split('\r\n')[1];
+ a(line.includes('"Loss","0","seconds","VLA-Radar verification date"'));
+ a(line.endsWith('"lower"'));
+ a(C.csv(track,x).includes('"percent","t"'));
+});
+ok('setting column metadata is also respected without a flattened track mapping',()=>{
+ const setting={id:'t',columns:['Average','Task'],unit:'score',direction:'higher',columnMeta:{Task:{unit:'percent',direction:'lower'}}};
+ const bar=C.chartData(setting,rows,'Task');
+ a.equal(bar.unit,'percent');a.equal(bar.direction,'lower');a.equal(bar.max,100);
+ a(C.csv(setting,rows).includes('"Average=score | Task=percent"'));
+});
 ok('empty selection does not manufacture a point',()=>{let z=C.scatterData(track,[],'Average',pp);a.equal(z.groups.length,0);a.equal(z.validCount,0);});
 ok('10000 results bounded without silent loss',()=>{let z=C.scatterData(track,Array.from({length:10000},(_,i)=>row('r'+i,i)),'Average',pp);a.equal(z.totalGroups,10000);a.equal(z.groups.length,500);a.equal(z.plottedCount,500);a.equal(z.validCount,10000);});
 ok('CSV retains excluded rows with explicit reason',()=>{const csv=C.scatterCSV(track,[...rows,{...row('unknown',1),paperId:'p999'}],'Average',pp);a(csv.includes('missing exact day'));a(csv.includes('missing numeric score'));a(csv.includes('not necessarily method release date'));a.equal(csv.split('\r\n').length,6);});

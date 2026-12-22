@@ -15,6 +15,7 @@ PUBLIC_FILES={
     'site/styles/features/close-reading-reader.css':'close-reading/reader.css',
     'site/js/features/library/app.js':'app.js',
     'site/js/features/research/research.js':'research.js',
+    'site/js/features/research/benchmark-figures.js':'benchmark-figures.js',
     'site/js/features/research/benchmark-settings.js':'benchmark-settings.js',
     'site/js/core/dates.js':'dates.js',
     'site/js/core/runtime.js':'runtime.js',
@@ -34,6 +35,7 @@ PUBLIC_FILES={
 }
 
 LAZY_REFERENCES={
+    'benchmark-settings.js':['benchmark-figures.js'],
     'experience-loader.js':['experience-core.js','experience.js'],
     'tools-loader.js':['tools.css','tools-core.js','tools.js'],
 }

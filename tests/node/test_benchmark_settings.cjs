@@ -91,4 +91,32 @@ ok('unpublished preview models show explicit provenance status instead of fake p
  a(!html.includes('已核验论文'));
 });
 
+const F=require('../../site/js/features/research/benchmark-figures.js');
+const mixed={name:'A & B',columns:['Average','Time'],unit:'percent',direction:'higher',
+ columnMeta:{Time:{direction:'lower',unit:'seconds'}}};
+const raw=[0,.015,.013].map((t,i)=>({...row(String(i),'<example>',i?null:91),paperId:'p1',values:{Time:t,Average:i?null:91}}));
+ok('choose reported column with coverage and count zero',()=>{
+ a.equal(S.defaultMetric(mixed,raw),'Time');
+ a.equal(S.defaultMetric(mixed,raw.slice(0,1)),'Average');
+ a.deepEqual(F.meta(mixed,'Time'),{lower:true,unit:'seconds'});
+});
+ok('histogram retains both endpoints, ties and zero',()=>{
+ a.deepEqual(F.histogram([0,0,0]).bins,[3]);
+ a.deepEqual(F.histogram([0,1,2,2]).bins,[1,3]);
+});
+ok('figures keep units, escape source text and omit missing deltas',()=>{
+ const model={rows:raw,valid:raw,metric:'Time',setting:mixed,unit:'seconds'};
+ for(const w of [308,960]){
+   const plot=F.overview(w,model),pair=F.pairPlot(w,model,raw[0],raw[1]);
+   a(plot.includes('0.015 s')&&plot.includes('&lt;example&gt;'));
+   a(pair.includes('-0.015 s')&&pair.includes('—'));
+   for(const svg of [plot,pair,F.distribution(w,model)])a(!/NaN|undefined|Infinity|<example>/.test(svg));
+ }
+});
+ok('small deltas compare percentage points without rounding to a tie',()=>{
+ const one=row('a','One',99.55),two=row('b','Two',99.3);
+ const plot=F.pairPlot(800,{setting:{...setting,name:'A',unit:'percent'},metric:'Average'},one,two);
+ a(plot.includes('+0.25 pp'));
+});
+
 console.log(`PASS: ${count} Setting-table sorting / search / taxonomy assertions.`);

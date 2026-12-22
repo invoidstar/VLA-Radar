@@ -30,8 +30,37 @@
   return s+'\n---\n导出仅含公开论文内容，不包含收藏、私人阅读进度或比较清单。\n';
  }
  function csvCell(v){let s=String(v??'');if(/^[\s]*[=+@\-]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';}
- function csv(track,rows){return '\uFEFF'+[['Method',...track.columns,'Unit','Protocol','Source','Version','Locator','Training data','Evaluation notes'],...rows.map(r=>[r.method,...track.columns.map(k=>r.values[k]??''),track.unit,track.id,url(r.source),r.sourceVersion,r.locator,r.trainingData,r.evaluationNotes])].map(row=>row.map(csvCell).join(',')).join('\r\n');}
- function chartData(track,rows,metric){const chosen=track.columns.includes(metric)?metric:track.columns[0];const valid=rows.filter(r=>Number.isFinite(r.values[chosen]));const vals=valid.map(r=>r.values[chosen]);const lo=Math.min(0,...vals),hi=track.unit==='percent'?Math.max(100,...vals):Math.max(0,...vals,1);return {metric:chosen,min:lo,max:hi,missing:rows.length-valid.length,rows:valid.map(r=>({...r,width:Math.abs(r.values[chosen])/(hi-lo)*100,offset:(Math.min(0,r.values[chosen])-lo)/(hi-lo)*100}))};}
+ function metricSpec(track,column){
+  const metric=track.columns.includes(column)?column:track.columns[0];
+  const meta=track.columnMeta?.[metric];
+  return {metric,unit:track.columnUnits?.[metric]||meta?.unit||track.unit,
+   direction:track.columnDirections?.[metric]||meta?.direction||track.direction};
+ }
+ function csv(track,rows){
+  const specs=track.columns.map(c=>metricSpec(track,c));
+  // Keep the plain unit for uniform reports. Mixed reports identify each column.
+  const describe=key=>new Set(specs.map(s=>s[key])).size===1?specs[0][key]:
+    specs.map(s=>s.metric+'='+s[key]).join(' | ');
+  const unit=describe('unit'),direction=describe('direction');
+  const header=['Method',...track.columns,'Unit','Protocol','Source','Version','Locator','Training data','Evaluation notes','Direction'];
+  const body=rows.map(r=>[r.method,...track.columns.map(k=>r.values[k]??''),unit,track.id,
+    url(r.source),r.sourceVersion,r.locator,r.trainingData,r.evaluationNotes,direction]);
+  return '\uFEFF'+[header,...body].map(row=>row.map(csvCell).join(',')).join('\r\n');
+ }
+ function scoreDomain(values,unit){
+  let min=0,max=unit==='percent'?100:0;
+  for(const v of values){min=Math.min(min,v);max=Math.max(max,v);}
+  // Only an empty or all-zero series needs a synthetic upper bound.
+  return {min,max:max===min?1:max};
+ }
+ function chartData(track,rows,metric){
+  const spec=metricSpec(track,metric),key=spec.metric;
+  const valid=rows.filter(r=>Number.isFinite(r.values?.[key]));
+  const {min,max}=scoreDomain(valid.map(r=>r.values[key]),spec.unit);
+  return {...spec,min,max,missing:rows.length-valid.length,
+   rows:valid.map(r=>({...r,width:Math.abs(r.values[key])/(max-min)*100,
+    offset:(Math.min(0,r.values[key])-min)/(max-min)*100}))};
+ }
  // Exact public day only: never use an inferred month/day or fall back to today's date.
  function exactDay(value){
   if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(value))return null;
@@ -39,7 +68,7 @@
   return Number.isFinite(n)&&new Date(n).toISOString().slice(0,10)===value?n:null;
  }
  function scatterData(track,rows,metric,papers,basis='firstPublished',limit=500){
-  const chosen=track.columns.includes(metric)?metric:track.columns[0];basis=basis==='verifiedAt'?'verifiedAt':'firstPublished';
+  const spec=metricSpec(track,metric),chosen=spec.metric;basis=basis==='verifiedAt'?'verifiedAt':'firstPublished';
   const lookup=id=>papers instanceof Map?papers.get(id):papers?.[id];
   const valid=[],eligible=rows.filter(r=>r.trackId===track.id&&r.evidence==='checked');let missingScore=0,missingDate=0;
   for(const row of eligible){
@@ -49,26 +78,27 @@
    valid.push({row,value,date,time,paperName:paper?.name||row.paperId});
   }
   valid.sort((a,b)=>a.time-b.time||a.value-b.value||String(a.row.id).localeCompare(String(b.row.id)));
-  const groups=new Map();let minTime=Infinity,maxTime=-Infinity,min=0,max=track.unit==='percent'?100:1;
+  const {min,max}=scoreDomain(valid.map(p=>p.value),spec.unit);
+  const groups=new Map();let minTime=Infinity,maxTime=-Infinity;
   for(const point of valid){
-   minTime=Math.min(minTime,point.time);maxTime=Math.max(maxTime,point.time);min=Math.min(min,point.value);max=Math.max(max,point.value);
+   minTime=Math.min(minTime,point.time);maxTime=Math.max(maxTime,point.time);
    const key=point.date+'|'+point.value;if(!groups.has(key))groups.set(key,{date:point.date,time:point.time,value:point.value,points:[]});groups.get(key).points.push(point);
   }
   const oneDate=valid.length>0&&minTime===maxTime,pad=oneDate?86400000:Math.max(86400000,(maxTime-minTime)*0.05);
   if(!valid.length){minTime=0;maxTime=86400000;}
   const all=[...groups.values()],safeLimit=Number.isInteger(limit)&&limit>0?Math.min(limit,500):500,shown=all.slice(0,safeLimit);
-  return {metric:chosen,basis,eligible:eligible.length,missingScore,missingDate,oneDate,min,max,
+  return {...spec,basis,eligible:eligible.length,missingScore,missingDate,oneDate,min,max,
    start:minTime-pad,end:maxTime+pad,groups:shown,totalGroups:all.length,validCount:valid.length,
    plottedCount:shown.reduce((n,g)=>n+g.points.length,0),limit:safeLimit};
  }
  function scatterCSV(track,rows,metric,papers,basis='firstPublished'){
-  const chosen=track.columns.includes(metric)?metric:track.columns[0];basis=basis==='verifiedAt'?'verifiedAt':'firstPublished';
-  const header=['Result ID','Method','Reporting paper ID','Metric','Value','Unit','Date basis','Recorded date','Plottable','Reason','Protocol','Source','Source version','Locator'];
+  const {metric:chosen,unit,direction}=metricSpec(track,metric);basis=basis==='verifiedAt'?'verifiedAt':'firstPublished';
+  const header=['Result ID','Method','Reporting paper ID','Metric','Value','Unit','Date basis','Recorded date','Plottable','Reason','Protocol','Source','Source version','Locator','Direction'];
   const body=rows.filter(r=>r.trackId===track.id&&r.evidence==='checked').map(r=>{
    const p=papers instanceof Map?papers.get(r.paperId):papers?.[r.paperId];
    const d=basis==='verifiedAt'?r.verifiedAt:p?.firstPublished,v=r.values?.[chosen];
    const reason=!Number.isFinite(v)?'missing numeric score':exactDay(d)===null?'missing exact day':'';
-   return [r.id,r.method,r.paperId,chosen,Number.isFinite(v)?v:'',track.unit,basis==='verifiedAt'?'VLA-Radar verification date':'Reporting paper first public date (not necessarily method release date)',d||'',reason?'no':'yes',reason,track.id,url(r.source),r.sourceVersion,r.locator];
+   return [r.id,r.method,r.paperId,chosen,Number.isFinite(v)?v:'',unit,basis==='verifiedAt'?'VLA-Radar verification date':'Reporting paper first public date (not necessarily method release date)',d||'',reason?'no':'yes',reason,track.id,url(r.source),r.sourceVersion,r.locator,direction];
   });
   return '\uFEFF'+[header,...body].map(row=>row.map(csvCell).join(',')).join('\r\n');
  }

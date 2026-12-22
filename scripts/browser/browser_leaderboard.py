@@ -93,6 +93,7 @@ try:
         yes('new Piper real-world evaluation is case-study evidence not an official leaderboard',
             'Piper Real' in case_tax and 'Piper Real' not in public_tax)
         yes('taxonomy controls are visible',page.locator('.benchmark-taxonomy').count()==1 and page.locator('[data-tax-focus]').count()==len(taxonomy['focuses'])+1)
+        page.locator('.benchmark-taxonomy > summary').click()
         page.locator('[data-tax-focus="long-horizon-memory"]').click();page.wait_for_function('new URLSearchParams(location.search).get("lbFocus")==="long-horizon-memory"');page.wait_for_selector('.setting-table')
         focus_expected={d for d,m in public_tax.items() if m['focus']=='long-horizon-memory'}
         focus_visible=set(page.locator('[data-setting-dataset]').all_text_contents())
@@ -103,7 +104,7 @@ try:
         page.locator('.taxonomy-tags summary').click();page.locator('label:has([data-tax-tag="memory"])').click();page.wait_for_function('new URLSearchParams(location.search).get("lbTags")==="memory"');page.wait_for_selector('.setting-table')
         tag_expected={d for d in env_expected if 'memory' in bench_tax[d]['tags']}
         yes('tag checkbox composes with Focus and Environment',set(page.locator('[data-setting-dataset]').all_text_contents())==tag_expected)
-        page.reload(wait_until='networkidle');page.wait_for_selector('.benchmark-taxonomy')
+        page.reload(wait_until='networkidle');page.wait_for_selector('.benchmark-taxonomy > summary')
         yes('taxonomy filters persist across refresh',page.locator('[data-tax-focus="long-horizon-memory"]').get_attribute('aria-pressed')=='true' and page.locator('[data-tax-env="simulation"]').get_attribute('aria-pressed')=='true' and page.locator('[data-tax-tag="memory"]').is_checked())
         page.locator('#taxonomy-clear').click();page.wait_for_function('!new URLSearchParams(location.search).has("lbFocus") && !new URLSearchParams(location.search).has("lbEnv") && !new URLSearchParams(location.search).has("lbTags")');page.wait_for_selector('.setting-table')
         yes('clearing taxonomy restores standard Benchmark navigation',page.locator('[data-setting-dataset]').count()==len(public_tax))
@@ -147,13 +148,32 @@ try:
         yes('returning to main comparison removes archive-only Settings',
             page.locator('#setting-select option').filter(has_text='GAM-specific').count()==0)
 
+        page.goto(base+'?view=leaderboards&track=leanwam-robotwin10',wait_until='networkidle')
+        page.wait_for_selector('#lb-track')
+        yes('annotation deep link resolves the right dataset',page.locator('#lb-track').input_value()=='leanwam-robotwin10')
         rt=next(s for s in all_settings if s['dataset']=='RoboTwin' and s['evalId']=='auto:50-clean-random')
         yes('RoboTwin evaluation settings collapse track clutter',len([s for s in all_settings if s['dataset']=='RoboTwin'])<len([t for t in boards['tracks'] if t['dataset']=='RoboTwin']))
         yes('RoboTwin main Setting is genuinely cross-paper and cross-training',rt['paperCount']>=10 and len(rt['trainingOptions'])>=5 and len(rt['trackIds'])>=6)
         page.goto(base+'?'+urlencode({'view':'leaderboards','dataset':'RoboTwin','setting':rt['id']}),wait_until='networkidle')
         page.wait_for_selector('.setting-summary');page.wait_for_function('(sid)=>document.querySelector("#setting-select")?.value===sid',arg=rt['id'])
         yes('default benchmark view keeps Setting adjacent to scores',page.locator('.setting-summary').count()==1 and page.locator('.setting-table').count()==1 and page.locator('#lb-track').count()==0)
-        yes('Setting identity is evaluation-only','EVALUATION PROTOCOL ONLY' in page.locator('.setting-summary').inner_text())
+        yes('Setting identity is evaluation-only',page.locator('.setting-summary').get_attribute('data-setting-id')==rt['id']
+            and '50 Tasks' in page.locator('#setting-select option:checked').inner_text() and page.locator('.setting-protocol').count()==1)
+        page.wait_for_selector('#bf-plot [data-report]')
+        points=page.locator('#bf-plot [data-report]')
+        yes('plotted values match the table order',1<points.count()<=10 and points.first.get_attribute('data-report')==page.locator('.setting-table tbody tr').first.get_attribute('data-result-id'))
+        points.first.click()
+        page.locator('[data-pair-start]').click()
+        selects=page.locator('#bf-pair select')
+        yes('pair chart compares distinct source rows',selects.count()==2 and selects.first.input_value()!=selects.last.input_value() and 'A − B' in page.locator('#bf-plot').text_content())
+        with page.expect_download() as export:
+            page.locator('#bf-save').click()
+        import xml.etree.ElementTree as ET
+        root=ET.parse(export.value.path()).getroot()
+        yes('downloaded vector figure contains setting and comparison',root.tag=='{http://www.w3.org/2000/svg}svg' and rt['name'] in ''.join(root.itertext()) and 'A − B' in ''.join(root.itertext()))
+        page.locator('[data-figure="hist"]').click()
+        yes('histogram reports median','中位数' in page.locator('#bf-plot').text_content())
+        page.locator('[data-figure="overview"]').click()
         yes('Training Data is a row column and filter',page.locator('#setting-train option').count()>=5 and page.locator('.setting-training-cell').count()>0)
         yes('Method and Source filters are available',page.locator('#setting-method option').count()>2 and page.locator('#setting-source option').count()>=10)
         # Sort must update only result rows, preserving taxonomy and open protocol DOM.
