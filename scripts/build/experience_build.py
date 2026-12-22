@@ -26,6 +26,7 @@ def outputs(root,records,tracks,results):
  ledger=json.loads((root/'maintenance/state/benchmark-review.json').read_text())['papers']
  counts={k:sum(v['status']==k for v in ledger.values()) for k in ['extracted','deferred','not-applicable']}
  coverage={'schemaVersion':1,'datasets':datasets,'cells':[{'topic':t,'dataset':d,'paperIds':sorted(c['paperIds']),'resultCount':len(c['resultIds'])} for (t,d),c in sorted(cells.items())], 'paperCount':len(papers),'activeResultCount':len(checked),'dispositions':counts,'scope':'Only checked, non-superseded results attributed to their reporting paper topics. Topic intersections overlap. Deferred mappings are not guessed.'}
+ coverage['srDatasets']=[b['dataset'] for b in json.loads((root/'catalog/sr-leaderboards.json').read_text(encoding='utf-8'))['boards']]
  coverageurl=shard('coverage',coverage)
  events=[]
  for pid,r in papers.items():

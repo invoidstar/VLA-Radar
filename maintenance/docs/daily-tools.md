@@ -26,8 +26,8 @@ RIS使用TY/ER记录边界、多条AU及已知字段；CSL-JSON保留真实日�
 
 标准参考：W3C APG Combobox https://www.w3.org/WAI/ARIA/apg/patterns/combobox/ ；Zotero格式说明 https://www.zotero.org/support/dev/data_formats 及 https://www.zotero.org/support/kb/importing_standardized_formats 。只声称生成这些格式，未独立安装验收全部文献管理器。
 
-## 周更与验证
+## 更新与验证
 
-build_catalog.py确定性生成data/tools下的公开索引、关注动态、新闻标题和书目分片；不得手改生成文件。周更仍完成论文深入笔记、原表核验榜单、发表跟踪、新闻、真实活动捕获、来源健康与安全分支清理。相关索引由同一次构建同步更新，不需要新增定时任务，不上传浏览器状态。
+`build_catalog.py` 生成 `data/tools/` 下的公开索引及书目分片，不手改生成文件，也不上传浏览器状态。按 [MAINTENANCE.md](../../MAINTENANCE.md) 更新相关论文与笔记，只有符合[主榜规则](../policies/benchmark-content-policy.md)的总体成功率才新增榜单记录。
 
 validate_all加入tools纯函数/构建/隐私/格式/资源预算回归；site.yml保留原四套浏览器测试并增加browser_tools.py，测试实际HTTP、快捷键/焦点、跟随范围、取消、跨刷新/跨标签页、禁用存储、失败重试、引用格式和320/390/740窄屏。模拟规模和CI视口不等于真实手机或网络实测。正常分支→PR→诚实自检→精确HEAD CI→合并→核实Pages，无独立审核冒充或保护绕过。

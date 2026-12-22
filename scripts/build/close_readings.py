@@ -117,7 +117,7 @@ def validate_reading(data, known_papers, known_tracks):
     return counts
 
 
-def outputs(root, records, tracks):
+def outputs(root, records, tracks, ranked=None):
     root = Path(root)
     papers = {rec["paper"]["id"] for rec in records}
     ids = {t["id"] for t in tracks}
@@ -129,6 +129,11 @@ def outputs(root, records, tracks):
         require(path.stem == doc.get("paperId"), "filename identity")
         count = validate_reading(doc, papers, ids)
         pid = doc["paperId"]
+        if ranked is not None:
+            included = {r["trackId"] for r in ranked if r["paperId"] == pid}
+            for section in doc["sections"]:
+                for unit in section["units"]:
+                    unit["evidenceTracks"] = [t for t in unit["evidenceTracks"] if t in included]
         listed.append({
             "paperId": pid,
             "title": doc["title"],

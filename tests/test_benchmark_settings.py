@@ -3,6 +3,8 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts/build'))
 from catalog_core import read_catalog
+from build_catalog import curated_benchmark
+from benchmark_quality import apply_quality
 from benchmark_settings import build_settings,training_identity,evaluation_key,protocol_profile,profile_identity,protocol_fingerprint,protocol_compatibility
 
 def catalog():
@@ -107,11 +109,13 @@ def test_settings_are_evaluation_protocols_not_training_buckets():
         assert len(s['trainingByResult'])==len(s['resultIds'])
         assert sum(x['count'] for x in s['trainingOptions'])==len(s['resultIds'])
 
-def test_lajepa_published_scopes():
-    import json
-    library = json.loads((ROOT/'data/library.json').read_text(encoding='utf-8'))
-    board = json.loads((ROOT/library['boardIndexUrl']).read_text(encoding='utf-8'))
-    profile = {tid:s['evalId'] for s in board['settings'] for tid in s['trackIds']}
+def test_lajepa_archived_scopes():
+    # The paper archive includes the 20-task subset and alternate instructions.
+    # Both must keep their identity even though the SR leaderboard omits them.
+    _,_,tracks,results=read_catalog(ROOT)
+    selected,rows=curated_benchmark(ROOT,tracks,results)
+    normalized,rows,_=apply_quality(ROOT,selected,rows)
+    profile = {tid:s['evalId'] for s in build_settings(normalized,rows) for tid in s['trackIds']}
     assert profile['lajepa-twin-20'] == 'auto:jepa-wam-20'
     assert profile['lajepa-twin-clean'] == profile['lajepa-twin-full'] == 'auto:50-clean-random'
     assert profile['lajepa-plus-corrected'] == 'auto:original-instructions'

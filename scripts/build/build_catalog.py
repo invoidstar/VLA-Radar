@@ -11,9 +11,9 @@ from pathlib import Path
 from catalog_core import dumps,read_catalog,load_resources
 from paper_relations import load_relations,build_relation_views
 from reproducibility import load_reproducibility,build_reproducibility_views
-from benchmark_settings import build_settings
+from sr_boards import outputs as sr_outputs
 from benchmark_quality import apply_quality
-from official_boards import official_board_outputs
+from official_boards import load_snapshots
 from benchmark_taxonomy import load_taxonomy
 from experience_build import outputs as experience_outputs
 from tools_build import outputs as tools_outputs
@@ -95,12 +95,8 @@ def curated_benchmark(root, tracks, results):
 def outputs(root):
     m,records,tracks,results=read_catalog(root)
     comparison_tracks,comparison_results=curated_benchmark(root,tracks,results)
-    comparison_tracks,comparison_results,benchmark_registry=apply_quality(root,comparison_tracks,comparison_results)
-    full_taxonomy=load_taxonomy(root,tracks)  # full catalog stays academically auditable
-    visible_datasets={t['dataset'] for t in comparison_tracks}
-    taxonomy={**full_taxonomy,'benchmarks':{
-        name:item for name,item in full_taxonomy['benchmarks'].items() if name in visible_datasets
-    }}
+    comparison_tracks,comparison_results,_=apply_quality(root,comparison_tracks,comparison_results)
+    load_taxonomy(root,tracks)
     paper_ids={r['paper']['id'] for r in records}
     resources=load_resources(root,paper_ids)
     relations=load_relations(root,paper_ids)
@@ -112,23 +108,8 @@ def outputs(root):
     out={'data/papers.json':dumps(legacy)};summaries=[];light=[]
     cardkeys={'id','name','title','team','venue','firstPublished','collectionMonth','topics','tags','priority','hasCautionaryResult','findings','versionNote','arxiv','doi','paperUrl'}
     superseded={x['supersedes'] for x in results if x['evidence']=='checked' and x['supersedes']}
-    bytrack={t['id']:[] for t in comparison_tracks};bypaper={r['paper']['id']:[] for r in records}
+    bypaper={r['paper']['id']:[] for r in records}
     for row in results:bypaper[row['paperId']].append(row)
-    for row in comparison_results:bytrack[row['trackId']].append(row)
-    indexed_tracks=[]
-    for t in comparison_tracks:
-        rows=bytrack[t['id']]
-        path=hashed(f'data/boards/{t["id"]}',{'schemaVersion':1,'trackId':t['id'],'results':rows},out)
-        indexed_tracks.append({**t,'resultUrl':path,'resultCount':len(rows)})
-    setting_records=build_settings(comparison_tracks,comparison_results)
-    trackmap={t['id']:t for t in comparison_tracks};resultmap={r['id']:r for r in comparison_results};indexed_settings=[]
-    for setting in setting_records:
-        setting_tracks=[trackmap[tid] for tid in setting['trackIds']]
-        setting_rows=[resultmap[rid] for rid in setting['resultIds']]
-        shard_setting={k:v for k,v in setting.items() if k!='resultIds'}
-        path=hashed(f'data/settings/{setting["id"]}',{'schemaVersion':1,'settingId':setting['id'],'setting':shard_setting,'tracks':setting_tracks,'results':setting_rows},out)
-        public={k:v for k,v in setting.items() if k not in {'resultIds','trainingByResult'}}
-        indexed_settings.append({**public,'resultUrl':path})
     for r in records:
         p=r['paper'];out[f'data/details/{p["id"]}.json']=dumps(r) # stable public compatibility URL
         detail=hashed(f'data/details/{p["id"]}',r,out)
@@ -146,18 +127,17 @@ def outputs(root):
     out['data/catalog.json']=dumps({'schemaVersion':1,**meta,'papers':summaries}) # old integrations
     searchkeys={'id','name','title','team','tags','topics','contribution','findings','insight','limitations','venue','publicationStatus','arxiv','firstPublished'}
     searchurl=hashed('data/search-index',{'schemaVersion':1,'topics':m['topics'],'papers':[{k:r['paper'][k] for k in sorted(searchkeys)} for r in records]},out)
-    official_boards=official_board_outputs(root,out,paper_ids,hashed)
-    boardurl=hashed('data/board-index',{'schemaVersion':1,'updatedAt':m['updatedAt'],'tracks':indexed_tracks,'settings':indexed_settings,'taxonomy':taxonomy,'benchmarkRegistry':benchmark_registry,'officialBoards':official_boards,'resultCount':len(comparison_results),'settingCount':len(indexed_settings)},out)
-    # Coverage and follow/navigation use the same public comparison universe.
-    # Canonical Result Reports and paper-detail evidence above remain complete.
+    # Source snapshots and the coverage map remain research evidence, never extra leaderboards.
+    load_snapshots(root,paper_ids)
+    boardurl,leaderboards=sr_outputs(root,m['updatedAt'],comparison_tracks,comparison_results,out,hashed)
     experience,indexurl=experience_outputs(root,records,comparison_tracks,comparison_results);out.update(experience)
     tools,toolsurl=tools_outputs(root,records,comparison_tracks,comparison_results,experience,indexurl);out.update(tools)
     # V3.1: validate each original paragraph/source pointer and emit only public commentary shards.
     # Never load original PDF bytes, full translations or Base64 figures into the site catalog.
-    readings, reading_index = close_reading_outputs(root, records, tracks)
+    readings, reading_index = close_reading_outputs(root, records, tracks, leaderboards['results'])
     out.update(readings)
     out['data/library.json']=compact({'schemaVersion':1,**meta,'searchUrl':searchurl,'boardIndexUrl':boardurl,'experienceUrl':indexurl,'toolsUrl':toolsurl,'closeReadings':reading_index,'papers':light})
-    out['data/leaderboards.json']=dumps({'schemaVersion':1,'updatedAt':m['updatedAt'],'tracks':comparison_tracks,'settings':setting_records,'taxonomy':taxonomy,'benchmarkRegistry':benchmark_registry,'officialBoards':official_boards,'results':comparison_results})
+    out['data/leaderboards.json']=dumps(leaderboards)
     return out
 
 def build(root,check=False):

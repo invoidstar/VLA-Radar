@@ -1,7 +1,7 @@
-"""Real-browser verification of the three source-pinned official benchmark snapshots."""
+"""Real HTTP checks that historical snapshots and sub-boards stay out of SR rankings."""
 from pathlib import Path
 from urllib.parse import urlencode
-import os
+import json
 import shutil
 import socket
 import subprocess
@@ -21,101 +21,134 @@ server=subprocess.Popen(['python','-m','http.server',str(port),'--bind','127.0.0
     cwd=PUBLIC,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
 time.sleep(.3)
 base=f'http://127.0.0.1:{port}/'
+with (ROOT/'catalog/sr-leaderboards.json').open(encoding='utf-8') as handle:
+    selected={b['dataset']:b['records'] for b in json.load(handle)['boards']}
+lib=json.loads((PUBLIC/'data/library.json').read_text(encoding='utf-8'))
+index=json.loads((PUBLIC/lib['boardIndexUrl']).read_text(encoding='utf-8'))
+boards=json.loads((PUBLIC/'data/leaderboards.json').read_text(encoding='utf-8'))
+requests=[]
 errors=[]
 count=0
+
+
 def check(label,result):
     global count
     assert result,label
     count+=1
-def show(page,dataset,cases=False):
-    q={'view':'leaderboards','dataset':dataset}
-    if cases:q['lbType']='cases'
-    page.goto(base+'?'+urlencode(q),wait_until='networkidle')
-    page.wait_for_selector('.setting-table')
+
+
+def show(page,dataset,**legacy):
+    args={'view':'leaderboards','dataset':dataset,**legacy}
+    page.goto(base+'?'+urlencode(args),wait_until='networkidle')
+    page.wait_for_selector('.sr-board #bf-plot [data-report]')
+    current=page.locator('.sr-board').get_attribute('data-dataset')
+    if dataset in selected:
+        check(f'{dataset} stays on its own board',current==dataset)
+    else:
+        check(f'{dataset} cannot open an unlisted board',current in selected and current!=dataset)
+        check('retired dataset notice tells the reader which board opened',
+              current in page.locator('.sr-retired').inner_text())
+    check('old URL controls are discarded',page.evaluate(
+        "Array.from(new URLSearchParams(location.search).keys()).every(k=>['view','dataset'].includes(k))"))
+    return current
+
+
+def verify_board(page,dataset):
+    label=dataset+' · '
+    scope=next(s for s in index['settings'] if s['dataset']==dataset)
+    rows=[r for r in boards['results'] if r['settingId']==scope['id']]
+    expected=selected[dataset]
+    check(label+'one primary board',page.locator('.sr-board').count()==1 and
+          page.locator('.sr-board').get_attribute('data-dataset')==dataset)
+    check(label+'only SR in percent ranks the board',scope['metric']=='SR' and
+          scope['unit']=='percent' and scope['direction']=='higher')
+    check(label+'no official, configuration or case-study controls',not page.locator(
+        '.benchmark-official, .official-table, [data-official-model], [data-board-kind], '
+        '[data-rows-mode], #setting-select, .setting-advanced-link, #lb-track, #lb-group').count())
+    check(label+'all source IDs are explicitly reviewed',
+          len(rows)==scope['resultCount']==len(expected) and {r['id'] for r in rows}==set(expected))
+    check(label+'all scores are primary author reports',all(
+        r['evidence']=='checked' and r['sourceClass']=='paper-reported' and
+        r['attribution']=='author-reported' and r['displayTier'] not in ('sweep','reference')
+        for r in rows))
+    check(label+'no duplicated models',len({r['method'].strip().casefold() for r in rows})==len(rows))
+    check(label+'every SR comes from the selected overall column',all(
+        r['sourceColumn']==expected[r['id']] and r['values']['SR']==source_sr[r['id']] for r in rows))
+
+    points=page.locator('#bf-plot [data-report]')
+    check(label+'overview limits the list to ten reports',points.count()==min(10,len(rows)))
+    if len(rows)>10:
+        page.locator('#sr-expand').click()
+        page.wait_for_function("n=>document.querySelectorAll('#bf-plot [data-report]').length===n",arg=len(rows))
+    shown=points.evaluate_all("""els=>els.map(el=>({
+        id:el.dataset.report, label:el.getAttribute('aria-label'),
+        sr:[...el.querySelectorAll('text')].find(t=>t.textContent.endsWith('%'))?.textContent
+    }))""")
+    check(label+'expansion contains every selected report and no other rows',
+          len(shown)==len(rows) and {r['id'] for r in shown}==set(expected))
+    check(label+'displayed percentages match source values in descending order',
+          all(r['sr'] is not None and float(r['sr'][:-1])==source_sr[r['id']] for r in shown)
+          and [source_sr[r['id']] for r in shown]==sorted((source_sr[i] for i in expected),reverse=True))
+    by_id={r['id']:r for r in rows}
+    check(label+'accessible labels identify each source model',
+          all(by_id[r['id']]['method'] in r['label'] for r in shown))
+
+
 try:
     with sync_playwright() as p:
         browser=p.chromium.launch(executable_path=shutil.which('chromium') or shutil.which('google-chrome'),
             headless=True,args=['--no-sandbox'])
         page=browser.new_page(viewport={'width':1440,'height':1000})
         page.on('pageerror',lambda err:errors.append(str(err)))
+        page.on('request',lambda req:requests.append(req.url))
+        settings=index['settings']
+        check('one SR main board per admitted dataset',
+              len(selected)==len(settings)<=10 and {s['dataset'] for s in settings}==set(selected))
+        check('no remaining results from old official tables or custom tracks',
+              len(boards['results'])==sum(len(rows) for rows in selected.values()))
+        source_sr={}
+        for records in selected.values():
+            for rid,column in records.items():
+                source=json.loads((ROOT/'catalog/results'/f'{rid}.json').read_text(encoding='utf-8'))
+                source_sr[rid]=source['values'][column]
+
         show(page,'LIBERO')
-        check('LIBERO audit summary exists',page.locator('.benchmark-audit-note').count()==1)
-        check('LIBERO has no fabricated source-complete official leaderboard',
-            page.locator('.benchmark-official').count()==0)
-        show(page,'RoboTwin')
-        page.wait_for_selector('.benchmark-official summary')
-        check('RoboTwin snapshot is dated and pinned',
-            '2026-10-21' in page.locator('.benchmark-official summary').inner_text())
-        page.locator('.benchmark-official summary').click()
-        page.wait_for_selector('[data-official-model="PatchWAM"]')
-        check('CloudRobo-WM official source addition is present', page.locator('[data-official-model="CloudRobo-WM"]').count()==1)
-        check('MWA-Phoenix official source addition is present', page.locator('[data-official-model="MWA-Phoenix"]').count()==1)
-        check('RoboTwin top score keeps percent semantics',
-            '79.14%' in page.locator('[data-official-model="PatchWAM"] .official-score').inner_text())
-        page.locator('[data-official-dimension]').select_option('Random')
-        check('RoboTwin random evaluation remains distinct',
-            '66.72%' in page.locator('[data-official-model="PatchWAM"] .official-score').inner_text())
-        page.locator('[data-official-all]').click()
-        check('All 27 source-pinned RoboTwin submissions remain available',
-            page.locator('.official-table tbody tr').count()==27)
-        check('Research paper comparison remains a separate table',
-            page.locator('.setting-table').count()==1)
-        show(page,'RoboDojo')
-        page.locator('.benchmark-official summary').click()
-        check('Current official source SHA-pinned without stale lag notice',
-            page.locator('.official-live-notice').count()==0)
-        page.wait_for_selector('[data-official-model="PhysBrain-1.5-VLA-3B"]')
-        page.locator('[data-official-all]').click()
-        page.wait_for_selector('[data-official-model="VPP2"]')
-        check('VPP2 has previously verified paper linkage',
-            'p125' in page.locator('[data-official-model="VPP2"] .official-paper-id').inner_text())
-        check('Simate-beta stays unpublished despite official eval adapter',
-            page.locator('[data-official-model="Simate-beta"] .official-model-status').count()==1 and
-            page.locator('[data-official-model="Simate-beta"] .official-model-resource').count()==1 and
-            '论文关系未核验' in page.locator('[data-official-model="Simate-beta"]').inner_text())
-        check('Rex-M1 Preview exposes pinned adapter, not a paper ID',
-            page.locator('[data-official-model="Rex-M1 Preview"] .official-model-resource').count()==1 and
-            '论文未发布' in page.locator('[data-official-model="Rex-M1 Preview"]').inner_text())
-        check('Liber-0 Lite inference reference does not imply training released',
-            page.locator('[data-official-model="Liber-0 Lite"] .official-model-resource').count()==1 and
-            '论文待发布' in page.locator('[data-official-model="Liber-0 Lite"]').inner_text())
-        check('Liber-0 Preview remains distinct with no guessed adapter link',
-            page.locator('[data-official-model="Liber-0 Preview"] .official-model-status').count()==1 and
-            page.locator('[data-official-model="Liber-0 Preview"] .official-model-resource').count()==0)
-        page.locator('[data-official-measure]').select_option('sr')
-        check('RoboDojo SR is percent, never partial-progress Score',
-            '32.26%' in page.locator('[data-official-model="VPP2"] .official-score').inner_text())
-        check('All 67 Open source-pinned simulation submissions visible',
-            page.locator('.official-table tbody tr').count()==67)
-        page.select_option('[data-official-group]','base')
-        page.locator('[data-official-all]').click()
-        check('No-Open group preserves unranked submissions',
-              page.locator('.official-table tbody tr').count()==27 and
-              page.locator('[data-official-model="HexaShell"] td').first.inner_text()=='—' and
-              page.locator('[data-official-model="PhysicalRSI"]').count()==1)
-        show(page,'RoboDojo real')
-        page.locator('.benchmark-official summary').click()
-        check('Real current official 14 model source no stale warning',
-            page.locator('.official-live-notice').count()==0)
-        page.wait_for_selector('[data-official-model="SLA-Preview"]',timeout=20000)
-        check('SLA-Preview leads source-pinned real board',
-            page.locator('[data-official-model="SLA-Preview"]').count()==1)
-        check('RoboDojo Real is a public standardized Benchmark, not a paper case study',
-            page.locator('[data-board-kind="benchmark"]').get_attribute('aria-pressed')=='true')
-        page.wait_for_selector('[data-official-model="OpenWAM-α"]')
-        page.locator('[data-official-all]').click()
-        page.locator('[data-official-measure]').select_option('sr')
-        check('All 14 official real entries retained',
-            page.locator('.official-table tbody tr').count()==14)
-        check('Genuine zero success is displayed as zero, not missing',
-            '0.00%' in page.locator('[data-official-model="DM0"] .official-score').inner_text())
-        page.set_viewport_size({'width':390,'height':850})
-        check('Official view avoids mobile page overflow',
-            page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'))
-        page.screenshot(path=str(OUT/'robodojo-real-mobile.png'))
+        visible=page.locator('[data-setting-dataset]').evaluate_all('(els)=>els.map(el=>el.dataset.settingDataset)')
+        check('no tabs for retired datasets',len(visible)==len(selected) and set(visible)==set(selected))
+        for dataset in selected:
+            if page.locator('.sr-board').get_attribute('data-dataset')!=dataset:
+                page.locator(f'[data-setting-dataset="{dataset}"]').click()
+                page.wait_for_selector(f'.sr-board[data-dataset="{dataset}"] #bf-plot [data-report]')
+            verify_board(page,dataset)
+
+        # Links shared before SR-only publication must never load the old snapshots.
+        for dataset,params in (
+            ('RoboDojo',dict(lbRows='all',lbType='cases',lbMetric='Score',lbOrder='asc')),
+            ('RoboDojo real',dict(lbRows='all',lbMetric='Score')),
+            ('RoboTwin',dict(lbRows='all',lbBrowse='all',setting='auto:clean-only')),
+            ('LIBERO',dict(lbType='cases',lbMetric='Haz-B',lbCols='all')),
+        ):
+            current=show(page,dataset,**params)
+            verify_board(page,current)
+        check('old links never fetch official or full leaderboard exports',
+              not any('/data/official' in u or '/data/leaderboards.json' in u or '/data/boards/' in u for u in requests))
+
+        for width in (740,390,320):
+            page.set_viewport_size({'width':width,'height':850})
+            page.wait_for_timeout(120)
+            check(f'overview fits at {width}px',page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'))
+        page.screenshot(path=str(OUT/'sr-mobile.png'))
+        page.locator('#bf-plot [data-report]').first.click()
+        page.wait_for_selector('dialog#bf-info[open]')
+        check('mobile evidence is reachable',page.locator('dialog#bf-info[open] a[href]').first.is_visible())
+        page.locator('[data-pair-start]').click()
+        page.wait_for_selector('#bf-pair select')
+        check('mobile comparison does not widen the page',
+              page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'))
+        page.screenshot(path=str(OUT/'sr-mobile-compare.png'))
         check('No browser JavaScript errors',not errors)
         browser.close()
 finally:
     server.terminate()
     server.wait(timeout=10)
-print(f'PASS: {count} official benchmark HTTP/browser assertions.')
+print(f'PASS: {count} SR admission and retired-link HTTP/browser assertions.')

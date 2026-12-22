@@ -130,20 +130,22 @@ try:
   page.locator('[data-note-tab="results"]').click();page.wait_for_timeout(300)
   page.keyboard.press('Escape');page.locator('.nav-link[data-view="leaderboards"]').click()
   try:
-   page.wait_for_selector('#setting-select',timeout=12000)
+   page.wait_for_selector('.sr-board[data-dataset="LIBERO"] #bf-plot [data-report]',timeout=12000)
   except Exception:
-   diagnostic={'status':'failure','stage':'benchmark-setting-render','url':page.url,'errors':errors,'console':console[-30:],'failedRequests':failed[-30:],'body':page.locator('body').inner_text()[:12000]}
+   diagnostic={'status':'failure','stage':'benchmark-sr-render','url':page.url,'errors':errors,'console':console[-30:],'failedRequests':failed[-30:],'body':page.locator('body').inner_text()[:12000]}
    (out/'benchmark-setting-failure.json').write_text(json.dumps(diagnostic,ensure_ascii=False,indent=2));print(json.dumps(diagnostic,ensure_ascii=False),flush=True)
    page.screenshot(path=str(out/'benchmark-setting-failure.png'),full_page=True)
    raise
-  assert page.locator('.setting-table').count()==1
-  page.locator('[data-setting-dataset="CALVIN"]').click();page.wait_for_selector('#setting-select')
-  page.wait_for_function('new URLSearchParams(location.search).get("dataset")==="CALVIN"')
-  assert page.locator('.setting-summary').is_visible() and page.locator('.setting-table').is_visible()
+  assert page.locator('.sr-board').count()==1
+  assert page.locator('#bf-plot [data-report]').count()==10
+  datasets=page.locator('[data-setting-dataset]').evaluate_all('(els)=>els.map(el=>el.dataset.settingDataset)')
+  assert 2<=len(datasets)<=10 and len(datasets)==len(set(datasets)),datasets
+  page.locator('[data-setting-dataset="RoboTwin"]').click()
+  page.wait_for_selector('.sr-board[data-dataset="RoboTwin"] #bf-plot [data-report]')
+  page.wait_for_function('new URLSearchParams(location.search).get("dataset")==="RoboTwin"')
+  assert page.locator('.sr-board').count()==1
+  assert page.locator('#setting-select, .setting-advanced-link, #lb-track').count()==0
   page.screenshot(path=str(out/'desktop.png'),full_page=False)
-  # Exact track analysis remains available as the advanced compatibility path.
-  page.locator('.setting-advanced-link').click();page.wait_for_selector('#lb-track')
-  assert 'CALVIN' in page.locator('.protocol-card').inner_text()
   assert not any('/data/leaderboards.json' in u for u in requests),requests
   page.locator('.nav-link[data-view="papers"]').click();page.wait_for_timeout(200)
   # Clear and test saved state persistence across a real HTTP reload.
@@ -154,7 +156,7 @@ try:
   assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1')
   page.screenshot(path=str(out/'mobile.png'),full_page=False)
   assert not errors, errors
-  (out/'audit.json').write_text(json.dumps({'status':'pass','tests':['HTTP initial lazy-load boundary','native MathML formula rendering','search worker index loading','official project/code resources and absent-placeholder behavior','verified paper lineage and same-series rendering','full reproducibility coverage with deep/baseline lazy cards and explicit unavailable weights','8-section notes','lifecycle tab','paper results tab','Setting-first CALVIN switching','advanced track compatibility','no full-board download','localStorage reload persistence','mobile overflow','no uncaught JS errors'],'errors':errors,'requestCount':len(requests),'environment':'local Chromium 1440x1000 and 390x844; not production or real mobile hardware'},indent=2))
+  (out/'audit.json').write_text(json.dumps({'status':'pass','tests':['HTTP initial lazy-load boundary','native MathML formula rendering','search worker index loading','official project/code resources and absent-placeholder behavior','verified paper lineage and same-series rendering','full reproducibility coverage with deep/baseline lazy cards and explicit unavailable weights','8-section notes','lifecycle tab','paper results tab','one primary SR board per dataset','LIBERO to RoboTwin switching','no full-board download','localStorage reload persistence','mobile overflow','no uncaught JS errors'],'errors':errors,'requestCount':len(requests),'environment':'local Chromium 1440x1000 and 390x844; not production or real mobile hardware'},indent=2))
   print('PASS browser HTTP integration, persistence, lazy-loading, worker search and mobile overflow')
   browser.close()
 finally:server.terminate();server.wait()
