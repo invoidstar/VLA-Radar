@@ -13921,6 +13921,286 @@
         "Clutter search"
       ],
       "source": "https://arxiv.org/html/2612.17172v1#S5.T7"
+    },
+    {
+      "id": "roboram-rm",
+      "dataset": "RMBench-Delta",
+      "name": "RMBench-Delta · RoboRAM · Table 1 · SR",
+      "version": "2611.39179v1",
+      "tasks": "附在同一容器的第一张表。五任务每项每种偏移五十次，部分无偏移行每项一百次。",
+      "split": "Table 1",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "附在同一容器的第一张表。五任务每项每种偏移五十次，部分无偏移行每项一百次。",
+      "trainingRegime": "只取普通完成率，列内为均值，标准误见原文。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Original",
+        "Backward",
+        "Forward"
+      ],
+      "source": "https://arxiv.org/html/2611.39179v1#S4.T2"
+    },
+    {
+      "id": "roboram-rm-recovery",
+      "dataset": "RMBench-Delta",
+      "name": "RMBench-Delta · RoboRAM · Table 1 · BSR / FSR",
+      "version": "2611.39179v1",
+      "tasks": "同五项的向后、向前无空抓恢复率，两个方向分开计算。",
+      "split": "Table 1",
+      "metric": "Recovery success without ghost actions",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "同五项的向后、向前无空抓恢复率，两个方向分开计算。",
+      "trainingRegime": "复用表一偏移执行记录，同时要求完成与过程中没有空抓。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "BSR",
+        "FSR"
+      ],
+      "source": "https://arxiv.org/html/2611.39179v1#S4.T2"
+    },
+    {
+      "id": "roboram-arena",
+      "dataset": "RoboMemArena-Delta",
+      "name": "RoboMemArena-Delta · RoboRAM · Table 2 · SR",
+      "version": "2611.39179v1",
+      "tasks": "合并展示的第二张表，八任务所有条件均每项五十次。",
+      "split": "Table 2",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "合并展示的第二张表，八任务所有条件均每项五十次。",
+      "trainingRegime": "只读 TSR，前两项基线为多任务检查点。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Original",
+        "Backward",
+        "Forward"
+      ],
+      "source": "https://arxiv.org/html/2611.39179v1#S4.T2"
+    },
+    {
+      "id": "roboram-arena-recovery",
+      "dataset": "RoboMemArena-Delta",
+      "name": "RoboMemArena-Delta · RoboRAM · Table 2 · BSR / FSR",
+      "version": "2611.39179v1",
+      "tasks": "八任务各四百个向后与向前回合，要求恢复时没有空抓。",
+      "split": "Table 2",
+      "metric": "Recovery success without ghost actions",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "八任务各四百个向后与向前回合，要求恢复时没有空抓。",
+      "trainingRegime": "第二表两个严格指标，未将其他参与者完成的步骤记给策略。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "BSR",
+        "FSR"
+      ],
+      "source": "https://arxiv.org/html/2611.39179v1#S4.T2"
+    },
+    {
+      "id": "roboram-real",
+      "dataset": "RoboRAM real",
+      "name": "RoboRAM real · RoboRAM · Table 4 · SR",
+      "version": "2611.39179v1",
+      "tasks": "真实机器人六项，每项每模型在每种条件各二十次，表四单步进度变化。",
+      "split": "Table 4",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "真实机器人六项，每项每模型在每种条件各二十次，表四单步进度变化。",
+      "trainingRegime": "固定训练后的权重，记录正常与人为改变进度后的整项完成率。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Original",
+        "Backward",
+        "Forward"
+      ],
+      "source": "https://arxiv.org/html/2611.39179v1#S4.T4"
+    },
+    {
+      "id": "roboram-real-recovery",
+      "dataset": "RoboRAM real",
+      "name": "RoboRAM real · RoboRAM · Table 4 · BSR / FSR",
+      "version": "2611.39179v1",
+      "tasks": "六项真机的两个偏移方向，每方向一百二十次，排除成功前的空抓。",
+      "split": "Table 4",
+      "metric": "Recovery success without ghost actions",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "六项真机的两个偏移方向，每方向一百二十次，排除成功前的空抓。",
+      "trainingRegime": "表四单步恢复，未混入另测的多步进度变化。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "BSR",
+        "FSR"
+      ],
+      "source": "https://arxiv.org/html/2611.39179v1#S4.T4"
+    },
+    {
+      "id": "wm-horizon-main",
+      "dataset": "RoboTwin",
+      "name": "RoboTwin · WM-Horizon · Table 1 · SR",
+      "version": "2612.24268v1",
+      "tasks": "十五任务，共用冻结 Motus 检查点，预测长度十六步，报告三个种子的任务平均。",
+      "split": "Table 1",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "十五任务，共用冻结 Motus 检查点，预测长度十六步，报告三个种子的任务平均。",
+      "trainingRegime": "比较固定长度、随机长度、动作自注意力方法和视觉相对注意力。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Average"
+      ],
+      "source": "https://arxiv.org/html/2612.24268v1#S5.T1"
+    },
+    {
+      "id": "wm-horizon-cost",
+      "dataset": "RoboTwin",
+      "name": "RoboTwin · WM-Horizon · Table 3 · SR",
+      "version": "2612.24268v1",
+      "tasks": "七项代表任务单独统计，录入完整成功率，调用次数保留在笔记。",
+      "split": "Table 3",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "七项代表任务单独统计，录入完整成功率，调用次数保留在笔记。",
+      "trainingRegime": "固定 Motus，允许单次计划执行不同数量的动作。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Average"
+      ],
+      "source": "https://arxiv.org/html/2612.24268v1#S5.T3"
+    },
+    {
+      "id": "wm-horizon-casa",
+      "dataset": "RoboCasa",
+      "name": "RoboCasa · WM-Horizon · Table 2 · SR",
+      "version": "2612.24268v1",
+      "tasks": "八个 RoboCasa 任务各五十次。按任务转置原表，隔列仅取成功率。",
+      "split": "Table 2",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "八个 RoboCasa 任务各五十次。按任务转置原表，隔列仅取成功率。",
+      "trainingRegime": "冻结 Cosmos-Policy，比较八、十六、三十二步和自适应。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Cab to counter",
+        "Counter to cab",
+        "Open double",
+        "Faucet off",
+        "Coffee",
+        "Double close",
+        "Single close",
+        "Faucet on",
+        "Average"
+      ],
+      "source": "https://arxiv.org/html/2612.24268v1#S5.T2"
+    },
+    {
+      "id": "wm-horizon-real",
+      "dataset": "WMH R1 Pro real",
+      "name": "WMH R1 Pro real · WM-Horizon · Table 6 · SR",
+      "version": "2612.24268v1",
+      "tasks": "真机拿桃、丢纸球、丢塑料瓶，每项二十次，原表成功次数乘五换算百分数。",
+      "split": "Table 6",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "真机拿桃、丢纸球、丢塑料瓶，每项二十次，原表成功次数乘五换算百分数。",
+      "trainingRegime": "三个任务复用同一 Motus，预测上限和仿真十五项不同。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Peach",
+        "Paper",
+        "Bottle"
+      ],
+      "source": "https://arxiv.org/html/2612.24268v1#S5.T6"
+    },
+    {
+      "id": "interval-motion-libero",
+      "dataset": "LIBERO",
+      "name": "LIBERO · Interval Motion Supervision · Table 3 · SR",
+      "version": "2611.27171v1",
+      "tasks": "LIBERO，1.2 秒连续缺口，严格匹配读取次数与训练开销。",
+      "split": "Table 3",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "LIBERO，1.2 秒连续缺口，严格匹配读取次数与训练开销。",
+      "trainingRegime": "仅保留原表最后一行的成功率，前几行都是资源用量。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Average"
+      ],
+      "source": "https://arxiv.org/html/2611.27171v1#S4.T3"
+    },
+    {
+      "id": "interval-motion-width",
+      "dataset": "LIBERO",
+      "name": "LIBERO · Interval Motion Supervision · Table 4 · SR",
+      "version": "2611.27171v1",
+      "tasks": "只使用两成示范，十步窗口。列名区分缺口宽度与目标缺失比例。",
+      "split": "Table 4",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "只使用两成示范，十步窗口。列名区分缺口宽度与目标缺失比例。",
+      "trainingRegime": "线性参考输入配合预测区间，按表四转置。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "1.2s 30%",
+        "1.2s 50%",
+        "1.2s 70%",
+        "2s 70%",
+        "3s 70%"
+      ],
+      "source": "https://arxiv.org/html/2611.27171v1#S4.T4"
+    },
+    {
+      "id": "interval-motion-twin",
+      "dataset": "RoboTwin",
+      "name": "RoboTwin · Interval Motion Supervision · Table 6 · SR",
+      "version": "2611.27171v1",
+      "tasks": "十任务，按第一视角缺口分布模拟真实缺标。",
+      "split": "Table 6",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "十任务，按第一视角缺口分布模拟真实缺标。",
+      "trainingRegime": "250 条训练示范，五千次更新，预测与执行均为五十步。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Average"
+      ],
+      "source": "https://arxiv.org/html/2611.27171v1#S4.T6"
+    },
+    {
+      "id": "interval-motion-real",
+      "dataset": "Interval Motion real",
+      "name": "Interval Motion real · Interval Motion Supervision · Table 7 · SR",
+      "version": "2611.27171v1",
+      "tasks": "真机五任务每项五十回合，作者按任务等权。",
+      "split": "Table 7",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "真机五任务每项五十回合，作者按任务等权。",
+      "trainingRegime": "比较纯机器人数据、多种人类标签处理与线性参考加预测区间。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Towels",
+        "Flowers",
+        "Rolls",
+        "Trash",
+        "Blocks",
+        "Average"
+      ],
+      "source": "https://arxiv.org/html/2611.27171v1#S4.T7"
     }
   ]
 }
