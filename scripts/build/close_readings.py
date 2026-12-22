@@ -85,6 +85,9 @@ def validate_reading(data, known_papers, known_tracks):
             for k in ("title", "sourcePageLabel", "argumentRole", "function", "criticalNote"):
                 check_text(unit.get(k), uid + "." + k, 2, 1600)
             require(re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", unit.get("htmlAnchor", "")), uid + " arXiv HTML anchor")
+            if "splitBefore" in unit:
+                check_text(unit["splitBefore"], uid + " split marker", 4, 48)
+                require(kind == "paragraph" and len(unit["splitBefore"].split()) <= 6, uid + " split marker")
             page = unit.get("pdfPage")
             require(type(page) is int and 1 <= page <= 150, uid + " page")
             require(unit.get("sourceUrl") == data["pdfUrl"] + "#page=" + str(page), uid + " PDF page location")
@@ -96,6 +99,14 @@ def validate_reading(data, known_papers, known_tracks):
                 require(len(term["text"].split()) <= 6, uid + " keyword quote too long")
             refs = unit.get("evidenceTracks", [])
             require(isinstance(refs, list) and all(ref in known_tracks for ref in refs), uid + " unknown Benchmark track")
+    by_anchor = {}
+    for sec in sections:
+        for unit in sec["units"]:
+            by_anchor.setdefault(unit["htmlAnchor"], []).append(unit)
+    for anchor, group in by_anchor.items():
+        require(len(group) <= 2 and "splitBefore" not in group[0]
+                and (len(group) == 1 or (group[0]["kind"] == "paragraph" and "splitBefore" in group[1])),
+                "ambiguous source location " + anchor)
     require(counts == data.get("totals"), "stored totals do not match source records: " + repr(counts))
     require(counts["paragraphs"] > 0, "no original paragraph locations")
     origin = data.get("origin", {})

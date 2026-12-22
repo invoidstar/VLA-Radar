@@ -46,6 +46,13 @@ class CloseReadingTests(unittest.TestCase):
         self.assertTrue(all(u["sourceUrl"].endswith("#page="+str(u["pdfPage"])) for u in units))
 
 
+    def test_distinct_highlight_ranges(self):
+        changed=copy.deepcopy(self.doc)
+        units={u["id"]:u for s in changed["sections"] for u in s["units"]}
+        del units["P006"]["splitBefore"]
+        with self.assertRaisesRegex(ValueError,"ambiguous source location"):
+            validate_reading(changed,self.paper_ids,self.track_ids)
+
     def test_builder_returns_lazy_shards(self):
         files,index=outputs(ROOT,self.records,self.tracks)
         self.assertEqual({x["paperId"] for x in index}, {p.stem for p in (ROOT/"catalog/close-readings").glob("p*.json")})

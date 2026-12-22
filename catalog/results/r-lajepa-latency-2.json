@@ -1,0 +1,20 @@
+{
+  "id": "r-lajepa-latency-2",
+  "paperId": "p218",
+  "method": "La-JEPA B",
+  "trackId": "lajepa-latency",
+  "values": {
+    "Optimized": 0.02516,
+    "CUDA graphs": 0.04235,
+    "Eager": 0.09821
+  },
+  "evidence": "checked",
+  "verifiedAt": "2026-12-22",
+  "source": "https://arxiv.org/html/2611.08156v2#A3.T16",
+  "sourceVersion": "arXiv 2611.08156v2",
+  "locator": "Table 16 · La-JEPA B · 十步去噪 · 32 动作",
+  "attribution": "author-reported",
+  "trainingData": "保留各自的原生输入、编码器和推理精度。La-JEPA L 计时版采用最后八层 LoRA。",
+  "evaluationNotes": "预测 32 步动作，十步去噪。单张消费级 GPU，批量 1，预热 20 次后取 100 次调用中位数。计入输入准备、传输、编码和主机端输出，不含机器人通信。原表毫秒除以 1,000 换成秒。 原表毫秒读数为 25.16、42.35、98.21。 数据取自论文，未独立复现。",
+  "supersedes": ""
+}
