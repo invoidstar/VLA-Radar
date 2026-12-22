@@ -103,7 +103,13 @@ try:
         search.fill(target['method'].lower())
         wait_ids(page,[target['id']])
         yes('model search is case insensitive and reaches lower-ranked rows',visible_ids(page)==[target['id']])
-        yes('single result cannot be paired with itself',page.locator('[data-figure="pair"]').is_disabled())
+        page.locator('[data-figure="pair"]').click()
+        searched_pair=page.locator('#bf-pair select')
+        yes('a unique match is kept as A when comparison reopens all models',
+            searched_pair.first.input_value()==target['id'] and searched_pair.last.locator('option').count()==len(ids))
+        yes('single result cannot be paired with itself',searched_pair.last.input_value()!=target['id']
+            and searched_pair.last.locator('option[value="'+target['id']+'"]').is_disabled())
+        page.locator('[data-figure="overview"]').click()
         search.fill('nonexistentmodel987654321')
         wait_ids(page,[])
         yes('no-match search removes stale scores',not visible_ids(page))
