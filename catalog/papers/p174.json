@@ -1,0 +1,410 @@
+{
+  "schemaVersion": 2,
+  "paper": {
+    "id": "p174",
+    "name": "CoT-WAM",
+    "title": "CoT-WAM: Collaborative Training of Vision-Language Models and World-Action Models via Plan Latents",
+    "team": "Jinhao Zhang, Yushen Zuo, Ke Rui et al.",
+    "venue": "arXiv",
+    "publicationType": "preprint",
+    "publicationStatus": "arXiv v2 预印本",
+    "firstPublished": "2026-11-18",
+    "dateNote": "首次公开日期以 arXiv v1 为据。",
+    "collectionMonth": "2026-12",
+    "versionNote": "已核对 arXiv 2611.23803v2 方法与原表，首发日保留 v1 日期。",
+    "topics": [
+      "world",
+      "action"
+    ],
+    "tags": [
+      "连续计划",
+      "目标图像",
+      "阶段训练"
+    ],
+    "priority": "deep",
+    "contribution": "以八个连续查询连接视觉语言模型与世界动作模型，先学会表达意图，再训练连续控制。",
+    "findings": "LIBERO 99.00%，同策略在 Plus 为 78.60%，CALVIN 平均连续完成 4.54 项。",
+    "limitations": "目标时刻固定，缺乏可达性判别。组合任务用过相应划分的示范。",
+    "insight": "读结果时区分潜在计划、显式规划器和直接增加子任务标签三种干预。",
+    "readingFocus": "LIBERO、CALVIN、RoboCasa-Kitchen、LIBERO-Plus、LIBERO-PRO、RoboCasa365、CoT-WAM real",
+    "evidence": "checked",
+    "evidenceNote": "作者报告及实验条件，未独立复现。",
+    "hasCautionaryResult": true,
+    "sources": [
+      {
+        "label": "首发版本",
+        "url": "https://arxiv.org/abs/2611.23803v1"
+      },
+      {
+        "label": "正文与实验 · v2",
+        "url": "https://arxiv.org/html/2611.23803v2"
+      }
+    ],
+    "paperUrl": "https://arxiv.org/abs/2611.23803v2",
+    "arxiv": "2611.23803",
+    "doi": ""
+  },
+  "publication": {
+    "firstArxivAt": "2026-11-18",
+    "firstArxivSource": "https://arxiv.org/abs/2611.23803v1",
+    "latestArxivVersion": "v2",
+    "latestArxivAt": "2026-11-19",
+    "status": "preprint",
+    "venue": "arXiv",
+    "doi": "",
+    "acceptedAt": null,
+    "publishedAt": null,
+    "lastCheckedAt": "2026-12-22",
+    "history": [
+      {
+        "kind": "arxiv_first",
+        "date": "2026-11-18",
+        "observedAt": "2026-12-22",
+        "venue": "arXiv",
+        "source": "https://arxiv.org/abs/2611.23803v1",
+        "note": "原始提交日期。"
+      },
+      {
+        "kind": "arxiv_version",
+        "date": "2026-11-19",
+        "observedAt": "2026-12-22",
+        "venue": "arXiv",
+        "source": "https://arxiv.org/abs/2611.23803v2",
+        "note": "按最新 v2 核对正文与对应原表。"
+      }
+    ],
+    "alerts": []
+  },
+  "note": {
+    "status": "expanded",
+    "updatedAt": "2026-12-22",
+    "verifiedAt": "2026-12-22",
+    "version": "arXiv 2611.23803v2 · 方法与实验",
+    "sections": [
+      {
+        "id": "reading-1",
+        "title": "计划要以什么形式传给控制器",
+        "body": "“把水果收进容器”可以分成先伸手、抓取、移动和放下。只输出一段文字容易丢失水果与手的相对位置。只预测正常的未来画面又可能产生多条看起来合理的轨迹，其中只有一条满足用户指令。作者希望把两类约束放在同一组中间变量里，使高层计划带着场景信息进入低层控制，同时避免部署时逐字生成指令。",
+        "sources": [
+          {
+            "label": "arXiv 2611.23803v2 · S1",
+            "url": "https://arxiv.org/html/2611.23803v2#S1"
+          }
+        ]
+      },
+      {
+        "id": "reading-2",
+        "title": "沿着八个查询读图一",
+        "body": "从 Qwen3-VL-4B-Instruct 出发，视觉语言端读取当前观察和任务，让可训练查询抽取连续意图。投影后供基于 Wan2.2-TI2V-5B 的世界动作端使用。先生成目标的视觉表示，随后让动作专家借助这一条件预测控制序列。这里的目标表示可以保留空间布局。只有检查目标变化能否改变动作，才有理由进一步把它解释为计划。",
+        "sources": [
+          {
+            "label": "arXiv 2611.23803v2 · S4.F1",
+            "url": "https://arxiv.org/html/2611.23803v2#S4.F1"
+          }
+        ]
+      },
+      {
+        "id": "reading-3",
+        "title": "掩码决定训练信号经过哪里",
+        "body": "文本预测位置可以看前面的目标文字和意图查询，不能绕过查询直接读原来的图像或任务。这个限制让语言损失有机会约束瓶颈。在常规控制任务上文字答案就是原指令，主要要求保真。在厨房组合任务上答案改为当前子任务的标注，此时网络还得推断进度。这两种监督的成本与难度不相同。",
+        "sources": [
+          {
+            "label": "arXiv 2611.23803v2 · S4.F2",
+            "url": "https://arxiv.org/html/2611.23803v2#S4.F2"
+          }
+        ]
+      },
+      {
+        "id": "reading-4",
+        "title": "训练时为什么推迟加入控制",
+        "body": "前一万步用文本、目标和视频损失，权重分别为 0.05、1 和 1，动作权重为零。随后从视频专家插值初始化动作专家，固定语言视觉端和投影，六万步中让目标、视频与动作损失各占单位权重。两阶段都用全局批量 64。一次性训练的对照只做六万步，故其差距同时包含训练时长、初始化与参数冻结的差别。",
+        "sources": [
+          {
+            "label": "arXiv 2611.23803v2 · A1.T6",
+            "url": "https://arxiv.org/html/2611.23803v2#A1.T6"
+          }
+        ]
+      },
+      {
+        "id": "reading-5",
+        "title": "从演示片段到在线决策",
+        "body": "常规训练窗口覆盖 32 个控制步，每隔四步取图，包含起点和终点共九帧。LIBERO 与 CALVIN 把腕部和外部相机画面各缩放到 224 像素见方后横向拼接。推理保留当前图像与指令，移除作为监督的未来视频和任务文字位置。目标去噪到一半就固定供动作分支使用，训练时混合干净和带噪的目标，降低这种截断带来的条件偏差。",
+        "sources": [
+          {
+            "label": "arXiv 2611.23803v2 · A1.SS2",
+            "url": "https://arxiv.org/html/2611.23803v2#A1.SS2"
+          }
+        ]
+      },
+      {
+        "id": "reading-6",
+        "title": "目标分支与目标监督的区别",
+        "body": "Plus 上去掉整个目标分支为 73.65%，只撤掉第一阶段目标监督为 73.85%，两者都低于完整模型。单独去掉文本监督仍有 76.70%。两个视觉干预的结果很近，但样本波动未知，不宜据此认定分支没有用。去掉视觉语言接口改用固定的指令嵌入后还有 68.65%，这也说明与基础模型的全部差距不能归给新接口。",
+        "sources": [
+          {
+            "label": "arXiv 2611.23803v2 · S5.T4",
+            "url": "https://arxiv.org/html/2611.23803v2#S5.T4"
+          }
+        ]
+      },
+      {
+        "id": "reading-7",
+        "title": "目标预测有两种可能的错误",
+        "body": "固定时间窗的末端可能恰好停在抓取中途，图像目标未必对应可执行的子任务边界。即使画面中的结果满足指令，也可能无法从当前姿态到达。复查失败时可把目标对象预测错、选对对象但到达不了、到达后夹持失败分开，再比较延长目标窗口与加入显式可达性反馈各自改变了哪一项。",
+        "sources": [
+          {
+            "label": "arXiv 2611.23803v2 · A4",
+            "url": "https://arxiv.org/html/2611.23803v2#A4"
+          }
+        ]
+      },
+      {
+        "id": "reading-8",
+        "title": "LIBERO · Table 1 成功率",
+        "body": "四套共四十项任务的闭环成功率。\n单独训练 LIBERO 策略，两行均未用额外机器人预训练。\n长任务改善最大，物体项略有回落。即使基线已接近满分，仍要分项检查。\n按表内数值复算，CoT-WAM 相比 Fast-WAM，Spatial 高 0.4 个百分点，Object 低 0.6 个百分点，Goal 高 2.4 个百分点，Long 高 3.4 个百分点，Average 高 1.4 个百分点。两者在 Object 与 Long 上的优劣次序相反。",
+        "sources": [
+          {
+            "label": "arXiv 2611.23803v2 · S5.T1",
+            "url": "https://arxiv.org/html/2611.23803v2#S5.T1"
+          }
+        ]
+      },
+      {
+        "id": "reading-9",
+        "title": "CALVIN · Table 1 过程得分",
+        "body": "ABC 训练、D 环境测试，连续五项指令，记录平均完成长度。\n只用对应语言标注片段训练。\n4.54 表示完成项数的期望，无法由此倒推出完整通过第五项的比例。\n按表内数值复算，CoT-WAM 相比 Fast-WAM，Average length 高 0.41 分。",
+        "sources": [
+          {
+            "label": "arXiv 2611.23803v2 · S5.T1",
+            "url": "https://arxiv.org/html/2611.23803v2#S5.T1"
+          }
+        ]
+      },
+      {
+        "id": "reading-10",
+        "title": "RoboCasa-Kitchen · Table 1 成功率",
+        "body": "厨房单独训练的控制成功率，保留论文提供的总列。\n仅使用该套演示。\n没有公布在本列中的逐任务差异，不能据此判断收益是否集中在某一种器具上。\n按表内数值复算，CoT-WAM 相比 Fast-WAM，Average 高 19.1 个百分点。",
+        "sources": [
+          {
+            "label": "arXiv 2611.23803v2 · S5.T1",
+            "url": "https://arxiv.org/html/2611.23803v2#S5.T1"
+          }
+        ]
+      },
+      {
+        "id": "reading-11",
+        "title": "LIBERO-Plus · Table 2 成功率",
+        "body": "视觉和语言扰动，直接复用 LIBERO 策略。\n未对目标扰动微调，表中这两行均没有附加教师。\n与标准测试的差距从 46.10 缩小到 20.40 个百分点，仍有明显损失。\n按表内数值复算，CoT-WAM 相比 Fast-WAM，Average 高 27.1 个百分点。",
+        "sources": [
+          {
+            "label": "arXiv 2611.23803v2 · S5.T2",
+            "url": "https://arxiv.org/html/2611.23803v2#S5.T2"
+          }
+        ]
+      },
+      {
+        "id": "reading-12",
+        "title": "LIBERO-PRO · Table 2 成功率",
+        "body": "物体、位置、语义和任务四类变化的平均值。\n复用标准训练权重。\n整体未过半，Plus 的大幅提升不能推广到新任务组合。\n按表内数值复算，CoT-WAM 相比 Fast-WAM，Average 高 6.61 个百分点。",
+        "sources": [
+          {
+            "label": "arXiv 2611.23803v2 · S5.T2",
+            "url": "https://arxiv.org/html/2611.23803v2#S5.T2"
+          }
+        ]
+      },
+      {
+        "id": "reading-13",
+        "title": "RoboCasa365 · Table 3 成功率",
+        "body": "三个划分各自训练，每任务五十条示范。\n组合任务用子任务监督，预测六十四步后执行前一半。\nUnseen 也用过该划分的八百条示范。带特权状态的规划器只报告了两项组合成绩，未补造它的原子任务数值。\n按表内数值复算，CoT-WAM 相比 Fast-WAM，Atomic seen 高 13.15 个百分点，Composite seen 高 19.79 个百分点，Composite unseen 高 22.92 个百分点。",
+        "sources": [
+          {
+            "label": "arXiv 2611.23803v2 · S5.T3",
+            "url": "https://arxiv.org/html/2611.23803v2#S5.T3"
+          }
+        ]
+      },
+      {
+        "id": "reading-14",
+        "title": "CoT-WAM real · Table 5 成功率",
+        "body": "真机分拣和擦桌，每任务四十次。\n转置原表，保持作者均值的舍入。\n两项分别多成功六次和五次，任务种类仍不足以估计开放家庭的表现。\n按表内数值复算，CoT-WAM 相比 Fast-WAM，Sorting 高 15 个百分点，Wiping 高 12.5 个百分点，Average 高 13.8 个百分点。",
+        "sources": [
+          {
+            "label": "arXiv 2611.23803v2 · S5.T5",
+            "url": "https://arxiv.org/html/2611.23803v2#S5.T5"
+          }
+        ]
+      }
+    ],
+    "coverage": {
+      "level": "deep",
+      "scope": "primary-methods-experiments",
+      "source": "https://arxiv.org/html/2611.23803v2"
+    },
+    "figures": [],
+    "tables": [
+      {
+        "title": "LIBERO · Table 1（%）",
+        "columns": [
+          "方法或配置",
+          "Spatial",
+          "Object",
+          "Goal",
+          "Long",
+          "Average"
+        ],
+        "rows": [
+          [
+            "Fast-WAM",
+            "98.2",
+            "100",
+            "97",
+            "95.2",
+            "97.6"
+          ],
+          [
+            "CoT-WAM",
+            "98.6",
+            "99.4",
+            "99.4",
+            "98.6",
+            "99"
+          ]
+        ],
+        "locator": "Table 1",
+        "caption": "四套共四十项任务的闭环成功率。"
+      },
+      {
+        "title": "CALVIN · Table 1（分）",
+        "columns": [
+          "方法或配置",
+          "Average length"
+        ],
+        "rows": [
+          [
+            "Fast-WAM",
+            "4.13"
+          ],
+          [
+            "CoT-WAM",
+            "4.54"
+          ]
+        ],
+        "locator": "Table 1",
+        "caption": "ABC 训练、D 环境测试，连续五项指令，记录平均完成长度。"
+      },
+      {
+        "title": "RoboCasa-Kitchen · Table 1（%）",
+        "columns": [
+          "方法或配置",
+          "Average"
+        ],
+        "rows": [
+          [
+            "Fast-WAM",
+            "42.3"
+          ],
+          [
+            "CoT-WAM",
+            "61.4"
+          ]
+        ],
+        "locator": "Table 1",
+        "caption": "厨房单独训练的控制成功率，保留论文提供的总列。"
+      },
+      {
+        "title": "LIBERO-Plus · Table 2（%）",
+        "columns": [
+          "方法或配置",
+          "Average"
+        ],
+        "rows": [
+          [
+            "Fast-WAM",
+            "51.5"
+          ],
+          [
+            "CoT-WAM",
+            "78.6"
+          ]
+        ],
+        "locator": "Table 2",
+        "caption": "视觉和语言扰动，直接复用 LIBERO 策略。"
+      },
+      {
+        "title": "LIBERO-PRO · Table 2（%）",
+        "columns": [
+          "方法或配置",
+          "Average"
+        ],
+        "rows": [
+          [
+            "Fast-WAM",
+            "42.38"
+          ],
+          [
+            "CoT-WAM",
+            "48.99"
+          ]
+        ],
+        "locator": "Table 2",
+        "caption": "物体、位置、语义和任务四类变化的平均值。"
+      },
+      {
+        "title": "RoboCasa365 · Table 3（%）",
+        "columns": [
+          "方法或配置",
+          "Atomic seen",
+          "Composite seen",
+          "Composite unseen"
+        ],
+        "rows": [
+          [
+            "Fast-WAM",
+            "16.48",
+            "0.63",
+            "2.5"
+          ],
+          [
+            "CoT-WAM",
+            "29.63",
+            "20.42",
+            "25.42"
+          ]
+        ],
+        "locator": "Table 3",
+        "caption": "三个划分各自训练，每任务五十条示范。"
+      },
+      {
+        "title": "CoT-WAM real · Table 5（%）",
+        "columns": [
+          "方法或配置",
+          "Sorting",
+          "Wiping",
+          "Average"
+        ],
+        "rows": [
+          [
+            "Fast-WAM",
+            "52.5",
+            "42.5",
+            "47.5"
+          ],
+          [
+            "CoT-WAM",
+            "67.5",
+            "55",
+            "61.3"
+          ]
+        ],
+        "locator": "Table 5",
+        "caption": "真机分拣和擦桌，每任务四十次。"
+      }
+    ],
+    "benchmarkReview": {
+      "status": "extracted",
+      "checkedAt": "2026-12-22",
+      "note": "已核对 LIBERO、CALVIN、RoboCasa-Kitchen、LIBERO-Plus、LIBERO-PRO、RoboCasa365、CoT-WAM real 相关的原表与评测条件。目标时刻固定，缺乏可达性判别。组合任务用过相应划分的示范。"
+    }
+  }
+}

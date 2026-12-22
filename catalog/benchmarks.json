@@ -9145,6 +9145,538 @@
         "Average"
       ],
       "source": "https://arxiv.org/html/2612.14139v1#S5.T2"
+    },
+    {
+      "id": "sana-robot-dojo-score",
+      "dataset": "RoboDojo",
+      "name": "RoboDojo · SANA-Robot · Table 3 · Score",
+      "version": "2611.28943v1",
+      "tasks": "ARX X5 仿真共四十二项双臂任务，单元格左侧为过程得分。",
+      "split": "Table 3",
+      "metric": "Progress Score",
+      "unit": "score",
+      "direction": "higher",
+      "protocol": "ARX X5 仿真共四十二项双臂任务，单元格左侧为过程得分。",
+      "trainingRegime": "SANA-Robot-AR 采用块级混合记忆，GPT-6 Astra 是该论文列出的另一类控制方案。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Generalization",
+        "Precision",
+        "Long Horizon",
+        "Memory",
+        "Open",
+        "Average"
+      ],
+      "source": "https://arxiv.org/html/2611.28943v1#S6.T3"
+    },
+    {
+      "id": "sana-robot-dojo-sr",
+      "dataset": "RoboDojo",
+      "name": "RoboDojo · SANA-Robot · Table 3 · SR",
+      "version": "2611.28943v1",
+      "tasks": "同一表右侧为完整任务成功率，五个能力维度按原表保留。",
+      "split": "Table 3",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "同一表右侧为完整任务成功率，五个能力维度按原表保留。",
+      "trainingRegime": "训练使用历史窗口，表中基线取自作者汇总，未统一外部工具调用预算。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Generalization",
+        "Precision",
+        "Long Horizon",
+        "Memory",
+        "Open",
+        "Average"
+      ],
+      "source": "https://arxiv.org/html/2611.28943v1#S6.T3"
+    },
+    {
+      "id": "sana-robot-twin",
+      "dataset": "RoboTwin",
+      "name": "RoboTwin · SANA-Robot · Table 4 · SR",
+      "version": "2611.28943v1",
+      "tasks": "RoboTwin 2.0 五十项任务，同一检查点测试干净和随机环境。",
+      "split": "Table 4",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "RoboTwin 2.0 五十项任务，同一检查点测试干净和随机环境。",
+      "trainingRegime": "只用 2500 条干净示范后训练，头部和双腕相机观测。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Clean",
+        "Random",
+        "Average"
+      ],
+      "source": "https://arxiv.org/html/2611.28943v1#S6.T4"
+    },
+    {
+      "id": "sana-robot-plus",
+      "dataset": "LIBERO-Plus",
+      "name": "LIBERO-Plus · SANA-Robot · Table 5 · SR",
+      "version": "2611.28943v1",
+      "tasks": "LIBERO 四套示范联合训练后零样本测试七类扰动。",
+      "split": "Table 5",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "LIBERO 四套示范联合训练后零样本测试七类扰动。",
+      "trainingRegime": "外部及腕部相机均为 256 像素方图，后训练八千步，每步约 178 个块。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Camera",
+        "Robot",
+        "Language",
+        "Light",
+        "Background",
+        "Noise",
+        "Layout",
+        "Average"
+      ],
+      "source": "https://arxiv.org/html/2611.28943v1#S6.T5"
+    },
+    {
+      "id": "sana-robot-pro",
+      "dataset": "LIBERO-PRO",
+      "name": "LIBERO-PRO · SANA-Robot · Table 6 · SR",
+      "version": "2611.28943v1",
+      "tasks": "LIBERO-PRO 的物体、位置、语义和任务四项，使用并排表格的左表。",
+      "split": "Table 6",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "LIBERO-PRO 的物体、位置、语义和任务四项，使用并排表格的左表。",
+      "trainingRegime": "同一 LIBERO 后训练策略，没有针对目标扰动继续训练。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Object",
+        "Position",
+        "Semantic",
+        "Task",
+        "Average"
+      ],
+      "source": "https://arxiv.org/html/2611.28943v1#S6.T7"
+    },
+    {
+      "id": "phoenix-mwa-plus",
+      "dataset": "LIBERO-Plus",
+      "name": "LIBERO-Plus · Phoenix · Table 1 · SR",
+      "version": "2611.24938v2",
+      "tasks": "LIBERO-Plus 七类变化，Total 取自作者原表。",
+      "split": "Table 1",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "LIBERO-Plus 七类变化，Total 取自作者原表。",
+      "trainingRegime": "后训练 25000 次更新，每十个控制步重规划。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Camera",
+        "Robot",
+        "Language",
+        "Light",
+        "Background",
+        "Noise",
+        "Layout",
+        "Average"
+      ],
+      "source": "https://arxiv.org/html/2611.24938v2#S3.T1"
+    },
+    {
+      "id": "phoenix-mwa-twin",
+      "dataset": "RoboTwin",
+      "name": "RoboTwin · Phoenix · Table 1 · SR",
+      "version": "2611.24938v2",
+      "tasks": "RoboTwin 2.0 仅报告 Clean2Random，五十项任务各一百次随机评估。",
+      "split": "Table 1",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "RoboTwin 2.0 仅报告 Clean2Random，五十项任务各一百次随机评估。",
+      "trainingRegime": "每项五十条干净示范，共 2500 条，后训练 25000 次。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Random"
+      ],
+      "source": "https://arxiv.org/html/2611.24938v2#S3.T1"
+    },
+    {
+      "id": "phoenix-mwa-dex",
+      "dataset": "Bench2Dex",
+      "name": "Bench2Dex · Phoenix · Table 2 · SR",
+      "version": "2611.24938v2",
+      "tasks": "二十六种任务与本体组合，十二种臂手组合，每个组合五十次。",
+      "split": "Table 2",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "二十六种任务与本体组合，十二种臂手组合，每个组合五十次。",
+      "trainingRegime": "约 1300 条遥操作示范，更新两万次，执行八步再规划。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "None",
+        "Equi.",
+        "Inv.",
+        "Full",
+        "SR"
+      ],
+      "source": "https://arxiv.org/html/2611.24938v2#S4.T2"
+    },
+    {
+      "id": "phoenix-mwa-real",
+      "dataset": "RoboDojo real",
+      "name": "RoboDojo real · Phoenix · Table 3 · SR",
+      "version": "2611.24938v2",
+      "tasks": "RoboDojo-RealWorld，三个平台各六项，每项十次，取完整成功率。",
+      "split": "Table 3",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "RoboDojo-RealWorld，三个平台各六项，每项十次，取完整成功率。",
+      "trainingRegime": "每项一百条遥操作示范，总计 1800 条，三视角输入，后训练三万次。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "ARX X5",
+        "Piper",
+        "Piper X",
+        "Average"
+      ],
+      "source": "https://arxiv.org/html/2611.24938v2#S4.T3"
+    },
+    {
+      "id": "kairos32-twin",
+      "dataset": "RoboTwin",
+      "name": "RoboTwin · Kairos 3.2 · Table 8 · SR",
+      "version": "2612.00978v1",
+      "tasks": "RoboTwin 2.0 干净示范训练，分别测试干净和随机场景。",
+      "split": "Table 8",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "RoboTwin 2.0 干净示范训练，分别测试干净和随机场景。",
+      "trainingRegime": "同一执行器比较无代理、代理在线下发指令、代理加世界模型候选筛选。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Clean",
+        "Random",
+        "Average"
+      ],
+      "source": "https://arxiv.org/html/2612.00978v1#S5.T8"
+    },
+    {
+      "id": "kairos32-plus",
+      "dataset": "LIBERO-Plus",
+      "name": "LIBERO-Plus · Kairos 3.2 · Table 6 · SR",
+      "version": "2612.00978v1",
+      "tasks": "LIBERO-Plus 原始任务的完整成功率。",
+      "split": "Table 6",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "LIBERO-Plus 原始任务的完整成功率。",
+      "trainingRegime": "通才检查点与高层推理系统分行，保留不同的在线指令预算。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Average"
+      ],
+      "source": "https://arxiv.org/html/2612.00978v1#S5.T6"
+    },
+    {
+      "id": "kairos32-casa",
+      "dataset": "RoboCasa",
+      "name": "RoboCasa · Kairos 3.2 · Table 6 · SR",
+      "version": "2612.00978v1",
+      "tasks": "RoboCasa50，二十四项厨房原子任务，每项五十条人工示范。",
+      "split": "Table 6",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "RoboCasa50，二十四项厨房原子任务，每项五十条人工示范。",
+      "trainingRegime": "正文主表评测，区别于表九至十一固定两万步的消融，亦区别于 RoboCasa365。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Average"
+      ],
+      "source": "https://arxiv.org/html/2612.00978v1#S5.T6"
+    },
+    {
+      "id": "drift-wam-rt",
+      "dataset": "RoboTwin",
+      "name": "RoboTwin · Drift-WAM · Table 1 · SR",
+      "version": "2612.29867v1",
+      "tasks": "RoboTwin 2.0 五十项双臂任务，每项在干净与随机环境分别测试一百轮。",
+      "split": "Table 1",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "RoboTwin 2.0 五十项双臂任务，每项在干净与随机环境分别测试一百轮。",
+      "trainingRegime": "使用 2500 条干净与 25000 条随机示范，按基准独立训练。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Clean",
+        "Random",
+        "Average"
+      ],
+      "source": "https://arxiv.org/html/2612.29867v1#S5.T1"
+    },
+    {
+      "id": "drift-wam-libero",
+      "dataset": "LIBERO",
+      "name": "LIBERO · Drift-WAM · Table 2 · SR",
+      "version": "2612.29867v1",
+      "tasks": "标准 LIBERO，四套各十项任务，取合并图表上半部分。",
+      "split": "Table 2",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "标准 LIBERO，四套各十项任务，取合并图表上半部分。",
+      "trainingRegime": "每套五百条示范，使用 LIBERO 专用策略。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Spatial",
+        "Object",
+        "Goal",
+        "Long",
+        "Average"
+      ],
+      "source": "https://arxiv.org/html/2612.29867v1#S5.T3"
+    },
+    {
+      "id": "drift-wam-plus",
+      "dataset": "LIBERO-Plus",
+      "name": "LIBERO-Plus · Drift-WAM · Table 3 · SR",
+      "version": "2612.29867v1",
+      "tasks": "LIBERO-Plus 七类扰动，直接使用标准任务训练模型。",
+      "split": "Table 3",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "LIBERO-Plus 七类扰动，直接使用标准任务训练模型。",
+      "trainingRegime": "零额外微调，比较相同单步预算下的两条路线。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Camera",
+        "Robot",
+        "Language",
+        "Light",
+        "Background",
+        "Noise",
+        "Layout",
+        "Average"
+      ],
+      "source": "https://arxiv.org/html/2612.29867v1#S5.T3"
+    },
+    {
+      "id": "worldmemory-rm",
+      "dataset": "RMBench",
+      "name": "RMBench · WorldMemory · Table 1 · SR",
+      "version": "2612.18403v2",
+      "tasks": "九项双臂任务联合训练，每项五十条示范，测试每项一百回合。",
+      "split": "Table 1",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "九项双臂任务联合训练，每项五十条示范，测试每项一百回合。",
+      "trainingRegime": "两行只区分是否经过记忆预训练。原表带匕首的逐任务训练基线不并入这里。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Average"
+      ],
+      "source": "https://arxiv.org/html/2612.18403v2#S4.T1"
+    },
+    {
+      "id": "worldmemory-tsr",
+      "dataset": "RoboMemArena",
+      "name": "RoboMemArena · WorldMemory · Table 2 · SR",
+      "version": "2612.18403v2",
+      "tasks": "模拟厨房二十六项任务，整条任务完成才计成功。",
+      "split": "Table 2",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "模拟厨房二十六项任务，整条任务完成才计成功。",
+      "trainingRegime": "每项一百条示范，联合训练一个策略，每项五十次评测。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Average TSR"
+      ],
+      "source": "https://arxiv.org/html/2612.18403v2#S4.T2"
+    },
+    {
+      "id": "worldmemory-csr",
+      "dataset": "RoboMemArena",
+      "name": "RoboMemArena · WorldMemory · Table 2 · CSR",
+      "version": "2612.18403v2",
+      "tasks": "同一组回合，计算每个回合已完成的阶段比例，再汇总均值。",
+      "split": "Table 2",
+      "metric": "Cumulative success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "同一组回合，计算每个回合已完成的阶段比例，再汇总均值。",
+      "trainingRegime": "沿用相同示范数量和测试划分，仅改变评分口径。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Average CSR"
+      ],
+      "source": "https://arxiv.org/html/2612.18403v2#S4.T2"
+    },
+    {
+      "id": "worldmemory-real",
+      "dataset": "WorldMemory real",
+      "name": "WorldMemory real · WorldMemory · Table 6 · SR",
+      "version": "2612.18403v2",
+      "tasks": "真机双臂四项记忆任务，每种策略每项三十次。",
+      "split": "Table 6",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "真机双臂四项记忆任务，每种策略每项三十次。",
+      "trainingRegime": "按图六顺序分别考查烘烤对象、骰子点数、积木原位置与杯下数量。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Toast",
+        "Dice",
+        "Blocks",
+        "Cups",
+        "Average"
+      ],
+      "source": "https://arxiv.org/html/2612.18403v2#S4.T6"
+    },
+    {
+      "id": "cot-wam-libero",
+      "dataset": "LIBERO",
+      "name": "LIBERO · CoT-WAM · Table 1 · SR",
+      "version": "2611.23803v2",
+      "tasks": "四套共四十项任务的闭环成功率。",
+      "split": "Table 1",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "四套共四十项任务的闭环成功率。",
+      "trainingRegime": "单独训练 LIBERO 策略，两行均未用额外机器人预训练。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Spatial",
+        "Object",
+        "Goal",
+        "Long",
+        "Average"
+      ],
+      "source": "https://arxiv.org/html/2611.23803v2#S5.T1"
+    },
+    {
+      "id": "cot-wam-calvin-score",
+      "dataset": "CALVIN",
+      "name": "CALVIN · CoT-WAM · Table 1 · Average length",
+      "version": "2611.23803v2",
+      "tasks": "ABC 训练、D 环境测试，连续五项指令，记录平均完成长度。",
+      "split": "Table 1",
+      "metric": "Average completed tasks in a five-task chain",
+      "unit": "score",
+      "direction": "higher",
+      "protocol": "ABC 训练、D 环境测试，连续五项指令，记录平均完成长度。",
+      "trainingRegime": "只用对应语言标注片段训练。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Average length"
+      ],
+      "source": "https://arxiv.org/html/2611.23803v2#S5.T1"
+    },
+    {
+      "id": "cot-wam-kitchen",
+      "dataset": "RoboCasa-Kitchen",
+      "name": "RoboCasa-Kitchen · CoT-WAM · Table 1 · SR",
+      "version": "2611.23803v2",
+      "tasks": "厨房单独训练的控制成功率，保留论文提供的总列。",
+      "split": "Table 1",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "厨房单独训练的控制成功率，保留论文提供的总列。",
+      "trainingRegime": "仅使用该套演示。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Average"
+      ],
+      "source": "https://arxiv.org/html/2611.23803v2#S5.T1"
+    },
+    {
+      "id": "cot-wam-plus",
+      "dataset": "LIBERO-Plus",
+      "name": "LIBERO-Plus · CoT-WAM · Table 2 · SR",
+      "version": "2611.23803v2",
+      "tasks": "视觉和语言扰动，直接复用 LIBERO 策略。",
+      "split": "Table 2",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "视觉和语言扰动，直接复用 LIBERO 策略。",
+      "trainingRegime": "未对目标扰动微调，表中这两行均没有附加教师。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Average"
+      ],
+      "source": "https://arxiv.org/html/2611.23803v2#S5.T2"
+    },
+    {
+      "id": "cot-wam-pro",
+      "dataset": "LIBERO-PRO",
+      "name": "LIBERO-PRO · CoT-WAM · Table 2 · SR",
+      "version": "2611.23803v2",
+      "tasks": "物体、位置、语义和任务四类变化的平均值。",
+      "split": "Table 2",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "物体、位置、语义和任务四类变化的平均值。",
+      "trainingRegime": "复用标准训练权重。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Average"
+      ],
+      "source": "https://arxiv.org/html/2611.23803v2#S5.T2"
+    },
+    {
+      "id": "cot-wam-365",
+      "dataset": "RoboCasa365",
+      "name": "RoboCasa365 · CoT-WAM · Table 3 · SR",
+      "version": "2611.23803v2",
+      "tasks": "三个划分各自训练，每任务五十条示范。",
+      "split": "Table 3",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "三个划分各自训练，每任务五十条示范。",
+      "trainingRegime": "组合任务用子任务监督，预测六十四步后执行前一半。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Atomic seen",
+        "Composite seen",
+        "Composite unseen"
+      ],
+      "source": "https://arxiv.org/html/2611.23803v2#S5.T3"
+    },
+    {
+      "id": "cot-wam-real",
+      "dataset": "CoT-WAM real",
+      "name": "CoT-WAM real · CoT-WAM · Table 5 · SR",
+      "version": "2611.23803v2",
+      "tasks": "真机分拣和擦桌，每任务四十次。",
+      "split": "Table 5",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "真机分拣和擦桌，每任务四十次。",
+      "trainingRegime": "转置原表，保持作者均值的舍入。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Sorting",
+        "Wiping",
+        "Average"
+      ],
+      "source": "https://arxiv.org/html/2611.23803v2#S5.T5"
     }
   ]
 }
