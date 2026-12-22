@@ -17,15 +17,8 @@
   let lastVisibleCount = 0;
   const allUnits = d => d.sections.reduce((n,s)=>n+s.units.length,0);
   const validUrl = u => {try{const x = new URL(u);return x.protocol==='https:'?x.href:'#'}catch{return '#'}};
-  const sectionAnchors = {
-    abstract:'abstract1',intro:'S1',related:'S2',motivation:'S3.SS1',architecture:'S3.SS2.SSS1',
-    supervision:'S3.SS2.SSS2',adaptive:'S3.SS2.SSS3',dropout:'S3.SS2.SSS4',
-    data:'S3.SS3.SSS1',preprocess:'S3.SS3.SSS2',setup:'S4.SS1',baselines:'S4.SS3',
-    scaling:'S4.SS4.SSS1',ablations:'S4.SS4',real:'S4.SS5',conclusion:'S5',
-    appendix:'A1',memory:'A2'
-  };
   const htmlSource = () => doc ? validUrl(doc.pdfUrl.replace('/pdf/', '/html/').split('#')[0]) : '#';
-const articleHost=$('#original-html');
+  const articleHost=$('#original-html');
   let loading=false, destination='', sourceReady=false;
   const htmlTags=new Set('article section header div h1 h2 h3 h4 h5 h6 p span small strong b i em sup sub code pre blockquote abbr br hr cite a ul ol li dl dt dd figure figcaption img table caption thead tbody tfoot th tr td'.split(' '));
   const mathTags=new Set('math mi mn mo mtext ms mrow mfrac msqrt mroot msup msub msubsup mover munder munderover mmultiscripts mprescripts none mspace menclose mstyle mtable mtr mtd semantics mpadded mphantom'.split(' '));
@@ -70,9 +63,13 @@ const articleHost=$('#original-html');
     return true;
   }
   function goToSource(){
-    const asset=destination.match(/^(TAB|FIG)(\d+)$/);
-    const anchor=asset?[...articleHost.querySelectorAll('figure[id]')].find(x=>x.id.endsWith('.'+asset[1][0]+asset[2]))?.id.slice(3):destination;
-    if(anchor&&locate(anchor))$('#source-external').href=htmlSource()+'#'+anchor;
+    const status=$('.original-fallback');
+    if(locate(destination)){
+      status.textContent='原文由 arXiv 提供 · '+doc.sourceVersion+' · 图表可横向滚动';
+      return;
+    }
+    const section=destination.split('.')[0];
+    status.textContent=locate(section)?'段落定位不可用，已跳到所在章节。':'原文定位不可用，请搜索关键词或打开 arXiv。';
   }
   async function loadArticle(){
     if(loading||sourceReady)return;
@@ -132,10 +129,8 @@ const articleHost=$('#original-html');
     const url=htmlSource();
     if(url==='#')return;
     const section=doc.sections.find(s=>s.units.some(x=>x.id===unit.id));
-    // arXiv section anchors are approximate when the user has not loaded exact P-ID source.
-    const anchor=unit.htmlAnchor||sectionAnchors[section?.id]||'';
-    const target=url+(anchor?'#'+anchor:'');
-    destination=unit.htmlAnchor||(unit.kind==='paragraph'?anchor:unit.id);
+    destination=unit.htmlAnchor;
+    const target=url+'#'+destination;
     $('#source-page').textContent=section ? section.englishTitle : '原文网页';
     $('#source-external').href=target;
     if(sourceReady)goToSource();else loadArticle();

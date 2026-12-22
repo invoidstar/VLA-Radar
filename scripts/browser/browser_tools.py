@@ -51,7 +51,9 @@ try:
   page.locator('#radar-mark-seen').click();page.locator('#radar-only-new').check();expect(page.locator('#radar-event-count')).to_have_text('0')
   yes('same-day ambiguous records are not reannounced',page.locator('.radar-event').count()==0)
   page.locator('#radar-only-new').uncheck();page.locator('.radar-manager summary').click();page.screenshot(path=str(OUT/'my-radar-desktop.png'))
-  page.reload(wait_until='networkidle');page.wait_for_selector('.radar-hero');expect(page.locator('#radar-follow-count')).to_have_text('4')
+  page.reload(wait_until='networkidle');page.wait_for_selector('.radar-hero');expect(page.locator('#radar-follow-count')).to_have_text('3')
+  follows=json.loads(page.evaluate('localStorage.getItem("vla-radar.follows.v1")'))
+  yes('reload retains exactly the selected follows', follows['papers']==[pid] and follows['topics']==[topic] and follows['datasets']==['LIBERO'])
   yes('follows survive reload and reader keys unchanged',page.evaluate('localStorage.getItem("vla-radar.reading.v1")')==original)
   for size in [740,390,320]:
    page.set_viewport_size({'width':size,'height':844});page.wait_for_timeout(150);yes(f'{size}px My Radar without page overflow',page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'))
