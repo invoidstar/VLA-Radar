@@ -4,14 +4,14 @@
     "id": "p012",
     "name": "OC-VLA++",
     "title": "OC-VLA++: Monocular Geometry-Guided Cross-View Consistency for Viewpoint-Robust Robotic Manipulation",
-    "team": "浙江大学／上海交通大学／香港大学／中国人民大学／NVIDIA\nTianyi Zhang、Ziyang Gong等",
+    "team": "浙江大学／上海人工智能实验室／上海交通大学／香港大学／中国人民大学／中国科学院自动化研究所\nTianyi Zhang、Ziyang Gong等",
     "venue": "arXiv",
     "publicationType": "preprint",
     "publicationStatus": "arXiv:2608.01066\n技术预印本",
     "firstPublished": "2026-08-02",
     "dateNote": "",
     "collectionMonth": "2026-08",
-    "versionNote": "8月首次公开｜阅读v1",
+    "versionNote": "已对照 arXiv 2608.01066v2 复查方法和实验。历史结果保留原版出处。",
     "topics": [
       "spatial"
     ],
@@ -37,6 +37,10 @@
       {
         "label": "arXiv 元数据",
         "url": "https://arxiv.org/abs/2608.01066"
+      },
+      {
+        "url": "https://arxiv.org/html/2608.01066v2",
+        "label": "arXiv v2 正文"
       }
     ],
     "paperUrl": "https://arxiv.org/abs/2608.01066",
@@ -46,14 +50,14 @@
   "publication": {
     "firstArxivAt": "2026-08-02",
     "firstArxivSource": "https://arxiv.org/abs/2608.01066v1",
-    "latestArxivVersion": "v1",
-    "latestArxivAt": "2026-08-02",
+    "latestArxivVersion": "v2",
+    "latestArxivAt": "2026-12-13",
     "status": "preprint",
     "venue": "arXiv",
     "doi": "",
     "acceptedAt": null,
     "publishedAt": null,
-    "lastCheckedAt": "2026-12-02",
+    "lastCheckedAt": "2026-12-22",
     "history": [
       {
         "kind": "imported",
@@ -78,15 +82,23 @@
         "venue": "",
         "source": "https://arxiv.org/abs/2608.01066v1",
         "note": "元数据版本 v1；并不表示已重读该版本。"
+      },
+      {
+        "kind": "arxiv_version",
+        "date": "2026-12-13",
+        "observedAt": "2026-12-22",
+        "venue": "",
+        "source": "https://arxiv.org/abs/2608.01066v2",
+        "note": "元数据版本 v2；并不表示已重读该版本。"
       }
     ],
     "alerts": []
   },
   "note": {
     "status": "expanded",
-    "updatedAt": "2026-09-19",
-    "verifiedAt": "2026-09-19",
-    "version": "arXiv 2608.01066 v1；Method、Experiments、Appendix",
+    "updatedAt": "2026-12-22",
+    "verifiedAt": "2026-12-22",
+    "version": "arXiv 2608.01066v2 · 与上版正文及实验表逐项比对",
     "sections": [
       {
         "id": "problem",
@@ -96,6 +108,10 @@
           {
             "label": "Introduction；Overview · 指定版本原文",
             "url": "https://arxiv.org/html/2608.01066v1"
+          },
+          {
+            "url": "https://arxiv.org/html/2608.01066v2",
+            "label": "v2 正文及修订实验"
           }
         ]
       },
@@ -107,6 +123,10 @@
           {
             "label": "Geometry-Guided Paired-View Construction；Cross-View Action Equivariance · 指定版本原文",
             "url": "https://arxiv.org/html/2608.01066v1"
+          },
+          {
+            "url": "https://arxiv.org/html/2608.01066v2",
+            "label": "v2 正文及修订实验"
           }
         ]
       },
@@ -118,6 +138,10 @@
           {
             "label": "Paired-View Construction；Synthesized View Pool Configuration · 指定版本原文",
             "url": "https://arxiv.org/html/2608.01066v1"
+          },
+          {
+            "url": "https://arxiv.org/html/2608.01066v2",
+            "label": "v2 正文及修订实验"
           }
         ]
       },
@@ -129,6 +153,10 @@
           {
             "label": "Clean-action recovery；Robot-frame alignment；Equivariance loss · 指定版本原文",
             "url": "https://arxiv.org/html/2608.01066v1"
+          },
+          {
+            "url": "https://arxiv.org/html/2608.01066v2",
+            "label": "v2 正文及修订实验"
           }
         ]
       },
@@ -140,17 +168,25 @@
           {
             "label": "Model Architectures；Real-Robot Experiments；Simulation Experiments · 指定版本原文",
             "url": "https://arxiv.org/html/2608.01066v1"
+          },
+          {
+            "url": "https://arxiv.org/html/2608.01066v2",
+            "label": "v2 正文及修订实验"
           }
         ]
       },
       {
         "id": "results",
         "title": "结果与消融：收益主要在视角外推而非固定视角",
-        "body": "固定视角下Dita版OC-VLA与++都为68.3%，Qwen版从60.0%到59.2%，没有普遍提高；最大测试相机位移约30.48厘米、旋转23.40度时，Dita版从40.8%到48.3%，Qwen版从37.5%到43.3%。\nManiSkill2内部消融为：OC-VLA52.4%，仅合成视图53.4%，仅等变损失54.2%，完整56.8%。这支持两种监督互补，但不说明任何视角下都更好。固定视角的小幅下降必须保留，不能只报道外推增益。",
+        "body": "固定视角下Dita版OC-VLA与++都为68.3%，Qwen版从60.0%到59.2%，没有普遍提高；最大测试相机位移约30.48厘米、旋转23.40度时，Dita版从40.8%到48.3%，Qwen版从37.5%到43.3%。\nManiSkill2内部消融为：OC-VLA53.2%，仅合成视图53.4%，仅等变损失54.2%，完整56.8%。这支持两种监督互补，但不说明任何视角下都更好。固定视角的小幅下降必须保留，不能只报道外推增益。",
         "sources": [
           {
             "label": "Tables 1–3；Appendix Tables 5–6 · 指定版本原文",
             "url": "https://arxiv.org/html/2608.01066v1"
+          },
+          {
+            "url": "https://arxiv.org/html/2608.01066v2",
+            "label": "v2 正文及修订实验"
           }
         ]
       },
@@ -162,6 +198,10 @@
           {
             "label": "Paired-View Generation Details；Conclusions；Appendix · 指定版本原文",
             "url": "https://arxiv.org/html/2608.01066v1"
+          },
+          {
+            "url": "https://arxiv.org/html/2608.01066v2",
+            "label": "v2 正文及修订实验"
           }
         ]
       },
@@ -173,6 +213,21 @@
           {
             "label": "Figure 2；Tables 1–3；Figure 4 · 指定版本原文",
             "url": "https://arxiv.org/html/2608.01066v1"
+          },
+          {
+            "url": "https://arxiv.org/html/2608.01066v2",
+            "label": "v2 正文及修订实验"
+          }
+        ]
+      },
+      {
+        "id": "revision-dec22",
+        "title": "v2 版本复核",
+        "body": "v2 的表 2 和表 3 修正了 ManiSkill2 基线。Dita 从原来的 38.6% 改为 45.2%，OC-VLA 从 52.4% 改为 53.2%。完整模型仍是 56.8%，对 OC-VLA 的增益应为 3.6 个百分点。PickC 一项由 88% 降到 82%，平均提升掩盖了该任务的退步。",
+        "sources": [
+          {
+            "label": "arXiv v2",
+            "url": "https://arxiv.org/html/2608.01066v2"
           }
         ]
       }
@@ -180,7 +235,7 @@
     "coverage": {
       "level": "deep",
       "scope": "primary-methods-experiments",
-      "source": "https://arxiv.org/html/2608.01066v1"
+      "source": "https://arxiv.org/html/2608.01066v2"
     },
     "figures": [
       {
@@ -199,7 +254,7 @@
         "rows": [
           [
             "OC-VLA（Dita）",
-            "52.4%"
+            "53.2%"
           ],
           [
             "仅新增合成视图监督",
@@ -220,8 +275,8 @@
     ],
     "benchmarkReview": {
       "status": "extracted",
-      "checkedAt": "2026-09-19",
-      "note": "第十四批完成8条源定位结果；仅录原表/官方页面明确值。不同指标、任务子集、训练阶段和混合计分口径分开；不从图高或相对增益反推。"
+      "checkedAt": "2026-12-22",
+      "note": "v2 的表 2 和表 3 修正了 ManiSkill2 基线。Dita 从原来的 38.6% 改为 45.2%，OC-VLA 从 52.4% 改为 53.2%。完整模型仍是 56.8%，对 OC-VLA 的增益应为 3.6 个百分点。PickC 一项由 88% 降到 82%，平均提升掩盖了该任务的退步。"
     }
   }
 }

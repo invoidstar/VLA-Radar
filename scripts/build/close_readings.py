@@ -84,6 +84,7 @@ def validate_reading(data, known_papers, known_tracks):
             require(unit.get("dimension") in CATEGORIES, uid + " classification")
             for k in ("title", "sourcePageLabel", "argumentRole", "function", "criticalNote"):
                 check_text(unit.get(k), uid + "." + k, 2, 1600)
+            require(re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", unit.get("htmlAnchor", "")), uid + " arXiv HTML anchor")
             page = unit.get("pdfPage")
             require(type(page) is int and 1 <= page <= 150, uid + " page")
             require(unit.get("sourceUrl") == data["pdfUrl"] + "#page=" + str(page), uid + " PDF page location")
@@ -100,9 +101,6 @@ def validate_reading(data, known_papers, known_tracks):
     origin = data.get("origin", {})
     if origin.get("kind") == "editorial-primary-source":
         require(origin.get("source") == data["pdfUrl"], "editorial source PDF")
-        for section in sections:
-            for unit in section["units"]:
-                require(re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", unit.get("htmlAnchor", "")), "editorial source anchor")
     else:
         require(origin.get("kind") == "user-provided-bilingual-annotation-HTML", "source provenance")
     return counts

@@ -10,7 +10,20 @@ import hashlib,json,re
 from datetime import date
 from catalog_core import today
 from pathlib import Path
-from news_core import CATEGORIES,url
+import ipaddress
+from urllib.parse import urlsplit,urlunsplit
+from catalog_core import require
+
+def url(value):
+    require(isinstance(value,str),'URL required')
+    u=urlsplit(value)
+    require(u.scheme=='https' and u.hostname and not u.username and not u.password,'public HTTPS URL required')
+    require(u.hostname not in {'localhost','localhost.localdomain'} and '.' in u.hostname,'public host required')
+    try: addr=ipaddress.ip_address(u.hostname)
+    except ValueError: addr=None
+    require(addr is None or addr.is_global,'private addresses are forbidden')
+    return urlunsplit((u.scheme,u.netloc.lower(),u.path.rstrip('/'),u.query,''))
+
 
 def text(v):return json.dumps(v,ensure_ascii=False,separators=(',',':'))+'\n'
 def bibliography(root,papers):
@@ -55,11 +68,7 @@ def outputs(root,records,tracks,results,experience,indexurl):
    if e['kind']=='result':
     track_changes=[c.get('after') for c in e.get('changes',[]) if c.get('field')=='trackId'];known=[tid[t]['dataset'] for t in track_changes if t in tid]
     if known:ds=set(known)
-   events.append({'id':e['id'],'kind':e['kind'],'paperId':pid,'title':e['title'],'date':e.get('date'),'observedAt':e['observedAt'],'mode':e['mode'],'summary':e['summary'],'topics':papers[pid]['paper']['topics'],'datasets':sorted(ds),'categories':[]})
- news=[json.loads(p.read_text()) for p in sorted((root/'catalog/news').glob('news-*.json'))];headlines=[]
- for n in news:
-  headlines.append({'id':n['id'],'title':n['title'],'date':n['eventDate'] or n['publishedAt'],'category':n['primaryCategory'],'tags':n['tags'],'status':n['status']})
-  events.append({'id':'watch-'+n['id']+'-'+n['updatedAt'],'kind':'news','newsId':n['id'],'paperId':None,'title':n['title'],'date':n['eventDate'] or n['publishedAt'],'observedAt':n['updatedAt'],'mode':'record','summary':n['whatHappened'],'topics':[],'datasets':[],'categories':[n['primaryCategory']]})
- events.sort(key=lambda e:(e['observedAt'],e['id']),reverse=True);headlines.sort(key=lambda e:(e['date'],e['id']),reverse=True)
- manifest={'schemaVersion':1,'datasets':datasets,'categories':[{'id':k,'name':v} for k,v in CATEGORIES.items()],'paperDatasets':{pid:sorted(ds) for pid,ds in pds.items() if ds},'bibliographyUrl':biburl,'events':split('events',events),'headlines':split('headlines',headlines),'scope':'Public observed records only; no snapshots treated as new. Dataset matches use checked evidence. News is independently reported, not paper results.'}
+   events.append({'id':e['id'],'kind':e['kind'],'paperId':pid,'title':e['title'],'date':e.get('date'),'observedAt':e['observedAt'],'mode':e['mode'],'summary':e['summary'],'topics':papers[pid]['paper']['topics'],'datasets':sorted(ds)})
+ events.sort(key=lambda e:(e['observedAt'],e['id']),reverse=True)
+ manifest={'schemaVersion':1,'datasets':datasets,'paperDatasets':{pid:sorted(ds) for pid,ds in pds.items() if ds},'bibliographyUrl':biburl,'events':split('events',events),'scope':'Public observed records only; no snapshots treated as new. Dataset matches use checked evidence.'}
  return out,shard('index',manifest)

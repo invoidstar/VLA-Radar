@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "id": "robodojo-real",
   "benchmark": "RoboDojo real",
-  "capturedAt": "2026-11-14",
-  "officialUpdatedAt": "2026-11-03",
+  "capturedAt": "2026-12-22",
+  "officialUpdatedAt": "2026-12-21",
   "sourceUrl": "https://robodojo-benchmark.com/data/leaderboard.generated.json",
-  "sourceRepoUrl": "https://github.com/invoidstar/VLA-Radar/blob/e69554dc22f6801663cceabf0ca8bfb9956f1be3/maintenance/source-snapshots/robodojo-generated-20261103.json",
-  "sourceRepoRevision": "e69554dc22f6801663cceabf0ca8bfb9956f1be3",
-  "sourceBlobSha": "ed471d53c3891c399a9f3c65b3be622fcc13c5e8",
+  "sourceRepoUrl": "https://github.com/invoidstar/VLA-Radar/blob/52be07489d82dcb1fd64bc4cd55772297fc747e7/maintenance/source-snapshots/robodojo-generated-20261221.json",
+  "sourceRepoRevision": "52be07489d82dcb1fd64bc4cd55772297fc747e7",
+  "sourceBlobSha": "a8c6948d5e1e5ba8a2dc1d47194637448c9e527b",
   "provenance": "RoboDojo Benchmark Committee official generated JSON; exact original bytes archived in VLA-Radar at sourceRepoRevision and sourceBlobSha",
   "sourceOfRecord": "RoboDojo Benchmark Committee (official direct JSON)",
   "boardUrl": "https://robodojo-benchmark.com/leaderboard?bench=realworld",
@@ -20,7 +20,7 @@
     "Piper",
     "Piper X"
   ],
-  "notes": "Official entries are model submissions, not automatically distinct papers. Preview/variant rows retain identities and must not be removed as paper duplicates. Progress Score is distinct from task Success Rate. Official 2026-11-03 raw source contains 14 complete model entries; re-ranked strictly by overall Score. Original author/code identity metadata from verified earlier models is preserved; new preview/agent identities have no automatic paper link.",
+  "notes": "按源数据记录 Score 和 SR。未报告的维度留空。同名模型保留既有证据链接，预览版与正式版分开处理。",
   "entries": [
     {
       "model": "SLA-Preview",
@@ -46,8 +46,31 @@
       }
     },
     {
-      "model": "InternW0-Δ",
+      "model": "MWA-Phoenix",
+      "values": {
+        "Average": {
+          "score": 41.61,
+          "sr": 30
+        },
+        "ARX X5": {
+          "score": 48,
+          "sr": 33.33
+        },
+        "Piper": {
+          "score": 45.83,
+          "sr": 31.67
+        },
+        "Piper X": {
+          "score": 31,
+          "sr": 25
+        }
+      },
       "rank": 2,
+      "contributor": "Anyverse & OpenPhoenix"
+    },
+    {
+      "model": "InternW0-Δ",
+      "rank": 3,
       "contributor": "Shanghai AI Lab",
       "values": {
         "Average": {
@@ -70,7 +93,7 @@
     },
     {
       "model": "OpenWAM-α",
-      "rank": 3,
+      "rank": 4,
       "contributor": "OpenWAM Team",
       "values": {
         "Average": {
@@ -87,29 +110,6 @@
         },
         "Piper X": {
           "score": 27.2,
-          "sr": 13.33
-        }
-      }
-    },
-    {
-      "model": "MWA-Phoenix-Preview",
-      "rank": 4,
-      "contributor": "Anyverse & OpenPhoenix",
-      "values": {
-        "Average": {
-          "score": 35.28,
-          "sr": 26.11
-        },
-        "ARX X5": {
-          "score": 29,
-          "sr": 16.67
-        },
-        "Piper": {
-          "score": 58,
-          "sr": 48.33
-        },
-        "Piper X": {
-          "score": 18.83,
           "sr": 13.33
         }
       }
@@ -345,6 +345,6 @@
       }
     }
   ],
-  "sourceRawPath": "maintenance/source-snapshots/robodojo-generated-20261103.json",
-  "sourceContentSha256": "a64fec25b9c19734cc1e7785655031729090f331214108449abea2c2a902bdab"
+  "sourceRawPath": "maintenance/source-snapshots/robodojo-generated-20261221.json",
+  "sourceContentSha256": "f98442ff5f5005612320eda4d40ebca6ca567caae8ffb743b87b969c1ae13f77"
 }

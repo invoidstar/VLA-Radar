@@ -1,6 +1,6 @@
-# 发表、深入阅读与自动自检发布规则（2026-09-18）
+# 发表、深入阅读与按需自检发布规则（2026-09-18）
 
-当前范围仅限公开仓库 invoidstar/VLA-Radar。本轮及后续每周维护采用：来源核验 → 小批次分支 → PR exact-head 完整离线/浏览器门禁 → 助手自检记录 → 对精确head正常合并 → main 轻量 generated-files check → Pages部署 → production smoke。通过条件后无需再次等待维护者逐次确认；main 不再重复安装浏览器并重跑已经在 exact PR head 通过的完整测试。
+当前范围仅限公开仓库 invoidstar/VLA-Radar。用户请求的内容变更采用以下流程。来源核验 → 小批次分支 → PR exact-head 完整离线/浏览器门禁 → 助手自检记录 → 对精确head正常合并 → main 轻量 generated-files check → Pages部署 → production smoke。通过条件后无需再次等待维护者逐次确认；main 不再重复安装浏览器并重跑已经在 exact PR head 通过的完整测试。
 
 交付前先读 `maintenance/docs/github-delivery.md`：完整发现本次GitHub操作清单，实际调用已授权的分支写入/PR/合并接口。区分工具发现、远端授权与保护、本地DNS/网络、CI和部署阶段。筛选未列出操作或本地git网络失败不能被表述成仓库写权限撤销；现成远端分支优先核对，不重传旧包覆盖后续修订。
 

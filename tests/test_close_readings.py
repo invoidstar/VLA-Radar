@@ -33,6 +33,11 @@ class CloseReadingTests(unittest.TestCase):
             self.assertNotIn(unsafe, serialized.lower())
         units=[u for s in self.doc["sections"] for u in s["units"]]
         self.assertEqual(len(units),123)
+        anchors = {u["id"]:u["htmlAnchor"] for u in units}
+        self.assertEqual(anchors["TAB3"],"S4.T3")
+        self.assertEqual(anchors["P058"],"S4.SS1.p3.1")
+        self.assertEqual(anchors["P101"],"A2.SS3.p1.1")
+        self.assertEqual(anchors["P005"],anchors["P006"])
         self.assertEqual(len({u["id"] for u in units}),123)
         self.assertTrue(all(u["sourceUrl"].startswith("https://arxiv.org/pdf/2611.08373v1#page=") for u in units))
         # Source URL and claimed 31-page PDF bounds are structural checks only.

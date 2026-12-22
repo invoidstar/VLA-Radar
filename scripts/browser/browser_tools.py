@@ -11,7 +11,7 @@ from playwright.sync_api import sync_playwright,expect
 ROOT=Path(__file__).resolve().parents[2]
 PUBLIC_ROOT=Path('/tmp/vla-radar-public')
 subprocess.run(['python',str(ROOT/'scripts/build/stage_site.py'),'--output',str(PUBLIC_ROOT)],check=True);OUT=Path(os.getenv('RADAR_TOOLS_OUTPUT','/tmp/radar-tools'));OUT.mkdir(parents=True,exist_ok=True)
-lib=json.loads((ROOT/'data/library.json').read_text());sample=lib['papers'][0];pid=sample['id'];ix=json.loads((ROOT/lib['toolsUrl']).read_text());news=next(n for part in ix['headlines'] for n in json.loads((ROOT/part['url']).read_text())['items'] if n['status']!='withdrawn')
+lib=json.loads((ROOT/'data/library.json').read_text());sample=lib['papers'][0];pid=sample['id'];ix=json.loads((ROOT/lib['toolsUrl']).read_text())
 s=socket.socket();s.bind(('127.0.0.1',0));port=s.getsockname()[1];s.close();base=f'http://127.0.0.1:{port}/'
 server=subprocess.Popen([sys.executable,'-m','http.server',str(port),'--bind','127.0.0.1'],cwd=PUBLIC_ROOT,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL);checks=[];errors=[];requests=[]
 def yes(label,value):
@@ -38,8 +38,6 @@ try:
   for _ in range(benchmark_option):page.keyboard.press('ArrowDown')
   page.keyboard.press('Enter');page.wait_for_selector('#leaderboards-section:not(.hidden)')
   yes('command navigates to benchmark','dataset=LIBERO' in page.url)
-  page.keyboard.press('Control+k');page.wait_for_selector('#command-query');page.locator('#command-query').fill(news['title']);page.wait_for_function('(title)=>document.querySelector("#command-results strong")?.textContent===title',arg=news['title']);page.keyboard.press('Enter');page.wait_for_selector('#'+news['id'])
-  yes('global news headline search opens actual news',news['id'] in page.url)
   page.keyboard.press('Control+k');page.wait_for_selector('#command-query');page.locator('#command-query').fill(sample['name']);page.wait_for_function('(n)=>document.querySelector("#command-results strong")?.textContent===n',arg=sample['name']);page.keyboard.press('Enter');page.wait_for_selector('.reader-chapter')
   yes('paper palette selection opens reader','paper='+pid in page.url)
   page.locator(f'.reader-title-tools [data-follow-paper="{pid}"]').click();expect(page.locator(f'.reader-title-tools [data-follow-paper="{pid}"]')).to_have_attribute('aria-pressed','true')
@@ -47,13 +45,15 @@ try:
   page.locator('.nav-link[data-view="radar"]').click();page.wait_for_selector('.radar-hero');expect(page.locator('#radar-paper-count')).not_to_have_text('0')
   yes('My Radar shows related followed paper',page.locator(f'#radar-paper-list a[href*="paper={pid}"]').count()==1)
   page.locator('.radar-manager summary').click();page.locator('[data-manager-tab="datasets"]').click();page.locator('#radar-manage-query').fill('LIBERO');page.locator('[data-follow-value="LIBERO"]').click();expect(page.locator('[data-follow-value="LIBERO"]')).to_have_attribute('aria-pressed','true');page.locator('#radar-manage-query').fill('')
-  page.locator('[data-manager-tab="topics"]').click();topic=lib['topics'][0]['id'];page.locator(f'[data-follow-value="{topic}"]').click();page.locator('[data-manager-tab="categories"]').click();cat=news['category'];page.locator(f'[data-follow-value="{cat}"]').click()
-  yes('four follow types persist',all(json.loads(page.evaluate('localStorage.getItem("vla-radar.follows.v1")'))[k] for k in ['papers','topics','datasets','categories']))
+  page.locator('[data-manager-tab="topics"]').click();topic=lib['topics'][0]['id'];page.locator(f'[data-follow-value="{topic}"]').click()
+  yes('three follow types persist',all(json.loads(page.evaluate('localStorage.getItem("vla-radar.follows.v1")'))[k] for k in ['papers','topics','datasets']))
   yes('no note/result snapshots promoted to new',page.locator('#radar-feed-scope').inner_text().find('快照')>=0)
   page.locator('#radar-mark-seen').click();page.locator('#radar-only-new').check();expect(page.locator('#radar-event-count')).to_have_text('0')
   yes('same-day ambiguous records are not reannounced',page.locator('.radar-event').count()==0)
   page.locator('#radar-only-new').uncheck();page.locator('.radar-manager summary').click();page.screenshot(path=str(OUT/'my-radar-desktop.png'))
-  page.reload(wait_until='networkidle');page.wait_for_selector('.radar-hero');expect(page.locator('#radar-follow-count')).to_have_text('4')
+  page.reload(wait_until='networkidle');page.wait_for_selector('.radar-hero');expect(page.locator('#radar-follow-count')).to_have_text('3')
+  follows=json.loads(page.evaluate('localStorage.getItem("vla-radar.follows.v1")'))
+  yes('reload retains exactly the selected follows', follows['papers']==[pid] and follows['topics']==[topic] and follows['datasets']==['LIBERO'])
   yes('follows survive reload and reader keys unchanged',page.evaluate('localStorage.getItem("vla-radar.reading.v1")')==original)
   for size in [740,390,320]:
    page.set_viewport_size({'width':size,'height':844});page.wait_for_timeout(150);yes(f'{size}px My Radar without page overflow',page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'))

@@ -16,7 +16,6 @@ from benchmark_quality import apply_quality
 from official_boards import official_board_outputs
 from benchmark_taxonomy import load_taxonomy
 from experience_build import outputs as experience_outputs
-from news_core import outputs as news_outputs
 from tools_build import outputs as tools_outputs
 from close_readings import outputs as close_reading_outputs
 
@@ -152,15 +151,12 @@ def outputs(root):
     # Coverage and follow/navigation use the same public comparison universe.
     # Canonical Result Reports and paper-detail evidence above remain complete.
     experience,indexurl=experience_outputs(root,records,comparison_tracks,comparison_results);out.update(experience)
-    # News checkpoints use the catalog editorial day, including on UTC CI hosts.
-    news,newsurl=news_outputs(root,records)
-    out.update(news)
     tools,toolsurl=tools_outputs(root,records,comparison_tracks,comparison_results,experience,indexurl);out.update(tools)
     # V3.1: validate each original paragraph/source pointer and emit only public commentary shards.
     # Never load original PDF bytes, full translations or Base64 figures into the site catalog.
     readings, reading_index = close_reading_outputs(root, records, tracks)
     out.update(readings)
-    out['data/library.json']=compact({'schemaVersion':1,**meta,'searchUrl':searchurl,'boardIndexUrl':boardurl,'experienceUrl':indexurl,'newsUrl':newsurl,'toolsUrl':toolsurl,'closeReadings':reading_index,'papers':light})
+    out['data/library.json']=compact({'schemaVersion':1,**meta,'searchUrl':searchurl,'boardIndexUrl':boardurl,'experienceUrl':indexurl,'toolsUrl':toolsurl,'closeReadings':reading_index,'papers':light})
     out['data/leaderboards.json']=dumps({'schemaVersion':1,'updatedAt':m['updatedAt'],'tracks':comparison_tracks,'settings':setting_records,'taxonomy':taxonomy,'benchmarkRegistry':benchmark_registry,'officialBoards':official_boards,'results':comparison_results})
     return out
 
@@ -174,7 +170,7 @@ def build(root,check=False):
     patterns=['data/tools/*.json','data/news/*.json','data/experience/*.json','data/details/p*.json','data/boards/*.json','data/settings/*.json','data/paper-results/*.json','data/reproducibility/*.json','data/search-index.*.json','data/board-index.*.json','data/official-boards/*.json','data/close-readings/*.json']
     for pattern in patterns:
         for p in root.glob(pattern):
-            if str(p.relative_to(root)) not in generated:
+            if p.relative_to(root).as_posix() not in generated:
                 stale.append(str(p.relative_to(root)))
                 if not check:p.unlink()
     if check and stale:raise ValueError('Generated files are stale: '+', '.join(stale[:12]))

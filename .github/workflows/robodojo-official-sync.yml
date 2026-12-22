@@ -1,11 +1,7 @@
 name: Pin verified RoboDojo official snapshot
 
 on:
-  push:
-    branches: ['release/batch-*']
-    paths:
-      - 'maintenance/audits/benchmark/robodojo-sync-request-*.json'
-
+  workflow_dispatch:
 permissions:
   contents: write
 

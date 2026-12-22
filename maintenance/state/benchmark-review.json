@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "reviewedAt": "2026-12-02",
+  "reviewedAt": "2026-12-22",
   "scope": "Per-paper editorial disposition; existing checked rows preserved. Unextracted tables remain deferred, not automatically ranked.",
   "papers": {
     "p001": {
@@ -189,7 +189,7 @@
         "r-w2vla-v1-lat-pi0",
         "r-w2vla-v1-lat-jepa"
       ],
-      "note": "最终24篇清理：7条精确/字面定量证据已结构化；未从图高、近似宣传值或未报告项补数。"
+      "note": "v3 更新联系信息。核对表 3–5 后，LIBERO 四个套件的均值仍为 98.5%，RoboTwin Easy 和 Hard 分别为 60.71% 和 18.21%。两类难度下的差距远大于 LIBERO 内部波动，不能用前者的均值推断随机化场景的表现。"
     },
     "p011": {
       "status": "extracted",
@@ -251,9 +251,10 @@
         "r-ocvlapp-v1-dita-ocvla",
         "r-ocvlapp-v1-dita-plus",
         "r-ocvlapp-v1-qwen-ocvla",
-        "r-ocvlapp-v1-qwen-plus"
+        "r-ocvlapp-v1-qwen-plus",
+        "r-ocvlapp-v2-maniskill-base"
       ],
-      "note": "第十四批：新增8条源定位结果；主结果与消融按协议分轨，负面结果和真实0值保留；不表示全文数值穷尽或本站复现。"
+      "note": "v2 的表 2 和表 3 修正了 ManiSkill2 基线。Dita 从原来的 38.6% 改为 45.2%，OC-VLA 从 52.4% 改为 53.2%。完整模型仍是 56.8%，对 OC-VLA 的增益应为 3.6 个百分点。PickC 一项由 88% 降到 82%，平均提升掩盖了该任务的退步。"
     },
     "p013": {
       "status": "extracted",
@@ -415,7 +416,7 @@
         "r-robotwin2-selfwam-27500-pi0-5",
         "r-robotwin2-selfwam-27500-selfwam"
       ],
-      "note": "保留6条具有来源版本及原表定位的核验记录；只代表这些行，不声称已穷尽全文结果。"
+      "note": "新版改变了关键消融的解释。表 5 中单加动作条件的平均成功率为 91.91%，相对 FastWAM 的 91.84% 高 0.07 个百分点，不能继续引用 v1 的下降结论。表 4 的动作响应分别是 0.0181 和 0.0184，掩码带来的控制增益与这项指标的变化并不等价。表 3 的 275 条轨迹来自原示范集，不能据此判断对未见环境的预测能力。"
     },
     "p022": {
       "status": "extracted",
@@ -2213,7 +2214,7 @@
       "status": "deferred",
       "trackIds": [],
       "resultIds": [],
-      "note": "五项高DoF真实任务及SFT/DAgger/RL阶段为作者自定义post-training协议；保留20-trial结果，不与其他dexterous任务强行合榜。"
+      "note": "新版保留了逐任务适配、模仿学习后再做残差优化的实验设计。附录中 EMA 衰减仍为 0.99，每次运行约 12 小时。新版相应配置表删去了旧稿的训练硬件行，因此不能从这一时长反推新版使用的设备数，也不能将它与在线控制交互时间相加作为单次测试延迟。"
     },
     "p104": {
       "status": "extracted",
@@ -2492,7 +2493,7 @@
         "r-robodojo-20261009-p127-score",
         "r-robodojo-20261009-p127-sr"
       ],
-      "note": "GPT-6 Astra (RoboDojo Evaluation)在RoboDojo-Sim官方2026-10-09榜和论文原表均有Score/SR；复用已有sim-multi两赛道，不建单论文Benchmark。VPP2两项Generalization细分值原文缺失保留null。"
+      "note": "新版明确指出，匹配的一次示范没有提高整体表现。表 1 与附录表 5 使用 9 月 10 日的策略快照；Astra 在 42 个任务、2100 次试验上取得 28.97 分和 22.48% 成功率。其他语言模型在同一接口下落后，真实机器人试验又因危险动作中止，个别回合的纠错轨迹不能证明跨本体的安全性。"
     },
     "p128": {
       "status": "deferred",
@@ -3016,7 +3017,7 @@
         "r-actprune-v1-libero-oft-grid-ablation-grid4",
         "r-actprune-v1-libero-oft-grid-ablation-grid8"
       ],
-      "note": "2026-11-13独立原文核验 arXiv 2611.08827v1 Tables I–VII：OFT和π0.5 LIBERO不同保留比例的SR与policy seconds分轨；VLABench10项任务/500回合、Franka四项真机每任务10次成败与延迟、第三/手腕双视角、轨迹点数及上下文网格消融。保留VLABench与真机明显下降、π0.5仅约1.03×加速。结果均原作者实验，未在本站复现，尚无已核实可执行官方代码。"
+      "note": "复核表 I–VII 时需区分保留比例和剪除比例。表 I 的 25% 表示保留四分之一的视觉 token。OpenVLA-OFT 在此档报告 96.1% 和 53.61 毫秒，继续压到 12.5% 后仅缩短至 52.02 毫秒，平均成功率却降至 88.6%，其中 Long 只有 71.2%。"
     },
     "p155": {
       "status": "extracted",
@@ -3072,6 +3073,216 @@
         "r-embodiedevo-paired"
       ],
       "note": "作者配对实验；官方排名另行记录。"
+    },
+    "p160": {
+      "status": "extracted",
+      "trackIds": [
+        "wamology-rl120",
+        "wamology-molmo",
+        "wamology-real"
+      ],
+      "resultIds": [
+        "r-wamology-rl120-1",
+        "r-wamology-rl120-2",
+        "r-wamology-rl120-3",
+        "r-wamology-rl120-4",
+        "r-wamology-rl120-5",
+        "r-wamology-rl120-6",
+        "r-wamology-molmo-1",
+        "r-wamology-molmo-2",
+        "r-wamology-molmo-3",
+        "r-wamology-molmo-4",
+        "r-wamology-molmo-5",
+        "r-wamology-molmo-6",
+        "r-wamology-real-1",
+        "r-wamology-real-2",
+        "r-wamology-real-3",
+        "r-wamology-real-4",
+        "r-wamology-real-5",
+        "r-wamology-real-6"
+      ],
+      "note": "已从 S5.T2、S6.T4 摘取与协议可对应的结果。内部对照、作者转引和官网提交分开展示。"
+    },
+    "p161": {
+      "status": "extracted",
+      "trackIds": [
+        "swiftwam-c2r",
+        "swiftwam-libero",
+        "swiftwam-plus",
+        "swiftwam-memory"
+      ],
+      "resultIds": [
+        "r-swiftwam-c2r-1",
+        "r-swiftwam-c2r-2",
+        "r-swiftwam-c2r-3",
+        "r-swiftwam-c2r-4",
+        "r-swiftwam-c2r-5",
+        "r-swiftwam-c2r-6",
+        "r-swiftwam-c2r-7",
+        "r-swiftwam-libero-1",
+        "r-swiftwam-libero-2",
+        "r-swiftwam-libero-3",
+        "r-swiftwam-libero-4",
+        "r-swiftwam-plus-1",
+        "r-swiftwam-plus-2",
+        "r-swiftwam-plus-3",
+        "r-swiftwam-plus-4",
+        "r-swiftwam-memory-1",
+        "r-swiftwam-memory-2",
+        "r-swiftwam-memory-3",
+        "r-swiftwam-memory-4",
+        "r-swiftwam-memory-5"
+      ],
+      "note": "已从 S4.T1、S4.T2、S4.T3 摘取与协议可对应的结果。内部对照、作者转引和官网提交分开展示。"
+    },
+    "p162": {
+      "status": "extracted",
+      "trackIds": [
+        "directact-twin",
+        "directact-libero",
+        "directact-routes",
+        "directact-real"
+      ],
+      "resultIds": [
+        "r-directact-twin-1",
+        "r-directact-twin-2",
+        "r-directact-twin-3",
+        "r-directact-twin-4",
+        "r-directact-twin-5",
+        "r-directact-libero-1",
+        "r-directact-libero-2",
+        "r-directact-libero-3",
+        "r-directact-libero-4",
+        "r-directact-routes-1",
+        "r-directact-routes-2",
+        "r-directact-real-1",
+        "r-directact-real-2"
+      ],
+      "note": "已从 S3.T1、S3.T2、S4.T4、S4.T6 摘取与协议可对应的结果。内部对照、作者转引和官网提交分开展示。"
+    },
+    "p163": {
+      "status": "extracted",
+      "trackIds": [
+        "gowam-plus",
+        "gowam-dojo-score",
+        "gowam-dojo-sr"
+      ],
+      "resultIds": [
+        "r-gowam-plus-1",
+        "r-gowam-plus-2",
+        "r-gowam-dojo-score-1",
+        "r-gowam-dojo-score-2",
+        "r-gowam-dojo-sr-1",
+        "r-gowam-dojo-sr-2"
+      ],
+      "note": "已从 S3.T1、S3.T2 摘取与协议可对应的结果。内部对照、作者转引和官网提交分开展示。"
+    },
+    "p164": {
+      "status": "extracted",
+      "trackIds": [
+        "webvla-c2r",
+        "webvla-piper",
+        "webvla-sharpa"
+      ],
+      "resultIds": [
+        "r-webvla-c2r-1",
+        "r-webvla-c2r-2",
+        "r-webvla-c2r-3",
+        "r-webvla-c2r-4",
+        "r-webvla-c2r-5",
+        "r-webvla-piper-1",
+        "r-webvla-piper-2",
+        "r-webvla-sharpa-1",
+        "r-webvla-sharpa-2"
+      ],
+      "note": "已从 A1.T10、S5.T1 摘取与协议可对应的结果。内部对照、作者转引和官网提交分开展示。"
+    },
+    "p165": {
+      "status": "extracted",
+      "trackIds": [
+        "belt-moving",
+        "belt-repeat"
+      ],
+      "resultIds": [
+        "r-belt-moving-1",
+        "r-belt-moving-2",
+        "r-belt-moving-3",
+        "r-belt-moving-4",
+        "r-belt-moving-5",
+        "r-belt-moving-6",
+        "r-belt-repeat-1",
+        "r-belt-repeat-2",
+        "r-belt-repeat-3",
+        "r-belt-repeat-4",
+        "r-belt-repeat-5",
+        "r-belt-repeat-6"
+      ],
+      "note": "已从 S4.T2 摘取与协议可对应的结果。内部对照、作者转引和官网提交分开展示。"
+    },
+    "p166": {
+      "status": "extracted",
+      "trackIds": [
+        "alignvla-libero",
+        "alignvla-plus",
+        "alignvla-widowx",
+        "alignvla-perturbed"
+      ],
+      "resultIds": [
+        "r-alignvla-libero-1",
+        "r-alignvla-plus-1",
+        "r-alignvla-widowx-1",
+        "r-alignvla-perturbed-1",
+        "r-alignvla-perturbed-2",
+        "r-alignvla-perturbed-3"
+      ],
+      "note": "已从 S3.T3、S3.T2、S3.T1、S4.T4 摘取与协议可对应的结果。内部对照、作者转引和官网提交分开展示。"
+    },
+    "p167": {
+      "status": "extracted",
+      "trackIds": [
+        "midivla-simpler",
+        "midivla-franka"
+      ],
+      "resultIds": [
+        "r-midivla-simpler-1",
+        "r-midivla-simpler-2",
+        "r-midivla-simpler-3",
+        "r-midivla-franka-1",
+        "r-midivla-franka-2",
+        "r-midivla-franka-3"
+      ],
+      "note": "已从 S6.T4、S6.F9 摘取与协议可对应的结果。内部对照、作者转引和官网提交分开展示。"
+    },
+    "p168": {
+      "status": "extracted",
+      "trackIds": [
+        "gaia-shift",
+        "gaia-real"
+      ],
+      "resultIds": [
+        "r-gaia-shift-1",
+        "r-gaia-shift-2",
+        "r-gaia-shift-3",
+        "r-gaia-shift-4",
+        "r-gaia-shift-5",
+        "r-gaia-shift-6",
+        "r-gaia-shift-7",
+        "r-gaia-shift-8",
+        "r-gaia-shift-9",
+        "r-gaia-real-1",
+        "r-gaia-real-2",
+        "r-gaia-real-3",
+        "r-gaia-real-4",
+        "r-gaia-real-5",
+        "r-gaia-real-6",
+        "r-gaia-real-7",
+        "r-gaia-real-8",
+        "r-gaia-real-9",
+        "r-gaia-real-10",
+        "r-gaia-real-11",
+        "r-gaia-real-12"
+      ],
+      "note": "已从 S5.T1、S5.T2 摘取与协议可对应的结果。内部对照、作者转引和官网提交分开展示。"
     }
   }
 }

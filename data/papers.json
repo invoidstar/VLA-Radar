@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-02",
+  "updatedAt": "2026-12-22",
   "title": "VLA Research Radar",
   "collection": "2019—2026 · 关键文献与近期研究",
   "description": "结合奠基性工作与近期成果，整理公开论文的方法、量化结论和证据边界；关键文献为编辑精选，不是引用量排名。",
@@ -63,6 +63,408 @@
     }
   ],
   "papers": [
+    {
+      "id": "p160",
+      "name": "WAMology",
+      "title": "WAMology: What Matters in World Action Modeling",
+      "team": "Aljalbout, Elie, Reuss, Moritz, Degirmenci, Alperen et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-17",
+      "dateNote": "首次公开日期以 arXiv v1 为据。",
+      "collectionMonth": "2026-12",
+      "versionNote": "已核对 arXiv 2612.29375v1 方法、实验与附录。",
+      "topics": [
+        "world",
+        "pretraining",
+        "evaluation"
+      ],
+      "tags": [
+        "视频监督",
+        "动作条件",
+        "稀疏历史"
+      ],
+      "priority": "deep",
+      "contribution": "以两百多个策略和三百多万次闭环试验，分离视频初始化、联合训练损失和使用预测未来三种作用。",
+      "findings": "去掉视频损失后，标准 LIBERO 从 98.3% 降至 95.4%，DROID 训练的 RoboLab-120 从 38.4% 降至 2.6%。",
+      "limitations": "多组实验采用不同检查点选择和重规划间隔，真实任务每项仅 20 次。",
+      "insight": "近饱和任务会压缩设计差异。把外观、指令和时序扰动分开，才能解释视频目标在哪类任务上有效。",
+      "readingFocus": "S5.T2、S6.T4",
+      "evidence": "checked",
+      "evidenceNote": "作者报告及实验条件，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.29375v1"
+        },
+        {
+          "label": "论文正文与实验",
+          "url": "https://arxiv.org/html/2612.29375v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.29375v1",
+      "arxiv": "2612.29375",
+      "doi": ""
+    },
+    {
+      "id": "p161",
+      "name": "SwiftWAM",
+      "title": "SwiftWAM: Rolling Multi-Horizon Latent World-Action Models from Scratch for Real-Time Manipulation",
+      "team": "Chen, Hao, Lv, Guodong, Zhang, Kewei et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-17",
+      "dateNote": "首次公开日期以 arXiv v1 为据。",
+      "collectionMonth": "2026-12",
+      "versionNote": "已核对 arXiv 2612.29342v1 方法、实验与附录。",
+      "topics": [
+        "world",
+        "efficiency",
+        "memory"
+      ],
+      "tags": [
+        "滚动潜变量",
+        "逆动力学",
+        "异步控制"
+      ],
+      "priority": "deep",
+      "contribution": "冻结编码器，把受语言约束的视觉规划与不直接接收语言的动作解码分开，让远期预测和高频控制并行。",
+      "findings": "RoboTwin 2.0 C2R 三维重渲染训练下 Easy 85.36%、Hard 72.10%；异步版 Hard 72.58%。",
+      "limitations": "三维增强显著改变 Hard 成绩。单卡延迟依赖量化、缓存与执行步数。",
+      "insight": "对同一视觉计划反复修正可减少重新采样成本，但需要单独测试缓存过时和遮挡后的恢复。",
+      "readingFocus": "S4.T1、S4.T2、S4.T3",
+      "evidence": "checked",
+      "evidenceNote": "作者报告及实验条件，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.29342v1"
+        },
+        {
+          "label": "论文正文与实验",
+          "url": "https://arxiv.org/html/2612.29342v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.29342v1",
+      "arxiv": "2612.29342",
+      "doi": ""
+    },
+    {
+      "id": "p162",
+      "name": "DirectAct",
+      "title": "DirectAct: Action Experts Can Just Predict the Action Chunk without Denoising",
+      "team": "Guo, Yuanhao, Tan, Junhao, Zhang, Hejun et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-17",
+      "dateNote": "首次公开日期以 arXiv v1 为据。",
+      "collectionMonth": "2026-12",
+      "versionNote": "已核对 arXiv 2612.29037v1 方法、实验与附录。",
+      "topics": [
+        "action",
+        "efficiency"
+      ],
+      "tags": [
+        "确定性动作块",
+        "Flow Matching",
+        "多路径示范"
+      ],
+      "priority": "deep",
+      "contribution": "保留原主干和动作专家，将投影后的动作内容置零，以单次前向直接回归整段动作。",
+      "findings": "RoboTwin 双域平均 91.03%，十步流匹配为 91.26%。同一场景展示两条路线时，五任务对照降至 75.25%。",
+      "limitations": "回归可能混合互斥的动作前缀。专家加速倍数也不能直接代表整机速度。",
+      "insight": "设计路线多样性实验时要控制相同观测下的条件歧义，不能只统计数据集一共有多少种示范。",
+      "readingFocus": "S3.T1、S3.T2、S4.T4、S4.T6",
+      "evidence": "checked",
+      "evidenceNote": "作者报告及实验条件，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.29037v1"
+        },
+        {
+          "label": "论文正文与实验",
+          "url": "https://arxiv.org/html/2612.29037v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.29037v1",
+      "arxiv": "2612.29037",
+      "doi": ""
+    },
+    {
+      "id": "p163",
+      "name": "GoWAM",
+      "title": "GoWAM: World Action Models with Subgoal Imagination",
+      "team": "Lv, Jindi, Bao, Junyi, Cheng, Chenxi et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-17",
+      "dateNote": "首次公开日期以 arXiv v1 为据。",
+      "collectionMonth": "2026-12",
+      "versionNote": "已核对 arXiv 2612.28160v1 方法、实验与附录。",
+      "topics": [
+        "world",
+        "memory",
+        "action"
+      ],
+      "tags": [
+        "子目标",
+        "历史记忆",
+        "联合自蒸馏"
+      ],
+      "priority": "deep",
+      "contribution": "把子任务完成时刻作为视觉预测目标，用带历史的训练分支指导不需要历史输入的策略。",
+      "findings": "LIBERO-Plus 总成功率 78.7%。RoboDojo 平均得分 10.64，完整成功率 7.25%。",
+      "limitations": "子目标来自训练示范的分段。部署端不保留显式历史，视觉状态不可区分时仍可能丢失任务进度。",
+      "insight": "沿着事件边界检查每种监督的效果，比只比较预测帧数更容易判断模型学到了哪些阶段信息。",
+      "readingFocus": "S3.T1、S3.T2",
+      "evidence": "checked",
+      "evidenceNote": "作者报告及实验条件，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.28160v1"
+        },
+        {
+          "label": "论文正文与实验",
+          "url": "https://arxiv.org/html/2612.28160v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.28160v1",
+      "arxiv": "2612.28160",
+      "doi": ""
+    },
+    {
+      "id": "p164",
+      "name": "Web-VLA",
+      "title": "Web-VLA: Pretraining Generalist Vision-Language-Action Models on In-the-Wild Internet Videos",
+      "team": "Jiang, Feng, Wang, YuAn, Wang, Yuntian et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-16",
+      "dateNote": "首次公开日期以 arXiv v1 为据。",
+      "collectionMonth": "2026-12",
+      "versionNote": "已核对 arXiv 2612.25745v1 方法、实验与附录。",
+      "topics": [
+        "pretraining",
+        "action"
+      ],
+      "tags": [
+        "网络视频",
+        "手部轨迹",
+        "数据配比"
+      ],
+      "priority": "deep",
+      "contribution": "把互联网操作视频恢复为显式三维手部动作，通过共享动作专家和分本体槽位衔接机器人控制。",
+      "findings": "RoboTwin 2.0 C2R 为 76.22%。PiPER、Sharpa 的真实分布外均值为 67.0%、56.7%。",
+      "limitations": "第三人称子集和第一人称子集的规模及内容同时有差异。真实测试每次仅改变一种扰动。",
+      "insight": "对网络数据的价值评估要把轨迹筛选、跨域训练和目标任务配比搜索拆开。",
+      "readingFocus": "A1.T10、S5.T1",
+      "evidence": "checked",
+      "evidenceNote": "作者报告及实验条件，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.25745v1"
+        },
+        {
+          "label": "论文正文与实验",
+          "url": "https://arxiv.org/html/2612.25745v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.25745v1",
+      "arxiv": "2612.25745",
+      "doi": ""
+    },
+    {
+      "id": "p165",
+      "name": "LIBERO-Belt",
+      "title": "LIBERO-Belt: Benchmarking Vision-Language-Action Models When the World Keeps Moving",
+      "team": "Kim, Jinhyung, Kim, Dowon, Lee, Jung Min et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-16",
+      "dateNote": "首次公开日期以 arXiv v1 为据。",
+      "collectionMonth": "2026-12",
+      "versionNote": "已核对 arXiv 2612.25945v1 方法、实验与附录。",
+      "topics": [
+        "evaluation",
+        "memory",
+        "action"
+      ],
+      "tags": [
+        "运动目标",
+        "延迟计费",
+        "重复操作"
+      ],
+      "priority": "deep",
+      "contribution": "让传送带移动物品或目标容器，在仿真中计入实测推理延迟，并改变指令未指定的重复次数。",
+      "findings": "πΔ 在五档带速的 pick / place 分别为 97.5% / 94.3%，未见重复深度降为 57.8% / 64.5%。",
+      "limitations": "成绩同时依赖模型和服务实现。重复任务采用整回合成功标准，不能与单物体成绩直接合并。",
+      "insight": "用相同延迟下的单帧与双帧对照检验速度信息，再用相同输入下的不同服务路径检验部署成本。",
+      "readingFocus": "S4.T2",
+      "evidence": "checked",
+      "evidenceNote": "作者报告及实验条件，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.25945v1"
+        },
+        {
+          "label": "论文正文与实验",
+          "url": "https://arxiv.org/html/2612.25945v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.25945v1",
+      "arxiv": "2612.25945",
+      "doi": ""
+    },
+    {
+      "id": "p167",
+      "name": "MiDiVLA",
+      "title": "MiDiVLA: Pretraining Vision-Language-Action Models with Multi-Scale Decoupled Latent Actions from Internet Videos",
+      "team": "Zhao, Weiyu, Xie, Haozhe, Yang, Shuo et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-10",
+      "dateNote": "首次公开日期以 arXiv v1 为据。",
+      "collectionMonth": "2026-12",
+      "versionNote": "已核对 arXiv 2612.16918v1 正文、图表与训练细节。",
+      "topics": [
+        "pretraining",
+        "action"
+      ],
+      "tags": [
+        "隐动作",
+        "视频预训练",
+        "多尺度量化"
+      ],
+      "priority": "deep",
+      "contribution": "把视频帧间变化分解为粗尺度动作和细尺度残差，仅用首层九个离散符号为策略预训练提供标签。",
+      "findings": "SimplerEnv 四任务成功率随预训练源分别为 60.4%、59.4%、64.6%。真机 EgoDex 组均值 61.7%。",
+      "limitations": "表示探针不能替代控制闭环，仍需低层动作微调。多步合成仅在特定采样跨度上验证。",
+      "insight": "先比较同一模型不同尺度的监督，再比较不同预训练源，能减少把数据增益归于结构的风险。",
+      "readingFocus": "S6.T4、S6.F9",
+      "evidence": "checked",
+      "evidenceNote": "作者报告及实验条件，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.16918v1"
+        },
+        {
+          "label": "论文正文与实验",
+          "url": "https://arxiv.org/html/2612.16918v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.16918v1",
+      "arxiv": "2612.16918",
+      "doi": ""
+    },
+    {
+      "id": "p168",
+      "name": "Gaia-VLA",
+      "title": "Gaia-VLA: A Geometric Spatial-Adaptive Vision-Language-Action Model",
+      "team": "Liu, Xin, Tan, Qichen, Liu, Ziyi et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-09",
+      "dateNote": "首次公开日期以 arXiv v1 为据。",
+      "collectionMonth": "2026-12",
+      "versionNote": "已核对 arXiv 2612.14139v1 方法、实验与附录。",
+      "topics": [
+        "spatial",
+        "action",
+        "evaluation"
+      ],
+      "tags": [
+        "Plücker 射线",
+        "末端坐标系",
+        "几何注意力"
+      ],
+      "priority": "deep",
+      "contribution": "用机械臂末端坐标系描述全局相机的观测射线，按图像区域调整动作专家的跨模态注意力。",
+      "findings": "三组仿真基准在未见物体位姿、未见相机位姿及联合偏移下分别为 64.7%、68.3%、59.3%。真机联合偏移为 55.0%。",
+      "limitations": "依赖相机位姿与机器人状态。真机仅两个任务，作者仓库仍标注实现待发布。",
+      "insight": "相机位置变了，像素到机器人坐标系的关系也变了。显式提供这层关系可以降低策略从外观猜测几何的负担。",
+      "readingFocus": "S5.T1、S5.T2",
+      "evidence": "checked",
+      "evidenceNote": "作者报告及实验条件，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.14139v1"
+        },
+        {
+          "label": "论文正文与实验",
+          "url": "https://arxiv.org/html/2612.14139v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.14139v1",
+      "arxiv": "2612.14139",
+      "doi": ""
+    },
+    {
+      "id": "p166",
+      "name": "AlignVLA",
+      "title": "AlignVLA: Action and Progress Alignment for Robust Vision-Language-Action Models",
+      "team": "Cui, JunLin, Ren, Min, Xiang, Liuyu et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-01",
+      "dateNote": "首次公开日期以 arXiv v1 为据。",
+      "collectionMonth": "2026-12",
+      "versionNote": "已核对 arXiv 2612.01027v1 方法、实验与附录。",
+      "topics": [
+        "action",
+        "pretraining",
+        "evaluation"
+      ],
+      "tags": [
+        "条件分布",
+        "进度监督",
+        "干扰鲁棒性"
+      ],
+      "priority": "deep",
+      "contribution": "按扰动是否改变控制要求，为扩散策略分别构造动作分布约束和任务阶段约束。",
+      "findings": "相同策略在 LIBERO 达 97.2%，切换到 LIBERO-Plus 为 78.7%，其中机器人状态扰动仅 35.9%。",
+      "limitations": "需要配对演示和阶段注释。真机标准测试与逐配置扰动测试的分母不同。",
+      "insight": "读表时先问应被保留的是指令语义、任务阶段还是具体控制量。",
+      "readingFocus": "S3.T3、S3.T2、S3.T1、S4.T4",
+      "evidence": "checked",
+      "evidenceNote": "作者报告及实验条件，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.01027v1"
+        },
+        {
+          "label": "论文正文与实验",
+          "url": "https://arxiv.org/html/2612.01027v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.01027v1",
+      "arxiv": "2612.01027",
+      "doi": ""
+    },
     {
       "id": "p159",
       "name": "EmbodiedEvo",
@@ -311,11 +713,11 @@
       "team": "Sungwon Moon、Minji Kim、Hyemin Boo、Daeun Song、Jiyoung Lee（Ewha Womans University）",
       "venue": "arXiv",
       "publicationType": "preprint",
-      "publicationStatus": "arXiv 2611.08827v2 预印本（11 月 11 日更新；初稿 11 月 6 日），未核验正式发表",
+      "publicationStatus": "arXiv 2611.08827v3 预印本（11 月 11 日更新；初稿 11 月 6 日），未核验正式发表",
       "firstPublished": "2026-11-06",
       "dateNote": "2026-11-06 arXiv 2611.08827v1 首次公开；2026-11-13 原文精读日期不作为首次发表时间。",
       "collectionMonth": "2026-11",
-      "versionNote": "2026-11-13 检查 arXiv v1 (2026-11-06) 与最新 v2 (2026-11-11) HTML 方法、实验 Table I–VII；v2 补充官方项目地址但没有可核验 HTTPS 可执行代码发布证据。",
+      "versionNote": "已对照 arXiv 2611.08827v3 复查方法和实验。历史结果保留原版出处。",
       "topics": [
         "efficiency",
         "action",
@@ -360,6 +762,10 @@
         {
           "label": "ActPrune arXiv v2 版本历史",
           "url": "https://arxiv.org/abs/2611.08827v2"
+        },
+        {
+          "url": "https://arxiv.org/html/2611.08827v3",
+          "label": "arXiv v3 正文"
         }
       ],
       "paperUrl": "https://arxiv.org/abs/2611.08827",
@@ -1289,9 +1695,9 @@
       "name": "FocusVLA (Future Intent)",
       "title": "FocusVLA: Future-Intent Guided Dynamic View Routing for Vision-Language-Action Models",
       "team": "Huixin Xu、Ziya Yu、Peng Li",
-      "venue": "arXiv",
-      "publicationType": "preprint",
-      "publicationStatus": "arXiv v1；arXiv作者自述CoRL 2026录用，待会议正式记录核验",
+      "venue": "CoRL 2026",
+      "publicationType": "conference",
+      "publicationStatus": "CoRL 2026 正式录用，录用日和正式出版时间未确认。",
       "firstPublished": "2026-10-22",
       "dateNote": "arXiv v1 2026-10-22 UTC；CoRL 2026仅按作者的arXiv Comments记为待核验会议线索。",
       "collectionMonth": "2026-10",
@@ -1326,6 +1732,10 @@
         {
           "label": "arXiv v1身份和首发",
           "url": "https://arxiv.org/abs/2610.31423"
+        },
+        {
+          "label": "CoRL 2026 官方录用名单",
+          "url": "https://www.corl.org/program/accepted-papers"
         }
       ],
       "paperUrl": "https://arxiv.org/abs/2610.31423",
@@ -1630,7 +2040,7 @@
         },
         {
           "label": "Li Auto / MachEmbodied项目主页",
-          "url": "https://machembodied.com/ME-Dex/ME-Dex1.0.html"
+          "url": "https://machembodied.com/FrontierResearch/ME-Dex/ME-Dex1.0.html"
         },
         {
           "label": "官方实现及训练/评测说明",
@@ -1694,9 +2104,9 @@
       "name": "LAPT-Scale",
       "title": "LAPT-Scale: Scaling Embodied Policies with Latent Action Pre-Training on Human Videos",
       "team": "Zhiyuan Xiang、Peidong Liu、Mingyang Li、Jiawei Li、Wenhow Li、Wenbo Ding、Xiang Deng",
-      "venue": "arXiv",
-      "publicationType": "preprint",
-      "publicationStatus": "arXiv 2610.13732v1 预印本；论文自述CoRL 2026录用尚未独立确认",
+      "venue": "CoRL 2026",
+      "publicationType": "conference",
+      "publicationStatus": "CoRL 2026 正式录用，录用日和正式出版时间未确认。",
       "firstPublished": "2026-10-09",
       "dateNote": "首次公开依照arXiv v1提交日；录用/会议公开状态等待官方证据。",
       "collectionMonth": "2026-10",
@@ -1731,6 +2141,10 @@
         {
           "label": "arXiv首版元数据",
           "url": "https://arxiv.org/abs/2610.13732"
+        },
+        {
+          "label": "CoRL 2026 官方录用名单",
+          "url": "https://www.corl.org/program/accepted-papers"
         }
       ],
       "paperUrl": "https://arxiv.org/abs/2610.13732",
@@ -1895,11 +2309,11 @@
         },
         {
           "label": "InternW0-Δ 官方项目",
-          "url": "https://internrobotics.github.io/InternW0-Delta/"
+          "url": "https://sage-physicalai.github.io/InternW0-Delta/"
         },
         {
           "label": "作者开源仓库与开放状态",
-          "url": "https://github.com/InternRobotics/InternW0-Delta"
+          "url": "https://github.com/Sage-PhysicalAI/InternW0-Delta"
         },
         {
           "label": "RoboDojo官方排行榜",
@@ -1917,11 +2331,11 @@
       "team": "Wenbo Zhang、Kaixuan Wang、Yutao Ouyang、Xiaoyu Huang、Liyang Li、Kailun Su、Weiyang Jin、Wenhao Chai、Haotian Liang、Zhiyang Dou、Yue Chen、Tianxing Chen（RoboProbe / RoboDojo）",
       "venue": "arXiv",
       "publicationType": "preprint",
-      "publicationStatus": "arXiv:2609.24170v1预印本；外部语言模型机器人控制的评测研究，而不是GPT-6 Astra的模型方法发布。",
+      "publicationStatus": "arXiv:2609.24170v3预印本；外部语言模型机器人控制的评测研究，而不是GPT-6 Astra的模型方法发布。",
       "firstPublished": "2026-09-21",
       "dateNote": "以arXiv 2609.24170v1首次提交日(UTC)为准，排名使用独立的官方榜单日期。",
       "collectionMonth": "2026-10",
-      "versionNote": "arXiv v1 2026-09-21，全文§1–6及附录B–H，2026-10-13核验",
+      "versionNote": "已对照 arXiv 2609.24170v3 复查方法和实验。历史结果保留原版出处。",
       "topics": [
         "evaluation",
         "action",
@@ -1964,6 +2378,10 @@
         {
           "label": "RoboDojo官方排行榜",
           "url": "https://robodojo-benchmark.com/"
+        },
+        {
+          "url": "https://arxiv.org/html/2609.24170v3",
+          "label": "arXiv v3 正文"
         }
       ],
       "paperUrl": "https://arxiv.org/abs/2609.24170",
@@ -2288,9 +2706,9 @@
       "name": "SafeLoop",
       "title": "SafeLoop: Risk-Aware Rollback for Vision-Language-Action Manipulation",
       "team": "Zeyu Lou、Tianran Zhang、Xinquan Yue、Ya Jing、Chenyang Si",
-      "venue": "arXiv",
-      "publicationType": "preprint",
-      "publicationStatus": "arXiv 预印本",
+      "venue": "IROS 2026",
+      "publicationType": "conference",
+      "publicationStatus": "IROS 2026 论文集，2026 年 9 月，页码 10559-10566。",
       "firstPublished": "2026-09-22",
       "dateNote": "日期采用 arXiv v1 提交日（UTC）；录用信息未以独立正式会务来源升级为 accepted 状态。",
       "collectionMonth": "2026-09",
@@ -2327,11 +2745,15 @@
         {
           "label": "arXiv 元数据",
           "url": "https://arxiv.org/abs/2609.26313"
+        },
+        {
+          "label": "IEEE 论文集 · Crossref",
+          "url": "https://doi.org/10.1109/iros61738.2026.11776101"
         }
       ],
       "paperUrl": "https://arxiv.org/abs/2609.26313",
       "arxiv": "2609.26313",
-      "doi": ""
+      "doi": "10.1109/iros61738.2026.11776101"
     },
     {
       "id": "p117",
@@ -2655,9 +3077,9 @@
       "name": "LaWAM",
       "title": "LaWAM: Latent World Action Models for Efficient Dynamics-Aware Robot Policies",
       "team": "Jialei Chen、Kai Wang、Kang Chen、Shuaihang Chen、Feng Gao、Wenhao Tang、Zhiyuan Li、Weilin Liu、Zhuyu Yao、Boxun Li、Yuanbo Xu、Chao Yu",
-      "venue": "arXiv",
-      "publicationType": "preprint",
-      "publicationStatus": "arXiv 预印本",
+      "venue": "CoRL 2026",
+      "publicationType": "conference",
+      "publicationStatus": "CoRL 2026 正式录用，录用日和正式出版时间未确认。",
       "firstPublished": "2026-06-14",
       "dateNote": "日期采用 arXiv v1 提交日（UTC），不以本站收录日替代。",
       "collectionMonth": "2026-06",
@@ -2695,6 +3117,10 @@
         {
           "label": "官方项目页",
           "url": "https://rlinf.github.io/LaWAM/"
+        },
+        {
+          "label": "CoRL 2026 官方录用名单",
+          "url": "https://www.corl.org/program/accepted-papers"
         }
       ],
       "paperUrl": "https://arxiv.org/abs/2606.15768",
@@ -3051,7 +3477,7 @@
       "firstPublished": "2026-09-17",
       "dateNote": "日期采用 arXiv v1 提交日（UTC），不以修订日或本站收录日替代。",
       "collectionMonth": "2026-09",
-      "versionNote": "9月17日首次公开｜阅读 arXiv v1",
+      "versionNote": "已对照 arXiv 2609.19666v2 复查方法和实验。历史结果保留原版出处。",
       "topics": [
         "action",
         "pretraining"
@@ -3083,6 +3509,10 @@
         {
           "label": "官方项目页",
           "url": "https://wuji.tech/"
+        },
+        {
+          "url": "https://arxiv.org/html/2609.19666v2",
+          "label": "arXiv v2 正文"
         }
       ],
       "paperUrl": "https://arxiv.org/abs/2609.19666",
@@ -3789,7 +4219,7 @@
       "firstPublished": "2026-08-05",
       "dateNote": "",
       "collectionMonth": "2026-08",
-      "versionNote": "8月首次公开｜阅读v1",
+      "versionNote": "已对照 arXiv 2608.05369v3 复查方法和实验。历史结果保留原版出处。",
       "topics": [
         "spatial",
         "memory",
@@ -3817,6 +4247,10 @@
         {
           "label": "arXiv 元数据",
           "url": "https://arxiv.org/abs/2608.05369"
+        },
+        {
+          "url": "https://arxiv.org/html/2608.05369v3",
+          "label": "arXiv v3 正文"
         }
       ],
       "paperUrl": "https://arxiv.org/abs/2608.05369",
@@ -3882,14 +4316,14 @@
       "id": "p012",
       "name": "OC-VLA++",
       "title": "OC-VLA++: Monocular Geometry-Guided Cross-View Consistency for Viewpoint-Robust Robotic Manipulation",
-      "team": "浙江大学／上海交通大学／香港大学／中国人民大学／NVIDIA\nTianyi Zhang、Ziyang Gong等",
+      "team": "浙江大学／上海人工智能实验室／上海交通大学／香港大学／中国人民大学／中国科学院自动化研究所\nTianyi Zhang、Ziyang Gong等",
       "venue": "arXiv",
       "publicationType": "preprint",
       "publicationStatus": "arXiv:2608.01066\n技术预印本",
       "firstPublished": "2026-08-02",
       "dateNote": "",
       "collectionMonth": "2026-08",
-      "versionNote": "8月首次公开｜阅读v1",
+      "versionNote": "已对照 arXiv 2608.01066v2 复查方法和实验。历史结果保留原版出处。",
       "topics": [
         "spatial"
       ],
@@ -3915,6 +4349,10 @@
         {
           "label": "arXiv 元数据",
           "url": "https://arxiv.org/abs/2608.01066"
+        },
+        {
+          "url": "https://arxiv.org/html/2608.01066v2",
+          "label": "arXiv v2 正文"
         }
       ],
       "paperUrl": "https://arxiv.org/abs/2608.01066",
@@ -4403,7 +4841,7 @@
       "firstPublished": "2026-08-01",
       "dateNote": "",
       "collectionMonth": "2026-08",
-      "versionNote": "8月首次公开｜阅读v1",
+      "versionNote": "已对照 arXiv 2608.00725v2 复查方法和实验。历史结果保留原版出处。",
       "topics": [
         "world"
       ],
@@ -4414,8 +4852,8 @@
       ],
       "priority": "deep",
       "contribution": "让未来视觉分支读取干净示范动作，并增加机器人自身掩码预测，使未来学习依赖具体动作；保持动作单独推理路径。",
-      "findings": "RoboTwin平均：FastWAM 91.84%→仅动作条件化RGB预测90.80%→再加自身掩码92.62%。\n完整模型Clean 92.16%、Random 93.08%。",
-      "limitations": "关键是负面消融：动作条件本身不保证提升；完整方案较基线仅+0.78个百分点。自身运动监督不等于已理解物体后果/任务成功。",
+      "findings": "RoboTwin 2.0 平均成功率依次为 FastWAM 91.84%、仅动作条件 91.91%、完整模型 92.62%。Clean 92.16%，Random 93.08%。",
+      "limitations": "完整模型较基线提高 0.78 个百分点。动作响应与物体接触结果仍是两类证据。",
       "insight": "动作条件化本身不保证控制提升。预测目标是否聚焦动作相关变化，比单纯增加未来RGB监督更关键。",
       "readingFocus": "动作条件与预测目标拆分；自身掩码；不增加动作推理负担的结构。",
       "evidence": "checked",
@@ -4429,6 +4867,10 @@
         {
           "label": "arXiv 元数据",
           "url": "https://arxiv.org/abs/2608.00725"
+        },
+        {
+          "url": "https://arxiv.org/html/2608.00725v2",
+          "label": "arXiv v2 正文"
         }
       ],
       "paperUrl": "https://arxiv.org/abs/2608.00725",
@@ -4910,7 +5352,7 @@
       "team": "西江大学（Sogang University）\nSunghwan Han、Youngtae Han、Youngmin Yi",
       "venue": "IROS 2026",
       "publicationType": "conference",
-      "publicationStatus": "IROS 2026 已录用、已现场报告（Sogang大学官方公告）；IEEE正式论文集条目待核验",
+      "publicationStatus": "IROS 2026 论文集，2026-09，第 4951-4958 页。",
       "firstPublished": "2026-08-29",
       "dateNote": " 2026-10-06 Sogang大学官方新闻确认同题、同作者论文已在IROS2026录用并报告；不凭校方公告推断IEEE Xplore正式出版日期。",
       "collectionMonth": "2026-08",
@@ -4948,11 +5390,15 @@
         {
           "label": "Sogang大学2026-10-06官方新闻（录用及会议报告）",
           "url": "https://computing.sogang.ac.kr/ko/community/news/detail/281"
+        },
+        {
+          "label": "IEEE 论文集 · Crossref",
+          "url": "https://doi.org/10.1109/iros61738.2026.11776728"
         }
       ],
       "paperUrl": "https://arxiv.org/abs/2608.29208",
       "arxiv": "2608.29208",
-      "doi": ""
+      "doi": "10.1109/iros61738.2026.11776728"
     },
     {
       "id": "p031",
@@ -5004,7 +5450,7 @@
       "team": "平安科技／清华大学深圳国际研究生院\nChuhang Liu、Yayun He、Zuheng Kang、Xiaoyang Qu、Jianzong Wang",
       "venue": "ICME 2026",
       "publicationType": "conference",
-      "publicationStatus": "ICME 2026（作者实验室正式发表列表核验）；IEEE Xplore出版社记录、DOI及出版日尚待核对",
+      "publicationStatus": "ICME 2026 论文集，2026-07，第 1-6 页。",
       "firstPublished": "2026-04-07",
       "dateNote": "作者实验室2026-07 publication页明确列为IEEE ICME 2026；2026-10-26复核，IEEE正式题名匹配出版记录尚未核实。",
       "collectionMonth": "2026-07",
@@ -5038,11 +5484,15 @@
         {
           "label": "arXiv 元数据",
           "url": "https://arxiv.org/abs/2604.05323"
+        },
+        {
+          "label": "IEEE 论文集 · Crossref",
+          "url": "https://doi.org/10.1109/icme66108.2026.11790950"
         }
       ],
       "paperUrl": "https://arxiv.org/abs/2604.05323",
       "arxiv": "2604.05323",
-      "doi": ""
+      "doi": "10.1109/icme66108.2026.11790950"
     },
     {
       "id": "p032",

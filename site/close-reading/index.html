@@ -50,18 +50,19 @@
   </div>
 </div>
 <main id="reading" class="wrap" tabindex="-1">
-  <div id="notice" class="notice"><strong>左侧原文 · 右侧批注逐段对应</strong> 默认可查看作者在 arXiv 提供的原文 HTML；点击「导入双语精读 HTML」并选择此前保存的 SLA_Bilingual_Annotated_Full.html，即可在每个 P001–P101、表格与图片位置直接显示英文原文和中文意译，右侧批注与对应内容同排。导入内容仅在本机浏览器内读取，不上传、存储或镜像到本站。官方 HTML 若阻止嵌入，可在新标签阅读。<span id="inline-source-status" role="status" aria-live="polite">尚未导入个人原文，当前为官方 HTML + 批注索引模式。</span></div>
+  <div id="notice" class="notice">原文由浏览器直接从 arXiv 读取。<span id="inline-source-status" role="status">可选的双语文件仅在本机使用。</span></div>
   <div id="summary" class="summary" aria-label="论证结构概览"></div>
   <div id="reader-workspace" class="reader-workspace">
     <aside id="original-panel" class="original-panel" aria-label="论文官方原文 HTML">
-      <div class="original-head"><div><strong>ORIGINAL PAPER · arXiv HTML</strong><span id="source-page">原文网页</span></div>
-        <a id="source-external" href="https://arxiv.org/" target="_blank" rel="noopener noreferrer">在新标签打开官方 HTML ↗</a>
+      <div class="original-head"><div><strong>论文原文</strong><span id="source-page">原文网页</span></div>
+        <a id="source-external" href="https://arxiv.org/" target="_blank" rel="noopener noreferrer">arXiv ↗</a>
       </div>
-      <iframe id="original-html" title="论文官方 arXiv HTML 原文（外部页面）" src="about:blank" loading="lazy" referrerpolicy="no-referrer"></iframe>
-      <p class="original-fallback">如官方站点阻止 iframe，请在新标签打开；需要逐段完整对照时可导入已有双语 HTML 文件（只在本机读取）。</p>
+      <div class="source-tools"><input disabled id="source-find" type="search" placeholder="在英文原文中查找" aria-label="检索英文原文"><output id="source-hits"></output><button id="source-prev" aria-label="上一处">↑</button><button id="source-next" aria-label="下一处">↓</button></div>
+      <div id="original-html" lang="en" tabindex="0" role="region" aria-label="arXiv 原文"></div>
+      <p class="original-fallback" role="status"></p>
     </aside>
     <div class="reader-notes">
-      <div class="column-heading"><span>ORIGINAL + TRANSLATION · 英文原文 / 中文意译</span><span>ANNOTATION · 同段批注 / 证据边界</span></div>
+      <div class="column-heading"><span>阅读导引</span><span>逐段批注</span></div>
       <p id="error" class="error" hidden role="alert"></p>
       <div id="reading-units" aria-live="polite"><p class="loading">正在读取来源批注…</p></div>
     </div>

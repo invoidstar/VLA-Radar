@@ -47,7 +47,7 @@ def load_snapshots(root, paper_ids):
         if raw_path:
             # Official direct API source is committed byte-for-byte before
             # converting to canonical rows. Both SHA families are verified.
-            if raw_path != "maintenance/source-snapshots/robodojo-generated-20261103.json":
+            if raw_path != "maintenance/source-snapshots/robodojo-generated-20261221.json":
                 raise ValueError("Unexpected official source archive path")
             raw = (root / raw_path).read_bytes()
             sha256 = hashlib.sha256(raw).hexdigest()
@@ -57,6 +57,22 @@ def load_snapshots(root, paper_ids):
         entries = record.get("entries")
         if not isinstance(entries, list) or not entries:
             raise ValueError("Empty official snapshot: " + board_id)
+        if raw_path:
+            source = json.loads(raw)
+            sim = board_id == 'robodojo-sim'
+            original = {x['model']: x for x in source['sim' if sim else 'realworld']}
+            if len(entries) != len(original) or record['officialUpdatedAt'] != source['updatedAt']['iso'][:10]:
+                raise ValueError('RoboDojo source coverage mismatch')
+            keys = (['average','sft','generalization','precision','longHorizon','memory','open']
+                    if sim else ['average','arxX5','piper','piperX'])
+            for row in entries:
+                src = original[row['model']]
+                dims = src['dimensions']
+                expected = {col: {'score':dims[k]['score'], 'sr':dims[k]['successRate']}
+                            for col,k in zip(record['columns'],keys) if k in dims}
+                if (expected != row['values'] or src['team'] != row['contributor']
+                        or (sim and src.get('rank') != row.get('sourceRank'))):
+                    raise ValueError('RoboDojo source mismatch for ' + row['model'])
         distinct = set()
         prior = float("inf")
         for rank, entry in enumerate(entries, start=1):
@@ -108,7 +124,8 @@ def official_board_outputs(root, out, paper_ids, hash_writer):
     for board in load_snapshots(root, paper_ids):
         url = hash_writer("data/official-boards/" + board["id"], board, out)
         first_three = [{"model": x["model"], "rank": x["rank"], "average": x["values"]["Average"]}
-                       for x in board["entries"][:3]]
+                       for x in [e for e in board["entries"]
+                                 if board["id"] != 'robodojo-sim' or 'Open' in e["values"]][:3]]
         live_info = None
         if (live_audit and board["id"] in ("robodojo-sim", "robodojo-real")
                 and board["officialUpdatedAt"] < live_audit["dataUpdatedAt"]):

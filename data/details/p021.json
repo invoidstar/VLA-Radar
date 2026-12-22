@@ -11,7 +11,7 @@
     "firstPublished": "2026-08-01",
     "dateNote": "",
     "collectionMonth": "2026-08",
-    "versionNote": "8月首次公开｜阅读v1",
+    "versionNote": "已对照 arXiv 2608.00725v2 复查方法和实验。历史结果保留原版出处。",
     "topics": [
       "world"
     ],
@@ -22,8 +22,8 @@
     ],
     "priority": "deep",
     "contribution": "让未来视觉分支读取干净示范动作，并增加机器人自身掩码预测，使未来学习依赖具体动作；保持动作单独推理路径。",
-    "findings": "RoboTwin平均：FastWAM 91.84%→仅动作条件化RGB预测90.80%→再加自身掩码92.62%。\n完整模型Clean 92.16%、Random 93.08%。",
-    "limitations": "关键是负面消融：动作条件本身不保证提升；完整方案较基线仅+0.78个百分点。自身运动监督不等于已理解物体后果/任务成功。",
+    "findings": "RoboTwin 2.0 平均成功率依次为 FastWAM 91.84%、仅动作条件 91.91%、完整模型 92.62%。Clean 92.16%，Random 93.08%。",
+    "limitations": "完整模型较基线提高 0.78 个百分点。动作响应与物体接触结果仍是两类证据。",
     "insight": "动作条件化本身不保证控制提升。预测目标是否聚焦动作相关变化，比单纯增加未来RGB监督更关键。",
     "readingFocus": "动作条件与预测目标拆分；自身掩码；不增加动作推理负担的结构。",
     "evidence": "checked",
@@ -37,6 +37,10 @@
       {
         "label": "arXiv 元数据",
         "url": "https://arxiv.org/abs/2608.00725"
+      },
+      {
+        "url": "https://arxiv.org/html/2608.00725v2",
+        "label": "arXiv v2 正文"
       }
     ],
     "paperUrl": "https://arxiv.org/abs/2608.00725",
@@ -46,14 +50,14 @@
   "publication": {
     "firstArxivAt": "2026-08-01",
     "firstArxivSource": "https://arxiv.org/abs/2608.00725v1",
-    "latestArxivVersion": "v1",
-    "latestArxivAt": "2026-08-01",
+    "latestArxivVersion": "v2",
+    "latestArxivAt": "2026-12-09",
     "status": "preprint",
     "venue": "arXiv",
     "doi": "",
     "acceptedAt": null,
     "publishedAt": null,
-    "lastCheckedAt": "2026-12-02",
+    "lastCheckedAt": "2026-12-22",
     "history": [
       {
         "kind": "imported",
@@ -78,15 +82,23 @@
         "venue": "",
         "source": "https://arxiv.org/abs/2608.00725v1",
         "note": "元数据版本 v1；并不表示已重读该版本。"
+      },
+      {
+        "kind": "arxiv_version",
+        "date": "2026-12-09",
+        "observedAt": "2026-12-22",
+        "venue": "",
+        "source": "https://arxiv.org/abs/2608.00725v2",
+        "note": "元数据版本 v2；并不表示已重读该版本。"
       }
     ],
     "alerts": []
   },
   "note": {
     "status": "expanded",
-    "updatedAt": "2026-09-17",
-    "verifiedAt": "2026-09-17",
-    "version": "arXiv 2608.00725 v1；§3–4、Tables 1–5、附录",
+    "updatedAt": "2026-12-22",
+    "verifiedAt": "2026-12-22",
+    "version": "arXiv 2608.00725v2 · 与上版正文及实验表逐项比对",
     "sections": [
       {
         "id": "problem",
@@ -96,6 +108,10 @@
           {
             "label": "§1；§3 · 指定版本原文",
             "url": "https://arxiv.org/html/2608.00725v1"
+          },
+          {
+            "url": "https://arxiv.org/html/2608.00725v2",
+            "label": "v2 正文及修订实验"
           }
         ]
       },
@@ -107,6 +123,10 @@
           {
             "label": "§3：Architecture；Clean-action conditioning · 指定版本原文",
             "url": "https://arxiv.org/html/2608.00725v1"
+          },
+          {
+            "url": "https://arxiv.org/html/2608.00725v2",
+            "label": "v2 正文及修订实验"
           }
         ]
       },
@@ -118,6 +138,10 @@
           {
             "label": "Asymmetric conditioning；Attention mask · 指定版本原文",
             "url": "https://arxiv.org/html/2608.00725v1"
+          },
+          {
+            "url": "https://arxiv.org/html/2608.00725v2",
+            "label": "v2 正文及修订实验"
           }
         ]
       },
@@ -129,6 +153,10 @@
           {
             "label": "Implementation；Benchmarks；附录Training Instance Construction · 指定版本原文",
             "url": "https://arxiv.org/html/2608.00725v1"
+          },
+          {
+            "url": "https://arxiv.org/html/2608.00725v2",
+            "label": "v2 正文及修订实验"
           }
         ]
       },
@@ -140,28 +168,40 @@
           {
             "label": "Inference Efficiency；Table 5 · 指定版本原文",
             "url": "https://arxiv.org/html/2608.00725v1"
+          },
+          {
+            "url": "https://arxiv.org/html/2608.00725v2",
+            "label": "v2 正文及修订实验"
           }
         ]
       },
       {
         "id": "results",
-        "title": "结果与必须保留的负面消融",
-        "body": "RoboTwin完整SelfWAM为clean92.16%、random93.08%，平均92.62%；同论文FastWAM平均91.84%。但只加入干净动作条件、没有掩码监督时，平均为90.80%，低于基础模型。最终收益不能写成“动作条件化单独就提升策略”。\n真实四个拾放任务每任务10次，SelfWAM平均95%，FastWAM85%，π0.5为90%；部分任务双方同为90%，并非每任务都提升。这是特定双臂平台与17000episode训练集的对照，不代表跨平台零样本测试。",
+        "title": "区分动作条件与掩码监督的贡献",
+        "body": "表 5 的完整 SelfWAM 为 Clean 92.16%、Random 93.08%，平均 92.62%。仅加入干净动作条件时为 91.91%，与 FastWAM 的 91.84% 接近。\n真实四个拾放任务每任务10次，SelfWAM平均95%，FastWAM85%，π0.5为90%；部分任务双方同为90%，并非每任务都提升。这是特定双臂平台与17000episode训练集的对照，不代表跨平台零样本测试。",
         "sources": [
           {
             "label": "Tables 1–2、4 · 指定版本原文",
             "url": "https://arxiv.org/html/2608.00725v1"
+          },
+          {
+            "url": "https://arxiv.org/html/2608.00725v2",
+            "label": "v2 正文及修订实验"
           }
         ]
       },
       {
         "id": "causality",
         "title": "动作敏感性试验实际隔离了什么",
-        "body": "作者固定当前观察、指令和采样噪声，只改变关节动作偏移，检查预测自身掩码是否按预期向上、下、左、右移动。固定噪声有助于排除随机生成变化，支持模型对动作条件确实产生响应。\n这一指标不是任务成功率，方向一致也不意味着对大幅动作、接触、滑落和任意物体变化都预测准确。RGB保真度、动作敏感性与控制成功率是三类互补证据；尤其应结合动作条件单独降低SR的消融，理解“世界模型更受动作影响”与“策略一定更强”并非等价。",
+        "body": "作者固定当前观察、指令和采样噪声，只改变关节动作偏移，检查预测自身掩码是否按预期向上、下、左、右移动。固定噪声有助于排除随机生成变化，支持模型对动作条件确实产生响应。\n这一指标不是任务成功率，方向一致也不意味着对大幅动作、接触、滑落和任意物体变化都预测准确。RGB保真度、动作敏感性与控制成功率是三类互补证据；尤其应结合单独加入动作条件后成功率近似持平的消融，理解“世界模型更受动作影响”与“策略一定更强”并非等价。",
         "sources": [
           {
             "label": "Action-Conditioned World Modeling；Figure 4；Table 4 · 指定版本原文",
             "url": "https://arxiv.org/html/2608.00725v1"
+          },
+          {
+            "url": "https://arxiv.org/html/2608.00725v2",
+            "label": "v2 正文及修订实验"
           }
         ]
       },
@@ -173,6 +213,21 @@
           {
             "label": "Figures 1–2、4；Tables 4–5 · 指定版本原文",
             "url": "https://arxiv.org/html/2608.00725v1"
+          },
+          {
+            "url": "https://arxiv.org/html/2608.00725v2",
+            "label": "v2 正文及修订实验"
+          }
+        ]
+      },
+      {
+        "id": "revision-dec22",
+        "title": "v2 版本复核",
+        "body": "新版改变了关键消融的解释。表 5 中单加动作条件的平均成功率为 91.91%，相对 FastWAM 的 91.84% 高 0.07 个百分点，不能继续引用 v1 的下降结论。表 4 的动作响应分别是 0.0181 和 0.0184，掩码带来的控制增益与这项指标的变化并不等价。表 3 的 275 条轨迹来自原示范集，不能据此判断对未见环境的预测能力。",
+        "sources": [
+          {
+            "label": "arXiv v2",
+            "url": "https://arxiv.org/html/2608.00725v2"
           }
         ]
       }
@@ -180,7 +235,7 @@
     "coverage": {
       "level": "deep",
       "scope": "primary-methods-experiments",
-      "source": "https://arxiv.org/html/2608.00725v1"
+      "source": "https://arxiv.org/html/2608.00725v2"
     },
     "figures": [
       {
@@ -191,7 +246,7 @@
     ],
     "tables": [
       {
-        "title": "SelfWAM组件并非逐项单调提高SR",
+        "title": "RoboTwin 组件消融（v2）",
         "columns": [
           "配置",
           "Clean",
@@ -207,9 +262,9 @@
           ],
           [
             "仅干净动作条件",
-            "90.80%",
-            "90.80%",
-            "90.80%"
+            "91.90%",
+            "91.92%",
+            "91.91%"
           ],
           [
             "完整SelfWAM",
@@ -218,14 +273,14 @@
             "92.62%"
           ]
         ],
-        "locator": "Table 4",
-        "caption": "保留中间变体的性能下降；完整方法的收益不能全归因于动作条件本身。"
+        "locator": "Table 5",
+        "caption": "仅动作条件比基线高 0.07 个百分点，掩码进一步提高 0.71 个百分点。"
       }
     ],
     "benchmarkReview": {
       "status": "extracted",
-      "checkedAt": "2026-09-18",
-      "note": "保留6条具有来源版本及原表定位的核验记录；只代表这些行，不声称已穷尽全文结果。"
+      "checkedAt": "2026-12-22",
+      "note": "新版改变了关键消融的解释。表 5 中单加动作条件的平均成功率为 91.91%，相对 FastWAM 的 91.84% 高 0.07 个百分点，不能继续引用 v1 的下降结论。表 4 的动作响应分别是 0.0181 和 0.0184，掩码带来的控制增益与这项指标的变化并不等价。表 3 的 275 条轨迹来自原示范集，不能据此判断对未见环境的预测能力。"
     }
   }
 }

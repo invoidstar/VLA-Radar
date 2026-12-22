@@ -17,8 +17,10 @@ def test_sidebar_has_four_primary_information_areas_in_order():
 
 def test_discover_contains_browsing_and_topic_shortcuts():
     text=group('discover')
-    for view in ['papers','topics','timeline','news']:
+    for view in ['papers','topics','close-reading']:
         assert f'data-view="{view}"' in text
+    for retired in ('news','timeline'):
+        assert f'data-view="{retired}"' not in INDEX and f'id="{retired}-section"' not in INDEX
     assert 'id="side-topics"' in text
     assert '主题快捷筛选' in text
 

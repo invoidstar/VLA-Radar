@@ -11,12 +11,12 @@ def row(track,variant):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def test_actprune_v1_results_and_v2_publication_are_separate():
+def test_actprune_v1_results_and_v3_publication_are_separate():
     paper=json.loads((SRC/"papers/p154.json").read_text(encoding="utf-8"))
     assert paper["paper"]["firstPublished"]=="2026-11-06"
-    assert paper["publication"]["latestArxivVersion"]=="v2"
-    assert paper["publication"]["latestArxivAt"]=="2026-11-11"
-    assert paper["note"]["version"].startswith("ActPrune arXiv 2611.08827v2")
+    assert paper["publication"]["latestArxivVersion"]=="v3"
+    assert paper["publication"]["latestArxivAt"]=="2026-12-10"
+    assert paper["note"]["version"].startswith("arXiv 2611.08827v3")
     assert paper["note"]["coverage"]["level"]=="deep"
     assert len(paper["note"]["sections"])>=12
     assert row("actprune-v1-libero-oft-sr","quarter")["sourceVersion"]=="arXiv 2611.08827v1"

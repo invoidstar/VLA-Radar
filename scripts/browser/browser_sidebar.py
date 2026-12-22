@@ -42,8 +42,8 @@ def drag(page, target):
     page.wait_for_timeout(60)
 
 def label_fits(page):
-    return page.locator('.nav-link[data-view="news"]').evaluate('''el => {
-      const text = Array.from(el.childNodes).find(n => n.nodeType === 3 && n.textContent.includes('具身智能周报'));
+    return page.locator('.nav-link[data-view="close-reading"]').evaluate('''el => {
+      const text = Array.from(el.childNodes).find(n => n.nodeType === 3 && n.textContent.includes('论文精读'));
       if (!text) return false;
       const range = document.createRange(); range.selectNodeContents(text);
       const rects = Array.from(range.getClientRects());
@@ -66,7 +66,7 @@ try:
         base = f'http://127.0.0.1:{port}/'
         page.goto(base, wait_until='networkidle'); page.wait_for_selector('.paper-card')
         yes('default width 260px', width(page) == 260)
-        yes('six-character news label and badge fit one line', label_fits(page))
+        yes('reading label and badge fit one line', label_fits(page))
         yes('startup remains lazy', not any('/data/news/' in u or '/details/' in u or 'search-index.' in u for u in requests))
         yes('four primary navigation areas', page.locator('[data-nav-group]').evaluate_all('(els)=>els.map(e=>e.dataset.navGroup)') == ['discover','evidence','workspace','personal'])
         yes('discover owns topic shortcuts', page.locator('[data-nav-group="discover"] #side-topics').count() == 1)
@@ -94,16 +94,10 @@ try:
         yes('pointer capture and cursor cleaned up', not page.evaluate('document.documentElement.classList.contains("sidebar-resizing")'))
         page.reload(wait_until='networkidle')
         yes('width survives reload', width(page) == 328)
-        page.locator('.nav-link[data-view="news"]').click()
-        page.wait_for_selector('#news-issue-number')
-        # The current week can genuinely have zero verified stories. Exercise navigation
-        # on the newest populated issue rather than assuming a published event every week.
-        archive = page.locator('#news-week option').evaluate_all(
-            r'''opts => opts.find(o => !/·\s*0\s*条/.test(o.textContent))?.value || '' ''')
-        yes('news archive contains a populated issue', bool(archive))
-        page.locator('#news-week').select_option(archive)
-        page.wait_for_selector('.news-story')
-        yes('news route preserves width', width(page) == 328 and label_fits(page))
+        yes('retired routes absent',page.locator('[data-view="news"],[data-view="timeline"]').count()==0)
+        page.locator('.nav-link[data-view="close-reading"]').click()
+        page.wait_for_selector('#close-reading-section')
+        yes('reader catalog preserves width',width(page)==328 and label_fits(page))
         drag(page, 50); yes('lower bound', width(page) == 244 and label_fits(page))
         drag(page, 850); yes('upper bound', width(page) == 380)
         page.set_viewport_size({'width':740, 'height':900}); page.wait_for_timeout(100)

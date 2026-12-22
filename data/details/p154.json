@@ -7,11 +7,11 @@
     "team": "Sungwon Moon、Minji Kim、Hyemin Boo、Daeun Song、Jiyoung Lee（Ewha Womans University）",
     "venue": "arXiv",
     "publicationType": "preprint",
-    "publicationStatus": "arXiv 2611.08827v2 预印本（11 月 11 日更新；初稿 11 月 6 日），未核验正式发表",
+    "publicationStatus": "arXiv 2611.08827v3 预印本（11 月 11 日更新；初稿 11 月 6 日），未核验正式发表",
     "firstPublished": "2026-11-06",
     "dateNote": "2026-11-06 arXiv 2611.08827v1 首次公开；2026-11-13 原文精读日期不作为首次发表时间。",
     "collectionMonth": "2026-11",
-    "versionNote": "2026-11-13 检查 arXiv v1 (2026-11-06) 与最新 v2 (2026-11-11) HTML 方法、实验 Table I–VII；v2 补充官方项目地址但没有可核验 HTTPS 可执行代码发布证据。",
+    "versionNote": "已对照 arXiv 2611.08827v3 复查方法和实验。历史结果保留原版出处。",
     "topics": [
       "efficiency",
       "action",
@@ -56,6 +56,10 @@
       {
         "label": "ActPrune arXiv v2 版本历史",
         "url": "https://arxiv.org/abs/2611.08827v2"
+      },
+      {
+        "url": "https://arxiv.org/html/2611.08827v3",
+        "label": "arXiv v3 正文"
       }
     ],
     "paperUrl": "https://arxiv.org/abs/2611.08827",
@@ -65,14 +69,14 @@
   "publication": {
     "firstArxivAt": "2026-11-06",
     "firstArxivSource": "https://arxiv.org/abs/2611.08827v1",
-    "latestArxivVersion": "v2",
-    "latestArxivAt": "2026-11-11",
+    "latestArxivVersion": "v3",
+    "latestArxivAt": "2026-12-10",
     "status": "preprint",
     "venue": "arXiv",
     "doi": "",
     "acceptedAt": null,
     "publishedAt": null,
-    "lastCheckedAt": "2026-12-02",
+    "lastCheckedAt": "2026-12-22",
     "history": [
       {
         "kind": "arxiv_first",
@@ -89,15 +93,23 @@
         "venue": "arXiv",
         "source": "https://arxiv.org/html/2611.08827v2",
         "note": "2026-11-11 v2 官方原稿与原有v1主要方法/表格结果核对；新增作者项目地址，但未验证其完整可运行发布。"
+      },
+      {
+        "kind": "arxiv_version",
+        "date": "2026-12-10",
+        "observedAt": "2026-12-22",
+        "venue": "",
+        "source": "https://arxiv.org/abs/2611.08827v3",
+        "note": "元数据版本 v3；并不表示已重读该版本。"
       }
     ],
     "alerts": []
   },
   "note": {
     "status": "expanded",
-    "updatedAt": "2026-11-13",
-    "verifiedAt": "2026-11-13",
-    "version": "ActPrune arXiv 2611.08827v2 (2026-11-11), original methods/tables I–VII crosschecked with v1 on 2026-11-13",
+    "updatedAt": "2026-12-22",
+    "verifiedAt": "2026-12-22",
+    "version": "arXiv 2611.08827v3 · 与上版正文及实验表逐项比对",
     "sections": [
       {
         "id": "motivation",
@@ -252,12 +264,23 @@
             "url": "https://arxiv.org/html/2611.08827v2"
           }
         ]
+      },
+      {
+        "id": "revision-dec22",
+        "title": "v3 版本复核",
+        "body": "复核表 I–VII 时需区分保留比例和剪除比例。表 I 的 25% 表示保留四分之一的视觉 token。OpenVLA-OFT 在此档报告 96.1% 和 53.61 毫秒，继续压到 12.5% 后仅缩短至 52.02 毫秒，平均成功率却降至 88.6%，其中 Long 只有 71.2%。",
+        "sources": [
+          {
+            "label": "arXiv v3",
+            "url": "https://arxiv.org/html/2611.08827v3"
+          }
+        ]
       }
     ],
     "coverage": {
       "level": "deep",
       "scope": "primary-methods-experiments",
-      "source": "https://arxiv.org/html/2611.08827v2"
+      "source": "https://arxiv.org/html/2611.08827v3"
     },
     "figures": [],
     "tables": [
@@ -306,8 +329,8 @@
     ],
     "benchmarkReview": {
       "status": "extracted",
-      "checkedAt": "2026-11-13",
-      "note": "原文Table I OFT与Table II π0.5的LIBERO 50/25/12.5%比例SR及推理秒数独立分轨；Table III VLABench10项任务宏均、Table IV/V消融、Table VII四真机任务各10次SR和时延各自独立；显式保留负面结果、标注原作者报告，不合并为统一Method排名。 最新v2于2026-11-11上传，2026-11-13复查主要Table I–VII证据，原结果保留v1来源版本和ID，不重写历史数值。"
+      "checkedAt": "2026-12-22",
+      "note": "复核表 I–VII 时需区分保留比例和剪除比例。表 I 的 25% 表示保留四分之一的视觉 token。OpenVLA-OFT 在此档报告 96.1% 和 53.61 毫秒，继续压到 12.5% 后仅缩短至 52.02 毫秒，平均成功率却降至 88.6%，其中 Long 只有 71.2%。"
     }
   }
 }
