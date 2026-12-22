@@ -48,11 +48,13 @@ def apply_arxiv(rec, meta, checked_at):
         candidates.append({'paperId':p['id'],'kind':'first-arxiv-conflict','source':url,'value':meta['firstArxivAt'],'note':'既有首发日期与 API 不一致；需核对 v1，不静默覆盖。'})
     else:
         pub['firstArxivAt']=meta['firstArxivAt'];pub['firstArxivSource']=url+'v1'
-        add_event(pub,'arxiv_first',meta['firstArxivAt'],url+'v1',note=('arXiv Submission history v1（UTC）' if meta.get('provider')=='arxiv-abstract' else 'arXiv Atom published（UTC）')+'；不替代既有首次公开日期。',observed=checked_at)
+        if not any(h['kind']=='arxiv_first' and h['date']==meta['firstArxivAt'] for h in pub['history']):
+            add_event(pub,'arxiv_first',meta['firstArxivAt'],url+'v1',note=('arXiv Submission history v1（UTC）' if meta.get('provider')=='arxiv-abstract' else 'arXiv Atom published（UTC）')+'；不替代既有首次公开日期。',observed=checked_at)
     version=meta['version']; old=pub['latestArxivVersion']
-    if version and (old is None or int(version[1:])>=int(old[1:])):
+    if version and (old is None or int(version[1:])>int(old[1:]) or (old==version and not pub['latestArxivAt'])):
         pub['latestArxivVersion']=version;pub['latestArxivAt']=meta['latestArxivAt']
         add_event(pub,'arxiv_version',meta['latestArxivAt'],url+version,note=f'元数据版本 {version}；并不表示已重读该版本。',observed=checked_at)
+    if version and version==pub['latestArxivVersion']:
         read_versions=re.findall(r'(?<![A-Za-z])v(\d+)\b',re.split(r'[;；]',rec['note']['version'],maxsplit=1)[0])
         if rec['note']['status']=='expanded' and ((read_versions and int(version[1:])>max(map(int,read_versions))) or (not read_versions and int(version[1:])>1)): rec['note']['status']='needs_review'
     if pub['status']=='legacy' and p['publicationType']=='preprint':pub['status']='preprint'
@@ -73,6 +75,8 @@ def apply_crossref(rec,msg,linked_doi,checked_at):
     if ptype not in {'journal-article','proceedings-article'} or not venue:return False,'not a named journal/conference article'
     published=publisher_date(msg)
     if not published or published>checked_at:return False,'missing or future publication date'
+    if pub['status']=='published' and canonical_doi(pub['doi'])==doi and pub['publishedAt']:
+        return True,'Previously verified publication retained'
     pub.update({'status':'published','venue':venue,'doi':doi,'publishedAt':published})
     # Never invent an acceptance date from publication/deposit/indexing timestamps.
     url='https://doi.org/'+doi

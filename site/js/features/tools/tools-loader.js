@@ -1,4 +1,4 @@
-/* Tiny optional-tool entrypoint; no feed, news or bibliography request on initial load. */
+/* Tiny optional-tool entrypoint; no feed or bibliography request on initial load. */
 'use strict';
 (function(g){
  let config,api,pending,observer;const KEY='vla-radar.follows.v1';

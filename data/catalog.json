@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-02",
+  "updatedAt": "2026-12-22",
   "title": "VLA Research Radar",
   "collection": "2019—2026 · 关键文献与近期研究",
   "description": "结合奠基性工作与近期成果，整理公开论文的方法、量化结论和证据边界；关键文献为编辑精选，不是引用量排名。",
@@ -64,6 +64,566 @@
   ],
   "papers": [
     {
+      "id": "p160",
+      "name": "WAMology",
+      "title": "WAMology: What Matters in World Action Modeling",
+      "team": "Aljalbout, Elie, Reuss, Moritz, Degirmenci, Alperen et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-17",
+      "dateNote": "首次公开日期以 arXiv v1 为据。",
+      "collectionMonth": "2026-12",
+      "versionNote": "已核对 arXiv 2612.29375v1 方法、实验与附录。",
+      "topics": [
+        "world",
+        "pretraining",
+        "evaluation"
+      ],
+      "tags": [
+        "视频监督",
+        "动作条件",
+        "稀疏历史"
+      ],
+      "priority": "deep",
+      "contribution": "以两百多个策略和三百多万次闭环试验，分离视频初始化、联合训练损失和使用预测未来三种作用。",
+      "findings": "去掉视频损失后，标准 LIBERO 从 98.3% 降至 95.4%，DROID 训练的 RoboLab-120 从 38.4% 降至 2.6%。",
+      "limitations": "多组实验采用不同检查点选择和重规划间隔，真实任务每项仅 20 次。",
+      "insight": "近饱和任务会压缩设计差异。把外观、指令和时序扰动分开，才能解释视频目标在哪类任务上有效。",
+      "readingFocus": "S5.T2、S6.T4",
+      "evidence": "checked",
+      "evidenceNote": "作者报告及实验条件，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.29375v1"
+        },
+        {
+          "label": "论文正文与实验",
+          "url": "https://arxiv.org/html/2612.29375v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.29375v1",
+      "arxiv": "2612.29375",
+      "doi": "",
+      "detailUrl": "data/details/p160.json?v=37e2335e3a0fa725",
+      "resultUrl": "data/paper-results/p160.c351625191641df8.json",
+      "noteStatus": "expanded",
+      "resources": {},
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p160.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-17",
+        "latestArxivVersion": "v1",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "p161",
+      "name": "SwiftWAM",
+      "title": "SwiftWAM: Rolling Multi-Horizon Latent World-Action Models from Scratch for Real-Time Manipulation",
+      "team": "Chen, Hao, Lv, Guodong, Zhang, Kewei et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-17",
+      "dateNote": "首次公开日期以 arXiv v1 为据。",
+      "collectionMonth": "2026-12",
+      "versionNote": "已核对 arXiv 2612.29342v1 方法、实验与附录。",
+      "topics": [
+        "world",
+        "efficiency",
+        "memory"
+      ],
+      "tags": [
+        "滚动潜变量",
+        "逆动力学",
+        "异步控制"
+      ],
+      "priority": "deep",
+      "contribution": "冻结编码器，把受语言约束的视觉规划与不直接接收语言的动作解码分开，让远期预测和高频控制并行。",
+      "findings": "RoboTwin 2.0 C2R 三维重渲染训练下 Easy 85.36%、Hard 72.10%；异步版 Hard 72.58%。",
+      "limitations": "三维增强显著改变 Hard 成绩。单卡延迟依赖量化、缓存与执行步数。",
+      "insight": "对同一视觉计划反复修正可减少重新采样成本，但需要单独测试缓存过时和遮挡后的恢复。",
+      "readingFocus": "S4.T1、S4.T2、S4.T3",
+      "evidence": "checked",
+      "evidenceNote": "作者报告及实验条件，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.29342v1"
+        },
+        {
+          "label": "论文正文与实验",
+          "url": "https://arxiv.org/html/2612.29342v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.29342v1",
+      "arxiv": "2612.29342",
+      "doi": "",
+      "detailUrl": "data/details/p161.json?v=56e0a7f4d93ec4c4",
+      "resultUrl": "data/paper-results/p161.f3076ed39b0b4905.json",
+      "noteStatus": "expanded",
+      "resources": {
+        "project": "https://dagroup-pku.github.io/SwiftWAM/",
+        "code": "https://github.com/DAGroup-PKU/SwiftWAM"
+      },
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p161.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-17",
+        "latestArxivVersion": "v1",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "p162",
+      "name": "DirectAct",
+      "title": "DirectAct: Action Experts Can Just Predict the Action Chunk without Denoising",
+      "team": "Guo, Yuanhao, Tan, Junhao, Zhang, Hejun et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-17",
+      "dateNote": "首次公开日期以 arXiv v1 为据。",
+      "collectionMonth": "2026-12",
+      "versionNote": "已核对 arXiv 2612.29037v1 方法、实验与附录。",
+      "topics": [
+        "action",
+        "efficiency"
+      ],
+      "tags": [
+        "确定性动作块",
+        "Flow Matching",
+        "多路径示范"
+      ],
+      "priority": "deep",
+      "contribution": "保留原主干和动作专家，将投影后的动作内容置零，以单次前向直接回归整段动作。",
+      "findings": "RoboTwin 双域平均 91.03%，十步流匹配为 91.26%。同一场景展示两条路线时，五任务对照降至 75.25%。",
+      "limitations": "回归可能混合互斥的动作前缀。专家加速倍数也不能直接代表整机速度。",
+      "insight": "设计路线多样性实验时要控制相同观测下的条件歧义，不能只统计数据集一共有多少种示范。",
+      "readingFocus": "S3.T1、S3.T2、S4.T4、S4.T6",
+      "evidence": "checked",
+      "evidenceNote": "作者报告及实验条件，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.29037v1"
+        },
+        {
+          "label": "论文正文与实验",
+          "url": "https://arxiv.org/html/2612.29037v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.29037v1",
+      "arxiv": "2612.29037",
+      "doi": "",
+      "detailUrl": "data/details/p162.json?v=2c347ed92565036f",
+      "resultUrl": "data/paper-results/p162.cdf19d3b748a4de1.json",
+      "noteStatus": "expanded",
+      "resources": {
+        "code": "https://github.com/iPPLab/DirectAct"
+      },
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p162.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-17",
+        "latestArxivVersion": "v1",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "p163",
+      "name": "GoWAM",
+      "title": "GoWAM: World Action Models with Subgoal Imagination",
+      "team": "Lv, Jindi, Bao, Junyi, Cheng, Chenxi et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-17",
+      "dateNote": "首次公开日期以 arXiv v1 为据。",
+      "collectionMonth": "2026-12",
+      "versionNote": "已核对 arXiv 2612.28160v1 方法、实验与附录。",
+      "topics": [
+        "world",
+        "memory",
+        "action"
+      ],
+      "tags": [
+        "子目标",
+        "历史记忆",
+        "联合自蒸馏"
+      ],
+      "priority": "deep",
+      "contribution": "把子任务完成时刻作为视觉预测目标，用带历史的训练分支指导不需要历史输入的策略。",
+      "findings": "LIBERO-Plus 总成功率 78.7%。RoboDojo 平均得分 10.64，完整成功率 7.25%。",
+      "limitations": "子目标来自训练示范的分段。部署端不保留显式历史，视觉状态不可区分时仍可能丢失任务进度。",
+      "insight": "沿着事件边界检查每种监督的效果，比只比较预测帧数更容易判断模型学到了哪些阶段信息。",
+      "readingFocus": "S3.T1、S3.T2",
+      "evidence": "checked",
+      "evidenceNote": "作者报告及实验条件，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.28160v1"
+        },
+        {
+          "label": "论文正文与实验",
+          "url": "https://arxiv.org/html/2612.28160v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.28160v1",
+      "arxiv": "2612.28160",
+      "doi": "",
+      "detailUrl": "data/details/p163.json?v=e4abd36df1c7fbe7",
+      "resultUrl": "data/paper-results/p163.d115b7808cac2ad8.json",
+      "noteStatus": "expanded",
+      "resources": {
+        "project": "https://go-wam.github.io/"
+      },
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p163.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-17",
+        "latestArxivVersion": "v1",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "p164",
+      "name": "Web-VLA",
+      "title": "Web-VLA: Pretraining Generalist Vision-Language-Action Models on In-the-Wild Internet Videos",
+      "team": "Jiang, Feng, Wang, YuAn, Wang, Yuntian et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-16",
+      "dateNote": "首次公开日期以 arXiv v1 为据。",
+      "collectionMonth": "2026-12",
+      "versionNote": "已核对 arXiv 2612.25745v1 方法、实验与附录。",
+      "topics": [
+        "pretraining",
+        "action"
+      ],
+      "tags": [
+        "网络视频",
+        "手部轨迹",
+        "数据配比"
+      ],
+      "priority": "deep",
+      "contribution": "把互联网操作视频恢复为显式三维手部动作，通过共享动作专家和分本体槽位衔接机器人控制。",
+      "findings": "RoboTwin 2.0 C2R 为 76.22%。PiPER、Sharpa 的真实分布外均值为 67.0%、56.7%。",
+      "limitations": "第三人称子集和第一人称子集的规模及内容同时有差异。真实测试每次仅改变一种扰动。",
+      "insight": "对网络数据的价值评估要把轨迹筛选、跨域训练和目标任务配比搜索拆开。",
+      "readingFocus": "A1.T10、S5.T1",
+      "evidence": "checked",
+      "evidenceNote": "作者报告及实验条件，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.25745v1"
+        },
+        {
+          "label": "论文正文与实验",
+          "url": "https://arxiv.org/html/2612.25745v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.25745v1",
+      "arxiv": "2612.25745",
+      "doi": "",
+      "detailUrl": "data/details/p164.json?v=4685c02984fcc904",
+      "resultUrl": "data/paper-results/p164.86970bd2cfa00dfe.json",
+      "noteStatus": "expanded",
+      "resources": {
+        "project": "https://fffstrong.github.io/Web-VLA/"
+      },
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p164.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-16",
+        "latestArxivVersion": "v1",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "p165",
+      "name": "LIBERO-Belt",
+      "title": "LIBERO-Belt: Benchmarking Vision-Language-Action Models When the World Keeps Moving",
+      "team": "Kim, Jinhyung, Kim, Dowon, Lee, Jung Min et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-16",
+      "dateNote": "首次公开日期以 arXiv v1 为据。",
+      "collectionMonth": "2026-12",
+      "versionNote": "已核对 arXiv 2612.25945v1 方法、实验与附录。",
+      "topics": [
+        "evaluation",
+        "memory",
+        "action"
+      ],
+      "tags": [
+        "运动目标",
+        "延迟计费",
+        "重复操作"
+      ],
+      "priority": "deep",
+      "contribution": "让传送带移动物品或目标容器，在仿真中计入实测推理延迟，并改变指令未指定的重复次数。",
+      "findings": "πΔ 在五档带速的 pick / place 分别为 97.5% / 94.3%，未见重复深度降为 57.8% / 64.5%。",
+      "limitations": "成绩同时依赖模型和服务实现。重复任务采用整回合成功标准，不能与单物体成绩直接合并。",
+      "insight": "用相同延迟下的单帧与双帧对照检验速度信息，再用相同输入下的不同服务路径检验部署成本。",
+      "readingFocus": "S4.T2",
+      "evidence": "checked",
+      "evidenceNote": "作者报告及实验条件，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.25945v1"
+        },
+        {
+          "label": "论文正文与实验",
+          "url": "https://arxiv.org/html/2612.25945v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.25945v1",
+      "arxiv": "2612.25945",
+      "doi": "",
+      "detailUrl": "data/details/p165.json?v=2b6353d14c08d67f",
+      "resultUrl": "data/paper-results/p165.80522b79cd45ca8d.json",
+      "noteStatus": "expanded",
+      "resources": {},
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p165.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-16",
+        "latestArxivVersion": "v1",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "p167",
+      "name": "MiDiVLA",
+      "title": "MiDiVLA: Pretraining Vision-Language-Action Models with Multi-Scale Decoupled Latent Actions from Internet Videos",
+      "team": "Zhao, Weiyu, Xie, Haozhe, Yang, Shuo et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-10",
+      "dateNote": "首次公开日期以 arXiv v1 为据。",
+      "collectionMonth": "2026-12",
+      "versionNote": "已核对 arXiv 2612.16918v1 正文、图表与训练细节。",
+      "topics": [
+        "pretraining",
+        "action"
+      ],
+      "tags": [
+        "隐动作",
+        "视频预训练",
+        "多尺度量化"
+      ],
+      "priority": "deep",
+      "contribution": "把视频帧间变化分解为粗尺度动作和细尺度残差，仅用首层九个离散符号为策略预训练提供标签。",
+      "findings": "SimplerEnv 四任务成功率随预训练源分别为 60.4%、59.4%、64.6%。真机 EgoDex 组均值 61.7%。",
+      "limitations": "表示探针不能替代控制闭环，仍需低层动作微调。多步合成仅在特定采样跨度上验证。",
+      "insight": "先比较同一模型不同尺度的监督，再比较不同预训练源，能减少把数据增益归于结构的风险。",
+      "readingFocus": "S6.T4、S6.F9",
+      "evidence": "checked",
+      "evidenceNote": "作者报告及实验条件，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.16918v1"
+        },
+        {
+          "label": "论文正文与实验",
+          "url": "https://arxiv.org/html/2612.16918v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.16918v1",
+      "arxiv": "2612.16918",
+      "doi": "",
+      "detailUrl": "data/details/p167.json?v=0aab4eea6faa364d",
+      "resultUrl": "data/paper-results/p167.c24124e8f54a236f.json",
+      "noteStatus": "expanded",
+      "resources": {
+        "project": "https://weiyu0726.github.io/midivla/",
+        "code": "https://github.com/Weiyu0726/MiDiVLA"
+      },
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p167.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-10",
+        "latestArxivVersion": "v1",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "p168",
+      "name": "Gaia-VLA",
+      "title": "Gaia-VLA: A Geometric Spatial-Adaptive Vision-Language-Action Model",
+      "team": "Liu, Xin, Tan, Qichen, Liu, Ziyi et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-09",
+      "dateNote": "首次公开日期以 arXiv v1 为据。",
+      "collectionMonth": "2026-12",
+      "versionNote": "已核对 arXiv 2612.14139v1 方法、实验与附录。",
+      "topics": [
+        "spatial",
+        "action",
+        "evaluation"
+      ],
+      "tags": [
+        "Plücker 射线",
+        "末端坐标系",
+        "几何注意力"
+      ],
+      "priority": "deep",
+      "contribution": "用机械臂末端坐标系描述全局相机的观测射线，按图像区域调整动作专家的跨模态注意力。",
+      "findings": "三组仿真基准在未见物体位姿、未见相机位姿及联合偏移下分别为 64.7%、68.3%、59.3%。真机联合偏移为 55.0%。",
+      "limitations": "依赖相机位姿与机器人状态。真机仅两个任务，作者仓库仍标注实现待发布。",
+      "insight": "相机位置变了，像素到机器人坐标系的关系也变了。显式提供这层关系可以降低策略从外观猜测几何的负担。",
+      "readingFocus": "S5.T1、S5.T2",
+      "evidence": "checked",
+      "evidenceNote": "作者报告及实验条件，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.14139v1"
+        },
+        {
+          "label": "论文正文与实验",
+          "url": "https://arxiv.org/html/2612.14139v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.14139v1",
+      "arxiv": "2612.14139",
+      "doi": "",
+      "detailUrl": "data/details/p168.json?v=0b77847a60e696a0",
+      "resultUrl": "data/paper-results/p168.1ef2364e2afcad4f.json",
+      "noteStatus": "expanded",
+      "resources": {
+        "project": "https://xxinliu.github.io/Gaia-VLA-project/"
+      },
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p168.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-09",
+        "latestArxivVersion": "v1",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "p166",
+      "name": "AlignVLA",
+      "title": "AlignVLA: Action and Progress Alignment for Robust Vision-Language-Action Models",
+      "team": "Cui, JunLin, Ren, Min, Xiang, Liuyu et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-01",
+      "dateNote": "首次公开日期以 arXiv v1 为据。",
+      "collectionMonth": "2026-12",
+      "versionNote": "已核对 arXiv 2612.01027v1 方法、实验与附录。",
+      "topics": [
+        "action",
+        "pretraining",
+        "evaluation"
+      ],
+      "tags": [
+        "条件分布",
+        "进度监督",
+        "干扰鲁棒性"
+      ],
+      "priority": "deep",
+      "contribution": "按扰动是否改变控制要求，为扩散策略分别构造动作分布约束和任务阶段约束。",
+      "findings": "相同策略在 LIBERO 达 97.2%，切换到 LIBERO-Plus 为 78.7%，其中机器人状态扰动仅 35.9%。",
+      "limitations": "需要配对演示和阶段注释。真机标准测试与逐配置扰动测试的分母不同。",
+      "insight": "读表时先问应被保留的是指令语义、任务阶段还是具体控制量。",
+      "readingFocus": "S3.T3、S3.T2、S3.T1、S4.T4",
+      "evidence": "checked",
+      "evidenceNote": "作者报告及实验条件，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.01027v1"
+        },
+        {
+          "label": "论文正文与实验",
+          "url": "https://arxiv.org/html/2612.01027v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.01027v1",
+      "arxiv": "2612.01027",
+      "doi": "",
+      "detailUrl": "data/details/p166.json?v=91a5e3760a28bbd5",
+      "resultUrl": "data/paper-results/p166.cd8c24f24882ff7f.json",
+      "noteStatus": "expanded",
+      "resources": {},
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p166.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-01",
+        "latestArxivVersion": "v1",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-22"
+      }
+    },
+    {
       "id": "p159",
       "name": "EmbodiedEvo",
       "title": "EmbodiedEvo: Self-improving Coding Agents for Physical Intelligence",
@@ -111,7 +671,7 @@
       "paperUrl": "https://arxiv.org/abs/2610.18867v2",
       "arxiv": "2610.18867",
       "doi": "",
-      "detailUrl": "data/details/p159.json?v=012182aa27b827bf",
+      "detailUrl": "data/details/p159.json?v=8a647d40e352f584",
       "resultUrl": "data/paper-results/p159.05bcdb147f963166.json",
       "noteStatus": "expanded",
       "resources": {
@@ -128,7 +688,7 @@
         "firstArxivAt": "2026-10-13",
         "latestArxivVersion": "v2",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -178,7 +738,7 @@
       "paperUrl": "https://arxiv.org/abs/2611.41666v1",
       "arxiv": "2611.41666",
       "doi": "",
-      "detailUrl": "data/details/p158.json?v=2a43cfa504825202",
+      "detailUrl": "data/details/p158.json?v=127390bc83d5a2fa",
       "resultUrl": "data/paper-results/p158.6669ff7113ab8cf9.json",
       "noteStatus": "expanded",
       "resources": {
@@ -194,7 +754,7 @@
         "firstArxivAt": "2026-11-30",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -244,7 +804,7 @@
       "paperUrl": "https://arxiv.org/abs/2611.41634v1",
       "arxiv": "2611.41634",
       "doi": "",
-      "detailUrl": "data/details/p157.json?v=184b09adb704df7f",
+      "detailUrl": "data/details/p157.json?v=08a140baef260333",
       "resultUrl": "data/paper-results/p157.fd532e2ab17299aa.json",
       "noteStatus": "expanded",
       "resources": {
@@ -260,7 +820,7 @@
         "firstArxivAt": "2026-11-30",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -311,7 +871,7 @@
       "paperUrl": "https://arxiv.org/abs/2611.37948v1",
       "arxiv": "2611.37948",
       "doi": "",
-      "detailUrl": "data/details/p156.json?v=bbc2eef7255e14de",
+      "detailUrl": "data/details/p156.json?v=b51064dd53bedb12",
       "resultUrl": "data/paper-results/p156.8c638a41233cbb1c.json",
       "noteStatus": "expanded",
       "resources": {
@@ -328,7 +888,7 @@
         "firstArxivAt": "2026-11-27",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -377,7 +937,7 @@
       "paperUrl": "https://arxiv.org/abs/2611.31740v1",
       "arxiv": "2611.31740",
       "doi": "",
-      "detailUrl": "data/details/p155.json?v=45d37d9a6704ec5e",
+      "detailUrl": "data/details/p155.json?v=5e21cb6c77f7232d",
       "resultUrl": "data/paper-results/p155.7a33a0da3489ee28.json",
       "noteStatus": "expanded",
       "resources": {
@@ -394,7 +954,7 @@
         "firstArxivAt": "2026-11-24",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -404,11 +964,11 @@
       "team": "Sungwon Moon、Minji Kim、Hyemin Boo、Daeun Song、Jiyoung Lee（Ewha Womans University）",
       "venue": "arXiv",
       "publicationType": "preprint",
-      "publicationStatus": "arXiv 2611.08827v2 预印本（11 月 11 日更新；初稿 11 月 6 日），未核验正式发表",
+      "publicationStatus": "arXiv 2611.08827v3 预印本（11 月 11 日更新；初稿 11 月 6 日），未核验正式发表",
       "firstPublished": "2026-11-06",
       "dateNote": "2026-11-06 arXiv 2611.08827v1 首次公开；2026-11-13 原文精读日期不作为首次发表时间。",
       "collectionMonth": "2026-11",
-      "versionNote": "2026-11-13 检查 arXiv v1 (2026-11-06) 与最新 v2 (2026-11-11) HTML 方法、实验 Table I–VII；v2 补充官方项目地址但没有可核验 HTTPS 可执行代码发布证据。",
+      "versionNote": "已对照 arXiv 2611.08827v3 复查方法和实验。历史结果保留原版出处。",
       "topics": [
         "efficiency",
         "action",
@@ -453,12 +1013,16 @@
         {
           "label": "ActPrune arXiv v2 版本历史",
           "url": "https://arxiv.org/abs/2611.08827v2"
+        },
+        {
+          "url": "https://arxiv.org/html/2611.08827v3",
+          "label": "arXiv v3 正文"
         }
       ],
       "paperUrl": "https://arxiv.org/abs/2611.08827",
       "arxiv": "2611.08827",
       "doi": "",
-      "detailUrl": "data/details/p154.json?v=e174f9039420a07b",
+      "detailUrl": "data/details/p154.json?v=d4bf124d2d36b95a",
       "resultUrl": "data/paper-results/p154.9ea2dfad58603d74.json",
       "noteStatus": "expanded",
       "resources": {},
@@ -470,9 +1034,9 @@
       "reproducibilityUrl": "data/reproducibility/p154.json",
       "lifecycle": {
         "firstArxivAt": "2026-11-06",
-        "latestArxivVersion": "v2",
+        "latestArxivVersion": "v3",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -528,7 +1092,7 @@
       "paperUrl": "https://arxiv.org/abs/2611.13030",
       "arxiv": "2611.13030",
       "doi": "",
-      "detailUrl": "data/details/p152.json?v=60bcd54bfa2f5160",
+      "detailUrl": "data/details/p152.json?v=79a432669ce4163e",
       "resultUrl": "data/paper-results/p152.5c9ded543f73440d.json",
       "noteStatus": "expanded",
       "resources": {},
@@ -542,7 +1106,7 @@
         "firstArxivAt": "2026-11-09",
         "latestArxivVersion": "v2",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -608,7 +1172,7 @@
       "paperUrl": "https://arxiv.org/abs/2611.10894",
       "arxiv": "2611.10894",
       "doi": "",
-      "detailUrl": "data/details/p153.json?v=6e3ac6bdb83a0ca1",
+      "detailUrl": "data/details/p153.json?v=1d5c8a00ea8477df",
       "resultUrl": "data/paper-results/p153.f34df0749a462296.json",
       "noteStatus": "expanded",
       "resources": {
@@ -624,7 +1188,7 @@
         "firstArxivAt": "2026-11-07",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -687,7 +1251,7 @@
       "paperUrl": "https://arxiv.org/abs/2611.13160",
       "arxiv": "2611.13160",
       "doi": "",
-      "detailUrl": "data/details/p151.json?v=4d6b96a572f31a5b",
+      "detailUrl": "data/details/p151.json?v=fb54d49267c7b605",
       "resultUrl": "data/paper-results/p151.d6a00286b691ddf4.json",
       "noteStatus": "expanded",
       "resources": {
@@ -704,7 +1268,7 @@
         "firstArxivAt": "2026-11-09",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -775,7 +1339,7 @@
       "paperUrl": "https://arxiv.org/abs/2608.30880",
       "arxiv": "2608.30880",
       "doi": "",
-      "detailUrl": "data/details/p150.json?v=e7ae4e7822fe70df",
+      "detailUrl": "data/details/p150.json?v=c19e99df4fa0809f",
       "resultUrl": "data/paper-results/p150.1e3febd1dada962e.json",
       "noteStatus": "expanded",
       "resources": {
@@ -792,7 +1356,7 @@
         "firstArxivAt": "2026-08-31",
         "latestArxivVersion": "v2",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -857,7 +1421,7 @@
       "paperUrl": "https://arxiv.org/abs/2610.01939",
       "arxiv": "2610.01939",
       "doi": "",
-      "detailUrl": "data/details/p149.json?v=33f2ff6564fd6fc1",
+      "detailUrl": "data/details/p149.json?v=9117fdd64aadc611",
       "resultUrl": "data/paper-results/p149.5f5f4f3387bb8f3a.json",
       "noteStatus": "expanded",
       "resources": {
@@ -874,7 +1438,7 @@
         "firstArxivAt": "2026-10-01",
         "latestArxivVersion": "v2",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -939,7 +1503,7 @@
       "paperUrl": "https://arxiv.org/abs/2611.08373",
       "arxiv": "2611.08373",
       "doi": "",
-      "detailUrl": "data/details/p148.json?v=7bbf2c923c854ddb",
+      "detailUrl": "data/details/p148.json?v=bcc95b8068010974",
       "resultUrl": "data/paper-results/p148.6cc4ed548d837acf.json",
       "noteStatus": "expanded",
       "resources": {
@@ -956,7 +1520,7 @@
         "firstArxivAt": "2026-11-05",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -1008,7 +1572,7 @@
       "paperUrl": "https://arxiv.org/abs/2610.29161",
       "arxiv": "2610.29161",
       "doi": "",
-      "detailUrl": "data/details/p147.json?v=e831cd051795b494",
+      "detailUrl": "data/details/p147.json?v=64f6ff8f8b7fd9b1",
       "resultUrl": "data/paper-results/p147.7026915e45297761.json",
       "noteStatus": "expanded",
       "resources": {},
@@ -1022,7 +1586,7 @@
         "firstArxivAt": "2026-10-21",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -1081,7 +1645,7 @@
       "paperUrl": "https://arxiv.org/abs/2610.21306",
       "arxiv": "2610.21306",
       "doi": "",
-      "detailUrl": "data/details/p146.json?v=99aed702de77faa0",
+      "detailUrl": "data/details/p146.json?v=409d6df1b60fd0fa",
       "resultUrl": "data/paper-results/p146.ff7c7f1fa5798b45.json",
       "noteStatus": "expanded",
       "resources": {
@@ -1098,7 +1662,7 @@
         "firstArxivAt": "2026-10-15",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -1158,7 +1722,7 @@
       "paperUrl": "https://arxiv.org/abs/2610.29866",
       "arxiv": "2610.29866",
       "doi": "",
-      "detailUrl": "data/details/p145.json?v=ef5c6c3eecb496af",
+      "detailUrl": "data/details/p145.json?v=a9d48f498add6ff3",
       "resultUrl": "data/paper-results/p145.71dc6c18e13473cd.json",
       "noteStatus": "expanded",
       "resources": {
@@ -1175,7 +1739,7 @@
         "firstArxivAt": "2026-10-21",
         "latestArxivVersion": "v3",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -1228,7 +1792,7 @@
       "paperUrl": "https://arxiv.org/abs/2610.26487",
       "arxiv": "2610.26487",
       "doi": "",
-      "detailUrl": "data/details/p144.json?v=8b91f5f8305c9da4",
+      "detailUrl": "data/details/p144.json?v=34ac56c2eec85dfe",
       "resultUrl": "data/paper-results/p144.05c811d04708bb3e.json",
       "noteStatus": "expanded",
       "resources": {},
@@ -1242,7 +1806,7 @@
         "firstArxivAt": "2026-10-19",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -1299,7 +1863,7 @@
       "paperUrl": "https://arxiv.org/abs/2610.25961",
       "arxiv": "2610.25961",
       "doi": "",
-      "detailUrl": "data/details/p143.json?v=48c91de57872d3d8",
+      "detailUrl": "data/details/p143.json?v=6795c41a6fee9f47",
       "resultUrl": "data/paper-results/p143.65a015ef2bceed73.json",
       "noteStatus": "expanded",
       "resources": {
@@ -1315,7 +1879,7 @@
         "firstArxivAt": "2026-10-19",
         "latestArxivVersion": "v2",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -1375,7 +1939,7 @@
       "paperUrl": "https://arxiv.org/abs/2610.00575",
       "arxiv": "2610.00575",
       "doi": "",
-      "detailUrl": "data/details/p142.json?v=4cc598a9083c133b",
+      "detailUrl": "data/details/p142.json?v=eb97e507a2849451",
       "resultUrl": "data/paper-results/p142.0ab3769778e3c78e.json",
       "noteStatus": "expanded",
       "resources": {
@@ -1392,7 +1956,7 @@
         "firstArxivAt": "2026-09-30",
         "latestArxivVersion": "v2",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -1447,7 +2011,7 @@
       "paperUrl": "https://arxiv.org/abs/2610.31427",
       "arxiv": "2610.31427",
       "doi": "",
-      "detailUrl": "data/details/p141.json?v=f81593fd31067405",
+      "detailUrl": "data/details/p141.json?v=ee94b7263f7571bf",
       "resultUrl": "data/paper-results/p141.d30776af89ed5457.json",
       "noteStatus": "expanded",
       "resources": {
@@ -1463,7 +2027,7 @@
         "firstArxivAt": "2026-10-22",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -1514,7 +2078,7 @@
       "paperUrl": "https://arxiv.org/abs/2610.31613",
       "arxiv": "2610.31613",
       "doi": "",
-      "detailUrl": "data/details/p140.json?v=9c579fc933b3802a",
+      "detailUrl": "data/details/p140.json?v=9d3519a196ffe426",
       "resultUrl": "data/paper-results/p140.cd1e2aa7755f2968.json",
       "noteStatus": "expanded",
       "resources": {},
@@ -1528,7 +2092,7 @@
         "firstArxivAt": "2026-10-22",
         "latestArxivVersion": "v2",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -1587,7 +2151,7 @@
       "paperUrl": "https://arxiv.org/abs/2610.31569",
       "arxiv": "2610.31569",
       "doi": "",
-      "detailUrl": "data/details/p139.json?v=c334d8d474f84b27",
+      "detailUrl": "data/details/p139.json?v=6bb6143941749b7d",
       "resultUrl": "data/paper-results/p139.1e8db7d00dd29455.json",
       "noteStatus": "expanded",
       "resources": {
@@ -1604,7 +2168,7 @@
         "firstArxivAt": "2026-10-22",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -1662,7 +2226,7 @@
       "paperUrl": "https://arxiv.org/abs/2610.26855",
       "arxiv": "2610.26855",
       "doi": "",
-      "detailUrl": "data/details/p138.json?v=0981a56afcbda06d",
+      "detailUrl": "data/details/p138.json?v=ad58e2adec6d7163",
       "resultUrl": "data/paper-results/p138.546711141c172ff6.json",
       "noteStatus": "expanded",
       "resources": {
@@ -1679,7 +2243,7 @@
         "firstArxivAt": "2026-10-19",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -1687,9 +2251,9 @@
       "name": "FocusVLA (Future Intent)",
       "title": "FocusVLA: Future-Intent Guided Dynamic View Routing for Vision-Language-Action Models",
       "team": "Huixin Xu、Ziya Yu、Peng Li",
-      "venue": "arXiv",
-      "publicationType": "preprint",
-      "publicationStatus": "arXiv v1；arXiv作者自述CoRL 2026录用，待会议正式记录核验",
+      "venue": "CoRL 2026",
+      "publicationType": "conference",
+      "publicationStatus": "CoRL 2026 正式录用，录用日和正式出版时间未确认。",
       "firstPublished": "2026-10-22",
       "dateNote": "arXiv v1 2026-10-22 UTC；CoRL 2026仅按作者的arXiv Comments记为待核验会议线索。",
       "collectionMonth": "2026-10",
@@ -1724,12 +2288,16 @@
         {
           "label": "arXiv v1身份和首发",
           "url": "https://arxiv.org/abs/2610.31423"
+        },
+        {
+          "label": "CoRL 2026 官方录用名单",
+          "url": "https://www.corl.org/program/accepted-papers"
         }
       ],
       "paperUrl": "https://arxiv.org/abs/2610.31423",
       "arxiv": "2610.31423",
       "doi": "",
-      "detailUrl": "data/details/p137.json?v=9b4460801611b831",
+      "detailUrl": "data/details/p137.json?v=44c5d232341cc518",
       "resultUrl": "data/paper-results/p137.b2b42ea1e9673e60.json",
       "noteStatus": "expanded",
       "resources": {},
@@ -1742,8 +2310,8 @@
       "lifecycle": {
         "firstArxivAt": "2026-10-22",
         "latestArxivVersion": "v1",
-        "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "status": "accepted",
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -1801,7 +2369,7 @@
       "paperUrl": "https://arxiv.org/abs/2610.21389",
       "arxiv": "2610.21389",
       "doi": "",
-      "detailUrl": "data/details/p136.json?v=db0980f1791d3722",
+      "detailUrl": "data/details/p136.json?v=e4cc0eb0bcfb7ba5",
       "resultUrl": "data/paper-results/p136.2375d3ac9080d731.json",
       "noteStatus": "expanded",
       "resources": {
@@ -1818,7 +2386,7 @@
         "firstArxivAt": "2026-10-15",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -1867,7 +2435,7 @@
       "paperUrl": "https://arxiv.org/abs/2610.12369",
       "arxiv": "2610.12369",
       "doi": "",
-      "detailUrl": "data/details/p134.json?v=d83fddbd7ed3c899",
+      "detailUrl": "data/details/p134.json?v=4a78aa8bfe969743",
       "resultUrl": "data/paper-results/p134.04ac631a7b8af3d2.json",
       "noteStatus": "expanded",
       "resources": {},
@@ -1881,7 +2449,7 @@
         "firstArxivAt": "2026-10-08",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -1931,7 +2499,7 @@
       "paperUrl": "https://arxiv.org/abs/2610.08995",
       "arxiv": "2610.08995",
       "doi": "",
-      "detailUrl": "data/details/p135.json?v=17f49af5c2f5ec72",
+      "detailUrl": "data/details/p135.json?v=9f8114f62bfdbd07",
       "resultUrl": "data/paper-results/p135.69aff3fb9ab0276b.json",
       "noteStatus": "expanded",
       "resources": {},
@@ -1945,7 +2513,7 @@
         "firstArxivAt": "2026-10-06",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -1999,7 +2567,7 @@
       "paperUrl": "https://arxiv.org/abs/2610.02368",
       "arxiv": "2610.02368",
       "doi": "",
-      "detailUrl": "data/details/p131.json?v=0d0573a66f08bd83",
+      "detailUrl": "data/details/p131.json?v=d8f0934ceaf9035a",
       "resultUrl": "data/paper-results/p131.b1d37b47f546a373.json",
       "noteStatus": "expanded",
       "resources": {
@@ -2016,7 +2584,7 @@
         "firstArxivAt": "2026-10-01",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -2071,7 +2639,7 @@
       "paperUrl": "https://arxiv.org/abs/2609.25961",
       "arxiv": "2609.25961",
       "doi": "",
-      "detailUrl": "data/details/p132.json?v=2d619bfcba1567e8",
+      "detailUrl": "data/details/p132.json?v=651d81f4ad680573",
       "resultUrl": "data/paper-results/p132.2a6d6418623f25ed.json",
       "noteStatus": "expanded",
       "resources": {
@@ -2087,7 +2655,7 @@
         "firstArxivAt": "2026-09-22",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -2142,7 +2710,7 @@
       "paperUrl": "https://arxiv.org/abs/2609.21449",
       "arxiv": "2609.21449",
       "doi": "",
-      "detailUrl": "data/details/p133.json?v=883c243a7364d99a",
+      "detailUrl": "data/details/p133.json?v=77278392fccd8856",
       "resultUrl": "data/paper-results/p133.972752a614a3baf6.json",
       "noteStatus": "expanded",
       "resources": {
@@ -2159,7 +2727,7 @@
         "firstArxivAt": "2026-09-18",
         "latestArxivVersion": "v2",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -2209,7 +2777,7 @@
       "paperUrl": "https://arxiv.org/abs/2610.13262",
       "arxiv": "2610.13262",
       "doi": "",
-      "detailUrl": "data/details/p130.json?v=bbfd1ce54fc29f6d",
+      "detailUrl": "data/details/p130.json?v=cf6ffc007ceec4d0",
       "resultUrl": "data/paper-results/p130.e67926e1efb119e7.json",
       "noteStatus": "expanded",
       "resources": {},
@@ -2223,7 +2791,7 @@
         "firstArxivAt": "2026-10-09",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -2231,9 +2799,9 @@
       "name": "LAPT-Scale",
       "title": "LAPT-Scale: Scaling Embodied Policies with Latent Action Pre-Training on Human Videos",
       "team": "Zhiyuan Xiang、Peidong Liu、Mingyang Li、Jiawei Li、Wenhow Li、Wenbo Ding、Xiang Deng",
-      "venue": "arXiv",
-      "publicationType": "preprint",
-      "publicationStatus": "arXiv 2610.13732v1 预印本；论文自述CoRL 2026录用尚未独立确认",
+      "venue": "CoRL 2026",
+      "publicationType": "conference",
+      "publicationStatus": "CoRL 2026 正式录用，录用日和正式出版时间未确认。",
       "firstPublished": "2026-10-09",
       "dateNote": "首次公开依照arXiv v1提交日；录用/会议公开状态等待官方证据。",
       "collectionMonth": "2026-10",
@@ -2268,12 +2836,16 @@
         {
           "label": "arXiv首版元数据",
           "url": "https://arxiv.org/abs/2610.13732"
+        },
+        {
+          "label": "CoRL 2026 官方录用名单",
+          "url": "https://www.corl.org/program/accepted-papers"
         }
       ],
       "paperUrl": "https://arxiv.org/abs/2610.13732",
       "arxiv": "2610.13732",
       "doi": "",
-      "detailUrl": "data/details/p129.json?v=d92a612a8dc2d3ba",
+      "detailUrl": "data/details/p129.json?v=a778cc38a231683b",
       "resultUrl": "data/paper-results/p129.23bb06cac642ef58.json",
       "noteStatus": "expanded",
       "resources": {},
@@ -2286,8 +2858,8 @@
       "lifecycle": {
         "firstArxivAt": "2026-10-09",
         "latestArxivVersion": "v1",
-        "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "status": "accepted",
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -2337,7 +2909,7 @@
       "paperUrl": "https://arxiv.org/abs/2610.13945",
       "arxiv": "2610.13945",
       "doi": "",
-      "detailUrl": "data/details/p128.json?v=676ff1284a47d0e7",
+      "detailUrl": "data/details/p128.json?v=648825edd75ac9e4",
       "resultUrl": null,
       "noteStatus": "expanded",
       "resources": {
@@ -2353,7 +2925,7 @@
         "firstArxivAt": "2026-10-09",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -2416,7 +2988,7 @@
       "paperUrl": "https://arxiv.org/abs/2610.10270",
       "arxiv": "2610.10270",
       "doi": "",
-      "detailUrl": "data/details/p125.json?v=74b6f7498ebf2270",
+      "detailUrl": "data/details/p125.json?v=67a182a946d26a4f",
       "resultUrl": "data/paper-results/p125.1193e091ba9ca104.json",
       "noteStatus": "expanded",
       "resources": {
@@ -2433,7 +3005,7 @@
         "firstArxivAt": "2026-10-07",
         "latestArxivVersion": "v4",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -2499,7 +3071,7 @@
       "paperUrl": "https://arxiv.org/abs/2609.31394",
       "arxiv": "2609.31394",
       "doi": "",
-      "detailUrl": "data/details/p126.json?v=4ec6fc873f990a1d",
+      "detailUrl": "data/details/p126.json?v=f0894188a7578395",
       "resultUrl": "data/paper-results/p126.8b1fadf223161e70.json",
       "noteStatus": "expanded",
       "resources": {
@@ -2516,7 +3088,7 @@
         "firstArxivAt": "2026-09-25",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -2526,11 +3098,11 @@
       "team": "Wenbo Zhang、Kaixuan Wang、Yutao Ouyang、Xiaoyu Huang、Liyang Li、Kailun Su、Weiyang Jin、Wenhao Chai、Haotian Liang、Zhiyang Dou、Yue Chen、Tianxing Chen（RoboProbe / RoboDojo）",
       "venue": "arXiv",
       "publicationType": "preprint",
-      "publicationStatus": "arXiv:2609.24170v1预印本；外部语言模型机器人控制的评测研究，而不是GPT-6 Astra的模型方法发布。",
+      "publicationStatus": "arXiv:2609.24170v3预印本；外部语言模型机器人控制的评测研究，而不是GPT-6 Astra的模型方法发布。",
       "firstPublished": "2026-09-21",
       "dateNote": "以arXiv 2609.24170v1首次提交日(UTC)为准，排名使用独立的官方榜单日期。",
       "collectionMonth": "2026-10",
-      "versionNote": "arXiv v1 2026-09-21，全文§1–6及附录B–H，2026-10-13核验",
+      "versionNote": "已对照 arXiv 2609.24170v3 复查方法和实验。历史结果保留原版出处。",
       "topics": [
         "evaluation",
         "action",
@@ -2573,12 +3145,16 @@
         {
           "label": "RoboDojo官方排行榜",
           "url": "https://robodojo-benchmark.com/"
+        },
+        {
+          "url": "https://arxiv.org/html/2609.24170v3",
+          "label": "arXiv v3 正文"
         }
       ],
       "paperUrl": "https://arxiv.org/abs/2609.24170",
       "arxiv": "2609.24170",
       "doi": "",
-      "detailUrl": "data/details/p127.json?v=193bf56c4531838e",
+      "detailUrl": "data/details/p127.json?v=be2948295c943b63",
       "resultUrl": "data/paper-results/p127.546b3d54c0144622.json",
       "noteStatus": "expanded",
       "resources": {
@@ -2593,9 +3169,9 @@
       "reproducibilityUrl": "data/reproducibility/p127.json",
       "lifecycle": {
         "firstArxivAt": "2026-09-21",
-        "latestArxivVersion": "v2",
+        "latestArxivVersion": "v3",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -2656,7 +3232,7 @@
       "paperUrl": "https://arxiv.org/abs/2609.33800",
       "arxiv": "2609.33800",
       "doi": "",
-      "detailUrl": "data/details/p123.json?v=c972ac9252bb8208",
+      "detailUrl": "data/details/p123.json?v=48dbd3f1ddb5494c",
       "resultUrl": null,
       "noteStatus": "expanded",
       "resources": {
@@ -2673,7 +3249,7 @@
         "firstArxivAt": "2026-09-27",
         "latestArxivVersion": "v1",
         "status": "accepted",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -2727,7 +3303,7 @@
       "paperUrl": "https://arxiv.org/abs/2610.04607",
       "arxiv": "2610.04607",
       "doi": "",
-      "detailUrl": "data/details/p124.json?v=7b93fae830dea701",
+      "detailUrl": "data/details/p124.json?v=2b43d396216764d0",
       "resultUrl": "data/paper-results/p124.336dddb1cee7aab9.json",
       "noteStatus": "expanded",
       "resources": {
@@ -2743,7 +3319,7 @@
         "firstArxivAt": "2026-10-03",
         "latestArxivVersion": "v2",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -2801,7 +3377,7 @@
       "paperUrl": "https://arxiv.org/abs/2610.02323",
       "arxiv": "2610.02323",
       "doi": "",
-      "detailUrl": "data/details/p122.json?v=37e61450ef2ebe40",
+      "detailUrl": "data/details/p122.json?v=32eb400ed2631c25",
       "resultUrl": "data/paper-results/p122.e5f499e613fd6995.json",
       "noteStatus": "expanded",
       "resources": {
@@ -2818,7 +3394,7 @@
         "firstArxivAt": "2026-10-01",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -2870,7 +3446,7 @@
       "paperUrl": "https://arxiv.org/abs/2610.00899",
       "arxiv": "2610.00899",
       "doi": "",
-      "detailUrl": "data/details/p121.json?v=abac935254fc09ec",
+      "detailUrl": "data/details/p121.json?v=bbcbc1ea9f17c61b",
       "resultUrl": "data/paper-results/p121.15d60ee58941ac81.json",
       "noteStatus": "expanded",
       "resources": {
@@ -2887,7 +3463,7 @@
         "firstArxivAt": "2026-10-01",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -2935,7 +3511,7 @@
       "paperUrl": "https://arxiv.org/abs/2609.29964",
       "arxiv": "2609.29964",
       "doi": "",
-      "detailUrl": "data/details/p119.json?v=83385339ca21e533",
+      "detailUrl": "data/details/p119.json?v=0c21c90a18c928e2",
       "resultUrl": "data/paper-results/p119.6a191242735e803a.json",
       "noteStatus": "expanded",
       "resources": {},
@@ -2949,7 +3525,7 @@
         "firstArxivAt": "2026-09-24",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -3001,7 +3577,7 @@
       "paperUrl": "https://arxiv.org/abs/2609.30092",
       "arxiv": "2609.30092",
       "doi": "",
-      "detailUrl": "data/details/p118.json?v=ce9042b18e365a11",
+      "detailUrl": "data/details/p118.json?v=767d2d96b71acff3",
       "resultUrl": null,
       "noteStatus": "expanded",
       "resources": {
@@ -3017,7 +3593,7 @@
         "firstArxivAt": "2026-09-24",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -3025,9 +3601,9 @@
       "name": "SafeLoop",
       "title": "SafeLoop: Risk-Aware Rollback for Vision-Language-Action Manipulation",
       "team": "Zeyu Lou、Tianran Zhang、Xinquan Yue、Ya Jing、Chenyang Si",
-      "venue": "arXiv",
-      "publicationType": "preprint",
-      "publicationStatus": "arXiv 预印本",
+      "venue": "IROS 2026",
+      "publicationType": "conference",
+      "publicationStatus": "IROS 2026 论文集，2026 年 9 月，页码 10559-10566。",
       "firstPublished": "2026-09-22",
       "dateNote": "日期采用 arXiv v1 提交日（UTC）；录用信息未以独立正式会务来源升级为 accepted 状态。",
       "collectionMonth": "2026-09",
@@ -3064,12 +3640,16 @@
         {
           "label": "arXiv 元数据",
           "url": "https://arxiv.org/abs/2609.26313"
+        },
+        {
+          "label": "IEEE 论文集 · Crossref",
+          "url": "https://doi.org/10.1109/iros61738.2026.11776101"
         }
       ],
       "paperUrl": "https://arxiv.org/abs/2609.26313",
       "arxiv": "2609.26313",
-      "doi": "",
-      "detailUrl": "data/details/p120.json?v=05535e69005ffbf4",
+      "doi": "10.1109/iros61738.2026.11776101",
+      "detailUrl": "data/details/p120.json?v=2a06e4be83606fda",
       "resultUrl": "data/paper-results/p120.ca12899de2755933.json",
       "noteStatus": "expanded",
       "resources": {
@@ -3084,8 +3664,8 @@
       "lifecycle": {
         "firstArxivAt": "2026-09-22",
         "latestArxivVersion": "v1",
-        "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "status": "published",
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -3132,7 +3712,7 @@
       "paperUrl": "https://arxiv.org/abs/2609.16641",
       "arxiv": "2609.16641",
       "doi": "",
-      "detailUrl": "data/details/p117.json?v=97462a15c8c04268",
+      "detailUrl": "data/details/p117.json?v=49b0f6d4e66239b4",
       "resultUrl": "data/paper-results/p117.7163c6c4a7d99251.json",
       "noteStatus": "expanded",
       "resources": {},
@@ -3146,7 +3726,7 @@
         "firstArxivAt": "2026-09-15",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -3199,7 +3779,7 @@
       "paperUrl": "https://arxiv.org/abs/2606.17030",
       "arxiv": "2606.17030",
       "doi": "",
-      "detailUrl": "data/details/p116.json?v=796e410cea903e47",
+      "detailUrl": "data/details/p116.json?v=c2c9af45a31b9edd",
       "resultUrl": null,
       "noteStatus": "expanded",
       "resources": {
@@ -3260,7 +3840,7 @@
         "firstArxivAt": "2026-06-15",
         "latestArxivVersion": "v3",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -3317,7 +3897,7 @@
       "paperUrl": "https://arxiv.org/abs/2606.18112",
       "arxiv": "2606.18112",
       "doi": "",
-      "detailUrl": "data/details/p115.json?v=e4156a14418d817d",
+      "detailUrl": "data/details/p115.json?v=ebe8ea0eb1ab7983",
       "resultUrl": null,
       "noteStatus": "expanded",
       "resources": {
@@ -3379,7 +3959,7 @@
         "firstArxivAt": "2026-06-16",
         "latestArxivVersion": "v3",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -3436,7 +4016,7 @@
       "paperUrl": "https://arxiv.org/abs/2606.17846",
       "arxiv": "2606.17846",
       "doi": "",
-      "detailUrl": "data/details/p114.json?v=f1c66d0922abd8fc",
+      "detailUrl": "data/details/p114.json?v=fd9d8b8d8a7464e9",
       "resultUrl": "data/paper-results/p114.840edb43d812ca13.json",
       "noteStatus": "expanded",
       "resources": {
@@ -3498,7 +4078,7 @@
         "firstArxivAt": "2026-06-16",
         "latestArxivVersion": "v2",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -3555,7 +4135,7 @@
       "paperUrl": "https://arxiv.org/abs/2605.30280",
       "arxiv": "2605.30280",
       "doi": "",
-      "detailUrl": "data/details/p113.json?v=8ea374911add9f8e",
+      "detailUrl": "data/details/p113.json?v=c3292386e14f9a3d",
       "resultUrl": "data/paper-results/p113.adc83590cee11294.json",
       "noteStatus": "expanded",
       "resources": {
@@ -3617,7 +4197,7 @@
         "firstArxivAt": "2026-05-28",
         "latestArxivVersion": "v2",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -3675,7 +4255,7 @@
       "paperUrl": "https://arxiv.org/abs/2602.12684",
       "arxiv": "2602.12684",
       "doi": "",
-      "detailUrl": "data/details/p112.json?v=4d1088aae01bc0e9",
+      "detailUrl": "data/details/p112.json?v=08c08a262ebe1ad4",
       "resultUrl": "data/paper-results/p112.1ae4fec80086d7cb.json",
       "noteStatus": "expanded",
       "resources": {
@@ -3713,7 +4293,7 @@
         "firstArxivAt": "2026-02-13",
         "latestArxivVersion": "v2",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -3721,9 +4301,9 @@
       "name": "LaWAM",
       "title": "LaWAM: Latent World Action Models for Efficient Dynamics-Aware Robot Policies",
       "team": "Jialei Chen、Kai Wang、Kang Chen、Shuaihang Chen、Feng Gao、Wenhao Tang、Zhiyuan Li、Weilin Liu、Zhuyu Yao、Boxun Li、Yuanbo Xu、Chao Yu",
-      "venue": "arXiv",
-      "publicationType": "preprint",
-      "publicationStatus": "arXiv 预印本",
+      "venue": "CoRL 2026",
+      "publicationType": "conference",
+      "publicationStatus": "CoRL 2026 正式录用，录用日和正式出版时间未确认。",
       "firstPublished": "2026-06-14",
       "dateNote": "日期采用 arXiv v1 提交日（UTC），不以本站收录日替代。",
       "collectionMonth": "2026-06",
@@ -3761,12 +4341,16 @@
         {
           "label": "官方项目页",
           "url": "https://rlinf.github.io/LaWAM/"
+        },
+        {
+          "label": "CoRL 2026 官方录用名单",
+          "url": "https://www.corl.org/program/accepted-papers"
         }
       ],
       "paperUrl": "https://arxiv.org/abs/2606.15768",
       "arxiv": "2606.15768",
       "doi": "",
-      "detailUrl": "data/details/p111.json?v=33f7f77347a91ab4",
+      "detailUrl": "data/details/p111.json?v=69ba55bc1ce51c81",
       "resultUrl": "data/paper-results/p111.d23c9768a1923dee.json",
       "noteStatus": "expanded",
       "resources": {
@@ -3782,8 +4366,8 @@
       "lifecycle": {
         "firstArxivAt": "2026-06-14",
         "latestArxivVersion": "v2",
-        "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "status": "accepted",
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -3834,7 +4418,7 @@
       "paperUrl": "https://arxiv.org/abs/2609.28431",
       "arxiv": "2609.28431",
       "doi": "",
-      "detailUrl": "data/details/p110.json?v=7c7e030e7158527f",
+      "detailUrl": "data/details/p110.json?v=595be0005124e415",
       "resultUrl": null,
       "noteStatus": "expanded",
       "resources": {
@@ -3850,7 +4434,7 @@
         "firstArxivAt": "2026-09-23",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -3901,7 +4485,7 @@
       "paperUrl": "https://arxiv.org/abs/2609.25562",
       "arxiv": "2609.25562",
       "doi": "",
-      "detailUrl": "data/details/p107.json?v=f241313c3af24e61",
+      "detailUrl": "data/details/p107.json?v=19059f10d5a6bb8d",
       "resultUrl": null,
       "noteStatus": "expanded",
       "resources": {
@@ -3917,7 +4501,7 @@
         "firstArxivAt": "2026-09-22",
         "latestArxivVersion": "v2",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -3968,7 +4552,7 @@
       "paperUrl": "https://arxiv.org/abs/2609.25636",
       "arxiv": "2609.25636",
       "doi": "",
-      "detailUrl": "data/details/p108.json?v=ad4ba863094ad4ad",
+      "detailUrl": "data/details/p108.json?v=fd0ffc344495cc9d",
       "resultUrl": "data/paper-results/p108.673bf386f80aab51.json",
       "noteStatus": "expanded",
       "resources": {
@@ -3984,7 +4568,7 @@
         "firstArxivAt": "2026-09-22",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -4031,7 +4615,7 @@
       "paperUrl": "https://arxiv.org/abs/2609.26292",
       "arxiv": "2609.26292",
       "doi": "",
-      "detailUrl": "data/details/p109.json?v=ddf3517c748feb0e",
+      "detailUrl": "data/details/p109.json?v=ca51c8fa6208741c",
       "resultUrl": "data/paper-results/p109.e62a6d4a9ed9c92e.json",
       "noteStatus": "expanded",
       "resources": {},
@@ -4045,7 +4629,7 @@
         "firstArxivAt": "2026-09-22",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -4096,7 +4680,7 @@
       "paperUrl": "https://arxiv.org/abs/2609.24350",
       "arxiv": "2609.24350",
       "doi": "",
-      "detailUrl": "data/details/p105.json?v=faf8c017c43b5cca",
+      "detailUrl": "data/details/p105.json?v=04e1db33ca5774c0",
       "resultUrl": null,
       "noteStatus": "expanded",
       "resources": {
@@ -4113,7 +4697,7 @@
         "firstArxivAt": "2026-09-21",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -4164,7 +4748,7 @@
       "paperUrl": "https://arxiv.org/abs/2609.24682",
       "arxiv": "2609.24682",
       "doi": "",
-      "detailUrl": "data/details/p106.json?v=592a4cab03e310fb",
+      "detailUrl": "data/details/p106.json?v=b8c1bc7b56040a37",
       "resultUrl": "data/paper-results/p106.ba0e4dd1e189e01e.json",
       "noteStatus": "expanded",
       "resources": {
@@ -4181,7 +4765,7 @@
         "firstArxivAt": "2026-09-21",
         "latestArxivVersion": "v3",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -4232,7 +4816,7 @@
       "paperUrl": "https://arxiv.org/abs/2609.23863",
       "arxiv": "2609.23863",
       "doi": "",
-      "detailUrl": "data/details/p104.json?v=7b11e82272948052",
+      "detailUrl": "data/details/p104.json?v=93c2ed6a6efbe67e",
       "resultUrl": "data/paper-results/p104.45275dfd364b6386.json",
       "noteStatus": "expanded",
       "resources": {
@@ -4249,7 +4833,7 @@
         "firstArxivAt": "2026-09-20",
         "latestArxivVersion": "v2",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -4263,7 +4847,7 @@
       "firstPublished": "2026-09-17",
       "dateNote": "日期采用 arXiv v1 提交日（UTC），不以修订日或本站收录日替代。",
       "collectionMonth": "2026-09",
-      "versionNote": "9月17日首次公开｜阅读 arXiv v1",
+      "versionNote": "已对照 arXiv 2609.19666v2 复查方法和实验。历史结果保留原版出处。",
       "topics": [
         "action",
         "pretraining"
@@ -4295,12 +4879,16 @@
         {
           "label": "官方项目页",
           "url": "https://wuji.tech/"
+        },
+        {
+          "url": "https://arxiv.org/html/2609.19666v2",
+          "label": "arXiv v2 正文"
         }
       ],
       "paperUrl": "https://arxiv.org/abs/2609.19666",
       "arxiv": "2609.19666",
       "doi": "",
-      "detailUrl": "data/details/p103.json?v=9d0d90742fdedfa6",
+      "detailUrl": "data/details/p103.json?v=4db035ed2734739d",
       "resultUrl": null,
       "noteStatus": "expanded",
       "resources": {},
@@ -4312,9 +4900,9 @@
       "reproducibilityUrl": "data/reproducibility/p103.json",
       "lifecycle": {
         "firstArxivAt": "2026-09-17",
-        "latestArxivVersion": "v1",
+        "latestArxivVersion": "v2",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -4365,7 +4953,7 @@
       "paperUrl": "https://arxiv.org/abs/2609.18197",
       "arxiv": "2609.18197",
       "doi": "",
-      "detailUrl": "data/details/p102.json?v=aa0260c3b9e18f82",
+      "detailUrl": "data/details/p102.json?v=f6f1bb1a75bb6d31",
       "resultUrl": null,
       "noteStatus": "expanded",
       "resources": {
@@ -4381,7 +4969,7 @@
         "firstArxivAt": "2026-09-16",
         "latestArxivVersion": "v2",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -4432,7 +5020,7 @@
       "paperUrl": "https://arxiv.org/abs/2609.16074",
       "arxiv": "2609.16074",
       "doi": "",
-      "detailUrl": "data/details/p101.json?v=f0327d6452c471bd",
+      "detailUrl": "data/details/p101.json?v=3ac5a1444ed16fa1",
       "resultUrl": null,
       "noteStatus": "expanded",
       "resources": {
@@ -4449,7 +5037,7 @@
         "firstArxivAt": "2026-09-13",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -4500,7 +5088,7 @@
       "paperUrl": "https://arxiv.org/abs/2609.11561",
       "arxiv": "2609.11561",
       "doi": "",
-      "detailUrl": "data/details/p100.json?v=c9ea89a781d063ee",
+      "detailUrl": "data/details/p100.json?v=d2137b046d5c0875",
       "resultUrl": "data/paper-results/p100.6d4a693516e844c7.json",
       "noteStatus": "expanded",
       "resources": {
@@ -4516,7 +5104,7 @@
         "firstArxivAt": "2026-09-10",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -4567,7 +5155,7 @@
       "paperUrl": "https://arxiv.org/abs/2609.05588",
       "arxiv": "2609.05588",
       "doi": "",
-      "detailUrl": "data/details/p099.json?v=f5a0bb2dd1384412",
+      "detailUrl": "data/details/p099.json?v=b2767bf02548798c",
       "resultUrl": "data/paper-results/p099.989ca1f5237ddd1a.json",
       "noteStatus": "expanded",
       "resources": {
@@ -4583,7 +5171,7 @@
         "firstArxivAt": "2026-09-04",
         "latestArxivVersion": "v3",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -4632,7 +5220,7 @@
       "paperUrl": "https://arxiv.org/abs/2608.27550",
       "arxiv": "2608.27550",
       "doi": "",
-      "detailUrl": "data/details/p001.json?v=0dc091ffad1f5da8",
+      "detailUrl": "data/details/p001.json?v=f5c6917f2ca0a0af",
       "resultUrl": "data/paper-results/p001.59a5ec1029b3738f.json",
       "noteStatus": "expanded",
       "resources": {
@@ -4649,7 +5237,7 @@
         "firstArxivAt": "2026-08-27",
         "latestArxivVersion": "v2",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -4694,7 +5282,7 @@
       "paperUrl": "https://arxiv.org/abs/2607.01586",
       "arxiv": "2607.01586",
       "doi": "",
-      "detailUrl": "data/details/p002.json?v=bf5e44b8dddecf0a",
+      "detailUrl": "data/details/p002.json?v=41598deedf117e37",
       "resultUrl": "data/paper-results/p002.bc221fa51692df42.json",
       "noteStatus": "expanded",
       "resources": {
@@ -4710,7 +5298,7 @@
         "firstArxivAt": "2026-07-02",
         "latestArxivVersion": "v2",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -4763,7 +5351,7 @@
       "paperUrl": "https://arxiv.org/abs/2602.01067",
       "arxiv": "2602.01067",
       "doi": "10.15607/rss.2026.xxii.007",
-      "detailUrl": "data/details/p035.json?v=f3f0aae5d61c7233",
+      "detailUrl": "data/details/p035.json?v=497a9b66a8ccc0b1",
       "resultUrl": "data/paper-results/p035.96ca7927d6797737.json",
       "noteStatus": "expanded",
       "resources": {
@@ -4779,7 +5367,7 @@
         "firstArxivAt": "2026-02-01",
         "latestArxivVersion": "v1",
         "status": "published",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -4823,7 +5411,7 @@
       "paperUrl": "https://arxiv.org/abs/2607.11270",
       "arxiv": "2607.11270",
       "doi": "",
-      "detailUrl": "data/details/p003.json?v=324db655ee5604ee",
+      "detailUrl": "data/details/p003.json?v=440e64a113b74faa",
       "resultUrl": "data/paper-results/p003.d84a1ae32ae0bf51.json",
       "noteStatus": "expanded",
       "resources": {
@@ -4839,7 +5427,7 @@
         "firstArxivAt": "2026-07-13",
         "latestArxivVersion": "v1",
         "status": "legacy",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -4884,7 +5472,7 @@
       "paperUrl": "https://arxiv.org/abs/2607.15330",
       "arxiv": "2607.15330",
       "doi": "",
-      "detailUrl": "data/details/p004.json?v=69cf951789e27f72",
+      "detailUrl": "data/details/p004.json?v=6cab2a9232ca4e86",
       "resultUrl": "data/paper-results/p004.580fecf7e2612221.json",
       "noteStatus": "expanded",
       "resources": {
@@ -4922,7 +5510,7 @@
         "firstArxivAt": "2026-07-16",
         "latestArxivVersion": "v2",
         "status": "legacy",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -5025,7 +5613,7 @@
       "paperUrl": "https://arxiv.org/abs/2608.05738",
       "arxiv": "2608.05738",
       "doi": "",
-      "detailUrl": "data/details/p006.json?v=e0a1a6487d7d79b2",
+      "detailUrl": "data/details/p006.json?v=c3c28727ec3ee30f",
       "resultUrl": "data/paper-results/p006.8ac0d97ea787d80d.json",
       "noteStatus": "expanded",
       "resources": {},
@@ -5039,7 +5627,7 @@
         "firstArxivAt": "2026-08-06",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -5093,7 +5681,7 @@
       "paperUrl": "https://arxiv.org/abs/2512.15692",
       "arxiv": "2512.15692",
       "doi": "10.15607/rss.2026.xxii.077",
-      "detailUrl": "data/details/p038.json?v=ea30a3743b63827d",
+      "detailUrl": "data/details/p038.json?v=0a94e0fb18077a16",
       "resultUrl": "data/paper-results/p038.a020b2c84e7f8923.json",
       "noteStatus": "expanded",
       "resources": {
@@ -5110,7 +5698,7 @@
         "firstArxivAt": "2025-12-17",
         "latestArxivVersion": "v2",
         "status": "published",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -5156,7 +5744,7 @@
       "paperUrl": "https://arxiv.org/abs/2608.03727",
       "arxiv": "2608.03727",
       "doi": "",
-      "detailUrl": "data/details/p007.json?v=b9522beb9d669bce",
+      "detailUrl": "data/details/p007.json?v=7734bc9aee6179d8",
       "resultUrl": "data/paper-results/p007.5a7b12af19d3c052.json",
       "noteStatus": "expanded",
       "resources": {
@@ -5172,7 +5760,7 @@
         "firstArxivAt": "2026-08-04",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -5218,7 +5806,7 @@
       "paperUrl": "https://arxiv.org/abs/2607.05468",
       "arxiv": "2607.05468",
       "doi": "",
-      "detailUrl": "data/details/p008.json?v=46e705deec213f63",
+      "detailUrl": "data/details/p008.json?v=e455b660dc9e9664",
       "resultUrl": "data/paper-results/p008.b1f8680ff631f850.json",
       "noteStatus": "expanded",
       "resources": {},
@@ -5232,7 +5820,7 @@
         "firstArxivAt": "2026-07-06",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -5278,7 +5866,7 @@
       "paperUrl": "https://arxiv.org/abs/2608.07619",
       "arxiv": "2608.07619",
       "doi": "",
-      "detailUrl": "data/details/p009.json?v=b249132a684d0c8e",
+      "detailUrl": "data/details/p009.json?v=ceefc4dc6493c24c",
       "resultUrl": "data/paper-results/p009.ca8ea7fc4f273865.json",
       "noteStatus": "expanded",
       "resources": {},
@@ -5292,7 +5880,7 @@
         "firstArxivAt": "2026-08-07",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -5306,7 +5894,7 @@
       "firstPublished": "2026-08-05",
       "dateNote": "",
       "collectionMonth": "2026-08",
-      "versionNote": "8月首次公开｜阅读v1",
+      "versionNote": "已对照 arXiv 2608.05369v3 复查方法和实验。历史结果保留原版出处。",
       "topics": [
         "spatial",
         "memory",
@@ -5334,12 +5922,16 @@
         {
           "label": "arXiv 元数据",
           "url": "https://arxiv.org/abs/2608.05369"
+        },
+        {
+          "url": "https://arxiv.org/html/2608.05369v3",
+          "label": "arXiv v3 正文"
         }
       ],
       "paperUrl": "https://arxiv.org/abs/2608.05369",
       "arxiv": "2608.05369",
       "doi": "",
-      "detailUrl": "data/details/p010.json?v=0f3f40071e922431",
+      "detailUrl": "data/details/p010.json?v=b83aaef3555215ae",
       "resultUrl": "data/paper-results/p010.d878f138308a01d5.json",
       "noteStatus": "expanded",
       "resources": {
@@ -5353,9 +5945,9 @@
       "reproducibilityUrl": "data/reproducibility/p010.json",
       "lifecycle": {
         "firstArxivAt": "2026-08-05",
-        "latestArxivVersion": "v2",
+        "latestArxivVersion": "v3",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -5412,7 +6004,7 @@
       "paperUrl": "https://arxiv.org/abs/2607.11498",
       "arxiv": "2607.11498",
       "doi": "",
-      "detailUrl": "data/details/p011.json?v=b7f9c72a51bc384f",
+      "detailUrl": "data/details/p011.json?v=1442eae932ccbb3c",
       "resultUrl": "data/paper-results/p011.1978ba396d6e0a1e.json",
       "noteStatus": "expanded",
       "resources": {
@@ -5428,21 +6020,21 @@
         "firstArxivAt": "2026-07-13",
         "latestArxivVersion": "v2",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
       "id": "p012",
       "name": "OC-VLA++",
       "title": "OC-VLA++: Monocular Geometry-Guided Cross-View Consistency for Viewpoint-Robust Robotic Manipulation",
-      "team": "浙江大学／上海交通大学／香港大学／中国人民大学／NVIDIA\nTianyi Zhang、Ziyang Gong等",
+      "team": "浙江大学／上海人工智能实验室／上海交通大学／香港大学／中国人民大学／中国科学院自动化研究所\nTianyi Zhang、Ziyang Gong等",
       "venue": "arXiv",
       "publicationType": "preprint",
       "publicationStatus": "arXiv:2608.01066\n技术预印本",
       "firstPublished": "2026-08-02",
       "dateNote": "",
       "collectionMonth": "2026-08",
-      "versionNote": "8月首次公开｜阅读v1",
+      "versionNote": "已对照 arXiv 2608.01066v2 复查方法和实验。历史结果保留原版出处。",
       "topics": [
         "spatial"
       ],
@@ -5468,13 +6060,17 @@
         {
           "label": "arXiv 元数据",
           "url": "https://arxiv.org/abs/2608.01066"
+        },
+        {
+          "url": "https://arxiv.org/html/2608.01066v2",
+          "label": "arXiv v2 正文"
         }
       ],
       "paperUrl": "https://arxiv.org/abs/2608.01066",
       "arxiv": "2608.01066",
       "doi": "",
-      "detailUrl": "data/details/p012.json?v=deddfa5660f634fe",
-      "resultUrl": "data/paper-results/p012.2733b8e1ac4b3fb6.json",
+      "detailUrl": "data/details/p012.json?v=3bd074e456b04d4d",
+      "resultUrl": "data/paper-results/p012.dd0964ed98cef186.json",
       "noteStatus": "expanded",
       "resources": {},
       "relations": {
@@ -5485,9 +6081,9 @@
       "reproducibilityUrl": "data/reproducibility/p012.json",
       "lifecycle": {
         "firstArxivAt": "2026-08-02",
-        "latestArxivVersion": "v1",
+        "latestArxivVersion": "v2",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -5533,7 +6129,7 @@
       "paperUrl": "https://arxiv.org/abs/2608.05042",
       "arxiv": "2608.05042",
       "doi": "",
-      "detailUrl": "data/details/p013.json?v=27fdc52866cffc3d",
+      "detailUrl": "data/details/p013.json?v=1b0a11c71effee8d",
       "resultUrl": "data/paper-results/p013.b2edcecf913ebe5b.json",
       "noteStatus": "expanded",
       "resources": {
@@ -5550,7 +6146,7 @@
         "firstArxivAt": "2026-08-05",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -5595,7 +6191,7 @@
       "paperUrl": "https://arxiv.org/abs/2608.26821",
       "arxiv": "2608.26821",
       "doi": "",
-      "detailUrl": "data/details/p014.json?v=26d6b83268371205",
+      "detailUrl": "data/details/p014.json?v=96ae10f5bf9e69ac",
       "resultUrl": "data/paper-results/p014.3eb779d3d2c79663.json",
       "noteStatus": "expanded",
       "resources": {},
@@ -5609,7 +6205,7 @@
         "firstArxivAt": "2026-08-27",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -5654,7 +6250,7 @@
       "paperUrl": "https://arxiv.org/abs/2608.16889",
       "arxiv": "2608.16889",
       "doi": "",
-      "detailUrl": "data/details/p016.json?v=7a37f476ef0b8d52",
+      "detailUrl": "data/details/p016.json?v=7e430ed58bbfc11a",
       "resultUrl": "data/paper-results/p016.37bc9b4252c8c860.json",
       "noteStatus": "expanded",
       "resources": {},
@@ -5668,7 +6264,7 @@
         "firstArxivAt": "2026-08-17",
         "latestArxivVersion": "v3",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -5721,7 +6317,7 @@
       "paperUrl": "https://arxiv.org/abs/2606.25136",
       "arxiv": "2606.25136",
       "doi": "10.15607/rss.2026.xxii.010",
-      "detailUrl": "data/details/p036.json?v=1dbe9f2289f5e55b",
+      "detailUrl": "data/details/p036.json?v=90043e1c0e47950f",
       "resultUrl": "data/paper-results/p036.a7bc8165a791a06b.json",
       "noteStatus": "expanded",
       "resources": {
@@ -5738,7 +6334,7 @@
         "firstArxivAt": "2026-06-23",
         "latestArxivVersion": "v1",
         "status": "published",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -5792,7 +6388,7 @@
       "paperUrl": "https://arxiv.org/abs/2606.18247",
       "arxiv": "2606.18247",
       "doi": "10.15607/rss.2026.xxii.079",
-      "detailUrl": "data/details/p039.json?v=0d80051ee86ada47",
+      "detailUrl": "data/details/p039.json?v=823c9093060c1e7e",
       "resultUrl": "data/paper-results/p039.cef82ec20f98b7f3.json",
       "noteStatus": "expanded",
       "resources": {
@@ -5809,7 +6405,7 @@
         "firstArxivAt": "2026-06-16",
         "latestArxivVersion": "v1",
         "status": "published",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -5865,7 +6461,7 @@
       "paperUrl": "https://arxiv.org/abs/2608.08749",
       "arxiv": "2608.08749",
       "doi": "",
-      "detailUrl": "data/details/p015.json?v=b9cd32ec82e60cf0",
+      "detailUrl": "data/details/p015.json?v=cfee47f4ce89c0f0",
       "resultUrl": "data/paper-results/p015.4398eea533aca14c.json",
       "noteStatus": "expanded",
       "resources": {},
@@ -5879,7 +6475,7 @@
         "firstArxivAt": "2026-08-09",
         "latestArxivVersion": "v1",
         "status": "accepted",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -5925,7 +6521,7 @@
       "paperUrl": "https://arxiv.org/abs/2608.16885",
       "arxiv": "2608.16885",
       "doi": "",
-      "detailUrl": "data/details/p017.json?v=13c752150ae935a6",
+      "detailUrl": "data/details/p017.json?v=e323d0d40cf5d33a",
       "resultUrl": "data/paper-results/p017.2ea5c9877f8bc84c.json",
       "noteStatus": "expanded",
       "resources": {
@@ -5941,7 +6537,7 @@
         "firstArxivAt": "2026-08-17",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -5991,7 +6587,7 @@
       "paperUrl": "https://arxiv.org/abs/2608.24115",
       "arxiv": "2608.24115",
       "doi": "",
-      "detailUrl": "data/details/p018.json?v=fd5f1d449f021f1c",
+      "detailUrl": "data/details/p018.json?v=cbe824b0ec93f7c2",
       "resultUrl": "data/paper-results/p018.e4eef25fa7ec74bf.json",
       "noteStatus": "expanded",
       "resources": {
@@ -6008,7 +6604,7 @@
         "firstArxivAt": "2026-08-25",
         "latestArxivVersion": "v2",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -6054,7 +6650,7 @@
       "paperUrl": "https://arxiv.org/abs/2608.16172",
       "arxiv": "2608.16172",
       "doi": "",
-      "detailUrl": "data/details/p019.json?v=ec723631a1b21d8b",
+      "detailUrl": "data/details/p019.json?v=cce4bf8dec832093",
       "resultUrl": "data/paper-results/p019.036bed8e22267de3.json",
       "noteStatus": "expanded",
       "resources": {
@@ -6071,7 +6667,7 @@
         "firstArxivAt": "2026-08-17",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -6121,7 +6717,7 @@
       "paperUrl": "https://arxiv.org/abs/2508.05342",
       "arxiv": "2508.05342",
       "doi": "10.1016/j.inffus.2026.104193",
-      "detailUrl": "data/details/p045.json?v=679ea27863525256",
+      "detailUrl": "data/details/p045.json?v=fff71e66f9e57d75",
       "resultUrl": "data/paper-results/p045.fcbb0c62fb547b6a.json",
       "noteStatus": "expanded",
       "resources": {},
@@ -6135,7 +6731,7 @@
         "firstArxivAt": "2025-08-07",
         "latestArxivVersion": "v2",
         "status": "published",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -6149,7 +6745,7 @@
       "firstPublished": "2026-08-01",
       "dateNote": "",
       "collectionMonth": "2026-08",
-      "versionNote": "8月首次公开｜阅读v1",
+      "versionNote": "已对照 arXiv 2608.00725v2 复查方法和实验。历史结果保留原版出处。",
       "topics": [
         "world"
       ],
@@ -6160,8 +6756,8 @@
       ],
       "priority": "deep",
       "contribution": "让未来视觉分支读取干净示范动作，并增加机器人自身掩码预测，使未来学习依赖具体动作；保持动作单独推理路径。",
-      "findings": "RoboTwin平均：FastWAM 91.84%→仅动作条件化RGB预测90.80%→再加自身掩码92.62%。\n完整模型Clean 92.16%、Random 93.08%。",
-      "limitations": "关键是负面消融：动作条件本身不保证提升；完整方案较基线仅+0.78个百分点。自身运动监督不等于已理解物体后果/任务成功。",
+      "findings": "RoboTwin 2.0 平均成功率依次为 FastWAM 91.84%、仅动作条件 91.91%、完整模型 92.62%。Clean 92.16%，Random 93.08%。",
+      "limitations": "完整模型较基线提高 0.78 个百分点。动作响应与物体接触结果仍是两类证据。",
       "insight": "动作条件化本身不保证控制提升。预测目标是否聚焦动作相关变化，比单纯增加未来RGB监督更关键。",
       "readingFocus": "动作条件与预测目标拆分；自身掩码；不增加动作推理负担的结构。",
       "evidence": "checked",
@@ -6175,12 +6771,16 @@
         {
           "label": "arXiv 元数据",
           "url": "https://arxiv.org/abs/2608.00725"
+        },
+        {
+          "url": "https://arxiv.org/html/2608.00725v2",
+          "label": "arXiv v2 正文"
         }
       ],
       "paperUrl": "https://arxiv.org/abs/2608.00725",
       "arxiv": "2608.00725",
       "doi": "",
-      "detailUrl": "data/details/p021.json?v=282c6929da3ec052",
+      "detailUrl": "data/details/p021.json?v=bfbda1a4186f7c4d",
       "resultUrl": "data/paper-results/p021.12ff2f14d17d5966.json",
       "noteStatus": "expanded",
       "resources": {
@@ -6195,9 +6795,9 @@
       "reproducibilityUrl": "data/reproducibility/p021.json",
       "lifecycle": {
         "firstArxivAt": "2026-08-01",
-        "latestArxivVersion": "v1",
+        "latestArxivVersion": "v2",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -6242,7 +6842,7 @@
       "paperUrl": "https://arxiv.org/abs/2607.28993",
       "arxiv": "2607.28993",
       "doi": "",
-      "detailUrl": "data/details/p022.json?v=a466a5c98c5ffced",
+      "detailUrl": "data/details/p022.json?v=cae37cf17bec1ef1",
       "resultUrl": "data/paper-results/p022.99049d6f9a069bd9.json",
       "noteStatus": "expanded",
       "resources": {
@@ -6258,7 +6858,7 @@
         "firstArxivAt": "2026-07-31",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -6303,7 +6903,7 @@
       "paperUrl": "https://arxiv.org/abs/2608.22197",
       "arxiv": "2608.22197",
       "doi": "",
-      "detailUrl": "data/details/p026.json?v=fbd22ef01783e24a",
+      "detailUrl": "data/details/p026.json?v=7957eab39c7b6928",
       "resultUrl": null,
       "noteStatus": "expanded",
       "resources": {},
@@ -6317,7 +6917,7 @@
         "firstArxivAt": "2026-08-23",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -6361,7 +6961,7 @@
       "paperUrl": "https://arxiv.org/abs/2607.04927",
       "arxiv": "2607.04927",
       "doi": "",
-      "detailUrl": "data/details/p023.json?v=188f9f07e1532a00",
+      "detailUrl": "data/details/p023.json?v=91ed0e69ae4a4fe4",
       "resultUrl": "data/paper-results/p023.ab14daf4e7010649.json",
       "noteStatus": "expanded",
       "resources": {
@@ -6377,7 +6977,7 @@
         "firstArxivAt": "2026-07-06",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -6422,7 +7022,7 @@
       "paperUrl": "https://arxiv.org/abs/2607.00678",
       "arxiv": "2607.00678",
       "doi": "",
-      "detailUrl": "data/details/p024.json?v=3b3abb4936cd21b1",
+      "detailUrl": "data/details/p024.json?v=d51b7dfca32fc52e",
       "resultUrl": "data/paper-results/p024.6cb9248de73341ee.json",
       "noteStatus": "expanded",
       "resources": {
@@ -6438,7 +7038,7 @@
         "firstArxivAt": "2026-07-01",
         "latestArxivVersion": "v2",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -6496,7 +7096,7 @@
       "paperUrl": "https://arxiv.org/abs/2601.21998",
       "arxiv": "2601.21998",
       "doi": "10.15607/rss.2026.xxii.016",
-      "detailUrl": "data/details/p037.json?v=ed03c0ad4e566e5d",
+      "detailUrl": "data/details/p037.json?v=13eed40638e98099",
       "resultUrl": "data/paper-results/p037.c79351afba100ba5.json",
       "noteStatus": "expanded",
       "resources": {
@@ -6513,7 +7113,7 @@
         "firstArxivAt": "2026-01-29",
         "latestArxivVersion": "v2",
         "status": "published",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -6559,7 +7159,7 @@
       "paperUrl": "https://arxiv.org/abs/2607.02503",
       "arxiv": "2607.02503",
       "doi": "",
-      "detailUrl": "data/details/p025.json?v=8ce0a4044255c502",
+      "detailUrl": "data/details/p025.json?v=3252fcee2b9be21e",
       "resultUrl": "data/paper-results/p025.b7660573d472171f.json",
       "noteStatus": "expanded",
       "resources": {
@@ -6575,7 +7175,7 @@
         "firstArxivAt": "2026-07-02",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -6632,7 +7232,7 @@
       "paperUrl": "https://arxiv.org/abs/2507.17294",
       "arxiv": "2507.17294",
       "doi": "10.1109/lra.2026.3692345",
-      "detailUrl": "data/details/p044.json?v=17e68ba3f77d1f7f",
+      "detailUrl": "data/details/p044.json?v=fa796e7a966855a0",
       "resultUrl": "data/paper-results/p044.96e90254eaf11d15.json",
       "noteStatus": "expanded",
       "resources": {
@@ -6649,7 +7249,7 @@
         "firstArxivAt": "2025-07-23",
         "latestArxivVersion": "v2",
         "status": "published",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -6706,7 +7306,7 @@
       "paperUrl": "https://arxiv.org/abs/2607.27205",
       "arxiv": "2607.27205",
       "doi": "",
-      "detailUrl": "data/details/p027.json?v=e531daa681f1a18e",
+      "detailUrl": "data/details/p027.json?v=e8a038b6242fedcd",
       "resultUrl": "data/paper-results/p027.919bd87b4ffbb725.json",
       "noteStatus": "expanded",
       "resources": {
@@ -6723,7 +7323,7 @@
         "firstArxivAt": "2026-07-29",
         "latestArxivVersion": "v3",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -6768,7 +7368,7 @@
       "paperUrl": "https://arxiv.org/abs/2607.06370",
       "arxiv": "2607.06370",
       "doi": "",
-      "detailUrl": "data/details/p028.json?v=4f655e9306d6f3d9",
+      "detailUrl": "data/details/p028.json?v=35b6d1eefc3b6d51",
       "resultUrl": "data/paper-results/p028.b1b55b77cf81e0e7.json",
       "noteStatus": "expanded",
       "resources": {},
@@ -6782,7 +7382,7 @@
         "firstArxivAt": "2026-07-07",
         "latestArxivVersion": "v2",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -6828,7 +7428,7 @@
       "paperUrl": "https://arxiv.org/abs/2608.27384",
       "arxiv": "2608.27384",
       "doi": "",
-      "detailUrl": "data/details/p029.json?v=5857e1479c4f186b",
+      "detailUrl": "data/details/p029.json?v=41396ee59113f807",
       "resultUrl": "data/paper-results/p029.5c8c0d805cfbe184.json",
       "noteStatus": "expanded",
       "resources": {
@@ -6844,7 +7444,7 @@
         "firstArxivAt": "2026-08-27",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -6854,7 +7454,7 @@
       "team": "西江大学（Sogang University）\nSunghwan Han、Youngtae Han、Youngmin Yi",
       "venue": "IROS 2026",
       "publicationType": "conference",
-      "publicationStatus": "IROS 2026 已录用、已现场报告（Sogang大学官方公告）；IEEE正式论文集条目待核验",
+      "publicationStatus": "IROS 2026 论文集，2026-09，第 4951-4958 页。",
       "firstPublished": "2026-08-29",
       "dateNote": " 2026-10-06 Sogang大学官方新闻确认同题、同作者论文已在IROS2026录用并报告；不凭校方公告推断IEEE Xplore正式出版日期。",
       "collectionMonth": "2026-08",
@@ -6892,12 +7492,16 @@
         {
           "label": "Sogang大学2026-10-06官方新闻（录用及会议报告）",
           "url": "https://computing.sogang.ac.kr/ko/community/news/detail/281"
+        },
+        {
+          "label": "IEEE 论文集 · Crossref",
+          "url": "https://doi.org/10.1109/iros61738.2026.11776728"
         }
       ],
       "paperUrl": "https://arxiv.org/abs/2608.29208",
       "arxiv": "2608.29208",
-      "doi": "",
-      "detailUrl": "data/details/p030.json?v=4fba3fca4b7e87e2",
+      "doi": "10.1109/iros61738.2026.11776728",
+      "detailUrl": "data/details/p030.json?v=9f5d5f05a86af7f6",
       "resultUrl": "data/paper-results/p030.a4ff50368879d389.json",
       "noteStatus": "expanded",
       "resources": {},
@@ -6910,8 +7514,8 @@
       "lifecycle": {
         "firstArxivAt": "2026-08-29",
         "latestArxivVersion": "v2",
-        "status": "accepted",
-        "lastCheckedAt": "2026-12-02"
+        "status": "published",
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -6956,7 +7560,7 @@
       "paperUrl": "https://arxiv.org/abs/2607.02501",
       "arxiv": "2607.02501",
       "doi": "",
-      "detailUrl": "data/details/p031.json?v=528d14ecd0d81146",
+      "detailUrl": "data/details/p031.json?v=b7653274ddfdc105",
       "resultUrl": "data/paper-results/p031.8085f57bd469e512.json",
       "noteStatus": "expanded",
       "resources": {
@@ -6972,7 +7576,7 @@
         "firstArxivAt": "2026-07-02",
         "latestArxivVersion": "v3",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -6982,7 +7586,7 @@
       "team": "平安科技／清华大学深圳国际研究生院\nChuhang Liu、Yayun He、Zuheng Kang、Xiaoyang Qu、Jianzong Wang",
       "venue": "ICME 2026",
       "publicationType": "conference",
-      "publicationStatus": "ICME 2026（作者实验室正式发表列表核验）；IEEE Xplore出版社记录、DOI及出版日尚待核对",
+      "publicationStatus": "ICME 2026 论文集，2026-07，第 1-6 页。",
       "firstPublished": "2026-04-07",
       "dateNote": "作者实验室2026-07 publication页明确列为IEEE ICME 2026；2026-10-26复核，IEEE正式题名匹配出版记录尚未核实。",
       "collectionMonth": "2026-07",
@@ -7016,12 +7620,16 @@
         {
           "label": "arXiv 元数据",
           "url": "https://arxiv.org/abs/2604.05323"
+        },
+        {
+          "label": "IEEE 论文集 · Crossref",
+          "url": "https://doi.org/10.1109/icme66108.2026.11790950"
         }
       ],
       "paperUrl": "https://arxiv.org/abs/2604.05323",
       "arxiv": "2604.05323",
-      "doi": "",
-      "detailUrl": "data/details/p042.json?v=a0311e13bca7c078",
+      "doi": "10.1109/icme66108.2026.11790950",
+      "detailUrl": "data/details/p042.json?v=f4de82a7beaa83b9",
       "resultUrl": "data/paper-results/p042.5b85711d6894a185.json",
       "noteStatus": "expanded",
       "resources": {},
@@ -7034,8 +7642,8 @@
       "lifecycle": {
         "firstArxivAt": "2026-04-07",
         "latestArxivVersion": "v1",
-        "status": "accepted",
-        "lastCheckedAt": "2026-12-02"
+        "status": "published",
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -7080,7 +7688,7 @@
       "paperUrl": "https://arxiv.org/abs/2608.04428",
       "arxiv": "2608.04428",
       "doi": "",
-      "detailUrl": "data/details/p032.json?v=4ca913c822565420",
+      "detailUrl": "data/details/p032.json?v=a2e92036f8bab930",
       "resultUrl": "data/paper-results/p032.0309004a1b53f681.json",
       "noteStatus": "expanded",
       "resources": {},
@@ -7094,7 +7702,7 @@
         "firstArxivAt": "2026-08-05",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -7202,7 +7810,7 @@
       "paperUrl": "https://arxiv.org/abs/2608.29432",
       "arxiv": "2608.29432",
       "doi": "",
-      "detailUrl": "data/details/p020.json?v=c24330f47ef30113",
+      "detailUrl": "data/details/p020.json?v=1c3644dcd34cff75",
       "resultUrl": "data/paper-results/p020.a687120bdc77faa9.json",
       "noteStatus": "expanded",
       "resources": {
@@ -7218,7 +7826,7 @@
         "firstArxivAt": "2026-08-29",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -7264,7 +7872,7 @@
       "paperUrl": "https://arxiv.org/abs/2607.06262",
       "arxiv": "2607.06262",
       "doi": "",
-      "detailUrl": "data/details/p033.json?v=ee8faf2877a1830f",
+      "detailUrl": "data/details/p033.json?v=f3ba2f38f2ead2b1",
       "resultUrl": "data/paper-results/p033.76d913c941e189e7.json",
       "noteStatus": "expanded",
       "resources": {
@@ -7280,7 +7888,7 @@
         "firstArxivAt": "2026-07-07",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -7330,7 +7938,7 @@
       "paperUrl": "https://arxiv.org/abs/2602.12978",
       "arxiv": "2602.12978",
       "doi": "",
-      "detailUrl": "data/details/p041.json?v=0ea490ce924cc608",
+      "detailUrl": "data/details/p041.json?v=5f6ef940788cc565",
       "resultUrl": "data/paper-results/p041.7d73dfa562aec789.json",
       "noteStatus": "expanded",
       "resources": {
@@ -7347,7 +7955,7 @@
         "firstArxivAt": "2026-02-13",
         "latestArxivVersion": "v2",
         "status": "published",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -7396,7 +8004,7 @@
       "paperUrl": "https://arxiv.org/abs/2607.04434",
       "arxiv": "2607.04434",
       "doi": "",
-      "detailUrl": "data/details/p034.json?v=e9b79700c41837ef",
+      "detailUrl": "data/details/p034.json?v=fa633151b663d4dd",
       "resultUrl": "data/paper-results/p034.659876f064644f7f.json",
       "noteStatus": "expanded",
       "resources": {
@@ -7413,7 +8021,7 @@
         "firstArxivAt": "2026-07-05",
         "latestArxivVersion": "v3",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -7466,7 +8074,7 @@
       "paperUrl": "https://arxiv.org/abs/2603.13616",
       "arxiv": "2603.13616",
       "doi": "10.15607/rss.2026.xxii.076",
-      "detailUrl": "data/details/p040.json?v=1aa151a6ff6fd94d",
+      "detailUrl": "data/details/p040.json?v=8f80ed6ecb05db10",
       "resultUrl": null,
       "noteStatus": "expanded",
       "resources": {
@@ -7482,7 +8090,7 @@
         "firstArxivAt": "2026-03-13",
         "latestArxivVersion": "v1",
         "status": "published",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -7604,7 +8212,7 @@
       "paperUrl": "https://arxiv.org/abs/2109.12098",
       "arxiv": "2109.12098",
       "doi": "",
-      "detailUrl": "data/details/p047.json?v=c6aaabddb3b37c9b",
+      "detailUrl": "data/details/p047.json?v=8f9de852103d76b6",
       "resultUrl": "data/paper-results/p047.76203b97fce8fbae.json",
       "noteStatus": "expanded",
       "resources": {
@@ -7621,7 +8229,7 @@
         "firstArxivAt": "2021-09-24",
         "latestArxivVersion": "v1",
         "status": "published",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -7680,7 +8288,7 @@
       "paperUrl": "https://arxiv.org/abs/2112.03227",
       "arxiv": "2112.03227",
       "doi": "10.1109/LRA.2022.3180108",
-      "detailUrl": "data/details/p048.json?v=dc1a354b35dfff83",
+      "detailUrl": "data/details/p048.json?v=610bd7982efd540d",
       "resultUrl": "data/paper-results/p048.f44283fb1f0aca5b.json",
       "noteStatus": "expanded",
       "resources": {
@@ -7697,7 +8305,7 @@
         "firstArxivAt": "2021-12-06",
         "latestArxivVersion": "v4",
         "status": "published",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -7756,7 +8364,7 @@
       "paperUrl": "https://arxiv.org/abs/2202.02005",
       "arxiv": "2202.02005",
       "doi": "",
-      "detailUrl": "data/details/p049.json?v=7a34e5d9c4cee4ac",
+      "detailUrl": "data/details/p049.json?v=e5a0d4c149510944",
       "resultUrl": "data/paper-results/p049.8e611c37d7edf69d.json",
       "noteStatus": "expanded",
       "resources": {
@@ -7772,7 +8380,7 @@
         "firstArxivAt": "2022-02-04",
         "latestArxivVersion": "v1",
         "status": "published",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -7831,7 +8439,7 @@
       "paperUrl": "https://arxiv.org/abs/2204.01691",
       "arxiv": "2204.01691",
       "doi": "",
-      "detailUrl": "data/details/p050.json?v=55a5796925130da9",
+      "detailUrl": "data/details/p050.json?v=3d765550d06795e5",
       "resultUrl": "data/paper-results/p050.e4b95f4a807cae36.json",
       "noteStatus": "expanded",
       "resources": {
@@ -7847,7 +8455,7 @@
         "firstArxivAt": "2022-04-04",
         "latestArxivVersion": "v2",
         "status": "published",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -7898,7 +8506,7 @@
       "paperUrl": "https://arxiv.org/abs/2209.05451",
       "arxiv": "2209.05451",
       "doi": "",
-      "detailUrl": "data/details/p051.json?v=687b53888c9ca180",
+      "detailUrl": "data/details/p051.json?v=21b7330959de9a31",
       "resultUrl": "data/paper-results/p051.18f22c9ebae17e04.json",
       "noteStatus": "expanded",
       "resources": {
@@ -7915,7 +8523,7 @@
         "firstArxivAt": "2022-09-12",
         "latestArxivVersion": "v2",
         "status": "legacy",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -7970,7 +8578,7 @@
       "paperUrl": "https://arxiv.org/abs/2212.06817",
       "arxiv": "2212.06817",
       "doi": "10.15607/RSS.2023.XIX.025",
-      "detailUrl": "data/details/p052.json?v=9857de20ebf59935",
+      "detailUrl": "data/details/p052.json?v=0d9511c0861ac5af",
       "resultUrl": "data/paper-results/p052.ecbda2113e9ebdb0.json",
       "noteStatus": "expanded",
       "resources": {
@@ -8011,7 +8619,7 @@
         "firstArxivAt": "2022-12-13",
         "latestArxivVersion": "v2",
         "status": "published",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -8062,7 +8670,7 @@
       "paperUrl": "https://arxiv.org/abs/2302.00111",
       "arxiv": "2302.00111",
       "doi": "10.52202/075280-0403",
-      "detailUrl": "data/details/p053.json?v=1ed38d7a118b32de",
+      "detailUrl": "data/details/p053.json?v=c0358f75a7370a0e",
       "resultUrl": "data/paper-results/p053.75382b1cb910e972.json",
       "noteStatus": "expanded",
       "resources": {
@@ -8078,7 +8686,7 @@
         "firstArxivAt": "2023-01-31",
         "latestArxivVersion": "v3",
         "status": "published",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -8133,7 +8741,7 @@
       "paperUrl": "https://arxiv.org/abs/2303.03378",
       "arxiv": "2303.03378",
       "doi": "",
-      "detailUrl": "data/details/p054.json?v=b73a1a3fdc0ab991",
+      "detailUrl": "data/details/p054.json?v=027858ce03a42421",
       "resultUrl": "data/paper-results/p054.c1ef7aaeae39b54c.json",
       "noteStatus": "expanded",
       "resources": {
@@ -8149,7 +8757,7 @@
         "firstArxivAt": "2023-03-06",
         "latestArxivVersion": "v1",
         "status": "published",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -8207,7 +8815,7 @@
       "paperUrl": "https://arxiv.org/abs/2303.04137",
       "arxiv": "2303.04137",
       "doi": "10.1177/02783649241273668",
-      "detailUrl": "data/details/p055.json?v=7447a12bc9470fd7",
+      "detailUrl": "data/details/p055.json?v=9c98d5a1a0cc1116",
       "resultUrl": "data/paper-results/p055.237dea8f0205a603.json",
       "noteStatus": "expanded",
       "resources": {
@@ -8224,7 +8832,7 @@
         "firstArxivAt": "2023-03-07",
         "latestArxivVersion": "v5",
         "status": "published",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -8271,7 +8879,7 @@
       "paperUrl": "https://arxiv.org/abs/2304.13705",
       "arxiv": "2304.13705",
       "doi": "",
-      "detailUrl": "data/details/p056.json?v=c9c46c00ef9ac0f0",
+      "detailUrl": "data/details/p056.json?v=6369c967e0ed220a",
       "resultUrl": "data/paper-results/p056.bf232ce77e993533.json",
       "noteStatus": "expanded",
       "resources": {
@@ -8288,7 +8896,7 @@
         "firstArxivAt": "2023-04-23",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -8339,7 +8947,7 @@
       "paperUrl": "https://arxiv.org/abs/2306.03310",
       "arxiv": "2306.03310",
       "doi": "10.52202/075280-1939",
-      "detailUrl": "data/details/p057.json?v=aee71304a66b56a9",
+      "detailUrl": "data/details/p057.json?v=b7aebfd666d623fa",
       "resultUrl": "data/paper-results/p057.e994d302154a2389.json",
       "noteStatus": "expanded",
       "resources": {
@@ -8356,7 +8964,7 @@
         "firstArxivAt": "2023-06-05",
         "latestArxivVersion": "v2",
         "status": "published",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -8415,7 +9023,7 @@
       "paperUrl": "https://arxiv.org/abs/2307.15818",
       "arxiv": "2307.15818",
       "doi": "",
-      "detailUrl": "data/details/p058.json?v=0e37fe5eb3c7ae53",
+      "detailUrl": "data/details/p058.json?v=efe0de925e31fa55",
       "resultUrl": "data/paper-results/p058.517c431b4b0c922d.json",
       "noteStatus": "expanded",
       "resources": {
@@ -8456,7 +9064,7 @@
         "firstArxivAt": "2023-07-28",
         "latestArxivVersion": "v1",
         "status": "published",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -8515,7 +9123,7 @@
       "paperUrl": "https://arxiv.org/abs/2310.08864",
       "arxiv": "2310.08864",
       "doi": "10.1109/ICRA57147.2024.10611477",
-      "detailUrl": "data/details/p059.json?v=c666cf6a10a4677e",
+      "detailUrl": "data/details/p059.json?v=55152fb83cb3e51a",
       "resultUrl": "data/paper-results/p059.fa1c01d9a4d3e6c8.json",
       "noteStatus": "expanded",
       "resources": {
@@ -8532,7 +9140,7 @@
         "firstArxivAt": "2023-10-13",
         "latestArxivVersion": "v9",
         "status": "published",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -8587,7 +9195,7 @@
       "paperUrl": "https://arxiv.org/abs/2311.01378",
       "arxiv": "2311.01378",
       "doi": "",
-      "detailUrl": "data/details/p060.json?v=070cd14d1e6fb07f",
+      "detailUrl": "data/details/p060.json?v=2dc5f4073e910a08",
       "resultUrl": "data/paper-results/p060.5503695f0838c979.json",
       "noteStatus": "expanded",
       "resources": {
@@ -8604,7 +9212,7 @@
         "firstArxivAt": "2023-11-02",
         "latestArxivVersion": "v3",
         "status": "published",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -8656,7 +9264,7 @@
       "paperUrl": "https://arxiv.org/abs/2312.13139",
       "arxiv": "2312.13139",
       "doi": "",
-      "detailUrl": "data/details/p061.json?v=839bf288b4083afa",
+      "detailUrl": "data/details/p061.json?v=0c01be911bd05a9e",
       "resultUrl": "data/paper-results/p061.27edd801846e41ac.json",
       "noteStatus": "expanded",
       "resources": {
@@ -8673,7 +9281,7 @@
         "firstArxivAt": "2023-12-20",
         "latestArxivVersion": "v2",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -8728,7 +9336,7 @@
       "paperUrl": "https://arxiv.org/abs/2403.12945",
       "arxiv": "2403.12945",
       "doi": "10.15607/RSS.2024.XX.120",
-      "detailUrl": "data/details/p062.json?v=5622b064f5e165c4",
+      "detailUrl": "data/details/p062.json?v=a206c7ba9c224dad",
       "resultUrl": "data/paper-results/p062.5204eba9d9ee1e8a.json",
       "noteStatus": "expanded",
       "resources": {
@@ -8745,7 +9353,7 @@
         "firstArxivAt": "2024-03-19",
         "latestArxivVersion": "v2",
         "status": "published",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -8800,7 +9408,7 @@
       "paperUrl": "https://arxiv.org/abs/2405.12213",
       "arxiv": "2405.12213",
       "doi": "10.15607/RSS.2024.XX.090",
-      "detailUrl": "data/details/p063.json?v=6b6fc5c5256e5735",
+      "detailUrl": "data/details/p063.json?v=2e034a5a4850ff60",
       "resultUrl": "data/paper-results/p063.873f85a476020390.json",
       "noteStatus": "expanded",
       "resources": {
@@ -8817,7 +9425,7 @@
         "firstArxivAt": "2024-05-20",
         "latestArxivVersion": "v2",
         "status": "published",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -8868,7 +9476,7 @@
       "paperUrl": "https://arxiv.org/abs/2406.09246",
       "arxiv": "2406.09246",
       "doi": "",
-      "detailUrl": "data/details/p064.json?v=3480616759ff49b9",
+      "detailUrl": "data/details/p064.json?v=d42258234df0c066",
       "resultUrl": "data/paper-results/p064.7673c68cfead6f96.json",
       "noteStatus": "expanded",
       "resources": {
@@ -8922,7 +9530,7 @@
         "firstArxivAt": "2024-06-13",
         "latestArxivVersion": "v3",
         "status": "published",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -8973,7 +9581,7 @@
       "paperUrl": "https://arxiv.org/abs/2410.07864",
       "arxiv": "2410.07864",
       "doi": "",
-      "detailUrl": "data/details/p065.json?v=f605a4f99b1201bd",
+      "detailUrl": "data/details/p065.json?v=fff6cf37c203261c",
       "resultUrl": "data/paper-results/p065.c001f8ea097ff334.json",
       "noteStatus": "expanded",
       "resources": {
@@ -8990,7 +9598,7 @@
         "firstArxivAt": "2024-10-10",
         "latestArxivVersion": "v2",
         "status": "published",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -9037,7 +9645,7 @@
       "paperUrl": "https://arxiv.org/abs/2410.24164",
       "arxiv": "2410.24164",
       "doi": "",
-      "detailUrl": "data/details/p066.json?v=2ba0e4e7e4b86d07",
+      "detailUrl": "data/details/p066.json?v=57044e4f0dc66297",
       "resultUrl": "data/paper-results/p066.b8306052648bca0d.json",
       "noteStatus": "expanded",
       "resources": {
@@ -9090,7 +9698,7 @@
         "firstArxivAt": "2024-10-31",
         "latestArxivVersion": "v4",
         "status": "legacy",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -9137,7 +9745,7 @@
       "paperUrl": "https://arxiv.org/abs/2501.09747",
       "arxiv": "2501.09747",
       "doi": "",
-      "detailUrl": "data/details/p067.json?v=214d24dda81c1867",
+      "detailUrl": "data/details/p067.json?v=2a9b0f552d6ddb42",
       "resultUrl": "data/paper-results/p067.fc560f5555640bcf.json",
       "noteStatus": "expanded",
       "resources": {
@@ -9153,7 +9761,7 @@
         "firstArxivAt": "2025-01-16",
         "latestArxivVersion": "v1",
         "status": "legacy",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -9200,7 +9808,7 @@
       "paperUrl": "https://arxiv.org/abs/2501.15830",
       "arxiv": "2501.15830",
       "doi": "10.15607/RSS.2025.XXI.011",
-      "detailUrl": "data/details/p068.json?v=0d09f797bd280beb",
+      "detailUrl": "data/details/p068.json?v=94906490bb20351d",
       "resultUrl": "data/paper-results/p068.51ef96d6c55d867d.json",
       "noteStatus": "expanded",
       "resources": {
@@ -9217,7 +9825,7 @@
         "firstArxivAt": "2025-01-27",
         "latestArxivVersion": "v5",
         "status": "published",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -9268,7 +9876,7 @@
       "paperUrl": "https://arxiv.org/abs/2502.19645",
       "arxiv": "2502.19645",
       "doi": "10.15607/RSS.2025.XXI.017",
-      "detailUrl": "data/details/p069.json?v=25270433e11b2315",
+      "detailUrl": "data/details/p069.json?v=f2a52ebff1d3be30",
       "resultUrl": "data/paper-results/p069.fa3769750a5ca864.json",
       "noteStatus": "expanded",
       "resources": {
@@ -9322,7 +9930,7 @@
         "firstArxivAt": "2025-02-27",
         "latestArxivVersion": "v2",
         "status": "published",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -9369,7 +9977,7 @@
       "paperUrl": "https://arxiv.org/abs/2503.14734",
       "arxiv": "2503.14734",
       "doi": "",
-      "detailUrl": "data/details/p070.json?v=be4fd2d65f318216",
+      "detailUrl": "data/details/p070.json?v=9212ffb13e85378c",
       "resultUrl": "data/paper-results/p070.2d14c2e5396dd037.json",
       "noteStatus": "expanded",
       "resources": {
@@ -9386,7 +9994,7 @@
         "firstArxivAt": "2025-03-18",
         "latestArxivVersion": "v2",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -9434,7 +10042,7 @@
       "paperUrl": "https://arxiv.org/abs/2503.20020",
       "arxiv": "2503.20020",
       "doi": "",
-      "detailUrl": "data/details/p071.json?v=9461c7023f790581",
+      "detailUrl": "data/details/p071.json?v=3b41c68283e6ea60",
       "resultUrl": "data/paper-results/p071.8a8ce57537f59544.json",
       "noteStatus": "expanded",
       "resources": {
@@ -9450,7 +10058,7 @@
         "firstArxivAt": "2025-03-25",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -9498,7 +10106,7 @@
       "paperUrl": "https://arxiv.org/abs/2504.16054",
       "arxiv": "2504.16054",
       "doi": "",
-      "detailUrl": "data/details/p072.json?v=1f81bdc88721e658",
+      "detailUrl": "data/details/p072.json?v=83570732f9f463d9",
       "resultUrl": "data/paper-results/p072.3afab610142edee1.json",
       "noteStatus": "expanded",
       "resources": {
@@ -9551,7 +10159,7 @@
         "firstArxivAt": "2025-04-22",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -9599,7 +10207,7 @@
       "paperUrl": "https://arxiv.org/abs/2506.01844",
       "arxiv": "2506.01844",
       "doi": "",
-      "detailUrl": "data/details/p073.json?v=f65fa5554671a385",
+      "detailUrl": "data/details/p073.json?v=853a54ad0d5e0289",
       "resultUrl": "data/paper-results/p073.f3dd8c3ea348d7c0.json",
       "noteStatus": "expanded",
       "resources": {
@@ -9615,7 +10223,7 @@
         "firstArxivAt": "2025-06-02",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -9666,7 +10274,7 @@
       "paperUrl": "https://arxiv.org/abs/2509.09372",
       "arxiv": "2509.09372",
       "doi": "",
-      "detailUrl": "data/details/p074.json?v=aa3862f4396cee3d",
+      "detailUrl": "data/details/p074.json?v=0ae1fa471d6fe167",
       "resultUrl": "data/paper-results/p074.5a1b92bf249b9f07.json",
       "noteStatus": "expanded",
       "resources": {
@@ -9683,7 +10291,7 @@
         "firstArxivAt": "2025-09-11",
         "latestArxivVersion": "v2",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -9735,7 +10343,7 @@
       "paperUrl": "https://arxiv.org/abs/2511.14759",
       "arxiv": "2511.14759",
       "doi": "",
-      "detailUrl": "data/details/p075.json?v=0428e9a85dffbba5",
+      "detailUrl": "data/details/p075.json?v=dfcbab64e67629eb",
       "resultUrl": "data/paper-results/p075.2eadde913d55386c.json",
       "noteStatus": "expanded",
       "resources": {
@@ -9751,7 +10359,7 @@
         "firstArxivAt": "2025-11-18",
         "latestArxivVersion": "v2",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -9798,7 +10406,7 @@
       "paperUrl": "https://arxiv.org/abs/2601.16163",
       "arxiv": "2601.16163",
       "doi": "",
-      "detailUrl": "data/details/p076.json?v=45d5a82cb92f02ba",
+      "detailUrl": "data/details/p076.json?v=a1309221ac116925",
       "resultUrl": "data/paper-results/p076.79a95f4986dd60bd.json",
       "noteStatus": "expanded",
       "resources": {
@@ -9814,7 +10422,7 @@
         "firstArxivAt": "2026-01-22",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -9862,7 +10470,7 @@
       "paperUrl": "https://arxiv.org/abs/2602.15922",
       "arxiv": "2602.15922",
       "doi": "",
-      "detailUrl": "data/details/p077.json?v=c04494b3094a39ae",
+      "detailUrl": "data/details/p077.json?v=8f2b031088789314",
       "resultUrl": "data/paper-results/p077.f45498740c24adf0.json",
       "noteStatus": "expanded",
       "resources": {
@@ -9878,7 +10486,7 @@
         "firstArxivAt": "2026-02-17",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -9925,7 +10533,7 @@
       "paperUrl": "https://arxiv.org/abs/2603.16666",
       "arxiv": "2603.16666",
       "doi": "",
-      "detailUrl": "data/details/p078.json?v=3b4e1844669f2151",
+      "detailUrl": "data/details/p078.json?v=79e7014eb5039823",
       "resultUrl": "data/paper-results/p078.b89e329eb94d207a.json",
       "noteStatus": "expanded",
       "resources": {
@@ -9942,7 +10550,7 @@
         "firstArxivAt": "2026-03-17",
         "latestArxivVersion": "v2",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -9991,7 +10599,7 @@
       "paperUrl": "https://arxiv.org/abs/2406.02523",
       "arxiv": "2406.02523",
       "doi": "10.15607/RSS.2024.XX.050",
-      "detailUrl": "data/details/p079.json?v=ddc1b5913d5262c7",
+      "detailUrl": "data/details/p079.json?v=77992d3b1d52041a",
       "resultUrl": "data/paper-results/p079.42e730235e79cfea.json",
       "noteStatus": "expanded",
       "resources": {
@@ -10007,7 +10615,7 @@
         "firstArxivAt": "2024-06-04",
         "latestArxivVersion": "v1",
         "status": "published",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -10056,7 +10664,7 @@
       "paperUrl": "https://arxiv.org/abs/2603.04356",
       "arxiv": "2603.04356",
       "doi": "",
-      "detailUrl": "data/details/p080.json?v=3510797967bb0e1d",
+      "detailUrl": "data/details/p080.json?v=2147e646044c7ac7",
       "resultUrl": "data/paper-results/p080.cb3eb222ec5559a8.json",
       "noteStatus": "expanded",
       "resources": {
@@ -10072,7 +10680,7 @@
         "firstArxivAt": "2026-03-04",
         "latestArxivVersion": "v1",
         "status": "published",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -10119,7 +10727,7 @@
       "paperUrl": "https://arxiv.org/abs/2605.03269",
       "arxiv": "2605.03269",
       "doi": "",
-      "detailUrl": "data/details/p081.json?v=91ef164dfa49ba27",
+      "detailUrl": "data/details/p081.json?v=ae85124f0ede78fa",
       "resultUrl": "data/paper-results/p081.f38e8dbe4fc1ce28.json",
       "noteStatus": "expanded",
       "resources": {
@@ -10135,7 +10743,7 @@
         "firstArxivAt": "2026-05-05",
         "latestArxivVersion": "v2",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -10181,7 +10789,7 @@
       "paperUrl": "https://arxiv.org/abs/2604.27472",
       "arxiv": "2604.27472",
       "doi": "",
-      "detailUrl": "data/details/p082.json?v=00272c4408109e6b",
+      "detailUrl": "data/details/p082.json?v=a13bcf99cd18a8ca",
       "resultUrl": "data/paper-results/p082.5dae83bb41ca736d.json",
       "noteStatus": "expanded",
       "resources": {
@@ -10198,7 +10806,7 @@
         "firstArxivAt": "2026-04-30",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -10244,7 +10852,7 @@
       "paperUrl": "https://arxiv.org/abs/2603.17240",
       "arxiv": "2603.17240",
       "doi": "",
-      "detailUrl": "data/details/p083.json?v=d0017e3985a2ee53",
+      "detailUrl": "data/details/p083.json?v=ca240f8247f18851",
       "resultUrl": "data/paper-results/p083.e22803cbde27b2a4.json",
       "noteStatus": "expanded",
       "resources": {
@@ -10260,7 +10868,7 @@
         "firstArxivAt": "2026-03-18",
         "latestArxivVersion": "v2",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -10305,7 +10913,7 @@
       "paperUrl": "https://arxiv.org/abs/2608.09892",
       "arxiv": "2608.09892",
       "doi": "",
-      "detailUrl": "data/details/p084.json?v=d326fc73238174ab",
+      "detailUrl": "data/details/p084.json?v=0672dbca2cca8cf1",
       "resultUrl": "data/paper-results/p084.40353f616f7ea545.json",
       "noteStatus": "expanded",
       "resources": {
@@ -10322,7 +10930,7 @@
         "firstArxivAt": "2026-08-10",
         "latestArxivVersion": "v3",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -10372,7 +10980,7 @@
       "paperUrl": "https://arxiv.org/abs/2403.03954",
       "arxiv": "2403.03954",
       "doi": "10.15607/RSS.2024.XX.067",
-      "detailUrl": "data/details/p085.json?v=a120e1e16f462155",
+      "detailUrl": "data/details/p085.json?v=51184d8ac38ad91e",
       "resultUrl": "data/paper-results/p085.a631b2382f7cf721.json",
       "noteStatus": "expanded",
       "resources": {
@@ -10389,7 +10997,7 @@
         "firstArxivAt": "2024-03-06",
         "latestArxivVersion": "v7",
         "status": "published",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -10440,7 +11048,7 @@
       "paperUrl": "https://arxiv.org/abs/2306.14896",
       "arxiv": "2306.14896",
       "doi": "",
-      "detailUrl": "data/details/p086.json?v=8953db82819eb77a",
+      "detailUrl": "data/details/p086.json?v=e021e1e3551baf2c",
       "resultUrl": "data/paper-results/p086.86f3b7a585b840ee.json",
       "noteStatus": "expanded",
       "resources": {
@@ -10494,7 +11102,7 @@
         "firstArxivAt": "2023-06-26",
         "latestArxivVersion": "v1",
         "status": "published",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -10545,7 +11153,7 @@
       "paperUrl": "https://arxiv.org/abs/2406.08545",
       "arxiv": "2406.08545",
       "doi": "10.15607/RSS.2024.XX.055",
-      "detailUrl": "data/details/p087.json?v=d5a157ff3817ea8b",
+      "detailUrl": "data/details/p087.json?v=fbbf6150494e82b2",
       "resultUrl": "data/paper-results/p087.a564ab10e33bde40.json",
       "noteStatus": "expanded",
       "resources": {
@@ -10599,7 +11207,7 @@
         "firstArxivAt": "2024-06-12",
         "latestArxivVersion": "v1",
         "status": "published",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -10650,7 +11258,7 @@
       "paperUrl": "https://arxiv.org/abs/2402.10885",
       "arxiv": "2402.10885",
       "doi": "",
-      "detailUrl": "data/details/p088.json?v=80344660d6560a4f",
+      "detailUrl": "data/details/p088.json?v=3e12d5303180a0f9",
       "resultUrl": "data/paper-results/p088.23ae3e09b98c3f0f.json",
       "noteStatus": "expanded",
       "resources": {
@@ -10667,7 +11275,7 @@
         "firstArxivAt": "2024-02-16",
         "latestArxivVersion": "v3",
         "status": "published",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -10717,7 +11325,7 @@
       "paperUrl": "https://arxiv.org/abs/2402.08191",
       "arxiv": "2402.08191",
       "doi": "10.15607/RSS.2024.XX.133",
-      "detailUrl": "data/details/p089.json?v=5fa768f4e24f077d",
+      "detailUrl": "data/details/p089.json?v=1f527ca878b5b0da",
       "resultUrl": "data/paper-results/p089.23571e93705e832b.json",
       "noteStatus": "expanded",
       "resources": {
@@ -10734,7 +11342,7 @@
         "firstArxivAt": "2024-02-13",
         "latestArxivVersion": "v2",
         "status": "published",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -10788,7 +11396,7 @@
       "paperUrl": "https://arxiv.org/abs/2306.17817",
       "arxiv": "2306.17817",
       "doi": "",
-      "detailUrl": "data/details/p090.json?v=23aaf46423136be1",
+      "detailUrl": "data/details/p090.json?v=6409504e70e52688",
       "resultUrl": "data/paper-results/p090.5a22e57ba10e5b60.json",
       "noteStatus": "expanded",
       "resources": {
@@ -10804,7 +11412,7 @@
         "firstArxivAt": "2023-06-30",
         "latestArxivVersion": "v2",
         "status": "published",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -10859,7 +11467,7 @@
       "paperUrl": "https://arxiv.org/abs/2308.16891",
       "arxiv": "2308.16891",
       "doi": "",
-      "detailUrl": "data/details/p091.json?v=0a2d75ef6fc4c816",
+      "detailUrl": "data/details/p091.json?v=d6a0daad332215ca",
       "resultUrl": "data/paper-results/p091.5b353c8cb0c805fa.json",
       "noteStatus": "expanded",
       "resources": {
@@ -10876,7 +11484,7 @@
         "firstArxivAt": "2023-08-31",
         "latestArxivVersion": "v3",
         "status": "published",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -10993,7 +11601,7 @@
       "paperUrl": "https://arxiv.org/abs/2108.03298",
       "arxiv": "2108.03298",
       "doi": "",
-      "detailUrl": "data/details/p093.json?v=12c11eb06aa6c383",
+      "detailUrl": "data/details/p093.json?v=22e4071ae32eee5e",
       "resultUrl": "data/paper-results/p093.51b3ec049d99a7ac.json",
       "noteStatus": "expanded",
       "resources": {
@@ -11010,7 +11618,7 @@
         "firstArxivAt": "2021-08-06",
         "latestArxivVersion": "v2",
         "status": "published",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -11060,7 +11668,7 @@
       "paperUrl": "https://arxiv.org/abs/2410.24185",
       "arxiv": "2410.24185",
       "doi": "10.1109/ICRA55743.2025.11127809",
-      "detailUrl": "data/details/p094.json?v=e7177cf15dc0f7ee",
+      "detailUrl": "data/details/p094.json?v=8e5dfb3b3f5fc61e",
       "resultUrl": "data/paper-results/p094.1cafb30833237ff7.json",
       "noteStatus": "expanded",
       "resources": {
@@ -11077,7 +11685,7 @@
         "firstArxivAt": "2024-10-31",
         "latestArxivVersion": "v2",
         "status": "published",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -11126,7 +11734,7 @@
       "paperUrl": "https://arxiv.org/abs/2405.05941",
       "arxiv": "2405.05941",
       "doi": "",
-      "detailUrl": "data/details/p095.json?v=8aae9906e2e0f466",
+      "detailUrl": "data/details/p095.json?v=a7114e1934c5bc1e",
       "resultUrl": "data/paper-results/p095.06541aba040a6c87.json",
       "noteStatus": "expanded",
       "resources": {
@@ -11143,7 +11751,7 @@
         "firstArxivAt": "2024-05-09",
         "latestArxivVersion": "v1",
         "status": "published",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -11193,7 +11801,7 @@
       "paperUrl": "https://arxiv.org/abs/2203.12601",
       "arxiv": "2203.12601",
       "doi": "",
-      "detailUrl": "data/details/p096.json?v=85eda99a4fcd4ac3",
+      "detailUrl": "data/details/p096.json?v=720585c2ffddc509",
       "resultUrl": "data/paper-results/p096.5ade49d366ba590f.json",
       "noteStatus": "expanded",
       "resources": {
@@ -11209,7 +11817,7 @@
         "firstArxivAt": "2022-03-23",
         "latestArxivVersion": "v3",
         "status": "published",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -11259,7 +11867,7 @@
       "paperUrl": "https://arxiv.org/abs/2203.06173",
       "arxiv": "2203.06173",
       "doi": "",
-      "detailUrl": "data/details/p097.json?v=b1055dce2123a6bf",
+      "detailUrl": "data/details/p097.json?v=ca4c85bb26e4cf37",
       "resultUrl": "data/paper-results/p097.152cb928b802c3c2.json",
       "noteStatus": "expanded",
       "resources": {
@@ -11276,7 +11884,7 @@
         "firstArxivAt": "2022-03-11",
         "latestArxivVersion": "v1",
         "status": "preprint",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     },
     {
@@ -11326,7 +11934,7 @@
       "paperUrl": "https://arxiv.org/abs/1910.10897",
       "arxiv": "1910.10897",
       "doi": "",
-      "detailUrl": "data/details/p098.json?v=7a51f92928d37026",
+      "detailUrl": "data/details/p098.json?v=da085fe8d26a2e9d",
       "resultUrl": "data/paper-results/p098.ca698671206c9fc2.json",
       "noteStatus": "expanded",
       "resources": {
@@ -11342,7 +11950,7 @@
         "firstArxivAt": "2019-10-24",
         "latestArxivVersion": "v2",
         "status": "published",
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-22"
       }
     }
   ]

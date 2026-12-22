@@ -11,7 +11,7 @@
     "firstPublished": "2026-08-05",
     "dateNote": "",
     "collectionMonth": "2026-08",
-    "versionNote": "8月首次公开｜阅读v1",
+    "versionNote": "已对照 arXiv 2608.05369v3 复查方法和实验。历史结果保留原版出处。",
     "topics": [
       "spatial",
       "memory",
@@ -39,6 +39,10 @@
       {
         "label": "arXiv 元数据",
         "url": "https://arxiv.org/abs/2608.05369"
+      },
+      {
+        "url": "https://arxiv.org/html/2608.05369v3",
+        "label": "arXiv v3 正文"
       }
     ],
     "paperUrl": "https://arxiv.org/abs/2608.05369",
@@ -48,14 +52,14 @@
   "publication": {
     "firstArxivAt": "2026-08-05",
     "firstArxivSource": "https://arxiv.org/abs/2608.05369v1",
-    "latestArxivVersion": "v2",
-    "latestArxivAt": "2026-10-02",
+    "latestArxivVersion": "v3",
+    "latestArxivAt": "2026-12-09",
     "status": "preprint",
     "venue": "arXiv",
     "doi": "",
     "acceptedAt": null,
     "publishedAt": null,
-    "lastCheckedAt": "2026-12-02",
+    "lastCheckedAt": "2026-12-22",
     "history": [
       {
         "kind": "imported",
@@ -88,15 +92,23 @@
         "venue": "arXiv",
         "source": "https://arxiv.org/abs/2608.05369v2",
         "note": "元数据更新，修订正文待复核。"
+      },
+      {
+        "kind": "arxiv_version",
+        "date": "2026-12-09",
+        "observedAt": "2026-12-22",
+        "venue": "",
+        "source": "https://arxiv.org/abs/2608.05369v3",
+        "note": "元数据版本 v3；并不表示已重读该版本。"
       }
     ],
     "alerts": []
   },
   "note": {
     "status": "expanded",
-    "updatedAt": "2026-12-02",
-    "verifiedAt": "2026-12-02",
-    "version": "arXiv 2608.05369v2，表 3–5，PDF 第 8–10 页",
+    "updatedAt": "2026-12-22",
+    "verifiedAt": "2026-12-22",
+    "version": "arXiv 2608.05369v3 · 与上版正文及实验表逐项比对",
     "sections": [
       {
         "id": "problem",
@@ -196,12 +208,23 @@
             "url": "https://arxiv.org/pdf/2608.05369v2"
           }
         ]
+      },
+      {
+        "id": "revision-dec22",
+        "title": "v3 版本复核",
+        "body": "v3 更新联系信息。核对表 3–5 后，LIBERO 四个套件的均值仍为 98.5%，RoboTwin Easy 和 Hard 分别为 60.71% 和 18.21%。两类难度下的差距远大于 LIBERO 内部波动，不能用前者的均值推断随机化场景的表现。",
+        "sources": [
+          {
+            "label": "arXiv v3",
+            "url": "https://arxiv.org/html/2608.05369v3"
+          }
+        ]
       }
     ],
     "coverage": {
       "level": "deep",
       "scope": "primary-methods-experiments",
-      "source": "https://arxiv.org/pdf/2608.05369v2"
+      "source": "https://arxiv.org/html/2608.05369v3"
     },
     "figures": [
       {
@@ -245,8 +268,8 @@
     ],
     "benchmarkReview": {
       "status": "extracted",
-      "checkedAt": "2026-09-20",
-      "note": "最终24篇清理：提取7条源定位记录；无精确表格时只记录正文可确认的定量上界/任务计数，不从曲线估值。"
+      "checkedAt": "2026-12-22",
+      "note": "v3 更新联系信息。核对表 3–5 后，LIBERO 四个套件的均值仍为 98.5%，RoboTwin Easy 和 Hard 分别为 60.71% 和 18.21%。两类难度下的差距远大于 LIBERO 内部波动，不能用前者的均值推断随机化场景的表现。"
     }
   }
 }

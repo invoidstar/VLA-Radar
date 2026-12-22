@@ -3,9 +3,9 @@
 (function(g){
  const norm=v=>String(v??'').normalize('NFKC').toLowerCase().replace(/π/g,'pi').replace(/[‐‑–—]/g,'-').trim();
  const line=v=>String(v??'').replace(/[\u0000-\u001f\u007f\u2028\u2029]/g,' ').trim();
- const fields=['papers','topics','datasets','categories'];
+ const fields=['papers','topics','datasets'];
  function clean(raw,allow){const o={schemaVersion:1,seenAt:null};for(const k of fields)o[k]=[...new Set(Array.isArray(raw?.[k])?raw[k].filter(x=>typeof x==='string'&&allow[k].has(x)):[])].slice(0,1000);if(typeof raw?.seenAt==='string'&&/^\d{4}-\d{2}-\d{2}T/.test(raw.seenAt)&&Number.isFinite(Date.parse(raw.seenAt))&&Date.parse(raw.seenAt)<=Date.now())o.seenAt=raw.seenAt;return o;}
- function matches(e,f){return (e.paperId&&f.papers.includes(e.paperId))||['topics','datasets','categories'].some(k=>(e[k]||[]).some(v=>f[k].includes(v)));}
+ function matches(e,f){return (e.paperId&&f.papers.includes(e.paperId))||['topics','datasets'].some(k=>(e[k]||[]).some(v=>f[k].includes(v)));}
  function isNew(e,since){if(!e.observedAt||e.mode==='snapshot')return false;if(!since)return true;const d=e.observedAt;if(d.length===10){const parts=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Singapore',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(since)).map(x=>[x.type,x.value]));return d>[parts.year,parts.month,parts.day].join('-');}return Date.parse(d)>Date.parse(since);}
  function rank(items,query,max=30){const q=norm(query).slice(0,240),tokens=q.split(/\s+/).filter(Boolean);return items.map((x,i)=>{const title=norm(x.title),s=norm(x.search||x.title);let score=0;for(const t of tokens){if(!s.includes(t))return null;score+=title===t?100:title.startsWith(t)?50:title.includes(t)?25:5;}return {x,i,score};}).filter(Boolean).sort((a,b)=>b.score-a.score||a.i-b.i).slice(0,max).map(x=>x.x);}
  const url=s=>{try{const u=new URL(s);return ['https:','http:'].includes(u.protocol)&&!u.username&&!u.password?u.href:'';}catch{return '';}};

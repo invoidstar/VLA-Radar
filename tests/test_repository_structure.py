@@ -20,7 +20,7 @@ def test_repository_layers_are_explicit():
     assert (ROOT/'maintenance/docs').is_dir()
 
 def test_root_is_not_a_frontend_source_dump():
-    forbidden=['index.html','app.js','styles.css','research.js','research.css','experience.js','experience.css','news.js','news.css','tools.js','tools.css','sidebar.js','sidebar.css','runtime.js','dates.js','search-core.js','search-client.js','search-worker.js','validate.py']
+    forbidden=['index.html','app.js','styles.css','research.js','research.css','experience.js','experience.css','tools.js','tools.css','sidebar.js','sidebar.css','runtime.js','dates.js','search-core.js','search-client.js','search-worker.js','validate.py']
     assert not [name for name in forbidden if (ROOT/name).exists()]
 
 def test_operational_directories_are_not_flat_dumps():
@@ -44,9 +44,9 @@ def test_current_automation_uses_structured_site_paths():
 def test_public_asset_urls_are_stable():
     from scripts.build.stage_site import PUBLIC_FILES,stage
     expected={
-        'index.html','favicon.svg','styles.css','sidebar.css','research.css','experience.css','news.css','tools.css',
+        'index.html','favicon.svg','styles.css','sidebar.css','research.css','experience.css','tools.css',
         'app.js','research.js','benchmark-settings.js','dates.js','runtime.js','math.js','search-core.js','search-client.js','search-worker.js',
-        'sidebar.js','experience-loader.js','experience-core.js','experience.js','news-core.js','news.js',
+        'sidebar.js','experience-loader.js','experience-core.js','experience.js',
         'tools-loader.js','tools-core.js','tools.js',
         'close-reading-list.css','close-reading-list.js','close-reading/reader.css','close-reading/reader.js'
     }
@@ -68,7 +68,7 @@ def test_staged_assets_use_content_hash_cache_busting():
         for name in ['styles.css','research.css','experience.css','app.js','research.js','math.js','experience-loader.js','tools-loader.js','close-reading-list.css','close-reading-list.js']:
             digest=hashlib.sha256((out/name).read_bytes()).hexdigest()[:12]
             assert f'{name}?v={digest}' in index,name
-        for loader,refs in {'experience-loader.js':['experience-core.js','experience.js','news.css','news-core.js','news.js'],'tools-loader.js':['tools.css','tools-core.js','tools.js']}.items():
+        for loader,refs in {'experience-loader.js':['experience-core.js','experience.js'],'tools-loader.js':['tools.css','tools-core.js','tools.js']}.items():
             text=(out/loader).read_text()
             for name in refs:
                 digest=hashlib.sha256((out/name).read_bytes()).hexdigest()[:12]

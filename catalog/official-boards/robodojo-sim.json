@@ -2,18 +2,18 @@
   "schemaVersion": 1,
   "id": "robodojo-sim",
   "benchmark": "RoboDojo",
-  "capturedAt": "2026-11-14",
-  "officialUpdatedAt": "2026-11-03",
+  "capturedAt": "2026-12-22",
+  "officialUpdatedAt": "2026-12-21",
   "sourceUrl": "https://robodojo-benchmark.com/data/leaderboard.generated.json",
-  "sourceRepoUrl": "https://github.com/invoidstar/VLA-Radar/blob/e69554dc22f6801663cceabf0ca8bfb9956f1be3/maintenance/source-snapshots/robodojo-generated-20261103.json",
-  "sourceRepoRevision": "e69554dc22f6801663cceabf0ca8bfb9956f1be3",
-  "sourceBlobSha": "ed471d53c3891c399a9f3c65b3be622fcc13c5e8",
+  "sourceRepoUrl": "https://github.com/invoidstar/VLA-Radar/blob/52be07489d82dcb1fd64bc4cd55772297fc747e7/maintenance/source-snapshots/robodojo-generated-20261221.json",
+  "sourceRepoRevision": "52be07489d82dcb1fd64bc4cd55772297fc747e7",
+  "sourceBlobSha": "a8c6948d5e1e5ba8a2dc1d47194637448c9e527b",
   "provenance": "RoboDojo Benchmark Committee official generated JSON; exact original bytes archived in VLA-Radar at sourceRepoRevision and sourceBlobSha",
   "sourceOfRecord": "RoboDojo Benchmark Committee (official direct JSON)",
   "boardUrl": "https://robodojo-benchmark.com/leaderboard?bench=sim",
   "metricSchema": "score-success",
-  "ranking": "Average Score",
-  "evaluation": "42 simulation tasks; independent progress Score and full-task Success Rate; five capability dimensions",
+  "ranking": "Within each dimension set",
+  "evaluation": "分别展示含 Open 和不含 Open 的提交。按当前维度在组内排序，官网未提供名次的条目不补名次。",
   "columns": [
     "Average",
     "Average no Open",
@@ -23,18 +23,322 @@
     "Memory",
     "Open"
   ],
-  "notes": "Official entries are model submissions, not automatically distinct papers. Preview/variant rows retain identities and must not be removed as paper duplicates. Progress Score is distinct from task Success Rate. Official 2026-11-03 raw source contains 66 complete model entries; re-ranked strictly by overall Score. Original author/code identity metadata from verified earlier models is preserved; new preview/agent identities have no automatic paper link.",
+  "notes": "按源数据记录 Score 和 SR。未报告的维度留空。同名模型保留既有证据链接，预览版与正式版分开处理。",
   "entries": [
     {
-      "model": "Q0-Preview",
+      "model": "HexaShell",
+      "values": {
+        "Average": {
+          "score": 89.8,
+          "sr": 87.52
+        },
+        "Generalization": {
+          "score": 83.72,
+          "sr": 80
+        },
+        "Precision": {
+          "score": 86.44,
+          "sr": 84
+        },
+        "Long Horizon": {
+          "score": 89.71,
+          "sr": 86.75
+        },
+        "Memory": {
+          "score": 99.33,
+          "sr": 99.33
+        }
+      },
       "rank": 1,
+      "contributor": "HexaFuture",
+      "sourceRank": null
+    },
+    {
+      "model": "HyperBrain-RSI",
+      "values": {
+        "Average": {
+          "score": 89.7,
+          "sr": 86.13
+        },
+        "Generalization": {
+          "score": 84.83,
+          "sr": 79.5
+        },
+        "Precision": {
+          "score": 85.24,
+          "sr": 84.25
+        },
+        "Long Horizon": {
+          "score": 90.56,
+          "sr": 82.75
+        },
+        "Memory": {
+          "score": 98.17,
+          "sr": 98
+        }
+      },
+      "rank": 2,
+      "contributor": "Hyperplane Robotics",
+      "sourceRank": null
+    },
+    {
+      "model": "HERON-WorldRUA",
+      "values": {
+        "Average": {
+          "score": 85.87,
+          "sr": 82.81
+        },
+        "Generalization": {
+          "score": 77.05,
+          "sr": 73.5
+        },
+        "Precision": {
+          "score": 81.23,
+          "sr": 79.25
+        },
+        "Long Horizon": {
+          "score": 87.2,
+          "sr": 80.5
+        },
+        "Memory": {
+          "score": 98,
+          "sr": 98
+        }
+      },
+      "rank": 3,
+      "contributor": "SCALABOT",
+      "sourceRank": 1
+    },
+    {
+      "model": "KnowinAgent-Uni Lite",
+      "values": {
+        "Average": {
+          "score": 85.45,
+          "sr": 83.69
+        },
+        "Generalization": {
+          "score": 81.84,
+          "sr": 79.33
+        },
+        "Precision": {
+          "score": 82.01,
+          "sr": 81
+        },
+        "Long Horizon": {
+          "score": 86.76,
+          "sr": 83.75
+        },
+        "Memory": {
+          "score": 91.17,
+          "sr": 90.67
+        }
+      },
+      "rank": 4,
+      "contributor": "KNOWIN",
+      "sourceRank": 2
+    },
+    {
+      "model": "Mibot-RUA",
+      "values": {
+        "Average": {
+          "score": 83.95,
+          "sr": 79.33
+        },
+        "Generalization": {
+          "score": 75.07,
+          "sr": 69.84
+        },
+        "Precision": {
+          "score": 76.39,
+          "sr": 73.5
+        },
+        "Long Horizon": {
+          "score": 87.09,
+          "sr": 77
+        },
+        "Memory": {
+          "score": 97.23,
+          "sr": 97
+        }
+      },
+      "rank": 5,
+      "contributor": "Xiaomi Robotics",
+      "sourceRank": null
+    },
+    {
+      "model": "PyRUA-REAL",
+      "values": {
+        "Average": {
+          "score": 81.42,
+          "sr": 76.75
+        },
+        "Generalization": {
+          "score": 60.65,
+          "sr": 55.33
+        },
+        "Precision": {
+          "score": 93.04,
+          "sr": 92
+        },
+        "Long Horizon": {
+          "score": 84.62,
+          "sr": 73
+        },
+        "Memory": {
+          "score": 87.35,
+          "sr": 86.67
+        }
+      },
+      "rank": 6,
+      "contributor": "PKU DAGroup & Engine AI",
+      "sourceRank": null
+    },
+    {
+      "model": "BennuFork",
+      "values": {
+        "Average": {
+          "score": 80.09,
+          "sr": 73.38
+        },
+        "Generalization": {
+          "score": 70.77,
+          "sr": 65
+        },
+        "Precision": {
+          "score": 90.62,
+          "sr": 89
+        },
+        "Long Horizon": {
+          "score": 73.41,
+          "sr": 56.5
+        },
+        "Memory": {
+          "score": 85.55,
+          "sr": 83
+        }
+      },
+      "rank": 7,
+      "contributor": "RoboScience",
+      "sourceRank": null
+    },
+    {
+      "model": "SOLVE",
+      "values": {
+        "Average": {
+          "score": 79.5,
+          "sr": 74.96
+        },
+        "Generalization": {
+          "score": 66.92,
+          "sr": 63.02
+        },
+        "Precision": {
+          "score": 83.59,
+          "sr": 81.5
+        },
+        "Long Horizon": {
+          "score": 72.65,
+          "sr": 61
+        },
+        "Memory": {
+          "score": 94.83,
+          "sr": 94.33
+        }
+      },
+      "rank": 8,
+      "contributor": "NVIDIA",
+      "sourceRank": null
+    },
+    {
+      "model": "ME_Brain_RSI",
+      "values": {
+        "Average": {
+          "score": 76.89,
+          "sr": 68.33
+        },
+        "Generalization": {
+          "score": 62.75,
+          "sr": 55.83
+        },
+        "Precision": {
+          "score": 83.69,
+          "sr": 79.75
+        },
+        "Long Horizon": {
+          "score": 75.49,
+          "sr": 54.75
+        },
+        "Memory": {
+          "score": 85.62,
+          "sr": 83
+        }
+      },
+      "rank": 9,
+      "contributor": "Li Auto Inc.",
+      "sourceRank": null
+    },
+    {
+      "model": "RPent-HarnessVLA",
+      "values": {
+        "Average": {
+          "score": 76.85,
+          "sr": 71.81
+        },
+        "Generalization": {
+          "score": 73.23,
+          "sr": 68.5
+        },
+        "Precision": {
+          "score": 77.89,
+          "sr": 74.25
+        },
+        "Long Horizon": {
+          "score": 76.69,
+          "sr": 65.5
+        },
+        "Memory": {
+          "score": 79.6,
+          "sr": 79
+        }
+      },
+      "rank": 10,
+      "contributor": "RPent Team",
+      "sourceRank": null
+    },
+    {
+      "model": "SOLVE-Base",
+      "values": {
+        "Average": {
+          "score": 74.78,
+          "sr": 69.52
+        },
+        "Generalization": {
+          "score": 68.86,
+          "sr": 63.67
+        },
+        "Precision": {
+          "score": 64.67,
+          "sr": 59
+        },
+        "Long Horizon": {
+          "score": 72.58,
+          "sr": 62.75
+        },
+        "Memory": {
+          "score": 93,
+          "sr": 92.67
+        }
+      },
+      "rank": 11,
+      "contributor": "NVIDIA",
+      "sourceRank": 3
+    },
+    {
+      "model": "Q0-Preview",
+      "rank": 12,
       "contributor": "Qoo Tech",
       "values": {
         "Average": {
-          "score": 74.2,
-          "sr": 68.87
-        },
-        "Average no Open": {
           "score": 73.2,
           "sr": 67.34
         },
@@ -53,29 +357,106 @@
         "Memory": {
           "score": 93.68,
           "sr": 93.67
-        },
-        "Open": {
-          "score": 78.2,
-          "sr": 75
         }
-      }
+      },
+      "sourceRank": null
+    },
+    {
+      "model": "Ghost Bot",
+      "values": {
+        "Average": {
+          "score": 72.12,
+          "sr": 64.58
+        },
+        "Generalization": {
+          "score": 67.57,
+          "sr": 62.33
+        },
+        "Precision": {
+          "score": 72.22,
+          "sr": 69.25
+        },
+        "Long Horizon": {
+          "score": 74.12,
+          "sr": 52.75
+        },
+        "Memory": {
+          "score": 74.55,
+          "sr": 74
+        }
+      },
+      "rank": 13,
+      "contributor": "LMMs-Lab",
+      "sourceRank": null
+    },
+    {
+      "model": "Agent-as-Policy",
+      "values": {
+        "Average": {
+          "score": 63.46,
+          "sr": 54.42
+        },
+        "Generalization": {
+          "score": 60.63,
+          "sr": 56.17
+        },
+        "Precision": {
+          "score": 51.92,
+          "sr": 44.75
+        },
+        "Long Horizon": {
+          "score": 52.56,
+          "sr": 31.75
+        },
+        "Memory": {
+          "score": 88.75,
+          "sr": 85
+        }
+      },
+      "rank": 14,
+      "contributor": "Realworld Labs",
+      "sourceRank": null
+    },
+    {
+      "model": "Riemann-RUA",
+      "values": {
+        "Average": {
+          "score": 62.16,
+          "sr": 54.34
+        },
+        "Generalization": {
+          "score": 47.62,
+          "sr": 40.67
+        },
+        "Precision": {
+          "score": 71.6,
+          "sr": 67.5
+        },
+        "Long Horizon": {
+          "score": 63.97,
+          "sr": 44.5
+        },
+        "Memory": {
+          "score": 65.43,
+          "sr": 64.67
+        }
+      },
+      "rank": 15,
+      "contributor": "Riemann Dynamics",
+      "sourceRank": 4
     },
     {
       "model": "GO-3 Nano Preview",
-      "rank": 2,
+      "rank": 16,
       "contributor": "AGIBOT",
       "values": {
         "Average": {
-          "score": 61.9,
-          "sr": 56.42
-        },
-        "Average no Open": {
           "score": 61.95,
           "sr": 56.71
         },
         "Generalization": {
           "score": 36.45,
-          "sr": 33.66
+          "sr": 33.67
         },
         "Precision": {
           "score": 78.65,
@@ -88,24 +469,45 @@
         "Memory": {
           "score": 64.5,
           "sr": 63.67
-        },
-        "Open": {
-          "score": 61.71,
-          "sr": 55.25
         }
-      }
+      },
+      "sourceRank": null
+    },
+    {
+      "model": "SenseNova-RoboRSI",
+      "values": {
+        "Average": {
+          "score": 57.1,
+          "sr": 49.17
+        },
+        "Generalization": {
+          "score": 54.87,
+          "sr": 48.84
+        },
+        "Precision": {
+          "score": 40.16,
+          "sr": 32
+        },
+        "Long Horizon": {
+          "score": 66.41,
+          "sr": 52.5
+        },
+        "Memory": {
+          "score": 66.97,
+          "sr": 63.33
+        }
+      },
+      "rank": 17,
+      "contributor": "SenseNova",
+      "sourceRank": null
     },
     {
       "model": "PyRUA-Lean",
-      "rank": 3,
+      "rank": 18,
       "contributor": "PKU DAGroup",
       "values": {
         "Average": {
-          "score": 55.26,
-          "sr": 50.35
-        },
-        "Average no Open": {
-          "score": 53.93,
+          "score": 53.94,
           "sr": 48.37
         },
         "Generalization": {
@@ -123,23 +525,16 @@
         "Memory": {
           "score": 68.4,
           "sr": 68.33
-        },
-        "Open": {
-          "score": 60.56,
-          "sr": 58.25
         }
-      }
+      },
+      "sourceRank": null
     },
     {
       "model": "HexaShell-Preview",
-      "rank": 4,
+      "rank": 19,
       "contributor": "HexaFuture",
       "values": {
         "Average": {
-          "score": 53.18,
-          "sr": 46.85
-        },
-        "Average no Open": {
           "score": 51.98,
           "sr": 44.75
         },
@@ -158,23 +553,80 @@
         "Memory": {
           "score": 84.53,
           "sr": 81
+        }
+      },
+      "sourceRank": null
+    },
+    {
+      "model": "PhysBrain-1.5-VLA-3B",
+      "values": {
+        "Average": {
+          "score": 50.47,
+          "sr": 45.78
+        },
+        "Average no Open": {
+          "score": 56,
+          "sr": 50.27
+        },
+        "Generalization": {
+          "score": 51.71,
+          "sr": 47.39
+        },
+        "Precision": {
+          "score": 52.25,
+          "sr": 44.75
+        },
+        "Long Horizon": {
+          "score": 55.78,
+          "sr": 44.92
+        },
+        "Memory": {
+          "score": 64.25,
+          "sr": 64
         },
         "Open": {
-          "score": 57.97,
-          "sr": 55.25
+          "score": 28.35,
+          "sr": 27.83
         }
-      }
+      },
+      "rank": 20,
+      "contributor": "DeepCybo",
+      "sourceRank": 1
+    },
+    {
+      "model": "JoyAI-VL",
+      "values": {
+        "Average": {
+          "score": 48.67,
+          "sr": 41.21
+        },
+        "Generalization": {
+          "score": 31.13,
+          "sr": 26.84
+        },
+        "Precision": {
+          "score": 44.32,
+          "sr": 36
+        },
+        "Long Horizon": {
+          "score": 40.46,
+          "sr": 26
+        },
+        "Memory": {
+          "score": 78.77,
+          "sr": 76
+        }
+      },
+      "rank": 21,
+      "contributor": "Joy Future Academy",
+      "sourceRank": null
     },
     {
       "model": "WorldScape-R²SI",
-      "rank": 5,
+      "rank": 22,
       "contributor": "Manifold AI",
       "values": {
         "Average": {
-          "score": 46.58,
-          "sr": 39.35
-        },
-        "Average no Open": {
           "score": 45.93,
           "sr": 37.31
         },
@@ -193,23 +645,152 @@
         "Memory": {
           "score": 65.78,
           "sr": 63.67
+        }
+      },
+      "sourceRank": null
+    },
+    {
+      "model": "GigaBrain-0.8-WAM-Preview",
+      "values": {
+        "Average": {
+          "score": 45.38,
+          "sr": 39.43
+        },
+        "Average no Open": {
+          "score": 50.91,
+          "sr": 43.52
+        },
+        "Generalization": {
+          "score": 53.51,
+          "sr": 46.28
+        },
+        "Precision": {
+          "score": 42.82,
+          "sr": 33.25
+        },
+        "Long Horizon": {
+          "score": 52.04,
+          "sr": 39.42
+        },
+        "Memory": {
+          "score": 55.28,
+          "sr": 55.11
         },
         "Open": {
-          "score": 49.16,
-          "sr": 47.5
+          "score": 23.25,
+          "sr": 23.08
         }
-      }
+      },
+      "rank": 23,
+      "contributor": "GigaAI",
+      "sourceRank": 2
+    },
+    {
+      "model": "WALL-WM-2.0-Preview",
+      "values": {
+        "Average": {
+          "score": 44.8,
+          "sr": 38.51
+        },
+        "Average no Open": {
+          "score": 54.49,
+          "sr": 46.95
+        },
+        "Generalization": {
+          "score": 46.01,
+          "sr": 38.06
+        },
+        "Precision": {
+          "score": 44.7,
+          "sr": 38.17
+        },
+        "Long Horizon": {
+          "score": 57.58,
+          "sr": 42.25
+        },
+        "Memory": {
+          "score": 69.68,
+          "sr": 69.33
+        },
+        "Open": {
+          "score": 6.02,
+          "sr": 4.75
+        }
+      },
+      "rank": 24,
+      "contributor": "X Square Robot",
+      "sourceRank": 3
+    },
+    {
+      "model": "Era0",
+      "values": {
+        "Average": {
+          "score": 43.8,
+          "sr": 38.58
+        },
+        "Average no Open": {
+          "score": 49.75,
+          "sr": 43.44
+        },
+        "Generalization": {
+          "score": 47.87,
+          "sr": 41.67
+        },
+        "Precision": {
+          "score": 43.26,
+          "sr": 36.08
+        },
+        "Long Horizon": {
+          "score": 50.16,
+          "sr": 39.67
+        },
+        "Memory": {
+          "score": 57.7,
+          "sr": 56.33
+        },
+        "Open": {
+          "score": 20.03,
+          "sr": 19.17
+        }
+      },
+      "rank": 25,
+      "contributor": "RobotEra",
+      "sourceRank": 4
+    },
+    {
+      "model": "ActBridge v1.0",
+      "values": {
+        "Average": {
+          "score": 43.48,
+          "sr": 29.21
+        },
+        "Generalization": {
+          "score": 31.54,
+          "sr": 25
+        },
+        "Precision": {
+          "score": 28.22,
+          "sr": 14.75
+        },
+        "Long Horizon": {
+          "score": 41.2,
+          "sr": 10.75
+        },
+        "Memory": {
+          "score": 72.95,
+          "sr": 66.33
+        }
+      },
+      "rank": 26,
+      "contributor": "Yaowu Tech",
+      "sourceRank": 5
     },
     {
       "model": "EmbodiedEvo",
-      "rank": 6,
+      "rank": 27,
       "contributor": "Einsia.AI",
       "values": {
         "Average": {
-          "score": 45.08,
-          "sr": 38.95
-        },
-        "Average no Open": {
           "score": 43.4,
           "sr": 36.38
         },
@@ -228,51 +809,85 @@
         "Memory": {
           "score": 79.4,
           "sr": 76.67
-        },
-        "Open": {
-          "score": 51.81,
-          "sr": 49.25
         }
-      }
+      },
+      "sourceRank": null
     },
     {
-      "model": "WALL-OSS-1.0-lite",
-      "rank": 7,
-      "contributor": "X Square Robot",
+      "model": "WorldScape Policy 2.5-Preview",
       "values": {
         "Average": {
-          "score": 42.59,
-          "sr": 34.97
+          "score": 42.45,
+          "sr": 36.05
         },
         "Average no Open": {
-          "score": 48.05,
-          "sr": 38.82
+          "score": 48.56,
+          "sr": 40.62
         },
         "Generalization": {
-          "score": 46.66,
-          "sr": 37.94
+          "score": 42.47,
+          "sr": 36.44
         },
         "Precision": {
-          "score": 38.16,
-          "sr": 29.08
+          "score": 44.26,
+          "sr": 36
         },
         "Long Horizon": {
-          "score": 49.94,
-          "sr": 32.25
+          "score": 44.55,
+          "sr": 27.83
         },
         "Memory": {
-          "score": 57.42,
-          "sr": 56
+          "score": 62.94,
+          "sr": 62.22
         },
         "Open": {
-          "score": 20.76,
-          "sr": 19.58
+          "score": 18.03,
+          "sr": 17.75
         }
-      }
+      },
+      "rank": 28,
+      "contributor": "Manifold AI",
+      "sourceRank": 5
+    },
+    {
+      "model": "Motubrain 2.0",
+      "values": {
+        "Average": {
+          "score": 41.28,
+          "sr": 33.91
+        },
+        "Average no Open": {
+          "score": 49.95,
+          "sr": 40.91
+        },
+        "Generalization": {
+          "score": 46.62,
+          "sr": 39.17
+        },
+        "Precision": {
+          "score": 44.9,
+          "sr": 35.83
+        },
+        "Long Horizon": {
+          "score": 55.06,
+          "sr": 35.75
+        },
+        "Memory": {
+          "score": 53.23,
+          "sr": 52.89
+        },
+        "Open": {
+          "score": 6.61,
+          "sr": 5.92
+        }
+      },
+      "rank": 29,
+      "contributor": "Motubrain",
+      "sourceRank": 6
     },
     {
       "model": "VPP2",
-      "rank": 8,
+      "rank": 30,
       "contributor": "RobotEra",
       "values": {
         "Average": {
@@ -284,7 +899,7 @@
           "sr": 39.31
         },
         "Generalization": {
-          "score": 36.38,
+          "score": 36.39,
           "sr": 29.5
         },
         "Precision": {
@@ -307,23 +922,92 @@
       "paperLink": {
         "paperId": "p125",
         "relation": "verified paper method"
-      }
+      },
+      "sourceRank": 7
+    },
+    {
+      "model": "Bagel-Robotics-1",
+      "values": {
+        "Average": {
+          "score": 38.65,
+          "sr": 31.91
+        },
+        "Average no Open": {
+          "score": 47.33,
+          "sr": 39.05
+        },
+        "Generalization": {
+          "score": 35.52,
+          "sr": 28.56
+        },
+        "Precision": {
+          "score": 42.65,
+          "sr": 35.42
+        },
+        "Long Horizon": {
+          "score": 53.94,
+          "sr": 35.33
+        },
+        "Memory": {
+          "score": 57.21,
+          "sr": 56.89
+        },
+        "Open": {
+          "score": 3.93,
+          "sr": 3.33
+        }
+      },
+      "rank": 31,
+      "contributor": "Bagel Labs",
+      "sourceRank": 8
+    },
+    {
+      "model": "Era0-Preview",
+      "values": {
+        "Average": {
+          "score": 38.63,
+          "sr": 33.52
+        },
+        "Average no Open": {
+          "score": 46.23,
+          "sr": 40.05
+        },
+        "Generalization": {
+          "score": 42.55,
+          "sr": 36.06
+        },
+        "Precision": {
+          "score": 38.23,
+          "sr": 31.83
+        },
+        "Long Horizon": {
+          "score": 48.98,
+          "sr": 38.42
+        },
+        "Memory": {
+          "score": 55.17,
+          "sr": 53.89
+        },
+        "Open": {
+          "score": 8.21,
+          "sr": 7.42
+        }
+      },
+      "rank": 32,
+      "contributor": "RobotEra",
+      "sourceRank": 9
     },
     {
       "model": "PhysicalRSI",
-      "rank": 9,
+      "rank": 33,
       "contributor": "HKU MMLab & KAI",
       "values": {
         "Average": {
-          "score": 36.27,
-          "sr": 31.38
-        },
-        "Average no Open": {
           "score": 38.12,
           "sr": 33
         },
         "Generalization": {
-          "score": 21.3,
+          "score": 21.31,
           "sr": 15.62
         },
         "Precision": {
@@ -337,19 +1021,52 @@
         "Memory": {
           "score": 46.74,
           "sr": 46.56
-        },
-        "Open": {
-          "score": 28.88,
-          "sr": 24.92
         }
       },
       "resourceLink": "https://mmlab.hk/research/PhysicalRSI",
       "resourceKind": "official project only, no matched full-text method paper",
-      "resourceNote": "Repo https://github.com/PhysicalRSI/PhysicalRSI is preview infrastructure, not proof of full RoboDojo weights or paper."
+      "resourceNote": "Repo https://github.com/PhysicalRSI/PhysicalRSI is preview infrastructure, not proof of full RoboDojo weights or paper.",
+      "sourceRank": null
+    },
+    {
+      "model": "WALL-OSS-1.0-lite",
+      "rank": 34,
+      "contributor": "X Square Robot",
+      "values": {
+        "Average": {
+          "score": 37.78,
+          "sr": 30.42
+        },
+        "Average no Open": {
+          "score": 42.04,
+          "sr": 33.12
+        },
+        "Generalization": {
+          "score": 46.66,
+          "sr": 37.94
+        },
+        "Precision": {
+          "score": 38.16,
+          "sr": 29.08
+        },
+        "Long Horizon": {
+          "score": 49.94,
+          "sr": 32.25
+        },
+        "Memory": {
+          "score": 33.39,
+          "sr": 33.22
+        },
+        "Open": {
+          "score": 20.76,
+          "sr": 19.58
+        }
+      },
+      "sourceRank": 10
     },
     {
       "model": "Awomo-0.5",
-      "rank": 10,
+      "rank": 35,
       "contributor": "Awomo",
       "values": {
         "Average": {
@@ -383,11 +1100,48 @@
       },
       "resourceLink": "https://huggingface.co/Auwomo/Awomo-0.5-Robodojo",
       "resourceKind": "official model card, no verified full-text paper",
-      "resourceNote": "Evaluation-only model card; do not auto-identify with Awomo-SimDataEngine arXiv."
+      "resourceNote": "Evaluation-only model card; do not auto-identify with Awomo-SimDataEngine arXiv.",
+      "sourceRank": 11
+    },
+    {
+      "model": "SANA-Robot",
+      "values": {
+        "Average": {
+          "score": 34.31,
+          "sr": 27.09
+        },
+        "Average no Open": {
+          "score": 41.59,
+          "sr": 32.72
+        },
+        "Generalization": {
+          "score": 26.61,
+          "sr": 21.12
+        },
+        "Precision": {
+          "score": 38.33,
+          "sr": 28.67
+        },
+        "Long Horizon": {
+          "score": 48.68,
+          "sr": 28.75
+        },
+        "Memory": {
+          "score": 52.73,
+          "sr": 52.33
+        },
+        "Open": {
+          "score": 5.21,
+          "sr": 4.58
+        }
+      },
+      "rank": 36,
+      "contributor": "NVIDIA",
+      "sourceRank": 12
     },
     {
       "model": "Simate-beta",
-      "rank": 11,
+      "rank": 37,
       "contributor": "Simate",
       "values": {
         "Average": {
@@ -422,11 +1176,12 @@
       "resourceLink": "https://github.com/XPolicyLab/XPolicyLab/blob/f6e309e8ece20bfa33c0e5d7b05a5f3287522757/policy/Simate_beta/README.md",
       "resourceKind": "官方XPolicyLab推理适配器（eval-only；未提供论文）",
       "resourceNote": "官方适配器写明 Paper / arXiv Not provided，训练资料未发布。适配器列出SIPAILab/sipai-robodojo-eval-ae权重，但模型卡称SIPAI evaluation；尚不以这份模型卡证明Simate-beta完整训练身份。",
-      "resourceCheckedAt": "2026-10-14"
+      "resourceCheckedAt": "2026-10-14",
+      "sourceRank": 13
     },
     {
       "model": "Rex-M1 Preview",
-      "rank": 12,
+      "rank": 38,
       "contributor": "FT Lab & VisIncept",
       "values": {
         "Average": {
@@ -439,7 +1194,7 @@
         },
         "Generalization": {
           "score": 34.05,
-          "sr": 26.05
+          "sr": 26.06
         },
         "Precision": {
           "score": 32.82,
@@ -461,11 +1216,12 @@
       "resourceLink": "https://github.com/XPolicyLab/XPolicyLab/blob/f6e309e8ece20bfa33c0e5d7b05a5f3287522757/policy/Rex_M1_preview/README.md",
       "resourceKind": "XPolicyLab Preview推理适配器（论文未发布）",
       "resourceNote": "适配器明确写明Paper/ArXiv Not released、训练流水线不开放；其vendored Xiaomi-Robotics-1代码并非Rex-M1 Preview完整后训练复现代码。安装说明另外列有ModelScope checkpoint，但不推定训练代码完整。",
-      "resourceCheckedAt": "2026-10-14"
+      "resourceCheckedAt": "2026-10-14",
+      "sourceRank": 14
     },
     {
       "model": "HWM-0 Preview",
-      "rank": 13,
+      "rank": 39,
       "contributor": "Horizon Robotics",
       "values": {
         "Average": {
@@ -477,7 +1233,7 @@
           "sr": 32.45
         },
         "Generalization": {
-          "score": 26.99,
+          "score": 27,
           "sr": 21.11
         },
         "Precision": {
@@ -496,11 +1252,12 @@
           "score": 6.55,
           "sr": 6.08
         }
-      }
+      },
+      "sourceRank": 15
     },
     {
       "model": "VPP2-Preview",
-      "rank": 14,
+      "rank": 40,
       "contributor": "RobotEra",
       "values": {
         "Average": {
@@ -535,11 +1292,12 @@
       "paperLink": {
         "paperId": "p125",
         "relation": "earlier preview of paper method, not identical released variant"
-      }
+      },
+      "sourceRank": 16
     },
     {
       "model": "InternW0-Δ",
-      "rank": 15,
+      "rank": 41,
       "contributor": "Shanghai AI Lab",
       "values": {
         "Average": {
@@ -574,11 +1332,12 @@
       "paperLink": {
         "paperId": "p126",
         "relation": "verified paper method"
-      }
+      },
+      "sourceRank": 17
     },
     {
       "model": "Liber-0 Preview",
-      "rank": 16,
+      "rank": 42,
       "contributor": "LiberAI",
       "values": {
         "Average": {
@@ -612,11 +1371,48 @@
       },
       "resourceKind": "官方RoboDojo Preview模型提交（无独立全文/适配器）",
       "resourceNote": "2026-09-17 RoboDojo榜单历史提交：Score30.74、SR25.52%；缺可确认的LiberAI正式方法全文。不可与Liber-0 Lite合并为同一模型/权重。",
-      "resourceCheckedAt": "2026-10-14"
+      "resourceCheckedAt": "2026-10-14",
+      "sourceRank": 18
+    },
+    {
+      "model": "UniWAVE",
+      "values": {
+        "Average": {
+          "score": 30.13,
+          "sr": 24.71
+        },
+        "Average no Open": {
+          "score": 37.2,
+          "sr": 30.6
+        },
+        "Generalization": {
+          "score": 24.85,
+          "sr": 19.61
+        },
+        "Precision": {
+          "score": 35.12,
+          "sr": 26.33
+        },
+        "Long Horizon": {
+          "score": 46.78,
+          "sr": 34.67
+        },
+        "Memory": {
+          "score": 42.05,
+          "sr": 41.78
+        },
+        "Open": {
+          "score": 1.84,
+          "sr": 1.17
+        }
+      },
+      "rank": 43,
+      "contributor": "HKUST",
+      "sourceRank": 19
     },
     {
       "model": "Liber-0 Lite",
-      "rank": 17,
+      "rank": 44,
       "contributor": "LiberAI",
       "values": {
         "Average": {
@@ -651,18 +1447,15 @@
       "resourceLink": "https://github.com/XPolicyLab/XPolicyLab/blob/f6e309e8ece20bfa33c0e5d7b05a5f3287522757/policy/Liber_0_lite/README.md",
       "resourceKind": "LiberAI eval-only推理适配器（论文待发布）",
       "resourceNote": "XPolicyLab明确标注Paper/ArXiv Pending，推理代码bundled；训练代码计划随论文发布。README引用LiberAI/Liber0-Lite-Robodojo checkpoint，但未据此认证训练数据或完整论文。",
-      "resourceCheckedAt": "2026-10-14"
+      "resourceCheckedAt": "2026-10-14",
+      "sourceRank": 20
     },
     {
       "model": "GPT-6-Astra",
-      "rank": 18,
+      "rank": 45,
       "contributor": "RoboDojo Team",
       "values": {
         "Average": {
-          "score": 28.97,
-          "sr": 22.48
-        },
-        "Average no Open": {
           "score": 27.63,
           "sr": 20.36
         },
@@ -681,20 +1474,17 @@
         "Memory": {
           "score": 43.04,
           "sr": 38.67
-        },
-        "Open": {
-          "score": 34.36,
-          "sr": 31
         }
       },
       "paperLink": {
         "paperId": "p127",
         "relation": "evaluation paper, not the foundation model weights"
-      }
+      },
+      "sourceRank": 6
     },
     {
       "model": "DM0.5",
-      "rank": 19,
+      "rank": 46,
       "contributor": "Dexmal",
       "values": {
         "Average": {
@@ -706,7 +1496,7 @@
           "sr": 23.66
         },
         "Generalization": {
-          "score": 15.77,
+          "score": 15.78,
           "sr": 10.95
         },
         "Precision": {
@@ -725,11 +1515,48 @@
           "score": 2.43,
           "sr": 2.08
         }
-      }
+      },
+      "sourceRank": 21
+    },
+    {
+      "model": "Meituan-Robotics-0",
+      "rank": 47,
+      "contributor": "Meituan Robotics",
+      "values": {
+        "Average": {
+          "score": 21.68,
+          "sr": 15.73
+        },
+        "Average no Open": {
+          "score": 26.03,
+          "sr": 18.7
+        },
+        "Generalization": {
+          "score": 16.31,
+          "sr": 10.5
+        },
+        "Precision": {
+          "score": 21.24,
+          "sr": 11.17
+        },
+        "Long Horizon": {
+          "score": 27.07,
+          "sr": 13.92
+        },
+        "Memory": {
+          "score": 39.52,
+          "sr": 39.22
+        },
+        "Open": {
+          "score": 4.28,
+          "sr": 3.83
+        }
+      },
+      "sourceRank": 22
     },
     {
       "model": "ME-Brain-1.0",
-      "rank": 20,
+      "rank": 48,
       "contributor": "Li Auto Inc.",
       "values": {
         "Average": {
@@ -760,11 +1587,12 @@
           "score": 5.83,
           "sr": 5.33
         }
-      }
+      },
+      "sourceRank": 23
     },
     {
       "model": "GalaxeaVLA (G0.5)",
-      "rank": 21,
+      "rank": 49,
       "contributor": "Galaxea AI",
       "values": {
         "Average": {
@@ -795,11 +1623,12 @@
           "score": 1.73,
           "sr": 1.58
         }
-      }
+      },
+      "sourceRank": 24
     },
     {
       "model": "Xiaomi-Robotics-1",
-      "rank": 22,
+      "rank": 50,
       "contributor": "Xiaomi Robotics",
       "values": {
         "Average": {
@@ -811,7 +1640,7 @@
           "sr": 16.52
         },
         "Generalization": {
-          "score": 23.54,
+          "score": 23.55,
           "sr": 17
         },
         "Precision": {
@@ -830,11 +1659,12 @@
           "score": 3.94,
           "sr": 3.58
         }
-      }
+      },
+      "sourceRank": 25
     },
     {
       "model": "MachEmbodied-U0",
-      "rank": 23,
+      "rank": 51,
       "contributor": "Li Auto Inc.",
       "values": {
         "Average": {
@@ -846,7 +1676,7 @@
           "sr": 13.59
         },
         "Generalization": {
-          "score": 16.07,
+          "score": 16.08,
           "sr": 8.78
         },
         "Precision": {
@@ -865,11 +1695,12 @@
           "score": 3.78,
           "sr": 3.17
         }
-      }
+      },
+      "sourceRank": 26
     },
     {
       "model": "OpenWAM-α",
-      "rank": 24,
+      "rank": 52,
       "contributor": "OpenWAM Team",
       "values": {
         "Average": {
@@ -882,7 +1713,7 @@
         },
         "Generalization": {
           "score": 20.71,
-          "sr": 14.83
+          "sr": 14.84
         },
         "Precision": {
           "score": 18.45,
@@ -900,11 +1731,12 @@
           "score": 1.41,
           "sr": 1.08
         }
-      }
+      },
+      "sourceRank": 27
     },
     {
       "model": "EWAM",
-      "rank": 25,
+      "rank": 53,
       "contributor": "EWAM Team",
       "values": {
         "Average": {
@@ -935,46 +1767,12 @@
           "score": 1.12,
           "sr": 0.75
         }
-      }
-    },
-    {
-      "model": "Meituan-Robotics-0",
-      "rank": 26,
-      "contributor": "Meituan Robotics",
-      "values": {
-        "Average": {
-          "score": 14.95,
-          "sr": 9.53
-        },
-        "Average no Open": {
-          "score": 17.55,
-          "sr": 10.85
-        },
-        "Generalization": {
-          "score": 13.75,
-          "sr": 8.17
-        },
-        "Precision": {
-          "score": 16.77,
-          "sr": 7.75
-        },
-        "Long Horizon": {
-          "score": 29.61,
-          "sr": 18.58
-        },
-        "Memory": {
-          "score": 10.06,
-          "sr": 8.89
-        },
-        "Open": {
-          "score": 4.54,
-          "sr": 4.25
-        }
-      }
+      },
+      "sourceRank": 28
     },
     {
       "model": "HWM-CogWAM",
-      "rank": 27,
+      "rank": 54,
       "contributor": "Horizon Robotics",
       "values": {
         "Average": {
@@ -1005,11 +1803,12 @@
           "score": 2.86,
           "sr": 2.67
         }
-      }
+      },
+      "sourceRank": 29
     },
     {
       "model": "Hy-Embodied-0.5-VLA",
-      "rank": 28,
+      "rank": 55,
       "contributor": "Tencent Robotics X",
       "values": {
         "Average": {
@@ -1040,11 +1839,12 @@
           "score": 0.65,
           "sr": 0.58
         }
-      }
+      },
+      "sourceRank": 30
     },
     {
       "model": "KinRT",
-      "rank": 29,
+      "rank": 56,
       "contributor": "IIGroup",
       "values": {
         "Average": {
@@ -1075,11 +1875,48 @@
           "score": 4.23,
           "sr": 3.83
         }
-      }
+      },
+      "sourceRank": 31
+    },
+    {
+      "model": "ResWAM",
+      "values": {
+        "Average": {
+          "score": 12.67,
+          "sr": 8.87
+        },
+        "Average no Open": {
+          "score": 15.47,
+          "sr": 10.76
+        },
+        "Generalization": {
+          "score": 8.12,
+          "sr": 5.5
+        },
+        "Precision": {
+          "score": 19.03,
+          "sr": 13
+        },
+        "Long Horizon": {
+          "score": 25.78,
+          "sr": 16.75
+        },
+        "Memory": {
+          "score": 8.93,
+          "sr": 7.78
+        },
+        "Open": {
+          "score": 1.48,
+          "sr": 1.33
+        }
+      },
+      "rank": 57,
+      "contributor": "OPTML",
+      "sourceRank": 32
     },
     {
       "model": "SimpleMemVLA",
-      "rank": 30,
+      "rank": 58,
       "contributor": "SimpleMemVLA Team",
       "values": {
         "Average": {
@@ -1110,11 +1947,12 @@
           "score": 0.85,
           "sr": 0.75
         }
-      }
+      },
+      "sourceRank": 33
     },
     {
       "model": "Spatial Forcing",
-      "rank": 31,
+      "rank": 59,
       "contributor": "OpenHelix Robotics",
       "values": {
         "Average": {
@@ -1145,11 +1983,12 @@
           "score": 1.78,
           "sr": 1.58
         }
-      }
+      },
+      "sourceRank": 34
     },
     {
       "model": "Pi-05",
-      "rank": 32,
+      "rank": 60,
       "contributor": "RoboDojo Team",
       "values": {
         "Average": {
@@ -1180,11 +2019,12 @@
           "score": 1.98,
           "sr": 1.67
         }
-      }
+      },
+      "sourceRank": 35
     },
     {
       "model": "InternVLA-A1.5",
-      "rank": 33,
+      "rank": 61,
       "contributor": "InternVLA Team",
       "values": {
         "Average": {
@@ -1196,8 +2036,8 @@
           "sr": 8.58
         },
         "Generalization": {
-          "score": 10.35,
-          "sr": 6.83
+          "score": 10.36,
+          "sr": 6.84
         },
         "Precision": {
           "score": 15.23,
@@ -1215,11 +2055,12 @@
           "score": 1.43,
           "sr": 1.42
         }
-      }
+      },
+      "sourceRank": 36
     },
     {
       "model": "StarVLA-PI_v3",
-      "rank": 34,
+      "rank": 62,
       "contributor": "StarVLA Team",
       "values": {
         "Average": {
@@ -1232,7 +2073,7 @@
         },
         "Generalization": {
           "score": 11.22,
-          "sr": 8.05
+          "sr": 8.06
         },
         "Precision": {
           "score": 17.77,
@@ -1250,11 +2091,12 @@
           "score": 2.03,
           "sr": 2
         }
-      }
+      },
+      "sourceRank": 37
     },
     {
       "model": "VLAct",
-      "rank": 35,
+      "rank": 63,
       "contributor": "StarVLA Team",
       "values": {
         "Average": {
@@ -1285,11 +2127,12 @@
           "score": 2.37,
           "sr": 2.25
         }
-      }
+      },
+      "sourceRank": 38
     },
     {
       "model": "X-VLA",
-      "rank": 36,
+      "rank": 64,
       "contributor": "RoboDojo Team",
       "values": {
         "Average": {
@@ -1320,11 +2163,12 @@
           "score": 0.55,
           "sr": 0.5
         }
-      }
+      },
+      "sourceRank": 39
     },
     {
       "model": "MolmoAct2",
-      "rank": 37,
+      "rank": 65,
       "contributor": "MolmoAct2 Team",
       "values": {
         "Average": {
@@ -1332,7 +2176,7 @@
           "sr": 5.03
         },
         "Average no Open": {
-          "score": 10.04,
+          "score": 10.05,
           "sr": 5.18
         },
         "Generalization": {
@@ -1355,11 +2199,12 @@
           "score": 4.75,
           "sr": 4.42
         }
-      }
+      },
+      "sourceRank": 40
     },
     {
       "model": "StarVLA-GR00T",
-      "rank": 38,
+      "rank": 66,
       "contributor": "StarVLA Team",
       "values": {
         "Average": {
@@ -1390,11 +2235,12 @@
           "score": 1.95,
           "sr": 1.92
         }
-      }
+      },
+      "sourceRank": 41
     },
     {
       "model": "StarVLA-OFT",
-      "rank": 39,
+      "rank": 67,
       "contributor": "StarVLA Team",
       "values": {
         "Average": {
@@ -1425,11 +2271,12 @@
           "score": 1.41,
           "sr": 1.33
         }
-      }
+      },
+      "sourceRank": 42
     },
     {
       "model": "X-WAM",
-      "rank": 40,
+      "rank": 68,
       "contributor": "X-WAM Team",
       "values": {
         "Average": {
@@ -1437,7 +2284,7 @@
           "sr": 3.83
         },
         "Average no Open": {
-          "score": 9.47,
+          "score": 9.48,
           "sr": 4.73
         },
         "Generalization": {
@@ -1460,11 +2307,12 @@
           "score": 0.57,
           "sr": 0.25
         }
-      }
+      },
+      "sourceRank": 43
     },
     {
       "model": "Xiaomi-Robotics-0",
-      "rank": 41,
+      "rank": 69,
       "contributor": "RoboDojo Team",
       "values": {
         "Average": {
@@ -1477,7 +2325,7 @@
         },
         "Generalization": {
           "score": 7.43,
-          "sr": 5.55
+          "sr": 5.56
         },
         "Precision": {
           "score": 8.42,
@@ -1495,11 +2343,12 @@
           "score": 0.22,
           "sr": 0.17
         }
-      }
+      },
+      "sourceRank": 44
     },
     {
       "model": "StarVLA",
-      "rank": 42,
+      "rank": 70,
       "contributor": "RoboDojo Team",
       "values": {
         "Average": {
@@ -1512,7 +2361,7 @@
         },
         "Generalization": {
           "score": 3.94,
-          "sr": 2.33
+          "sr": 2.34
         },
         "Precision": {
           "score": 9.9,
@@ -1530,11 +2379,12 @@
           "score": 0.67,
           "sr": 0.58
         }
-      }
+      },
+      "sourceRank": 45
     },
     {
       "model": "GigaWorld-Policy-0",
-      "rank": 43,
+      "rank": 71,
       "contributor": "RoboDojo Team",
       "values": {
         "Average": {
@@ -1546,7 +2396,7 @@
           "sr": 3.97
         },
         "Generalization": {
-          "score": 5.34,
+          "score": 5.35,
           "sr": 2.89
         },
         "Precision": {
@@ -1565,11 +2415,12 @@
           "score": 0.54,
           "sr": 0.5
         }
-      }
+      },
+      "sourceRank": 46
     },
     {
       "model": "GalaxeaVLA (G0)",
-      "rank": 44,
+      "rank": 72,
       "contributor": "RoboDojo Team",
       "values": {
         "Average": {
@@ -1582,7 +2433,7 @@
         },
         "Generalization": {
           "score": 4.54,
-          "sr": 2.83
+          "sr": 2.84
         },
         "Precision": {
           "score": 8.1,
@@ -1600,11 +2451,12 @@
           "score": 0.7,
           "sr": 0.67
         }
-      }
+      },
+      "sourceRank": 47
     },
     {
       "model": "LingBot-VLA",
-      "rank": 45,
+      "rank": 73,
       "contributor": "RoboDojo Team",
       "values": {
         "Average": {
@@ -1613,10 +2465,10 @@
         },
         "Average no Open": {
           "score": 6.69,
-          "sr": 3.53
+          "sr": 3.54
         },
         "Generalization": {
-          "score": 6.71,
+          "score": 6.72,
           "sr": 4.28
         },
         "Precision": {
@@ -1635,11 +2487,12 @@
           "score": 0.72,
           "sr": 0.67
         }
-      }
+      },
+      "sourceRank": 48
     },
     {
       "model": "EventVLA",
-      "rank": 46,
+      "rank": 74,
       "contributor": "SJTU ScaleLab",
       "values": {
         "Average": {
@@ -1670,11 +2523,12 @@
           "score": 0.8,
           "sr": 0.75
         }
-      }
+      },
+      "sourceRank": 49
     },
     {
       "model": "AHA-WAM",
-      "rank": 47,
+      "rank": 75,
       "contributor": "SJTU ScaleLab",
       "values": {
         "Average": {
@@ -1687,7 +2541,7 @@
         },
         "Generalization": {
           "score": 5.79,
-          "sr": 3.27
+          "sr": 3.28
         },
         "Precision": {
           "score": 5.86,
@@ -1705,11 +2559,12 @@
           "score": 0.88,
           "sr": 0.83
         }
-      }
+      },
+      "sourceRank": 50
     },
     {
       "model": "ABot-M0",
-      "rank": 48,
+      "rank": 76,
       "contributor": "RoboDojo Team",
       "values": {
         "Average": {
@@ -1740,11 +2595,12 @@
           "score": 0.72,
           "sr": 0.67
         }
-      }
+      },
+      "sourceRank": 51
     },
     {
       "model": "Fast-WAM",
-      "rank": 49,
+      "rank": 77,
       "contributor": "RoboDojo Team",
       "values": {
         "Average": {
@@ -1756,7 +2612,7 @@
           "sr": 2.43
         },
         "Generalization": {
-          "score": 2.33,
+          "score": 2.34,
           "sr": 1.11
         },
         "Precision": {
@@ -1775,11 +2631,12 @@
           "score": 0.42,
           "sr": 0.42
         }
-      }
+      },
+      "sourceRank": 52
     },
     {
       "model": "Pi-0",
-      "rank": 50,
+      "rank": 78,
       "contributor": "RoboDojo Team",
       "values": {
         "Average": {
@@ -1791,8 +2648,8 @@
           "sr": 1.85
         },
         "Generalization": {
-          "score": 3.94,
-          "sr": 2.55
+          "score": 3.95,
+          "sr": 2.56
         },
         "Precision": {
           "score": 3.56,
@@ -1810,46 +2667,12 @@
           "score": 0.25,
           "sr": 0.25
         }
-      }
-    },
-    {
-      "model": "DeepSeek-Flash",
-      "rank": 51,
-      "contributor": "RoboDojo Team",
-      "values": {
-        "Average": {
-          "score": 2.99,
-          "sr": 1.92
-        },
-        "Average no Open": {
-          "score": 2.12,
-          "sr": 0.83
-        },
-        "Generalization": {
-          "score": 2.42,
-          "sr": 1.67
-        },
-        "Precision": {
-          "score": 1.75,
-          "sr": 0
-        },
-        "Long Horizon": {
-          "score": 2.12,
-          "sr": 0
-        },
-        "Memory": {
-          "score": 2.17,
-          "sr": 1.67
-        },
-        "Open": {
-          "score": 6.5,
-          "sr": 6.25
-        }
-      }
+      },
+      "sourceRank": 53
     },
     {
       "model": "GROOT-N1.7",
-      "rank": 52,
+      "rank": 79,
       "contributor": "RoboDojo Team",
       "values": {
         "Average": {
@@ -1880,11 +2703,12 @@
           "score": 0.18,
           "sr": 0.17
         }
-      }
+      },
+      "sourceRank": 54
     },
     {
       "model": "InternVLA-A1",
-      "rank": 53,
+      "rank": 80,
       "contributor": "RoboDojo Team",
       "values": {
         "Average": {
@@ -1896,8 +2720,8 @@
           "sr": 1.31
         },
         "Generalization": {
-          "score": 2.86,
-          "sr": 1.83
+          "score": 2.87,
+          "sr": 1.84
         },
         "Precision": {
           "score": 3,
@@ -1915,11 +2739,40 @@
           "score": 0.17,
           "sr": 0.17
         }
-      }
+      },
+      "sourceRank": 55
+    },
+    {
+      "model": "DeepSeek-Flash",
+      "rank": 81,
+      "contributor": "RoboDojo Team",
+      "values": {
+        "Average": {
+          "score": 2.12,
+          "sr": 0.84
+        },
+        "Generalization": {
+          "score": 2.42,
+          "sr": 1.67
+        },
+        "Precision": {
+          "score": 1.75,
+          "sr": 0
+        },
+        "Long Horizon": {
+          "score": 2.12,
+          "sr": 0
+        },
+        "Memory": {
+          "score": 2.17,
+          "sr": 1.67
+        }
+      },
+      "sourceRank": 7
     },
     {
       "model": "SmolVLA (Single Task)",
-      "rank": 54,
+      "rank": 82,
       "contributor": "RoboDojo Team",
       "values": {
         "Average": {
@@ -1931,7 +2784,7 @@
           "sr": 1.06
         },
         "Generalization": {
-          "score": 1.68,
+          "score": 1.69,
           "sr": 1.22
         },
         "Precision": {
@@ -1950,11 +2803,12 @@
           "score": 0,
           "sr": 0
         }
-      }
+      },
+      "sourceRank": 56
     },
     {
       "model": "LDA-1B",
-      "rank": 55,
+      "rank": 83,
       "contributor": "RoboDojo Team",
       "values": {
         "Average": {
@@ -1985,46 +2839,12 @@
           "score": 0.08,
           "sr": 0.08
         }
-      }
-    },
-    {
-      "model": "GPT-5.5",
-      "rank": 56,
-      "contributor": "RoboDojo Team",
-      "values": {
-        "Average": {
-          "score": 1.13,
-          "sr": 0.88
-        },
-        "Average no Open": {
-          "score": 0.7,
-          "sr": 0.42
-        },
-        "Generalization": {
-          "score": 0.2,
-          "sr": 0
-        },
-        "Precision": {
-          "score": 0.42,
-          "sr": 0
-        },
-        "Long Horizon": {
-          "score": 0.51,
-          "sr": 0
-        },
-        "Memory": {
-          "score": 1.67,
-          "sr": 1.67
-        },
-        "Open": {
-          "score": 2.87,
-          "sr": 2.75
-        }
-      }
+      },
+      "sourceRank": 57
     },
     {
       "model": "ACT (Single Task)",
-      "rank": 57,
+      "rank": 84,
       "contributor": "RoboDojo Team",
       "values": {
         "Average": {
@@ -2055,11 +2875,12 @@
           "score": 0,
           "sr": 0
         }
-      }
+      },
+      "sourceRank": 58
     },
     {
       "model": "GO-1",
-      "rank": 58,
+      "rank": 85,
       "contributor": "RoboDojo Team",
       "values": {
         "Average": {
@@ -2071,7 +2892,7 @@
           "sr": 0.64
         },
         "Generalization": {
-          "score": 1.58,
+          "score": 1.59,
           "sr": 1.22
         },
         "Precision": {
@@ -2090,11 +2911,40 @@
           "score": 0.08,
           "sr": 0.08
         }
-      }
+      },
+      "sourceRank": 59
+    },
+    {
+      "model": "GPT-5.5",
+      "rank": 86,
+      "contributor": "RoboDojo Team",
+      "values": {
+        "Average": {
+          "score": 0.7,
+          "sr": 0.42
+        },
+        "Generalization": {
+          "score": 0.2,
+          "sr": 0
+        },
+        "Precision": {
+          "score": 0.42,
+          "sr": 0
+        },
+        "Long Horizon": {
+          "score": 0.51,
+          "sr": 0
+        },
+        "Memory": {
+          "score": 1.67,
+          "sr": 1.67
+        }
+      },
+      "sourceRank": 8
     },
     {
       "model": "H-RDT",
-      "rank": 59,
+      "rank": 87,
       "contributor": "RoboDojo Team",
       "values": {
         "Average": {
@@ -2125,11 +2975,12 @@
           "score": 0.08,
           "sr": 0.08
         }
-      }
+      },
+      "sourceRank": 60
     },
     {
       "model": "RDT",
-      "rank": 60,
+      "rank": 88,
       "contributor": "RoboDojo Team",
       "values": {
         "Average": {
@@ -2141,7 +2992,7 @@
           "sr": 0.17
         },
         "Generalization": {
-          "score": 0.55,
+          "score": 0.56,
           "sr": 0.33
         },
         "Precision": {
@@ -2160,11 +3011,12 @@
           "score": 0,
           "sr": 0
         }
-      }
+      },
+      "sourceRank": 61
     },
     {
       "model": "DM0",
-      "rank": 61,
+      "rank": 89,
       "contributor": "RoboDojo Team",
       "values": {
         "Average": {
@@ -2195,11 +3047,12 @@
           "score": 0,
           "sr": 0
         }
-      }
+      },
+      "sourceRank": 62
     },
     {
       "model": "Dexora-1B",
-      "rank": 62,
+      "rank": 90,
       "contributor": "RoboDojo Team",
       "values": {
         "Average": {
@@ -2230,11 +3083,12 @@
           "score": 0.01,
           "sr": 0
         }
-      }
+      },
+      "sourceRank": 63
     },
     {
       "model": "A1",
-      "rank": 63,
+      "rank": 91,
       "contributor": "RoboDojo Team",
       "values": {
         "Average": {
@@ -2265,11 +3119,12 @@
           "score": 0.08,
           "sr": 0.08
         }
-      }
+      },
+      "sourceRank": 64
     },
     {
       "model": "Spirit v1.5",
-      "rank": 64,
+      "rank": 92,
       "contributor": "RoboDojo Team",
       "values": {
         "Average": {
@@ -2300,11 +3155,12 @@
           "score": 0,
           "sr": 0
         }
-      }
+      },
+      "sourceRank": 65
     },
     {
       "model": "TinyVLA",
-      "rank": 65,
+      "rank": 93,
       "contributor": "RoboDojo Team",
       "values": {
         "Average": {
@@ -2316,7 +3172,7 @@
           "sr": 0.03
         },
         "Generalization": {
-          "score": 0.03,
+          "score": 0.04,
           "sr": 0
         },
         "Precision": {
@@ -2335,11 +3191,12 @@
           "score": 0.25,
           "sr": 0.25
         }
-      }
+      },
+      "sourceRank": 66
     },
     {
       "model": "OpenVLA-OFT",
-      "rank": 66,
+      "rank": 94,
       "contributor": "RoboDojo Team",
       "values": {
         "Average": {
@@ -2351,7 +3208,7 @@
           "sr": 0
         },
         "Generalization": {
-          "score": 0.04,
+          "score": 0.05,
           "sr": 0
         },
         "Precision": {
@@ -2370,9 +3227,10 @@
           "score": 0.08,
           "sr": 0.08
         }
-      }
+      },
+      "sourceRank": 67
     }
   ],
-  "sourceRawPath": "maintenance/source-snapshots/robodojo-generated-20261103.json",
-  "sourceContentSha256": "a64fec25b9c19734cc1e7785655031729090f331214108449abea2c2a902bdab"
+  "sourceRawPath": "maintenance/source-snapshots/robodojo-generated-20261221.json",
+  "sourceContentSha256": "f98442ff5f5005612320eda4d40ebca6ca567caae8ffb743b87b969c1ae13f77"
 }

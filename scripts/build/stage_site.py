@@ -10,7 +10,6 @@ PUBLIC_FILES={
     'site/styles/components/sidebar.css':'sidebar.css',
     'site/styles/features/research.css':'research.css',
     'site/styles/features/experience.css':'experience.css',
-    'site/styles/features/news.css':'news.css',
     'site/styles/features/tools.css':'tools.css',
     'site/styles/features/close-reading-list.css':'close-reading-list.css',
     'site/styles/features/close-reading-reader.css':'close-reading/reader.css',
@@ -27,8 +26,6 @@ PUBLIC_FILES={
     'site/js/features/experience/experience-loader.js':'experience-loader.js',
     'site/js/features/experience/experience-core.js':'experience-core.js',
     'site/js/features/experience/experience.js':'experience.js',
-    'site/js/features/news/news-core.js':'news-core.js',
-    'site/js/features/news/news.js':'news.js',
     'site/js/features/tools/tools-loader.js':'tools-loader.js',
     'site/js/features/tools/tools-core.js':'tools-core.js',
     'site/js/features/tools/tools.js':'tools.js',
@@ -37,7 +34,7 @@ PUBLIC_FILES={
 }
 
 LAZY_REFERENCES={
-    'experience-loader.js':['experience-core.js','experience.js','news.css','news-core.js','news.js'],
+    'experience-loader.js':['experience-core.js','experience.js'],
     'tools-loader.js':['tools.css','tools-core.js','tools.js'],
 }
 

@@ -24,8 +24,6 @@ def audit(root,limit=100,due_days=30,max_seconds=180):
         urls.update(x['source'] for x in r['publication']['history'])
     # Keep the current operational health snapshot aligned with all public source
     # families, not just papers. Archives carry historical health evidence.
-    for f in sorted((root/'catalog/news').glob('news-*.json')):
-        urls.update(s['url'] for s in load(f).get('sources',[]))
     resources=load(root/'catalog/resources.json').get('papers',{})
     for item in resources.values():
         urls.update(value for value in item.values() if value)
@@ -54,7 +52,7 @@ def audit(root,limit=100,due_days=30,max_seconds=180):
         except HTTPError as e:code=e.code;status='not-found' if code in {404,410} else 'blocked-or-transient';error=str(e)
         except Exception as e:error=str(e)
         cache[url]={'checkedAt':when,'status':status,'httpStatus':code,'finalUrl':final,'error':error[:300]};time.sleep(.12)
-    report={'schemaVersion':1,'lastAttemptAt':when,'scope':'current paper, experiment, news, project and reproducibility link reachability only; not content or publication verification','checkedThisRun':attempted,'totalSources':len(urls),'dueRemaining':max(0,len(due)-attempted),'sources':cache}
+    report={'schemaVersion':1,'lastAttemptAt':when,'scope':'current paper, experiment, project and reproducibility link reachability only; not content or publication verification','checkedThisRun':attempted,'totalSources':len(urls),'dueRemaining':max(0,len(due)-attempted),'sources':cache}
     write(path,report);print(f'WARN-ONLY: checked {attempted} URLs; {report["dueRemaining"]} remain due. No record removed.')
     return report
 if __name__=='__main__':

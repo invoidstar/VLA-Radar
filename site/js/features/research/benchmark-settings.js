@@ -111,7 +111,7 @@
   function officialPanelHtml(meta){
     if(!meta)return '';
     const fmt=x=>typeof x==='number'?x.toFixed(2):x?.score!=null?Number(x.score).toFixed(2):'—';
-    const leaders=(meta.topThree||[]).map(x=>esc(x.model)+' '+fmt(x.average)).join(' · ');
+    const leaders=(meta.id==='robodojo-sim'?'含 Open · ':'')+(meta.topThree||[]).map(x=>esc(x.model)+' '+fmt(x.average)).join(' · ');
     const live=meta.liveInfo;
     const lagNotice=live&&live.status==='live-unpinned'&&live.count>meta.entryCount
       ?'<p class="official-live-notice" role="note">当前显示的是有 Git SHA 固定的 '+esc(meta.entryCount)+' 条正式快照（'+esc(meta.sourceUpdatedAt)+'）。官网 '+esc(live.updatedAt)+' 的在线页面已有 '+esc(live.count)+' 条模型，但完整新源文件尚未固定，不会拼造 Score / SR 或混排 Agent 成绩。<a href="'+esc(safe(live.url))+'" target="_blank" rel="noopener noreferrer">查看官网当前榜单 ↗</a></p>':'';
@@ -123,7 +123,12 @@
       lagNotice+
       '<div class="official-content" aria-label="官方榜单排名"><p class="research-loading">展开后载入精确来源的榜单数据。</p></div></details>';
   }
-  function officialTableHtml(board,dimension='Average',measure='score',showAll=false){
+  function officialTableHtml(board,dimension='Average',measure='score',showAll=false,group='open'){
+    const grouped=board.id==='robodojo-sim' && board.columns.includes('Open');
+    if(grouped){
+      const subset=board.entries.filter(r=>('Open' in r.values)===(group==='open'));
+      board={...board,entries:subset,columns:board.columns.filter(c=>subset.some(r=>c in r.values))};
+    }
     const cols=board.columns||[],twin=board.metricSchema==='clean-random';
     const key=cols.includes(dimension)?dimension:'Average',metric=twin?'score':measure==='sr'?'sr':'score';
     const sorted=officialSorted(board.entries,key,metric),current=showAll?sorted:sorted.slice(0,10);
@@ -134,13 +139,14 @@
       const relation=r.paperLink?esc(r.paperLink.paperId)+' · '+esc(r.paperLink.relation):'官方提交 · 论文关系未核验';
       const modelStatus=r.resourceKind?'<small class="official-model-status" title="'+esc(r.resourceNote||'')+'">'+esc(r.resourceKind)+'</small>':'';
       const modelLink=r.resourceLink?'<a class="official-model-resource" href="'+esc(safe(r.resourceLink))+'" target="_blank" rel="noopener noreferrer" title="'+esc(r.resourceNote||'')+'">核验来源 / 评测实现 ↗</a>':'';
-      return '<tr data-official-model="'+esc(r.model)+'"><td class="numeric">'+(siteRank?r.rank:i+1)+'</td>'+
+      return '<tr data-official-model="'+esc(r.model)+'"><td class="numeric">'+(grouped?(siteRank?(r.sourceRank??'—'):'—'):siteRank?r.rank:i+1)+'</td>'+
        '<td class="official-method"><strong>'+esc(r.model)+'</strong><small class="official-paper-id">'+relation+'</small>'+modelStatus+modelLink+'</td>'+
        '<td class="numeric official-score">'+fmt(val)+'</td>'+
        (twin?'<td>'+esc(r.track==='cotrain'?'Co-train':'Single-task SFT')+'</td>':'')+
        '<td class="official-contributor">'+esc(r.contributor)+(twin&&r.listedAt?'<small>Listed '+esc(r.listedAt)+'</small>':'')+'</td></tr>';
     }).join('');
-    const selectors='<div class="official-controls"><label>评测维度<select data-official-dimension>'+
+    const groups=grouped?'<label>提交组<select data-official-group><option value="open">含 Open</option><option value="base" '+(group==='base'?'selected':'')+'>未报告 Open</option></select></label>':'';
+    const selectors='<div class="official-controls">'+groups+'<label>评测维度<select data-official-dimension>'+
       cols.map(c=>'<option value="'+esc(c)+'" '+(c===key?'selected':'')+'>'+esc(c)+'</option>').join('')+'</select></label>'+
       (twin?'':'<label>成绩类型<select data-official-measure><option value="score" '+(metric==='score'?'selected':'')+'>Score（过程得分）</option><option value="sr" '+(metric==='sr'?'selected':'')+'>SR（完整成功率）</option></select></label>')+
       (board.entries.length>10?'<button class="btn" type="button" data-official-all>'+(showAll?'只看 Top 10':'展开全部 '+board.entries.length+' 条')+'</button>':'')+'</div>';
@@ -148,10 +154,10 @@
      '<a href="'+esc(safe(board.sourceRepoUrl))+'" target="_blank" rel="noopener noreferrer">精确源文件 ↗</a>'+
      '<span>来源更新 '+esc(board.officialUpdatedAt)+' · 本站核验 '+esc(board.capturedAt)+'</span></p>';
     return selectors+
-      '<p class="official-sort-explain">'+(siteRank?'官网 Average Score 名次':'按当前指标重新排序，左侧为当前次序，非官网原始 Average 排名')+' · 无数据不当作0</p>'+
+      '<p class="official-sort-explain">'+(grouped?'组内按当前指标排序，仅总分列显示官方提供的组内名次，缺省留空':siteRank?'官网 Average Score 名次':'按当前指标重新排序，左侧为当前次序，非官网原始 Average 排名')+' · 无数据不当作0</p>'+
       '<div class="board-table-scroll official-table-scroll" role="region" tabindex="0"><table class="board-table official-table"><caption>'+
       esc(board.benchmark)+' · 官方 '+esc(board.officialUpdatedAt)+' · '+esc(key)+' · '+(twin?'Success Rate (%)':metric==='sr'?'SR (%)':'Score')+
-      '</caption><thead><tr><th scope="col">'+(siteRank?'官网名次':'当前次序')+'</th><th scope="col">Method / 公开身份</th>'+
+      '</caption><thead><tr><th scope="col">'+(grouped?'组内名次':siteRank?'官网名次':'当前次序')+'</th><th scope="col">Method / 公开身份</th>'+
       '<th scope="col">'+esc(key)+' '+(twin?'Success Rate (%)':metric==='sr'?'SR (%)':'Score')+'</th>'+
       (twin?'<th scope="col">Training Mode</th>':'')+'<th scope="col">Contributor</th></tr></thead><tbody>'+
       rows+'</tbody></table></div>'+source;
@@ -160,11 +166,12 @@
     if(!meta)return;
     const details=host.querySelector('[data-official-board="'+meta.id+'"]');
     if(!details)return;
-    let pending=null,board=null,dimension='Average',measure='score',expanded=false;
+    let pending=null,board=null,dimension='Average',measure='score',expanded=false,group='open';
     const mount=details.querySelector('.official-content');
     function paint(){
       if(!board||!host.contains(details))return;
-      mount.innerHTML=officialTableHtml(board,dimension,measure,expanded);
+      mount.innerHTML=officialTableHtml(board,dimension,measure,expanded,group);
+      mount.querySelector('[data-official-group]')?.addEventListener('change',e=>{group=e.target.value;dimension='Average';expanded=false;paint();});
       mount.querySelector('[data-official-dimension]').onchange=e=>{dimension=e.target.value;paint();};
       mount.querySelector('[data-official-measure]')?.addEventListener('change',e=>{measure=e.target.value;paint();});
       mount.querySelector('[data-official-all]')?.addEventListener('click',()=>{expanded=!expanded;paint();});

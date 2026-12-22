@@ -1,11 +1,5 @@
 name: Safe merged-branch housekeeping
 on:
-  push:
-    branches: ['release/batch-*']
-    paths:
-      - 'maintenance/audits/maintenance/branch-cleanup-request-*.json'
-  schedule:
-    - cron: '20 1 * * 0'
   workflow_dispatch:
     inputs:
       apply:
@@ -37,7 +31,7 @@ jobs:
       - name: Prune only exact heads with merged PR evidence and a published main
         env:
           GH_TOKEN: ${{ github.token }}
-          APPLY: ${{ github.event_name != 'workflow_dispatch' || inputs.apply }}
+          APPLY: ${{ inputs.apply }}
         run: |
           if test "$APPLY" = true; then
             python scripts/maintenance/repo_housekeeping.py --apply --output /tmp/radar-branch-audit.json

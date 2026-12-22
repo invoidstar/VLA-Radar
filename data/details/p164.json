@@ -1,0 +1,316 @@
+{
+  "schemaVersion": 2,
+  "paper": {
+    "id": "p164",
+    "name": "Web-VLA",
+    "title": "Web-VLA: Pretraining Generalist Vision-Language-Action Models on In-the-Wild Internet Videos",
+    "team": "Jiang, Feng, Wang, YuAn, Wang, Yuntian et al.",
+    "venue": "arXiv",
+    "publicationType": "preprint",
+    "publicationStatus": "arXiv v1 预印本",
+    "firstPublished": "2026-12-16",
+    "dateNote": "首次公开日期以 arXiv v1 为据。",
+    "collectionMonth": "2026-12",
+    "versionNote": "已核对 arXiv 2612.25745v1 方法、实验与附录。",
+    "topics": [
+      "pretraining",
+      "action"
+    ],
+    "tags": [
+      "网络视频",
+      "手部轨迹",
+      "数据配比"
+    ],
+    "priority": "deep",
+    "contribution": "把互联网操作视频恢复为显式三维手部动作，通过共享动作专家和分本体槽位衔接机器人控制。",
+    "findings": "RoboTwin 2.0 C2R 为 76.22%。PiPER、Sharpa 的真实分布外均值为 67.0%、56.7%。",
+    "limitations": "第三人称子集和第一人称子集的规模及内容同时有差异。真实测试每次仅改变一种扰动。",
+    "insight": "对网络数据的价值评估要把轨迹筛选、跨域训练和目标任务配比搜索拆开。",
+    "readingFocus": "A1.T10、S5.T1",
+    "evidence": "checked",
+    "evidenceNote": "作者报告及实验条件，未独立复现。",
+    "hasCautionaryResult": true,
+    "sources": [
+      {
+        "label": "arXiv v1",
+        "url": "https://arxiv.org/abs/2612.25745v1"
+      },
+      {
+        "label": "论文正文与实验",
+        "url": "https://arxiv.org/html/2612.25745v1"
+      }
+    ],
+    "paperUrl": "https://arxiv.org/abs/2612.25745v1",
+    "arxiv": "2612.25745",
+    "doi": ""
+  },
+  "publication": {
+    "firstArxivAt": "2026-12-16",
+    "firstArxivSource": "https://arxiv.org/abs/2612.25745v1",
+    "latestArxivVersion": "v1",
+    "latestArxivAt": "2026-12-16",
+    "status": "preprint",
+    "venue": "arXiv",
+    "doi": "",
+    "acceptedAt": null,
+    "publishedAt": null,
+    "lastCheckedAt": "2026-12-22",
+    "history": [
+      {
+        "kind": "arxiv_first",
+        "date": "2026-12-16",
+        "observedAt": "2026-12-22",
+        "venue": "arXiv",
+        "source": "https://arxiv.org/abs/2612.25745v1",
+        "note": "首版提交，未据此推断会议或期刊状态。"
+      }
+    ],
+    "alerts": []
+  },
+  "note": {
+    "status": "expanded",
+    "updatedAt": "2026-12-22",
+    "verifiedAt": "2026-12-22",
+    "version": "arXiv 2612.25745v1 · 正文与附录",
+    "sections": [
+      {
+        "id": "reading-1",
+        "title": "从人类视频能获得哪种监督",
+        "body": "一个人端起杯子的视频能告诉模型物体外观、接触位置和动作顺序，但摄像机往往没有标定，画面里也没有目标机器人的关节命令。Web-VLA 选择先恢复人手相对相机的三维运动，用它学习与任务相关的动作变化，再加入机器人示范学习真实控制接口。这个问题的难点在于后面能否通过共享表示迁移，而非单纯扩大视觉语料的时长。",
+        "sources": [
+          {
+            "label": "arXiv 2612.25745v1 · S1",
+            "url": "https://arxiv.org/html/2612.25745v1#S1"
+          }
+        ]
+      },
+      {
+        "id": "reading-2",
+        "title": "从视频时长到有效事件",
+        "body": "第一阶段先粗筛操作视频，再定位更细的操作片段。切镜引起的手部跳跃、多人干扰、检测不稳定、近乎静止的动作或不到一秒的片段都会影响动作监督。整体失效时可以剔除整段，对仅局部出现的遮挡和截断则要区分可用帧。这个分层处理可以保留局部出错视频中的有效过渡，但也可能让严重遮挡、多人协作等情形在训练中稀少。",
+        "sources": [
+          {
+            "label": "arXiv 2612.25745v1 · S3",
+            "url": "https://arxiv.org/html/2612.25745v1#S3"
+          }
+        ]
+      },
+      {
+        "id": "reading-3",
+        "title": "重建误差怎样传给动作模型",
+        "body": "同一帧的腕部位置看起来准确，未必保证相邻两帧之差可靠。相机运动、尺度漂移和手部检测抖动都可能被误读为实际运动。作者在当前相机坐标中表示腕部运动，提取相邻时刻的三维平移与欧拉角变化，并结合手部局部关节表示。看附录手姿恢复实验时，除了比较平均误差，还应考虑误差在时间上是否相关，因为训练需要的是连续动作。",
+        "sources": [
+          {
+            "label": "arXiv 2612.25745v1 · S3",
+            "url": "https://arxiv.org/html/2612.25745v1#S3"
+          }
+        ]
+      },
+      {
+        "id": "reading-4",
+        "title": "为什么保留独立的本体槽位",
+        "body": "图 5 中 PaliGemma-2 3B 编码单视角或多视角图像和结构化指令，配合共享的 DiT-Base 扩散动作专家。附录表 7 给出 212 维状态和 192 维动作的布局。人手、机械臂、末端、平行夹爪和多指灵巧手分别占用物理含义明确的区间。共享参数能够接受不同数据源的梯度，槽位又避免把人手关节角直接解释成某台机械臂的指令。",
+        "sources": [
+          {
+            "label": "arXiv 2612.25745v1 · S4",
+            "url": "https://arxiv.org/html/2612.25745v1#S4"
+          }
+        ]
+      },
+      {
+        "id": "reading-5",
+        "title": "桥接阶段怎样连接两种数据",
+        "body": "第一阶段使用约 8.5 万小时网络数据，第三人称占 63.5%。中间阶段从约 2 万小时开源资源选出 8852.26 小时，按第一人称人类视频 30%、真实机器人轨迹 40%、仿真轨迹 20% 采样，另有 10% 回放来自第一阶段。这里的百分比说明批次中各类样本的权重。它与各来源在磁盘上实际保留的小时数是两种量，复现实验要分别记录。",
+        "sources": [
+          {
+            "label": "arXiv 2612.25745v1 · S4",
+            "url": "https://arxiv.org/html/2612.25745v1#S4"
+          }
+        ]
+      },
+      {
+        "id": "reading-6",
+        "title": "目标任务反馈改变的是数据选择",
+        "body": "最后阶段引入智能体引导的递归改进，根据任务反馈调整多来源微调混合方案。该过程会消耗额外的候选训练与评测资源。表 9 把多源预专门化与目标 Clean 微调分别列出，前者用 16 张卡，后者用 8 张卡，各运行十万步，批量分别为 64 和 32。因此比较最终模型和普通微调时既要看最终训练预算，也应问搜索产生了多少额外尝试以及反馈来自哪些场景。",
+        "sources": [
+          {
+            "label": "arXiv 2612.25745v1 · S4",
+            "url": "https://arxiv.org/html/2612.25745v1#S4"
+          }
+        ]
+      },
+      {
+        "id": "reading-7",
+        "title": "把第三人称数据的贡献单独拆出",
+        "body": "表 2 的无 RSI 对照中，第一阶段和中间阶段都启用时为 65.02%。仅用第一人称子集且对应回放也取同一子集时为 57.06%。两者相差 7.96 个百分点。这个结果支持加入第三人称视频的训练方案，但总数据量、活动分布和回放来源都发生了变化。进一步归因需要构造等时长、等操作类别的第一人称与混合视角对照。",
+        "sources": [
+          {
+            "label": "arXiv 2612.25745v1 · S5",
+            "url": "https://arxiv.org/html/2612.25745v1#S5"
+          }
+        ]
+      },
+      {
+        "id": "reading-8",
+        "title": "执行时仍要遵守目标本体约束",
+        "body": "在 RoboTwin 阶段，表 9 给出长度为 50 的动作预测块，实际执行 16 步，推理采用 20 步 DDIM。人手训练样本与机器人的有效维度和时域掩码存在区别。若只复用总动作宽度而忽略掩码，填充值也会参与目标误差，改变不同来源的相对权重。检查一个新数据源能否接入时，应先对照表 7 的物理量和表 9 的时域，再检查归一化和采样比例。",
+        "sources": [
+          {
+            "label": "arXiv 2612.25745v1 · A1",
+            "url": "https://arxiv.org/html/2612.25745v1#A1"
+          }
+        ]
+      },
+      {
+        "id": "reading-9",
+        "title": "如何理解真实场景中的迁移",
+        "body": "把原表的每个任务作为最小比较单元，可以避免在平台平均值中遗漏精细操作的退步。实机对比控制了同平台的目标示范量，分别改变物体、桌面纹理和光照。能适应新物体不意味着能在低照明和新桌面同时出现时保持同样成功率。另一个限制是两套平台的任务和示范数量都不同，跨行差值不能当作平行夹爪相对灵巧手的优劣。更有意义的是在同一平台、同一任务内找出哪个扰动改变了相对次序，并结合失败录像判断是识别还是接触环节出了错。",
+        "sources": [
+          {
+            "label": "arXiv 2612.25745v1 · S6",
+            "url": "https://arxiv.org/html/2612.25745v1#S6"
+          }
+        ]
+      },
+      {
+        "id": "reading-10",
+        "title": "RoboTwin · Table 10 成功率",
+        "body": "RoboTwin 2.0 全部 50 个任务。Clean 与 Random 分别按任务取平均，C2R 指 Random 列。\nWeb-VLA 经网络预训练、多域中间训练和目标 Clean 适配。对照来自原文汇总，额外数据与搜索预算不同。\n对比 SLA，Clean 低 0.86 个百分点，而 Random 高 3.88 个百分点。Turn Switch 单项的 Random 是 52%，低于 SLA 的 62%，总排序没有在每项任务上复现。",
+        "sources": [
+          {
+            "label": "arXiv 2612.25745v1 · A1.T10",
+            "url": "https://arxiv.org/html/2612.25745v1#A1.T10"
+          }
+        ]
+      },
+      {
+        "id": "reading-11",
+        "title": "Web-VLA PiPER real · Table 1 成功率",
+        "body": "PiPER 双臂平行夹爪五任务。逐次改变物体、桌面纹理、光照。每方法每条件进行 20 次试验。\n每任务 50 条同分布遥操作示范，训练一个多任务策略。每项先平均三个扰动，再跨任务平均。\n最大提升来自未见物体。堆块在光照变化时从 50% 降至 45%，插管在纹理变化时也低五个百分点。这两个差距各相当于一次试验，值得保留但不宜过度归因。",
+        "sources": [
+          {
+            "label": "arXiv 2612.25745v1 · S5.T1",
+            "url": "https://arxiv.org/html/2612.25745v1#S5.T1"
+          }
+        ]
+      },
+      {
+        "id": "reading-12",
+        "title": "Web-VLA Sharpa real · Table 1 成功率",
+        "body": "Sharpa 双灵巧手测试喷水、折布、拧盖三项操作，每个扰动条件单独执行 20 次。\n每任务 100 条同分布示范，两种方法使用相同目标训练预算。\n平台平均提高 17.8 个百分点。拧盖遇到光照变化后，Web-VLA 为 35%，对照为 40%。应同时保留折布等大幅改善的结果和依赖精细手指接触的失败情形。",
+        "sources": [
+          {
+            "label": "arXiv 2612.25745v1 · S5.T1",
+            "url": "https://arxiv.org/html/2612.25745v1#S5.T1"
+          }
+        ]
+      }
+    ],
+    "coverage": {
+      "level": "deep",
+      "scope": "primary-methods-experiments",
+      "source": "https://arxiv.org/html/2612.25745v1"
+    },
+    "figures": [],
+    "tables": [
+      {
+        "title": "RoboTwin · Table 10（%）",
+        "columns": [
+          "方法或配置",
+          "Clean",
+          "Random"
+        ],
+        "rows": [
+          [
+            "ABot-M0",
+            "57.4",
+            "30.36"
+          ],
+          [
+            "OLA-Geo",
+            "82.96",
+            "33.64"
+          ],
+          [
+            "π0.5",
+            "70.66",
+            "46"
+          ],
+          [
+            "SLA",
+            "85.96",
+            "72.34"
+          ],
+          [
+            "Web-VLA",
+            "85.1",
+            "76.22"
+          ]
+        ],
+        "locator": "Table 10",
+        "caption": "RoboTwin 2.0 全部 50 个任务。Clean 与 Random 分别按任务取平均，C2R 指 Random 列。"
+      },
+      {
+        "title": "Web-VLA PiPER real · Table 1（%）",
+        "columns": [
+          "方法或配置",
+          "Objects",
+          "Texture",
+          "Light",
+          "Average"
+        ],
+        "rows": [
+          [
+            "π0.5",
+            "51",
+            "54",
+            "55",
+            "53.3"
+          ],
+          [
+            "Web-VLA",
+            "70",
+            "65",
+            "66",
+            "67"
+          ]
+        ],
+        "locator": "Table 1",
+        "caption": "PiPER 双臂平行夹爪五任务。逐次改变物体、桌面纹理、光照。每方法每条件进行 20 次试验。"
+      },
+      {
+        "title": "Web-VLA Sharpa real · Table 1（%）",
+        "columns": [
+          "方法或配置",
+          "Objects",
+          "Texture",
+          "Light",
+          "Average"
+        ],
+        "rows": [
+          [
+            "π0.5",
+            "31.7",
+            "41.7",
+            "43.3",
+            "38.9"
+          ],
+          [
+            "Web-VLA",
+            "56.7",
+            "60",
+            "53.3",
+            "56.7"
+          ]
+        ],
+        "locator": "Table 1",
+        "caption": "Sharpa 双灵巧手测试喷水、折布、拧盖三项操作，每个扰动条件单独执行 20 次。"
+      }
+    ],
+    "benchmarkReview": {
+      "status": "extracted",
+      "checkedAt": "2026-12-22",
+      "note": "已从 A1.T10、S5.T1 摘取与协议可对应的结果。内部对照、作者转引和官网提交分开展示。"
+    }
+  }
+}

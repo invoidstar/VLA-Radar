@@ -11,7 +11,7 @@
     "firstPublished": "2026-09-17",
     "dateNote": "日期采用 arXiv v1 提交日（UTC），不以修订日或本站收录日替代。",
     "collectionMonth": "2026-09",
-    "versionNote": "9月17日首次公开｜阅读 arXiv v1",
+    "versionNote": "已对照 arXiv 2609.19666v2 复查方法和实验。历史结果保留原版出处。",
     "topics": [
       "action",
       "pretraining"
@@ -43,6 +43,10 @@
       {
         "label": "官方项目页",
         "url": "https://wuji.tech/"
+      },
+      {
+        "url": "https://arxiv.org/html/2609.19666v2",
+        "label": "arXiv v2 正文"
       }
     ],
     "paperUrl": "https://arxiv.org/abs/2609.19666",
@@ -52,14 +56,14 @@
   "publication": {
     "firstArxivAt": "2026-09-17",
     "firstArxivSource": "https://arxiv.org/abs/2609.19666v1",
-    "latestArxivVersion": "v1",
-    "latestArxivAt": "2026-09-17",
+    "latestArxivVersion": "v2",
+    "latestArxivAt": "2026-12-18",
     "status": "preprint",
     "venue": "arXiv",
     "doi": "",
     "acceptedAt": null,
     "publishedAt": null,
-    "lastCheckedAt": "2026-12-02",
+    "lastCheckedAt": "2026-12-22",
     "history": [
       {
         "kind": "arxiv_first",
@@ -68,15 +72,23 @@
         "venue": "arXiv",
         "source": "https://arxiv.org/abs/2609.19666v1",
         "note": "arXiv Submission history v1；作为首次公开日期锁定。"
+      },
+      {
+        "kind": "arxiv_version",
+        "date": "2026-12-18",
+        "observedAt": "2026-12-22",
+        "venue": "",
+        "source": "https://arxiv.org/abs/2609.19666v2",
+        "note": "元数据版本 v2；并不表示已重读该版本。"
       }
     ],
     "alerts": []
   },
   "note": {
     "status": "expanded",
-    "updatedAt": "2026-09-24",
-    "verifiedAt": "2026-09-24",
-    "version": "arXiv:2609.19666v1（2026-09-17），action codec、SFT、DAgger、真实RL与消融；2026-09-24复核",
+    "updatedAt": "2026-12-22",
+    "verifiedAt": "2026-12-22",
+    "version": "arXiv 2609.19666v2 · 与上版正文及实验表逐项比对",
     "sections": [
       {
         "id": "problem",
@@ -198,12 +210,23 @@
             "url": "https://arxiv.org/html/2609.19666v1"
           }
         ]
+      },
+      {
+        "id": "revision-dec22",
+        "title": "v2 版本复核",
+        "body": "新版保留了逐任务适配、模仿学习后再做残差优化的实验设计。附录中 EMA 衰减仍为 0.99，每次运行约 12 小时。新版相应配置表删去了旧稿的训练硬件行，因此不能从这一时长反推新版使用的设备数，也不能将它与在线控制交互时间相加作为单次测试延迟。",
+        "sources": [
+          {
+            "label": "arXiv v2",
+            "url": "https://arxiv.org/html/2609.19666v2"
+          }
+        ]
       }
     ],
     "coverage": {
       "level": "deep",
       "scope": "primary-methods-experiments",
-      "source": "https://arxiv.org/html/2609.19666v1"
+      "source": "https://arxiv.org/html/2609.19666v2"
     },
     "figures": [],
     "tables": [
@@ -237,8 +260,8 @@
     ],
     "benchmarkReview": {
       "status": "protocol-unresolved",
-      "checkedAt": "2026-09-24",
-      "note": "五项真实高DoF任务为论文自定义协议；保留原始20-trial结果，不新建跨论文Benchmark。"
+      "checkedAt": "2026-12-22",
+      "note": "新版保留了逐任务适配、模仿学习后再做残差优化的实验设计。附录中 EMA 衰减仍为 0.99，每次运行约 12 小时。新版相应配置表删去了旧稿的训练硬件行，因此不能从这一时长反推新版使用的设备数，也不能将它与在线控制交互时间相加作为单次测试延迟。"
     }
   }
 }

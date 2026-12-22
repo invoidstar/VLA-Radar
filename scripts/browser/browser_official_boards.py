@@ -64,17 +64,11 @@ try:
         page.locator('.benchmark-official summary').click()
         check('Current official source SHA-pinned without stale lag notice',
             page.locator('.official-live-notice').count()==0)
-        page.wait_for_selector('[data-official-model="Q0-Preview"]',timeout=20000)
-        check('Official RoboDojo Q0 Preview ranks first after score sorting',
-            page.locator('[data-official-model="Q0-Preview"]').count()==1)
+        page.wait_for_selector('[data-official-model="PhysBrain-1.5-VLA-3B"]')
+        page.locator('[data-official-all]').click()
         page.wait_for_selector('[data-official-model="VPP2"]')
         check('VPP2 has previously verified paper linkage',
             'p125' in page.locator('[data-official-model="VPP2"] .official-paper-id').inner_text())
-        check('Official model without verified paper stays visible',
-            page.locator('[data-official-model="PhysicalRSI"]').count()==1)
-        # Earlier top-10 view is expected to hide older source-linked preview models.
-        # Expand the complete verified 66-item catalog before provenance assertions.
-        page.locator('[data-official-all]').click()
         check('Simate-beta stays unpublished despite official eval adapter',
             page.locator('[data-official-model="Simate-beta"] .official-model-status').count()==1 and
             page.locator('[data-official-model="Simate-beta"] .official-model-resource').count()==1 and
@@ -91,8 +85,14 @@ try:
         page.locator('[data-official-measure]').select_option('sr')
         check('RoboDojo SR is percent, never partial-progress Score',
             '32.26%' in page.locator('[data-official-model="VPP2"] .official-score').inner_text())
-        check('All 66 source-pinned simulation submissions visible',
-            page.locator('.official-table tbody tr').count()==66)
+        check('All 67 Open source-pinned simulation submissions visible',
+            page.locator('.official-table tbody tr').count()==67)
+        page.select_option('[data-official-group]','base')
+        page.locator('[data-official-all]').click()
+        check('No-Open group preserves unranked submissions',
+              page.locator('.official-table tbody tr').count()==27 and
+              page.locator('[data-official-model="HexaShell"] td').first.inner_text()=='—' and
+              page.locator('[data-official-model="PhysicalRSI"]').count()==1)
         show(page,'RoboDojo real')
         page.locator('.benchmark-official summary').click()
         check('Real current official 14 model source no stale warning',

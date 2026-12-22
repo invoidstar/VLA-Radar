@@ -72,14 +72,16 @@ def test_direct_official_robodojo_source_pinned_and_complete():
     ids={r["paper"]["id"] for r in records}
     boards={b["id"]:b for b in load_snapshots(ROOT, ids)}
     sim=boards["robodojo-sim"];real=boards["robodojo-real"]
-    assert len(sim["entries"])==66 and len(real["entries"])==14
-    assert sim["officialUpdatedAt"]==real["officialUpdatedAt"]=="2026-11-03"
+    assert len(sim["entries"])==94 and len(real["entries"])==14
+    assert sim["officialUpdatedAt"]==real["officialUpdatedAt"]=="2026-12-21"
     assert sim["sourceContentSha256"]==real["sourceContentSha256"]
     assert len(sim["sourceContentSha256"])==64
     assert sim["sourceRawPath"]==real["sourceRawPath"]
-    assert sim["entries"][0]["model"]=="Q0-Preview"
+    assert sum("Open" in x["values"] for x in sim["entries"]) == 67
+    assert sim["entries"][0]['sourceRank'] is None
+    assert sim["entries"][0]["model"]=="HexaShell"
     assert real["entries"][0]["model"]=="SLA-Preview"
-    assert sim["entries"][0]["values"]["Average"]=={"score":74.2,"sr":68.87}
+    assert sim["entries"][0]["values"]["Average"]=={"score":89.8,"sr":87.52}
     assert real["entries"][0]["values"]["Average"]=={"score":42.33,"sr":33.89}
     assert any(x["model"]=="PyRUA-Lean" for x in sim["entries"])
     assert all(x["rank"]==i for i,x in enumerate(sim["entries"],1))
@@ -88,7 +90,7 @@ def test_direct_official_robodojo_source_pinned_and_complete():
         return prefix+".json"
     output={}
     index=official_board_outputs(ROOT,output,ids,writer)
-    assert index["RoboDojo"]["entryCount"]==66
+    assert index["RoboDojo"]["entryCount"]==94
     assert index["RoboDojo real"]["entryCount"]==14
     assert "liveInfo" not in index["RoboDojo"]
     assert "liveInfo" not in index["RoboDojo real"]
