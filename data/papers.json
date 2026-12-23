@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-22",
+  "updatedAt": "2026-12-23",
   "title": "VLA Research Radar",
   "collection": "2019—2026 · 关键文献与近期研究",
   "description": "结合奠基性工作与近期成果，整理公开论文的方法、量化结论和证据边界；关键文献为编辑精选，不是引用量排名。",
@@ -63,6 +63,108 @@
     }
   ],
   "papers": [
+    {
+      "id": "p220",
+      "name": "π1",
+      "title": "π1: Action-native pre-training for long-horizon reasoning and dexterous control",
+      "team": "Physical Intelligence",
+      "venue": "技术报告",
+      "publicationType": "report",
+      "publicationStatus": "官方技术报告",
+      "firstPublished": "2026-12-16",
+      "dateNote": "以官方公告首发日为准。",
+      "collectionMonth": "2026-12",
+      "versionNote": "Physical Intelligence · 2026-12-16 技术报告 · 正文、实验与附录。",
+      "topics": [
+        "pretraining",
+        "action",
+        "memory",
+        "evaluation"
+      ],
+      "priority": "deep",
+      "evidence": "checked",
+      "evidenceNote": "核对作者原稿的实验设计和报告值，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "官方发布",
+          "url": "https://www.pi.website/blog/pi1"
+        },
+        {
+          "label": "技术报告",
+          "url": "https://www.pi.website/download/pi1.pdf"
+        }
+      ],
+      "paperUrl": "https://www.pi.website/download/pi1.pdf",
+      "arxiv": "",
+      "doi": "",
+      "tags": [
+        "PI1",
+        "π₁",
+        "动作原生预训练",
+        "任务时域",
+        "价值估计",
+        "吞吐量"
+      ],
+      "contribution": "把动作、未来视频和价值估计带入多模态预训练，在执行中交替进行语言推理与灵巧控制。",
+      "findings": "在同一组评测中，达到 50% 任务进度的拟合时域从 π0.7 的 39 秒升至 π1 的 6 分 53 秒。每小时完成量从 9.9 项升至 30.6 项。",
+      "limitations": "时域的单位是专家遥操作耗时，部分进度也计分。该指标不能直接回答整项任务一次成功的概率。",
+      "insight": "把机器人能承担多复杂的工作和一小时能完成多少工作分开，才看得出提升来自推理、恢复还是执行速度。",
+      "readingFocus": "动作与视频联合监督、优势条件、语言推理、长任务测量与吞吐量"
+    },
+    {
+      "id": "p219",
+      "name": "π0.7",
+      "title": "π0.7: a Steerable Generalist Robotic Foundation Model with Emergent Capabilities",
+      "team": "Physical Intelligence",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v2 预印本",
+      "firstPublished": "2026-04-16",
+      "dateNote": "采用 arXiv v1 日期。",
+      "collectionMonth": "2026-12",
+      "versionNote": "arXiv 2604.15483v2 · 正文、实验与附录。",
+      "topics": [
+        "pretraining",
+        "action",
+        "world",
+        "evaluation"
+      ],
+      "priority": "deep",
+      "evidence": "checked",
+      "evidenceNote": "核对作者原稿的实验设计和报告值，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv 首发",
+          "url": "https://arxiv.org/abs/2604.15483v1"
+        },
+        {
+          "label": "论文与附录 · v2",
+          "url": "https://arxiv.org/html/2604.15483v2"
+        },
+        {
+          "label": "官方介绍与演示",
+          "url": "https://www.pi.website/blog/pi07"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2604.15483v2",
+      "arxiv": "2604.15483",
+      "doi": "",
+      "tags": [
+        "PI0.7",
+        "π₀.₇",
+        "可控策略",
+        "子目标图像",
+        "跨本体迁移",
+        "语言指导"
+      ],
+      "contribution": "把子任务、视觉目标、轨迹属性和控制方式作为上下文，允许人或生成模型在执行过程中继续引导动作。",
+      "findings": "作者用打破数据偏好的指令、跨平台叠衣及新任务教学检查策略能否重组已有技能，分别比较自主执行与接受指导的结果。",
+      "limitations": "指导包含额外任务信息。不同实验的语言帮助、目标图来源及评分细则不同，不能合并成单一零样本成绩。",
+      "insight": "当同一动作可能服务多个目标时，把下一步意图显式写进条件，能将判断目标与准确操控这两类错误分开观察。",
+      "readingFocus": "上下文条件、世界模型生成子目标、跨本体迁移与人工指导的证据边界"
+    },
     {
       "id": "p187",
       "name": "Twin-DAgger",

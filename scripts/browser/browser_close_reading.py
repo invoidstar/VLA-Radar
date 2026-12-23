@@ -156,6 +156,11 @@ try:
                 page.locator('#'+eq['id']+' .source-jump').click()
                 yes(engine+" "+paper+" equation mapping",page.locator('.ax-active math').count()==1)
                 page.unroute("https://arxiv.org/**")
+            page.goto(base+'close-reading/p220/#FIG7',wait_until='domcontentloaded')
+            page.wait_for_selector('.report-location.ax-active[data-ref="FIG7"]')
+            yes(engine+' official report uses the exact page',
+                page.locator('#source-external').get_attribute('href')=='https://www.pi.website/download/pi1.pdf#page=9')
+            yes(engine+' report guide has no embedded documents',not page.locator('object,iframe,embed').count())
             context.close()
             browser.close()
         yes("no uncaught page errors",not errors)

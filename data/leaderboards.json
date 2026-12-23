@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-22",
+  "updatedAt": "2026-12-23",
   "settingCount": 8,
-  "resultCount": 102,
+  "resultCount": 111,
   "settings": [
     {
       "id": "sr-libero",
@@ -79,8 +79,12 @@
       "trackIds": [
         "cogact2-robotwin-50",
         "democritus-full",
+        "dexwac-twin",
         "directact-twin",
         "drift-wam-rt",
+        "far-wam-twin",
+        "gam-v1-robotwin50-single-task",
+        "kairos32-twin",
         "l1ft-twin",
         "lajepa-twin-full",
         "lawam-v1-robotwin",
@@ -89,11 +93,14 @@
         "robotwin2-flashvla-v1-pi05-all",
         "robotwin2-selfwam-27500",
         "sana-robot-twin",
+        "simvla-2-twin",
         "sla-v1-robotwin2-clean2500",
+        "swiftwam-c2r",
         "turbovla-v3-robotwin50-mixed",
-        "vigar-v1-robotwin-clean2500"
+        "vigar-v1-robotwin-clean2500",
+        "waim-twin"
       ],
-      "resultCount": 17
+      "resultCount": 24
     },
     {
       "id": "sr-robodojo",
@@ -113,8 +120,10 @@
       ],
       "trackIds": [
         "agent-on-guard-main",
+        "atom05-wam-dojo",
         "cosmos-latent-dojo-sr",
         "gowam-dojo-sr",
+        "lend-hands-dojo",
         "native-rua-dojo-sr",
         "pyrua-v2-robodojo-sim-author-sr",
         "robodojo-coap-v1-sim-sr",
@@ -124,7 +133,7 @@
         "sla-v1-robodojo-sim-sr",
         "steer-s1-dojo-sr"
       ],
-      "resultCount": 11
+      "resultCount": 13
     },
     {
       "id": "sr-robocasa",
@@ -1714,6 +1723,32 @@
       "rank": 5
     },
     {
+      "id": "r-far-wam-twin-8",
+      "paperId": "p211",
+      "method": "FAR DINOv3-H+",
+      "trackId": "far-wam-twin",
+      "values": {
+        "SR": 93.0,
+        "Clean": 93.3,
+        "Random": 92.7
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2612.07966v1#S4.T3",
+      "sourceVersion": "arXiv 2612.07966v1",
+      "locator": "Table 3 · FAR DINOv3-H+",
+      "attribution": "author-reported",
+      "trainingData": "含随机化条件的 27,500 条示范，两种测试条件等权。",
+      "evaluationNotes": "全量 RoboTwin 2.0，头部和双腕相机，任务上限四百至一千七百步。 数值来自论文，未独立复现。",
+      "supersedes": "",
+      "methodId": "fardinov3h",
+      "displayTier": "primary",
+      "sourceClass": "paper-reported",
+      "settingId": "sr-robotwin",
+      "sourceColumn": "Average",
+      "rank": 6
+    },
+    {
       "id": "r-robotwin2-selfwam-27500-selfwam",
       "paperId": "p021",
       "method": "SelfWAM",
@@ -1737,7 +1772,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robotwin",
       "sourceColumn": "Average",
-      "rank": 6
+      "rank": 7
     },
     {
       "id": "r-drift-wam-rt-4",
@@ -1763,7 +1798,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robotwin",
       "sourceColumn": "Average",
-      "rank": 7
+      "rank": 8
     },
     {
       "id": "r-l1ft-twin-6",
@@ -1789,7 +1824,33 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robotwin",
       "sourceColumn": "Average",
-      "rank": 8
+      "rank": 9
+    },
+    {
+      "id": "r-kairos32-twin-3",
+      "paperId": "p171",
+      "method": "Kairos 3.2 + Agent + WM",
+      "trackId": "kairos32-twin",
+      "values": {
+        "SR": 91.3,
+        "Clean": 92.8,
+        "Random": 89.9
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2612.00978v1#S5.T8",
+      "sourceVersion": "arXiv 2612.00978v1",
+      "locator": "Table 8 · Kairos 3.2 + Agent + WM",
+      "attribution": "author-reported",
+      "trainingData": "同一执行器比较无代理、代理在线下发指令、代理加世界模型候选筛选。",
+      "evaluationNotes": "RoboTwin 2.0 干净示范训练，分别测试干净和随机场景。 数值来自论文，未独立复现。",
+      "supersedes": "",
+      "methodId": "kairos32agentwm",
+      "displayTier": "primary",
+      "sourceClass": "paper-reported",
+      "settingId": "sr-robotwin",
+      "sourceColumn": "Average",
+      "rank": 10
     },
     {
       "id": "r-l1ft-twin-2",
@@ -1815,7 +1876,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robotwin",
       "sourceColumn": "Average",
-      "rank": 9
+      "rank": 10
     },
     {
       "id": "r-lawam-v1-robotwin-lawam",
@@ -1841,7 +1902,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robotwin",
       "sourceColumn": "Average",
-      "rank": 10
+      "rank": 12
     },
     {
       "id": "r-directact-twin-3",
@@ -1867,7 +1928,33 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robotwin",
       "sourceColumn": "Average",
-      "rank": 11
+      "rank": 13
+    },
+    {
+      "id": "r-simvla-2-twin-6",
+      "paperId": "p213",
+      "method": "SimVLA 2.0",
+      "trackId": "simvla-2-twin",
+      "values": {
+        "SR": 90.6,
+        "Clean": 94.0,
+        "Random": 87.2
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2611.39682v2#S4.SS2.SSS0.Px2.tab1",
+      "sourceVersion": "arXiv 2611.39682v2",
+      "locator": "Table 5 · SimVLA 2.0",
+      "attribution": "author-reported",
+      "trainingData": "双臂三视角训练，使用文章列出的对照。",
+      "evaluationNotes": "表五 RoboTwin 2.0，Easy 与 Hard 对应干净和随机评估。 数值来自论文，未独立复现。",
+      "supersedes": "",
+      "methodId": "simvla20",
+      "displayTier": "primary",
+      "sourceClass": "paper-reported",
+      "settingId": "sr-robotwin",
+      "sourceColumn": "Average",
+      "rank": 14
     },
     {
       "id": "r-robotwin2-flashvla-v1-pi05-all-flash",
@@ -1893,7 +1980,33 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robotwin",
       "sourceColumn": "Average",
-      "rank": 12
+      "rank": 15
+    },
+    {
+      "id": "r-dexwac-twin-6",
+      "paperId": "p197",
+      "method": "DexWAC BoN",
+      "trackId": "dexwac-twin",
+      "values": {
+        "SR": 90.2,
+        "Clean": 90.1,
+        "Random": 90.2
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2611.32654v2#S5.T2",
+      "sourceVersion": "arXiv 2611.32654v2",
+      "locator": "Table 2 · DexWAC BoN",
+      "attribution": "author-reported",
+      "trainingData": "其余任务直接运行预训练策略，保留论文报告的平均列。",
+      "evaluationNotes": "RoboTwin 2.0 全五十项。预训练成功率低于 85% 的任务才进行四选一。 数值来自论文，未独立复现。",
+      "supersedes": "",
+      "methodId": "dexwacbon",
+      "displayTier": "primary",
+      "sourceClass": "paper-reported",
+      "settingId": "sr-robotwin",
+      "sourceColumn": "Average",
+      "rank": 16
     },
     {
       "id": "r-turbovla-v3-robotwin-mixed-ours",
@@ -1919,7 +2032,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robotwin",
       "sourceColumn": "Average",
-      "rank": 13
+      "rank": 17
     },
     {
       "id": "r-sana-robot-twin-3",
@@ -1945,7 +2058,33 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robotwin",
       "sourceColumn": "Average",
-      "rank": 14
+      "rank": 18
+    },
+    {
+      "id": "r-waim-twin-3",
+      "paperId": "p180",
+      "method": "WAIM",
+      "trackId": "waim-twin",
+      "values": {
+        "SR": 81.5,
+        "Clean": 89.6,
+        "Random": 73.4
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2612.26898v1#S4.T2",
+      "sourceVersion": "arXiv 2612.26898v1",
+      "locator": "Table 2 · WAIM",
+      "attribution": "author-reported",
+      "trainingData": "WAIM 同时使用其他来源数据。",
+      "evaluationNotes": "RoboTwin 2.0 只用干净场景示范，分别测试干净和随机化环境。 数值来自论文，未独立复现。",
+      "supersedes": "",
+      "methodId": "waim",
+      "displayTier": "primary",
+      "sourceClass": "paper-reported",
+      "settingId": "sr-robotwin",
+      "sourceColumn": "Average",
+      "rank": 19
     },
     {
       "id": "r-sla-v1-robotwin-ours",
@@ -1971,7 +2110,33 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robotwin",
       "sourceColumn": "Average",
-      "rank": 15
+      "rank": 20
+    },
+    {
+      "id": "r-swiftwam-c2r-5",
+      "paperId": "p161",
+      "method": "SwiftWAM 3D",
+      "trackId": "swiftwam-c2r",
+      "values": {
+        "SR": 78.73,
+        "Clean": 85.36,
+        "Random": 72.1
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2612.29342v1#S4.T1",
+      "sourceVersion": "arXiv 2612.29342v1",
+      "locator": "Table 1 · SwiftWAM 3D",
+      "attribution": "author-reported",
+      "trainingData": "Clean 每任务 50 条干净示范。2D 添加像素增强，3D 用干净轨迹重渲染。单独列出异步执行与参数配平组。",
+      "evaluationNotes": "RoboTwin 2.0 C2R，50 项任务，Easy 与 Hard 各每任务 100 回合，按两列等权平均。 原文报告，未独立复现。",
+      "supersedes": "",
+      "methodId": "swiftwam3d",
+      "displayTier": "primary",
+      "sourceClass": "paper-reported",
+      "settingId": "sr-robotwin",
+      "sourceColumn": "Average",
+      "rank": 21
     },
     {
       "id": "r-vigar-v1-robotwin-main",
@@ -1997,7 +2162,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robotwin",
       "sourceColumn": "Average",
-      "rank": 16
+      "rank": 22
     },
     {
       "id": "r-native-rua-twin-3",
@@ -2023,7 +2188,33 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robotwin",
       "sourceColumn": "Average",
-      "rank": 17
+      "rank": 23
+    },
+    {
+      "id": "r-gam-v1-robotwin-ours",
+      "paperId": "p104",
+      "method": "GAM",
+      "trackId": "gam-v1-robotwin50-single-task",
+      "values": {
+        "SR": 55.29,
+        "Clean": 62.96,
+        "Random": 47.62
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-09-24",
+      "source": "https://arxiv.org/html/2609.23863v1",
+      "sourceVersion": "arXiv 2609.23863v1",
+      "locator": "Table I",
+      "attribution": "author-reported",
+      "trainingData": "One policy per task; 50 clean-scene demonstrations per task. Grounding backbone adapted to RoboTwin rendered domain then frozen; only action head trained.",
+      "evaluationNotes": "100 rollouts per task in Easy/Clean and Hard/Random; no randomized scenes seen during action-policy training.",
+      "supersedes": "",
+      "methodId": "gam",
+      "displayTier": "paper",
+      "sourceClass": "paper-reported",
+      "settingId": "sr-robotwin",
+      "sourceColumn": "Average",
+      "rank": 24
     },
     {
       "id": "r-coap-v1-robodojo-sim-sr",
@@ -2258,6 +2449,35 @@
       "rank": 8
     },
     {
+      "id": "r-atom05-wam-dojo-8",
+      "paperId": "p207",
+      "method": "Atom-0.5 II",
+      "trackId": "atom05-wam-dojo",
+      "values": {
+        "SR": 16.24,
+        "Generalization": null,
+        "Precision": 17.25,
+        "Long-Horizon": 28.5,
+        "Memory": 14.78,
+        "Open": 3.25
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2612.15177v1#S6.T1",
+      "sourceVersion": "arXiv 2612.15177v1",
+      "locator": "Table 1 · Atom-0.5 II",
+      "attribution": "author-reported",
+      "trainingData": "分别使用第一、第二阶段初始化，再按目标任务训练。",
+      "evaluationNotes": "RoboDojo 把泛化拆为标准和随机场景，保留原表汇总列与完整成功率。 数值来自论文，未独立复现。 原表分别列出标准与随机泛化，未给合并泛化值。总体按作者 Average 列。",
+      "supersedes": "",
+      "methodId": "atom05ii",
+      "displayTier": "primary",
+      "sourceClass": "paper-reported",
+      "settingId": "sr-robodojo",
+      "sourceColumn": "Average",
+      "rank": 9
+    },
+    {
       "id": "r-sla-v1-robodojo-sim-sr-ours",
       "paperId": "p148",
       "method": "SLA",
@@ -2284,7 +2504,36 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robodojo",
       "sourceColumn": "Average",
-      "rank": 9
+      "rank": 10
+    },
+    {
+      "id": "r-lend-hands-dojo-7",
+      "paperId": "p208",
+      "method": "Lend Me Your Hands",
+      "trackId": "lend-hands-dojo",
+      "values": {
+        "SR": 7.38,
+        "Generalization": null,
+        "Precision": 7.25,
+        "Long-Horizon": 15.92,
+        "Memory": 4.89,
+        "Open": 0.67
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-22",
+      "source": "https://arxiv.org/html/2612.15069v2#A7.T17",
+      "sourceVersion": "arXiv 2612.15069v2",
+      "locator": "Table 17 · Lend Me Your Hands",
+      "attribution": "author-reported",
+      "trainingData": "用同一第一视角预训练模型做下游训练，取左侧成功率。",
+      "evaluationNotes": "42 个基础任务与 12 个随机化变体，三个种子共 6,300 次。 数值来自论文，未独立复现。 总值按原表 Overall 抄录。标准与随机泛化分别报告，先将其等权合并再对五类取均值，无法复算该总值。",
+      "supersedes": "",
+      "methodId": "lendmeyourhands",
+      "displayTier": "primary",
+      "sourceClass": "paper-reported",
+      "settingId": "sr-robodojo",
+      "sourceColumn": "Overall",
+      "rank": 11
     },
     {
       "id": "r-gowam-dojo-sr-2",
@@ -2313,7 +2562,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robodojo",
       "sourceColumn": "Average",
-      "rank": 10
+      "rank": 12
     },
     {
       "id": "r-cosmos-latent-dojo-sr-2",
@@ -2342,7 +2591,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robodojo",
       "sourceColumn": "Average",
-      "rank": 11
+      "rank": 13
     },
     {
       "id": "r-kairos32-casa-1",

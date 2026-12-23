@@ -2,45 +2,170 @@
   "schemaVersion": 1,
   "id": "robotwin2",
   "benchmark": "RoboTwin",
-  "capturedAt": "2026-10-22",
-  "officialUpdatedAt": "2026-10-21",
+  "capturedAt": "2026-12-23",
+  "officialUpdatedAt": "2026-12-02",
   "sourceUrl": "https://robotwin-platform.github.io/data/robotwin_leaderboard.json",
-  "sourceRepoUrl": "https://github.com/RoboTwin-Platform/RoboTwin-Platform.github.io/blob/49ab2255e4fcaa16fc3608b9326cc081dbd9dca8/data/robotwin_leaderboard.json",
-  "sourceRepoRevision": "49ab2255e4fcaa16fc3608b9326cc081dbd9dca8",
-  "sourceBlobSha": "ff882227fa2119ccb2d9a83d3986261739dfcdbb",
+  "sourceRepoUrl": "https://github.com/RoboTwin-Platform/RoboTwin-Platform.github.io/blob/293893a47090320f7b29d1b58ca4f466b29ff75c/data/robotwin_leaderboard.json",
+  "sourceRepoRevision": "293893a47090320f7b29d1b58ca4f466b29ff75c",
+  "sourceBlobSha": "18db3d8d0dfcc8e7adc8015c7456067e24adc4df",
   "provenance": "RoboTwin 2.0 official machine-readable leaderboard, evaluated via XPolicyLab",
   "sourceOfRecord": "RoboTwin Team",
   "boardUrl": "https://robotwin-platform.github.io/leaderboard",
   "metricSchema": "clean-random",
   "ranking": "Average (Clean + Random) / 2",
-  "evaluation": "Aloha-AgileX; 50 tasks; 2,500 Clean demonstrations; 100 trials/task under Clean and Random; separate Co-train / per-task SFT track",
+  "evaluation": "Aloha-AgileX · 50 项任务 · 2,500 条 Clean 示范 · 每个任务每种环境 100 次",
   "columns": [
     "Average",
     "Clean",
     "Random"
   ],
-  "notes": "2026-10-21官方机器可读快照：27条原始模型提交，含新增CloudRobo-WM和MWA-Phoenix，保留源记录精度、排序与Co-train/Single类别。此榜为官方2,500条Clean共同预算，和论文27,500条混合示范不直接同榜；来源提交不意味着已核验对应论文。",
+  "notes": "官网按 Clean 和 Random 两项均值的算术平均排序。深度输入指推理时使用实测深度。带星号的附加条件见各自提交。",
   "entries": [
     {
-      "model": "CloudRobo-WM",
-      "sourceEntryId": "cotrain:CloudRobo_WM",
+      "model": "Noe-0-Preview",
+      "sourceEntryId": "cotrain:Noe_0_Preview",
       "rank": 1,
+      "track": "cotrain",
+      "contributor": "Noematrix",
+      "listedAt": "26.12.02",
+      "depth": false,
+      "values": {
+        "Clean": 94.3,
+        "Random": 87.44,
+        "Average": 90.87
+      },
+      "training_note": "Of 2,500 generated clean demonstrations, 31 were excluded during preparation, 50 were held out for validation, and 2,419 were used for posttraining.",
+      "evaluation_note": "Submitter-reported results on RoboTwin 6e75b8b using the released cuRobo reproducibility patch and the first 100 valid episodes per task and condition in seed order.",
+      "result_status": "submitter-reported",
+      "source_url": "https://github.com/XPolicyLab/XPolicyLab/pull/271",
+      "report_url": "https://huggingface.co/NoematrixTeam/Noe-0-Preview-RoboTwin2.0#training",
+      "project_url": "https://lab.noematrix.ai/blog/1-noe-0-research-preview/"
+    },
+    {
+      "model": "HumanWAM-Goal",
+      "sourceEntryId": "cotrain:HumanWAM_Goal",
+      "rank": 2,
+      "track": "cotrain",
+      "contributor": "Open-HumanWAM Team (DAGroup, PKU)",
+      "listedAt": "26.11.20",
+      "depth": false,
+      "values": {
+        "Clean": 92.66,
+        "Random": 86.5,
+        "Average": 89.58
+      },
+      "annotation": "Visual steering: uses externally generated goal images from GPT Image 2.5 at inference. The published generation procedure includes task-specific agent-generated reference annotations.",
+      "evaluation_note": "Visual steering: uses externally generated goal images from GPT Image 2.5 at inference. The published generation procedure includes task-specific agent-generated reference annotations.",
+      "result_status": "submitter-reported",
+      "source_url": "https://github.com/XPolicyLab/XPolicyLab/pull/232",
+      "report_url": "https://arxiv.org/html/2611.06817v2"
+    },
+    {
+      "model": "CloudRobo-WM",
+      "sourceEntryId": "cotrain:CloudRobo_WM_1_2",
+      "rank": 3,
+      "track": "cotrain",
+      "contributor": "CloudRobo Team",
+      "listedAt": "26.11.15",
+      "depth": false,
+      "values": {
+        "Clean": 95.28,
+        "Random": 82.68,
+        "Average": 88.98
+      }
+    },
+    {
+      "model": "Motubrain 2.0",
+      "sourceEntryId": "cotrain:Motubrain_2_0",
+      "rank": 4,
+      "track": "cotrain",
+      "contributor": "Motubrain",
+      "listedAt": "26.11.26",
+      "depth": true,
+      "values": {
+        "Clean": 91.42,
+        "Random": 83.16,
+        "Average": 87.29
+      }
+    },
+    {
+      "model": "Awomo-0.6",
+      "sourceEntryId": "cotrain:Awomo_0_6",
+      "rank": 5,
+      "track": "cotrain",
+      "contributor": "Awomo",
+      "listedAt": "26.11.14",
+      "depth": false,
+      "values": {
+        "Clean": 88.16,
+        "Random": 84.78,
+        "Average": 86.47
+      }
+    },
+    {
+      "model": "GO-3 Nano Preview",
+      "sourceEntryId": "cotrain:GO_3_Nano_preview",
+      "rank": 6,
+      "track": "cotrain",
+      "contributor": "AGIBOT",
+      "listedAt": "26.10.25",
+      "depth": false,
+      "values": {
+        "Clean": 88.54,
+        "Random": 81.48,
+        "Average": 85.01
+      }
+    },
+    {
+      "model": "PrismWAM*",
+      "sourceEntryId": "cotrain:PrismWAM_Star",
+      "rank": 7,
+      "track": "cotrain",
+      "contributor": "THU & NVIDIA",
+      "listedAt": "26.10.23",
+      "depth": true,
+      "values": {
+        "Clean": 91.84,
+        "Random": 75.5,
+        "Average": 83.67
+      }
+    },
+    {
+      "model": "PICA-WAM",
+      "sourceEntryId": "cotrain:PICA_WAM",
+      "rank": 8,
+      "track": "cotrain",
+      "contributor": "Yude Zou",
+      "listedAt": "26.10.30",
+      "depth": false,
+      "values": {
+        "Clean": 90.68,
+        "Random": 74.7,
+        "Average": 82.69
+      }
+    },
+    {
+      "model": "CloudRobo-WM-Preview",
+      "sourceEntryId": "cotrain:CloudRobo_WM",
+      "rank": 9,
       "track": "cotrain",
       "contributor": "CloudRobo Team",
       "listedAt": "26.10.19",
+      "depth": false,
       "values": {
         "Clean": 88.9,
-        "Random": 75,
+        "Random": 75.0,
         "Average": 81.95
       }
     },
     {
       "model": "MWA-Phoenix",
       "sourceEntryId": "cotrain:MWA_Phoenix",
-      "rank": 2,
+      "rank": 10,
       "track": "cotrain",
       "contributor": "Anyverse & OpenPhoenix",
       "listedAt": "26.10.21",
+      "depth": false,
       "values": {
         "Clean": 86.54,
         "Random": 72.42,
@@ -48,12 +173,31 @@
       }
     },
     {
+      "model": "SLA",
+      "sourceEntryId": "cotrain:SLA",
+      "rank": 11,
+      "track": "cotrain",
+      "contributor": "HKUST(GZ) & OLA",
+      "listedAt": "26.11.14",
+      "depth": false,
+      "values": {
+        "Clean": 85.96,
+        "Random": 72.34,
+        "Average": 79.15
+      },
+      "paperLink": {
+        "paperId": "p148",
+        "relation": "同名方法的研究背景。官网提交的权重与训练条件以官网为准。"
+      }
+    },
+    {
       "model": "PatchWAM",
       "sourceEntryId": "cotrain:PatchWAM",
-      "rank": 3,
+      "rank": 12,
       "track": "cotrain",
       "contributor": "PatchWAM Team",
       "listedAt": "26.10.02",
+      "depth": false,
       "values": {
         "Clean": 91.56,
         "Random": 66.72,
@@ -67,10 +211,11 @@
     {
       "model": "ME-Dex-1.0",
       "sourceEntryId": "cotrain:ME_Dex_1_0",
-      "rank": 4,
+      "rank": 13,
       "track": "cotrain",
       "contributor": "Li Auto Inc.",
       "listedAt": "26.09.24",
+      "depth": false,
       "values": {
         "Clean": 89.58,
         "Random": 68.12,
@@ -82,14 +227,29 @@
       }
     },
     {
+      "model": "EWAM",
+      "sourceEntryId": "cotrain:EWAM",
+      "rank": 14,
+      "track": "cotrain",
+      "contributor": "EWAM Team",
+      "listedAt": "26.10.29",
+      "depth": false,
+      "values": {
+        "Clean": 82.16,
+        "Random": 72.08,
+        "Average": 77.12
+      }
+    },
+    {
       "model": "ViGAR",
       "sourceEntryId": "cotrain:ViGAR",
-      "rank": 5,
+      "rank": 15,
       "track": "cotrain",
       "contributor": "PKU DAGroup & AGIBOT",
       "listedAt": "26.10.11",
+      "depth": false,
       "values": {
-        "Clean": 82,
+        "Clean": 82.0,
         "Random": 67.02,
         "Average": 74.51
       },
@@ -101,10 +261,11 @@
     {
       "model": "UniWAM",
       "sourceEntryId": "cotrain:UniWAM",
-      "rank": 6,
+      "rank": 16,
       "track": "cotrain",
       "contributor": "OLA-HKUSTGZ",
       "listedAt": "26.09.01",
+      "depth": false,
       "values": {
         "Clean": 75.12,
         "Random": 67.56,
@@ -112,12 +273,27 @@
       }
     },
     {
+      "model": "PrismWAM",
+      "sourceEntryId": "cotrain:PrismWAM",
+      "rank": 17,
+      "track": "cotrain",
+      "contributor": "THU & NVIDIA",
+      "listedAt": "26.10.23",
+      "depth": true,
+      "values": {
+        "Clean": 87.98,
+        "Random": 53.16,
+        "Average": 70.57
+      }
+    },
+    {
       "model": "GigaBrain-0.7",
       "sourceEntryId": "cotrain:GigaBrain_0_7",
-      "rank": 7,
+      "rank": 18,
       "track": "cotrain",
       "contributor": "GigaAI",
       "listedAt": "26.08.15",
+      "depth": false,
       "values": {
         "Clean": 66.8,
         "Random": 67.92,
@@ -125,12 +301,27 @@
       }
     },
     {
+      "model": "WorldLA",
+      "sourceEntryId": "cotrain:WorldLA",
+      "rank": 19,
+      "track": "cotrain",
+      "contributor": "ISCAS",
+      "listedAt": "26.10.24",
+      "depth": false,
+      "values": {
+        "Clean": 82.18,
+        "Random": 46.74,
+        "Average": 64.46
+      }
+    },
+    {
       "model": "WorldScape Policy 2.0",
       "sourceEntryId": "cotrain:WorldScape_Policy_2_0",
-      "rank": 8,
+      "rank": 20,
       "track": "cotrain",
       "contributor": "ManiFold AI",
       "listedAt": "26.09.24",
+      "depth": false,
       "values": {
         "Clean": 84.92,
         "Random": 38.5,
@@ -140,10 +331,11 @@
     {
       "model": "4D-WAM",
       "sourceEntryId": "cotrain:4D_WAM",
-      "rank": 9,
+      "rank": 21,
       "track": "cotrain",
       "contributor": "OpenHelix Robotics",
       "listedAt": "26.08.18",
+      "depth": false,
       "values": {
         "Clean": 81.5,
         "Random": 41.8,
@@ -153,23 +345,29 @@
     {
       "model": "π0.5",
       "sourceEntryId": "cotrain:Pi_05",
-      "rank": 10,
+      "rank": 22,
       "track": "cotrain",
       "contributor": "RoboTwin Team",
       "listedAt": "26.08.10",
+      "depth": false,
       "values": {
         "Clean": 70.66,
-        "Random": 46,
+        "Random": 46.0,
         "Average": 58.33
+      },
+      "paperLink": {
+        "paperId": "p072",
+        "relation": "同名方法的研究背景。官网提交的权重与训练条件以官网为准。"
       }
     },
     {
       "model": "OLA-Geo",
       "sourceEntryId": "cotrain:OLA_Geo",
-      "rank": 11,
+      "rank": 23,
       "track": "cotrain",
       "contributor": "OLA-HKUSTGZ",
       "listedAt": "26.09.01",
+      "depth": false,
       "values": {
         "Clean": 82.96,
         "Random": 33.64,
@@ -179,10 +377,11 @@
     {
       "model": "Spatial Forcing",
       "sourceEntryId": "cotrain:Spatial_Forcing",
-      "rank": 12,
+      "rank": 24,
       "track": "cotrain",
       "contributor": "RoboTwin Team",
       "listedAt": "26.08.17",
+      "depth": false,
       "values": {
         "Clean": 77.18,
         "Random": 26.74,
@@ -192,10 +391,11 @@
     {
       "model": "X-WAM",
       "sourceEntryId": "cotrain:X_WAM",
-      "rank": 13,
+      "rank": 25,
       "track": "cotrain",
       "contributor": "RoboTwin Team",
       "listedAt": "26.08.10",
+      "depth": false,
       "values": {
         "Clean": 69.98,
         "Random": 25.84,
@@ -205,10 +405,11 @@
     {
       "model": "X-VLA",
       "sourceEntryId": "cotrain:X_VLA",
-      "rank": 14,
+      "rank": 26,
       "track": "cotrain",
       "contributor": "RoboTwin Team",
       "listedAt": "26.08.10",
+      "depth": false,
       "values": {
         "Clean": 67.96,
         "Random": 20.95,
@@ -218,10 +419,11 @@
     {
       "model": "Abot-M0",
       "sourceEntryId": "cotrain:Abot_M0",
-      "rank": 15,
+      "rank": 27,
       "track": "cotrain",
       "contributor": "RoboTwin Team",
       "listedAt": "26.08.17",
+      "depth": false,
       "values": {
         "Clean": 57.4,
         "Random": 30.36,
@@ -231,10 +433,11 @@
     {
       "model": "EventVLA",
       "sourceEntryId": "cotrain:EventVLA",
-      "rank": 16,
+      "rank": 28,
       "track": "cotrain",
       "contributor": "RoboTwin Team",
       "listedAt": "26.08.10",
+      "depth": false,
       "values": {
         "Clean": 65.58,
         "Random": 15.74,
@@ -244,36 +447,47 @@
     {
       "model": "Xiaomi Robotics-0",
       "sourceEntryId": "cotrain:Xiaomi_Robotics_0",
-      "rank": 17,
+      "rank": 29,
       "track": "cotrain",
       "contributor": "RoboTwin Team",
       "listedAt": "26.08.10",
+      "depth": false,
       "values": {
         "Clean": 62.86,
         "Random": 18.22,
         "Average": 40.54
+      },
+      "paperLink": {
+        "paperId": "p112",
+        "relation": "同名方法的研究背景。官网提交的权重与训练条件以官网为准。"
       }
     },
     {
       "model": "FastWAM",
       "sourceEntryId": "cotrain:FastWAM",
-      "rank": 18,
+      "rank": 30,
       "track": "cotrain",
       "contributor": "RoboTwin Team",
       "listedAt": "26.08.10",
+      "depth": false,
       "values": {
         "Clean": 77.76,
         "Random": 1.92,
         "Average": 39.84
+      },
+      "paperLink": {
+        "paperId": "p078",
+        "relation": "同名方法的研究背景。官网提交的权重与训练条件以官网为准。"
       }
     },
     {
       "model": "GalaxeaVLA",
       "sourceEntryId": "cotrain:GalaxeaVLA",
-      "rank": 19,
+      "rank": 31,
       "track": "cotrain",
       "contributor": "RoboTwin Team",
       "listedAt": "26.08.17",
+      "depth": false,
       "values": {
         "Clean": 62.72,
         "Random": 12.72,
@@ -283,10 +497,11 @@
     {
       "model": "Discrete Forcing",
       "sourceEntryId": "cotrain:Discrete_Forcing",
-      "rank": 20,
+      "rank": 32,
       "track": "cotrain",
       "contributor": "OpenHelix Team",
       "listedAt": "26.10.10",
+      "depth": false,
       "values": {
         "Clean": 59.32,
         "Random": 11.2,
@@ -296,10 +511,11 @@
     {
       "model": "AHA-WAM",
       "sourceEntryId": "cotrain:AHA_WAM",
-      "rank": 21,
+      "rank": 33,
       "track": "cotrain",
       "contributor": "RoboTwin Team",
       "listedAt": "26.08.10",
+      "depth": false,
       "values": {
         "Clean": 64.32,
         "Random": 3.2,
@@ -309,36 +525,47 @@
     {
       "model": "π0",
       "sourceEntryId": "sft:π0",
-      "rank": 22,
+      "rank": 34,
       "track": "sft",
       "contributor": "RoboTwin Team",
       "listedAt": "25.08.04",
+      "depth": false,
       "values": {
         "Clean": 46.42,
         "Random": 16.34,
         "Average": 31.38
+      },
+      "paperLink": {
+        "paperId": "p066",
+        "relation": "同名方法的研究背景。官网提交的权重与训练条件以官网为准。"
       }
     },
     {
       "model": "DP3",
       "sourceEntryId": "sft:DP3",
-      "rank": 23,
+      "rank": 35,
       "track": "sft",
       "contributor": "RoboTwin Team",
       "listedAt": "25.08.04",
+      "depth": true,
       "values": {
         "Clean": 55.24,
         "Random": 4.96,
         "Average": 30.1
+      },
+      "paperLink": {
+        "paperId": "p085",
+        "relation": "同名方法的研究背景。官网提交的权重与训练条件以官网为准。"
       }
     },
     {
       "model": "starVLA",
       "sourceEntryId": "cotrain:starVLA",
-      "rank": 24,
+      "rank": 36,
       "track": "cotrain",
       "contributor": "RoboTwin Team",
       "listedAt": "26.08.17",
+      "depth": false,
       "values": {
         "Clean": 46.52,
         "Random": 3.16,
@@ -348,41 +575,58 @@
     {
       "model": "RDT",
       "sourceEntryId": "sft:RDT",
-      "rank": 25,
+      "rank": 37,
       "track": "sft",
       "contributor": "RoboTwin Team",
       "listedAt": "25.08.04",
+      "depth": false,
       "values": {
         "Clean": 34.5,
         "Random": 13.72,
         "Average": 24.11
+      },
+      "paperLink": {
+        "paperId": "p065",
+        "relation": "同名方法的研究背景。官网提交的权重与训练条件以官网为准。"
       }
     },
     {
       "model": "ACT",
       "sourceEntryId": "sft:ACT",
-      "rank": 26,
+      "rank": 38,
       "track": "sft",
       "contributor": "RoboTwin Team",
       "listedAt": "25.08.04",
+      "depth": false,
       "values": {
         "Clean": 29.74,
         "Random": 1.74,
         "Average": 15.74
+      },
+      "paperLink": {
+        "paperId": "p056",
+        "relation": "同名方法的研究背景。官网提交的权重与训练条件以官网为准。"
       }
     },
     {
       "model": "DP",
       "sourceEntryId": "sft:DP",
-      "rank": 27,
+      "rank": 39,
       "track": "sft",
       "contributor": "RoboTwin Team",
       "listedAt": "25.08.04",
+      "depth": false,
       "values": {
         "Clean": 28.04,
         "Random": 0.64,
         "Average": 14.34
+      },
+      "paperLink": {
+        "paperId": "p055",
+        "relation": "同名方法的研究背景。官网提交的权重与训练条件以官网为准。"
       }
     }
-  ]
+  ],
+  "sourceContentSha256": "ca346a5172060828cc51b7332efb53845f1d164c4fb37d01082262da9b577add",
+  "sourceRawPath": "maintenance/source-snapshots/robotwin-leaderboard-20261202.json"
 }

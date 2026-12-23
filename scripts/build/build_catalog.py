@@ -13,7 +13,7 @@ from paper_relations import load_relations,build_relation_views
 from reproducibility import load_reproducibility,build_reproducibility_views
 from sr_boards import outputs as sr_outputs
 from benchmark_quality import apply_quality
-from official_boards import load_snapshots
+from official_boards import official_board_outputs
 from benchmark_taxonomy import load_taxonomy
 from experience_build import outputs as experience_outputs
 from tools_build import outputs as tools_outputs
@@ -127,9 +127,8 @@ def outputs(root):
     out['data/catalog.json']=dumps({'schemaVersion':1,**meta,'papers':summaries}) # old integrations
     searchkeys={'id','name','title','team','tags','topics','contribution','findings','insight','limitations','venue','publicationStatus','arxiv','firstPublished'}
     searchurl=hashed('data/search-index',{'schemaVersion':1,'topics':m['topics'],'papers':[{k:r['paper'][k] for k in sorted(searchkeys)} for r in records]},out)
-    # Source snapshots and the coverage map remain research evidence, never extra leaderboards.
-    load_snapshots(root,paper_ids)
-    boardurl,leaderboards=sr_outputs(root,m['updatedAt'],comparison_tracks,comparison_results,out,hashed)
+    official=official_board_outputs(root,out,paper_ids,hashed)
+    boardurl,leaderboards=sr_outputs(root,m['updatedAt'],comparison_tracks,comparison_results,out,hashed,official)
     experience,indexurl=experience_outputs(root,records,comparison_tracks,comparison_results);out.update(experience)
     tools,toolsurl=tools_outputs(root,records,comparison_tracks,comparison_results,experience,indexurl);out.update(tools)
     # V3.1: validate each original paragraph/source pointer and emit only public commentary shards.

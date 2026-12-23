@@ -200,7 +200,7 @@
     try{
       const data=await loadBoards();if(token!==boardToken)return;
       await global.RadarBenchmarkSettings.render(host,{
-        data,query:new URLSearchParams(location.search),isCurrent:()=>token===boardToken,papers:boardPapers,loadSetting
+        data,query:new URLSearchParams(location.search),isCurrent:()=>token===boardToken,papers:boardPapers,loadSetting,loadJson:getJson
       });
     }catch(err){if(token!==boardToken)return;host.innerHTML='<div class="research-empty"><h2>榜单暂未载入</h2><p>请刷新重试。未载入不代表没有结果或分数为零。</p><button id="retry-board" class="btn">重试</button></div>';host.querySelector('#retry-board').onclick=()=>renderBoards(host);console.warn('Leaderboard:',err.message);}
   }

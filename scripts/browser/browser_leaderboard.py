@@ -185,6 +185,8 @@ try:
 
         page.locator('[data-setting-dataset="RoboTwin"]').click()
         page.wait_for_selector('.sr-board[data-dataset="RoboTwin"] #bf-plot [data-report]')
+        page.locator('[data-scope="paper"]').click()
+        page.wait_for_selector('.sr-board[data-source="paper"] [data-report]')
         twin_ids=visible_ids(page)
         accepted={r['id'] for r in boards['results'] if r['settingId']==settings['RoboTwin']['id']}
         yes('RoboTwin replaces LIBERO reports',len(twin_ids)==min(10,len(accepted)) and set(twin_ids)<=accepted)

@@ -32,7 +32,7 @@ def test_series_membership_covers_initial_verified_families():
     assert byid["series-xiaomi-robotics"]["paperIds"]==["p112","p004"]
     assert set(byid["series-qwen-robotics"]["paperIds"])=={"p113","p114","p115","p116"}
     assert set(byid["series-openvla"]["paperIds"])=={"p064","p069"}
-    assert set(byid["series-pi"]["paperIds"])=={"p066","p072"}
+    assert set(byid["series-pi"]["paperIds"])=={"p066","p067","p072","p075","p219","p220"}
     assert set(byid["series-rvt"]["paperIds"])=={"p086","p087"}
     assert set(byid["series-rt"]["paperIds"])=={"p052","p058"}
 

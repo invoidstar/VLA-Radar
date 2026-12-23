@@ -3,7 +3,7 @@ import copy
 import json
 import unittest
 from pathlib import Path
-from scripts.build.sr_boards import project
+from scripts.build.sr_boards import project, components
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -39,6 +39,19 @@ class SRBoardTests(unittest.TestCase):
                 rows[0].update(patch)
                 with self.assertRaises(ValueError):
                     project(self.config,self.tracks,rows)
+
+    def test_environment_reports_never_create_totals(self):
+        spec = self.config['boards'][0]
+        spec['componentReports'] = ['only']
+        extra = {**self.rows[0], 'id':'only', 'method':'main', 'values':{'Easy':90,'Hard':0}}
+        def partial():
+            return components(self.config, self.tracks, self.rows+[extra], self.build())
+        self.assertEqual(partial()['sr-robotwin'][0]['values'], {'SR':None,'Clean':90,'Random':0})
+        for patch in ({'displayTier':'sweep'}, {'attribution':'reported-baseline'}, {'method':'one'},
+                      {'values':{'Clean':90}}, {'values':{'Clean':90, 'Easy':89,'Hard':0}}):
+            extra = {**self.rows[0], 'id':'only', 'method':'main', 'values':{'Easy':90,'Hard':0}, **patch}
+            with self.assertRaises(ValueError):
+                partial()
 
     def test_rejects_extra_boards_and_incompatible_sources(self):
         original=self.config["boards"][0]
