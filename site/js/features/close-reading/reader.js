@@ -31,6 +31,11 @@
       for(const key of ['width','height'])if(node.hasAttribute(key))image.setAttribute(key,node.getAttribute(key));
       return cleanSource(image,base);
     }
+    if(node.nodeType===1&&node.localName==='svg'){
+      // Recover the text in LaTeXML diagram boxes without executing SVG markup.
+      const pieces=Array.from(node.querySelectorAll('foreignObject .ltx_text'),n=>n.textContent.trim()).filter(Boolean);
+      return document.createTextNode(pieces.join(' '));
+    }
     if(node.nodeType!==1||skipped.has(node.localName))return document.createDocumentFragment();
     const tag=node.localName,math=mathTags.has(tag);
     const el=math?document.createElementNS('http://www.w3.org/1998/Math/MathML',tag):
@@ -71,10 +76,40 @@ const notes=$('#reading-units');
   const targets=new Map(), indexed=new Map(), chapterOf=new Map();
   let active, all=[], visible=[], sourceMode='both', hold=0, scrollTimer, searchTimer;
   const row=u=>u&&document.getElementById(u.id);
-  const tag=u=>/^alg\d+$/i.test(u.htmlAnchor)?'算法 '+u.htmlAnchor.slice(3):u.kind==='figure'?'图 '+u.id.slice(3):u.kind==='table'?'表 '+u.id.slice(3):
+  const tag=u=>u.equationLabel?u.equationLabel:/\.fig\d+$/.test(u.htmlAnchor)?'附图':/\.tab\d+$/.test(u.htmlAnchor)?'附表':/^alg\d+$/i.test(u.htmlAnchor)?'算法 '+u.htmlAnchor.slice(3):u.kind==='figure'?'图 '+u.id.slice(3):u.kind==='table'?'表 '+u.id.slice(3):
     /\.E\d+$/i.test(u.htmlAnchor)?'式 '+u.htmlAnchor.split('.E').pop():u.id;
 
   // Shared LaTeXML paragraphs are split at a checked phrase, never at a guessed pixel offset.
+  function pageGuide(unit){
+    const part=document.createElement('div');
+    part.className='report-location';
+    part.id='ax-'+unit.htmlAnchor;
+    const page=unit.pdfPage;
+    part.innerHTML=`<small>${esc(chapterOf.get(unit).englishTitle)} · ${esc(tag(unit))}</small>
+      <strong>${esc(unit.title)}</strong>
+      <a href="${esc(validUrl(unit.sourceUrl))}" target="_blank" rel="noopener noreferrer">原稿第 ${page} 页 ↗</a>`;
+    return part;
+  }
+  function reportGuide(){
+    articleHost.lang='zh-CN';
+    articleHost.setAttribute('aria-label','官方报告逐页索引');
+    $('#original-panel strong').textContent='页码索引';
+    $('#full-source').textContent='索引全屏';
+    $('#source-toggle').textContent='收起索引';
+    $('#source-find').placeholder='检索索引';
+    $('#source-find').setAttribute('aria-label','检索报告索引');
+    $('#source-find').disabled=false;
+    const root=document.createElement('article');
+    root.innerHTML='<h2>'+esc(doc.title)+'</h2><p>本报告按官方 PDF 页码编排。点选标题查看批注，点页码打开原稿。</p>';
+    for(const section of doc.sections){
+      const heading=document.createElement('h3');
+      heading.textContent=section.title;root.append(heading);
+      for(const u of section.units)root.append(pageGuide(u));
+    }
+    articleHost.replaceChildren(root);
+    indexSource();sourceReady=true;$('#mobile-load').textContent='';
+    goToSource();
+  }
   function indexSource(){
     const groups=new Map();
     for(const u of all){
@@ -82,7 +117,11 @@ const notes=$('#reading-units');
       groups.get(u.htmlAnchor).push(u);
     }
     for(const [anchor,units] of groups){
-      const target=document.getElementById('ax-'+anchor);
+      let target=document.getElementById('ax-'+anchor);
+      if(!target&&units[0].pdfOnly){
+        target=pageGuide(units[0]);
+        articleHost.querySelector('article')?.prepend(target);
+      }
       if(!target||!articleHost.contains(target))continue;
       let pieces=[target];
       if(units.length>1){
@@ -154,7 +193,7 @@ const notes=$('#reading-units');
       target.classList.add('ax-active');
       if(move)align(target);
       for(const img of target.querySelectorAll('img'))img.loading='eager';
-      status.textContent=active.id+' · '+(target.querySelector('.ink')?'高亮文字对应当前批注':'已框选对应图表或公式')+' · 点选其他编号可反查批注';
+      status.textContent=active.pdfOnly?'官方 PDF 第 '+active.pdfPage+' 页 · 点页码查看原稿':active.id+' · '+(target.querySelector('.ink')?'高亮文字对应当前批注':'已框选对应图表或公式')+' · 点选其他编号可反查批注';
     }else{
       const section=document.getElementById('ax-'+active.htmlAnchor.split('.')[0]);
       if(move&&section)align(section);
@@ -164,7 +203,8 @@ const notes=$('#reading-units');
   }
   function openSource(u,move=true){
     $('#source-page').textContent=u.id+' · p.'+u.pdfPage;
-    $('#source-external').href=htmlSource()+'#'+u.htmlAnchor;
+    $('#source-external').href=u.pdfOnly?validUrl(u.sourceUrl):htmlSource()+'#'+u.htmlAnchor;
+    $('#source-external').textContent=u.pdfOnly?'PDF ↗':'arXiv ↗';
     if(sourceReady)goToSource(move);
     else if(!loading&&!status.querySelector('button'))loadArticle();
   }
@@ -240,6 +280,7 @@ const notes=$('#reading-units');
   find.onkeydown=e=>{if(e.key==='Enter')nextHit(e.shiftKey?-1:1);};
   async function loadArticle(){
     if(loading||sourceReady)return;
+    if(all.length&&all.every(u=>u.pdfOnly)){reportGuide();return;}
     loading=true;document.body.classList.remove('unavailable');
     const status=$('.original-fallback'),base=htmlSource();
     status.textContent='正从 arXiv 读取对应版本…';
@@ -252,7 +293,10 @@ const notes=$('#reading-units');
       const template=document.createElement('template');
       template.innerHTML=await response.text();
       const article=template.content.querySelector('article.ltx_document');
-      if(!article?.querySelector('p')||!article.querySelector('h1')?.textContent.toLowerCase().replace(/-/g,'').includes(doc.title.split(/[: ·]/)[0].toLowerCase().replace(/-/g,'')))throw Error('identity');
+      // MathML serializes superscripts after subscripts in headings (π0.6∗).
+      const titleKey=s=>s.normalize('NFKC').toLowerCase().replace(/[-*∗]/g,'');
+      const heading=article?.querySelector('h1')?.textContent||'';
+      if(!article?.querySelector('p')||!titleKey(heading).includes(titleKey(doc.title.split(/[: ·]/)[0])))throw Error('identity');
       articleHost.replaceChildren(cleanSource(article,base));
       indexSource();sourceReady=true;$('#mobile-load').textContent='';
       $('#source-find').disabled=false;
@@ -339,7 +383,7 @@ const showMeta=u=>[u.id,u.title,u.argumentRole,u.function,u.criticalNote,u.sourc
       lead.map(s=>'<p class="lead">'+esc(s)+'</p>').join('')+
       '<aside class="annotation" aria-label="'+u.id+' 中文论证批注"><p>'+esc(u.criticalNote)+'</p></aside>'+
       (terms?'<div class="keywords" lang="en">'+terms+'</div>':'')+
-      '<div class="source-button-row"><button class="source-jump" data-unit-id="'+u.id+'" aria-pressed="false">定位原文</button>'+
+      '<div class="source-button-row"><button class="source-jump" data-unit-id="'+u.id+'" aria-pressed="false">'+(u.pdfOnly?'定位页码':'定位原文')+'</button>'+
       evidence+'<button class="copy" title="复制这条批注的链接">复制链接</button></div></article>';
   }
   function renderUnits(){
@@ -380,7 +424,7 @@ const showMeta=u=>[u.id,u.title,u.argumentRole,u.function,u.criticalNote,u.sourc
     $('#source-toggle').setAttribute('aria-expanded',String(mode!=='notes'));
     $('#source-toggle').textContent=mode==='notes'?'对照阅读':'只看批注';
     $('#full-source').setAttribute('aria-pressed',String(mode==='source'));
-    $('#full-source').textContent=mode==='source'?'返回对照':'原文全屏';
+    $('#full-source').textContent=mode==='source'?'返回对照':all.every(u=>u.pdfOnly)?'索引全屏':'原文全屏';
     if(!active)return;
     if(mode!=='notes')openSource(active);
     if(mode!=='source')reveal(active);

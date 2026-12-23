@@ -27,6 +27,70 @@ def _score(value, label):
     if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or not 0 <= value <= 100:
         raise ValueError("Invalid official score: " + label)
 
+def _extend_twin(record, source):
+    lookup = {x['id']: x for x in source['entries']}
+    if set(lookup) != {x['sourceEntryId'] for x in record['entries']} or len(record['entries']) != len(lookup):
+        raise ValueError('RoboTwin source coverage mismatch')
+    record['tasks'] = source['tasks']
+    for row in record['entries']:
+        src = lookup[row['sourceEntryId']]
+        for key, raw_key in [('model', 'name'), ('track', 'setting'), ('listedAt', 'listed_at'),
+                             ('depth', 'depth'), ('contributor', 'contributor'), ('annotation', 'annotation')]:
+            if row.get(key) != src.get(raw_key):
+                raise ValueError('RoboTwin source mismatch for ' + row['model'] + ' ' + key)
+        row['taskScores'] = {}
+        for column, kind in [('Clean', 'easy'), ('Random', 'hard')]:
+            cells = src[kind]
+            if len(cells) != len(record['tasks']) or src[kind+'_mean'] != row['values'][column]:
+                raise ValueError('RoboTwin task coverage mismatch')
+            for x in cells:
+                if x is not None:
+                    _score(x, row['model'])
+            row['taskScores'][column] = cells
+
+
+def _extend_dojo(root, record, original, sim):
+    path = 'maintenance/source-snapshots/robodojo-tables-20261223.json'
+    tab = json.loads((root / path).read_text(encoding='utf8'))
+    if tab['source'] != record['boardUrl'].split('?')[0]:
+        raise ValueError('Unexpected RoboDojo table source')
+    record['tableSnapshot'] = tab['snapshot']
+    if sim:
+        main = {e['model'] for e in record['entries'] if 'Open' in e['values']}
+        if main != set(tab['taskScores']) or set(original) - main != set(tab['agent']):
+            raise ValueError('RoboDojo supplement coverage mismatch')
+        record['tasks'] = tab['tasks']
+        record['references'] = tab['references']
+        for ref in record['references']:
+            for pair in ref['values'].values():
+                _score(pair['score'], ref['model'])
+                if pair['sr'] is not None:
+                    _score(pair['sr'], ref['model'])
+    for row in record['entries']:
+        key = row['model']
+        if sim and key in tab['agent']:
+            row.update(tab['agent'][key])
+            if row['star'] != (row.get('sourceRank') is None):
+                raise ValueError('RoboDojo agent eligibility mismatch for ' + key)
+        else:
+            row['type'] = tab['types'][key]
+        if sim:
+            row['splits'] = {}
+            for label in ['Std', 'Rand']:
+                split = original[key]['genSplits']['generalization' + label]
+                for value in (split['score'], split['successRate']):
+                    _score(value, key)
+                row['splits']['Gen-' + label] = {'score': split['score'], 'sr': split['successRate']}
+            if key in main:
+                scores = tab['taskScores'][key]
+                if len(scores) != len(tab['tasks']):
+                    raise ValueError('RoboDojo task shape mismatch')
+                for x in scores:
+                    if x is not None:
+                        _score(x, key)
+                row['taskScores'] = scores
+
+
 def load_snapshots(root, paper_ids):
     root = Path(root)
     snapshots = []
@@ -47,17 +111,23 @@ def load_snapshots(root, paper_ids):
         if raw_path:
             # Official direct API source is committed byte-for-byte before
             # converting to canonical rows. Both SHA families are verified.
-            if raw_path != "maintenance/source-snapshots/robodojo-generated-20261221.json":
+            expected_path = ('robotwin-leaderboard-20261202.json' if board_id == 'robotwin2'
+                             else 'robodojo-generated-20261221.json')
+            if raw_path != 'maintenance/source-snapshots/' + expected_path:
                 raise ValueError("Unexpected official source archive path")
             raw = (root / raw_path).read_bytes()
             sha256 = hashlib.sha256(raw).hexdigest()
             blob_sha = hashlib.sha1(f"blob {len(raw)}".encode("utf-8") + bytes([0]) + raw).hexdigest()
             if sha256 != record.get("sourceContentSha256") or blob_sha != record["sourceBlobSha"]:
-                raise ValueError("Official RoboDojo source checksum mismatch")
+                raise ValueError("Official leaderboard source checksum mismatch")
         entries = record.get("entries")
         if not isinstance(entries, list) or not entries:
             raise ValueError("Empty official snapshot: " + board_id)
-        if raw_path:
+        if not raw_path:
+            raise ValueError('Missing leaderboard source')
+        if board_id == 'robotwin2':
+            _extend_twin(record, json.loads(raw))
+        else:
             source = json.loads(raw)
             sim = board_id == 'robodojo-sim'
             original = {x['model']: x for x in source['sim' if sim else 'realworld']}
@@ -73,6 +143,7 @@ def load_snapshots(root, paper_ids):
                 if (expected != row['values'] or src['team'] != row['contributor']
                         or (sim and src.get('rank') != row.get('sourceRank'))):
                     raise ValueError('RoboDojo source mismatch for ' + row['model'])
+            _extend_dojo(root, record, original, sim)
         distinct = set()
         prior = float("inf")
         for rank, entry in enumerate(entries, start=1):

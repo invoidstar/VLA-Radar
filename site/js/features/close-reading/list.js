@@ -22,7 +22,7 @@
       '<div class="close-controls"><span>'+list.length+' 篇论文　·　'+list.reduce((n,x)=>n+x.units,0)+' 条批注</span>'+
       '<label class="close-search"><input type="search" id="close-filter" placeholder="按论文、作者或关键词搜索" aria-label="筛选论文精读"></label></div>'+
       '<div class="close-list" id="close-list"></div>'+
-      '<p class="close-note">原文由浏览器直接从 arXiv 读取。无法连接时，可以继续阅读中文批注。</p>';
+      '<p class="close-note">浏览器直接读取 arXiv 原文。仅发布 PDF 的报告提供逐页索引。断开原文连接后仍可阅读批注。</p>';
     const output=host.querySelector('#close-list'),input=host.querySelector('#close-filter');
     function render(){
       const norm=s=>s.normalize('NFKC').toLowerCase().replace(/[\s‐‑–-]+/g,'');

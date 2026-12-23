@@ -10,8 +10,8 @@ from pathlib import Path
 
 # Spelling differences apply only to optional breakdowns, never to the ranking.
 ALIASES = {
-    "RoboTwin": {"Random": ["Randomized"]},
-    "RoboDojo": {"Long-Horizon": ["Long Horizon"]},
+    "RoboTwin": {"Clean": ["Easy"], "Random": ["Randomized", "Hard"]},
+    "RoboDojo": {"Long-Horizon": ["Long Horizon", "Long"]},
     "SimplerEnv": {
         "Spoon": ["Put spoon", "Spoon on towel"],
         "Carrot": ["Put carrot", "Carrot on plate"],
@@ -62,6 +62,9 @@ def project(config, tracks, results):
                 if len(found) > 1 or (found and not percentage(found[0])):
                     raise ValueError("Ambiguous SR breakdown: " + rid)
                 values[column] = found[0] if found else None
+            note = spec.get('reportNotes', {}).get(rid)
+            if note:
+                r = {**r, 'evaluationNotes': r['evaluationNotes'] + ' ' + note}
             used.add(rid)
             models.add(name)
             rows.append({**r, "values": values, "settingId": sid, "sourceColumn": key})
@@ -77,15 +80,48 @@ def project(config, tracks, results):
     return list(published.values())
 
 
-def outputs(root, updated, tracks, results, out, hashed):
+def components(config, tracks, results, boards):
+    # Some papers publish only the environment-specific SRs. Keep their
+    # original cells and provenance outside the population of overall ranks.
+    tracks = {t['id']: t for t in tracks}
+    by_id = {r['id']: r for r in results}
+    retired = {r['supersedes'] for r in results if r['evidence'] == 'checked'}
+    extra = {}
+    for spec, (board, selected) in zip(config['boards'], boards):
+        names = {row['method'].strip().casefold() for row in selected}
+        for rid in spec.get('componentReports', []):
+            row = by_id[rid]
+            track = tracks[row['trackId']]
+            name = row['method'].strip().casefold()
+            if (board['dataset'] != 'RoboTwin' or track['dataset'] != board['dataset']
+                    or row['attribution'] != 'author-reported' or row['sourceClass'] != 'paper-reported'
+                    or row['displayTier'] not in ('primary', 'paper') or rid in retired or name in names
+                    or row['evidence'] != 'checked' or row['values'].get('Average') is not None):
+                raise ValueError('Ineligible component report: ' + rid)
+            values = {'SR': None}
+            for col, aliases in ALIASES['RoboTwin'].items():
+                keys = [k for k in [col, *aliases] if row['values'].get(k) is not None]
+                if (len(keys) != 1 or not percentage(row['values'][keys[0]])
+                        or track.get('columnUnits', {}).get(keys[0], track['unit']) != 'percent'
+                        or track.get('columnDirections', {}).get(keys[0], track['direction']) != 'higher'):
+                    raise ValueError('Invalid environment SR: ' + rid)
+                values[col] = row['values'][keys[0]]
+            names.add(name)
+            extra.setdefault(board['id'], []).append({**row, 'values': values, 'settingId': board['id']})
+    return extra
+
+
+def outputs(root, updated, tracks, results, out, hashed, official):
     config = json.loads((Path(root)/"catalog/sr-leaderboards.json").read_text(encoding="utf-8"))
     boards = project(config, tracks, results)
+    partial = components(config, tracks, results, boards)
     index, rows = [], []
     for spec, selected in boards:
         path = hashed("data/settings/"+spec["id"],
-                      dict(schemaVersion=1, settingId=spec["id"], results=selected), out)
+                      dict(schemaVersion=1, settingId=spec["id"], results=selected,
+                           **({"components": partial[spec["id"]]} if spec["id"] in partial else {})), out)
         index.append({**spec, "resultUrl": path})
         rows.extend(selected)
     meta = dict(schemaVersion=1, updatedAt=updated, settingCount=len(index), resultCount=len(rows))
-    url = hashed("data/board-index", {**meta, "settings": index}, out)
+    url = hashed("data/board-index", {**meta, "officialBoards": {k: {field: entry[field] for field in ("resultUrl", "entryCount", "sourceUpdatedAt")} for k, entry in official.items()}, "settings": index}, out)
     return url, {**meta, "settings": [s for s, _ in boards], "results": rows}

@@ -4,14 +4,19 @@
 
 [浏览文献库](https://invoidstar.github.io/VLA-Radar/) · [论文精读](https://invoidstar.github.io/VLA-Radar/?view=close-reading) · [Benchmark 排行榜](https://invoidstar.github.io/VLA-Radar/?view=leaderboards)
 
-## 2026 年 12 月 22 日收录情况
+## 2026 年 12 月 23 日收录情况
 
 | 内容 | 数量 | 统计口径 |
 | --- | ---: | --- |
-| 论文与笔记 | 218 | 按论文去重，保留版本和首发日期 |
-| 精读 | 5 | 588 个段落、公式、图表与算法定位单元 |
-| 成功率主榜 | 8 | 每个数据集仅保留一项主评测 |
-| 主榜成绩 | 102 | 只收录作者直接报告的主模型总体成功率 |
+| 论文与笔记 | 220 | 按论文去重，保留版本和首发日期 |
+| 精读 | 11 | 1,404 个段落、公式、图表与算法定位单元 |
+| 成功率主榜 | 8 | 每个数据集保留一项论文主评测 |
+| 论文主榜成绩 | 111 | 只收录作者直接报告的主模型总体成功率 |
+| 官网提交 | 147 | RoboTwin 39 条，RoboDojo 仿真与 Agent 共 94 条、真机 14 条，含不排位提交 |
+
+**Physical Intelligence 系列精读**　[π0](https://invoidstar.github.io/VLA-Radar/close-reading/p066/) · [FAST](https://invoidstar.github.io/VLA-Radar/close-reading/p067/) · [π0.5](https://invoidstar.github.io/VLA-Radar/close-reading/p072/) · [π*0.6](https://invoidstar.github.io/VLA-Radar/close-reading/p075/) · [π0.7](https://invoidstar.github.io/VLA-Radar/close-reading/p219/) · [π1](https://invoidstar.github.io/VLA-Radar/close-reading/p220/)。π1 采用官方报告的逐页索引。π0.5 的图 1 也按 PDF 页码定位。
+
+[RoboTwin](https://invoidstar.github.io/VLA-Radar/?view=leaderboards&dataset=RoboTwin) 可查看联合训练、单独微调、深度输入与 50 个任务的原始成功率。[RoboDojo](https://invoidstar.github.io/VLA-Radar/?view=leaderboards&dataset=RoboDojo) 分仿真、真机、Agent、泛化和逐任务。官网 Score 与 SR 分开排序，未排位提交单列。切到「论文 SR」可回查原文对照。
 
 [LeanWAM](https://invoidstar.github.io/VLA-Radar/close-reading/p155/) 与 [TurboVLA](https://invoidstar.github.io/VLA-Radar/close-reading/p027/) 已补齐逐段精读，含附录、16 个编号公式、1 个算法、15 幅图与 26 张表。试读 [LeanWAM 表 7](https://invoidstar.github.io/VLA-Radar/close-reading/p155/#TAB7) 或 [TurboVLA 算法 1](https://invoidstar.github.io/VLA-Radar/close-reading/p027/#P069)。
 
@@ -29,7 +34,7 @@
 
 - 在文献库搜索中英文标题、方法、团队或结果。按首发时间、方向、出处及阅读状态筛选。收藏与进度保存在当前浏览器，请自行导出备份。
 - [TurboVLA](https://invoidstar.github.io/VLA-Radar/close-reading/p027/)、[SLA](https://invoidstar.github.io/VLA-Radar/close-reading/p148/) 和 [LeanWAM](https://invoidstar.github.io/VLA-Radar/close-reading/p155/) 可在站内对照阅读 arXiv 原文和中文批注。原文在打开时从 arXiv 读取，网络受限时可单独查看批注。
-- Benchmark 只按同口径总体 SR 排序，同分并列。未报告总值时不补算，消融、训练配置、引用基线和其他子集不单独建榜。
+- 论文主榜按作者提供的总体 SR 排序，同分并列。未报告总值时不补算，消融、训练配置、引用基线和其他子集不单独建榜。
 
 ## 按需维护
 

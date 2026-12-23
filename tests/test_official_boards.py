@@ -95,3 +95,20 @@ def test_direct_official_robodojo_source_pinned_and_complete():
     assert "liveInfo" not in index["RoboDojo"]
     assert "liveInfo" not in index["RoboDojo real"]
     assert "liveInfo" not in index["RoboTwin"]
+
+
+def test_official_track_separation_and_missing_cells():
+    _, records, _, _ = read_catalog(ROOT)
+    twin, sim, real = load_snapshots(ROOT, {r['paper']['id'] for r in records})
+    assert len(twin['entries']) == 39 and len(twin['tasks']) == 50
+    assert {r['track'] for r in twin['entries']} == {'sft', 'cotrain'}
+    assert all(len(r['taskScores'][dim]) == 50 for dim in ('Clean', 'Random') for r in twin['entries'])
+    goal = next(r for r in twin['entries'] if r['model']=='HumanWAM-Goal')
+    assert goal['annotation'] and all(v is None for v in goal['taskScores']['Clean'])
+    agents = [r for r in sim['entries'] if 'Open' not in r['values']]
+    main = [r for r in sim['entries'] if 'Open' in r['values']]
+    assert len(main)==67 and len(agents)==27 and len(real['entries'])==14
+    assert sorted(r['sourceRank'] for r in agents if not r['star']) == list(range(1,9))
+    assert len(sim['references'])==4 and sum(r['values']['Average']['sr'] is not None for r in sim['references'])==1
+    assert all(len(r['taskScores'])==len(sim['tasks'])==42 for r in main)
+    assert all(set(r['splits'])=={'Gen-Std','Gen-Rand'} for r in main)

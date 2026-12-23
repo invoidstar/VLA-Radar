@@ -1,4 +1,4 @@
-"""Real HTTP checks that historical snapshots and sub-boards stay out of SR rankings."""
+"""Real HTTP checks for separately sourced official and paper rankings."""
 from pathlib import Path
 from urllib.parse import urlencode
 import json
@@ -49,7 +49,7 @@ def show(page,dataset,**legacy):
         check('retired dataset notice tells the reader which board opened',
               current in page.locator('.sr-retired').inner_text())
     check('old URL controls are discarded',page.evaluate(
-        "Array.from(new URLSearchParams(location.search).keys()).every(k=>['view','dataset'].includes(k))"))
+        "Array.from(new URLSearchParams(location.search).keys()).every(k=>['view','dataset','lbSource'].includes(k))"))
     return current
 
 
@@ -119,8 +119,39 @@ try:
             if page.locator('.sr-board').get_attribute('data-dataset')!=dataset:
                 page.locator(f'[data-setting-dataset="{dataset}"]').click()
                 page.wait_for_selector(f'.sr-board[data-dataset="{dataset}"] #bf-plot [data-report]')
+            if dataset in ('RoboTwin','RoboDojo'):
+                page.locator('[data-scope="paper"]').click()
+                page.wait_for_selector('[data-source="paper"] [data-report]')
             verify_board(page,dataset)
 
+        for dataset, modes in [('RoboTwin', [('twin',39),('paper',len(selected['RoboTwin']))]),
+                               ('RoboDojo',[('sim',67),('real',14),('agent',8),('gen',67),('task',67),('paper',len(selected['RoboDojo']))])]:
+            show(page,dataset)
+            for mode,expected in modes:
+                page.locator(f'[data-scope="{mode}"]').click()
+                page.wait_for_selector(f'[data-source="{mode}"] [data-report]')
+                check(mode+' ranking count', page.locator('#bf-desc').inner_text()==str(expected)+' 个模型')
+                if expected>10:
+                    page.locator('#sr-expand').click()
+                check(mode+' reports accessible',page.locator('#bf-plot [data-report]').count()==expected)
+                if mode=='twin':
+                    page.select_option('[data-filter=lbTrain]',value='sft')
+                    check('Single SFT subset',0<page.locator('#bf-plot [data-report]').count()<39)
+                    page.select_option('[data-filter=lbTask]',index=1)
+                    check('per task uses reported environment',page.input_value('[data-filter=lbDim]')=='Clean')
+                if mode in ('agent','sim'):
+                    check('unranked submissions kept separate',page.locator('.sr-refs div').count()==(4 if mode=='sim' else 19))
+                    page.select_option('[data-filter=lbMetric]',value='sr')
+                    check('success rates displayed in percent','%' in page.locator('#bf-plot svg').text_content())
+                if mode=='paper' and dataset=='RoboTwin':
+                    page.select_option('[data-filter=lbDim]',value='Clean')
+                    page.fill('#sr-search','Fast-VLA')
+                    check('component reports included',page.locator('#bf-plot [data-report]').count()==1)
+                    page.select_option('[data-filter=lbDim]',value='SR')
+                    check('no invented overall SR',not page.locator('#bf-plot [data-report]').count())
+        check('all three official shards reached',all(any(x['resultUrl'] in url for url in requests)
+                                                     for x in index['officialBoards'].values()))
+        requests.clear()
         # Links shared before SR-only publication must never load the old snapshots.
         for dataset,params in (
             ('RoboDojo',dict(lbRows='all',lbType='cases',lbMetric='Score',lbOrder='asc')),
