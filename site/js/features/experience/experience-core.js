@@ -42,8 +42,10 @@
   const describe=key=>new Set(specs.map(s=>s[key])).size===1?specs[0][key]:
     specs.map(s=>s.metric+'='+s[key]).join(' | ');
   const unit=describe('unit'),direction=describe('direction');
-  const header=['Method',...track.columns,'Unit','Protocol','Source','Version','Locator','Training data','Evaluation notes','Direction'];
-  const body=rows.map(r=>[r.method,...track.columns.map(k=>r.values[k]??''),unit,track.id,
+  const profiles=rows.some(r=>r.type||r.team);
+  const header=['Method',...track.columns,...(profiles?['Team','Type','Params (B)','Demos','Depth','Profile source','Parameter source']:[]),'Unit','Protocol','Source','Version','Locator','Training data','Evaluation notes','Direction'];
+  const body=rows.map(r=>[r.method,...track.columns.map(k=>r.values[k]??''),
+    ...(profiles?[r.team,r.type,r.paramsB,r.training,r.depth===undefined?'':r.depth?'yes':'no',r.teamSource,r.paramsB?r.profileSource:'']:[]),unit,track.id,
     url(r.source),r.sourceVersion,r.locator,r.trainingData,r.evaluationNotes,direction]);
   return '\uFEFF'+[header,...body].map(row=>row.map(csvCell).join(',')).join('\r\n');
  }

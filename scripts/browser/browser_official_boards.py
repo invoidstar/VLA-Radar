@@ -135,8 +135,14 @@ try:
                     page.locator('#sr-expand').click()
                 check(mode+' reports accessible',page.locator('#bf-plot [data-report]').count()==expected)
                 if mode=='twin':
-                    page.select_option('[data-filter=lbTrain]',value='sft')
-                    check('Single SFT subset',0<page.locator('#bf-plot [data-report]').count()<39)
+                    check('training style and depth are not filters',
+                          not page.locator('[data-filter=lbTrain],[data-filter=lbDepth]').count())
+                    check('the raw input flag is visible', '深度' in page.locator('#bf-plot svg').text_content())
+                    page.select_option('[data-filter=lbData]',value='C+R')
+                    page.wait_for_selector('[data-source="paper"] [data-report]')
+                    check('mixed demonstrations select eligible papers', page.input_value('[data-filter=lbData]')=='C+R')
+                    page.locator('[data-scope="twin"]').click()
+                    page.wait_for_selector('[data-source="twin"] [data-report]')
                     page.select_option('[data-filter=lbTask]',index=1)
                     check('per task uses reported environment',page.input_value('[data-filter=lbDim]')=='Clean')
                 if mode in ('agent','sim'):

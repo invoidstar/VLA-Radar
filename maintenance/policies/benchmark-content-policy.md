@@ -6,10 +6,14 @@
 
 RoboTwin 和 RoboDojo 共用已有数据集入口，默认展示官网记录。切换到「论文 SR」时仅使用原文成绩。同名模型也分开保留，官网提交关联的文献仅用于说明方法背景。
 
-- [RoboTwin 2.0](https://robotwin-platform.github.io/leaderboard) 保留联合训练与单独微调、深度输入、带标注提交和两类场景的逐任务结果。逐任务缺失时只展示其已有的汇总值。
+- [RoboTwin 2.0](https://robotwin-platform.github.io/leaderboard) 按训练示范 C 与 C+R 分类。官网提交采用 C，论文里未说明训练示范构成的只出现在全部记录里。是否使用深度在模型旁标注。两类场景的逐任务结果与训练示范分开。逐任务缺失时只展示其已有的汇总值。
 - [RoboDojo](https://robodojo-benchmark.com/leaderboard) 保留仿真、真机、Agent、泛化与逐任务表。按官网划分排名和参考提交。默认展示 Score，切换到 SR 后按成功率排序。逐任务表只提供 Score。
 - 官网数据更新时核对公开数据文件和网页表格，保存来源、日期和原始数值，复核排名资格及改名。站点构建只读本地快照，切换时按需加载。其他分组、筛选或分项的排序由本站根据可见指标计算。
 - 论文仅报告两种环境的成功率时，经核对可将记录 ID 加入 RoboTwin 的 `componentReports`。这类论文只出现在 Clean 和 Random 分项，不补造均值，也不计入论文主榜数量。
+
+## 模型与团队
+
+在 `catalog/benchmark-models.json` 维护论文结果 ID 或官网模型名与团队、类型、参数量的对应关系。论文采用第一署名单位或联合发布团队，官方代测尽量标注原模型团队，保留原始提交方。填入匹配该模型规模的公开来源。只报告主干或可训练参数时留空。图标与原始来源见 `catalog/team-icons/index.json`，缺少对应图标时用团队缩写。模型与标识随榜单按需读取。
 
 ## 逐篇核验
 

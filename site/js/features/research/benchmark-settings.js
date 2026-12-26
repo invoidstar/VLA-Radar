@@ -3,7 +3,7 @@
 (function(g){
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const norm=s=>s.normalize('NFKC').toLowerCase().replace(/[\s_\-·]+/g,'');
-  const filterRows=(rows,query)=>rows.filter(r=>norm(r.method).includes(norm(query)));
+  const filterRows=(rows,query)=>rows.filter(r=>norm(r.method).includes(norm(query))||!!r.team&&norm(r.team).includes(norm(query)));
   const sorted=rows=>[...rows].sort((a,b)=>b.values.SR-a.values.SR||a.method.localeCompare(b.method,'en'));
 
   function selectBoard(settings,query){
@@ -20,7 +20,7 @@
   const chart=`<figure id="bf-figure">
     <div class="bf-header">
       <div class="bf-switch" role="group" aria-label="图表">
-        <button data-figure="overview">排名</button><button data-figure="hist">分布</button>
+        <button data-figure="overview">排名</button><button data-figure="scatter">散点图</button>
         <button data-figure="pair">两两比较</button>
       </div>
       <span id="bf-desc"></span>
@@ -28,9 +28,9 @@
       <button id="export-setting-csv" title="导出筛选结果" aria-label="下载 CSV 数据">↓ CSV</button>
     </div>
     <div id="bf-pair" hidden></div>
-    <div id="bf-plot"></div>
+    <div id="bf-plot"></div><div id="bf-hover" hidden></div>
     <button id="sr-expand" hidden></button>
-    <figcaption><span id="bf-caption"></span><span id="bf-note">论文报告值，训练条件可能不同。</span></figcaption>
+    <figcaption><span id="bf-caption"></span><span id="bf-note"></span></figcaption>
     <dialog id="bf-info" aria-labelledby="sr-method"></dialog>
   </figure>`;
   const modes={
@@ -45,11 +45,11 @@
     const choose=(key,title,items)=>select(key,title,items,query);
     const choices=cols=>Object.fromEntries(cols.map(c=>[c,c==='Average no Open'?'Avg. w/o Open':c]));
     const tasks=Object.fromEntries((board?.tasks||[]).map(t=>[t,t.replaceAll('_',' ')]));
-    if(mode==='paper')return choose('lbDim','论文指标',{'SR':'总体 SR',...choices(setting.columns.slice(1))});
-    if(mode==='twin')return [
+    const train=setting.dataset==='RoboTwin'?choose('lbData','训练数据',
+      {...(mode==='paper'?{all:'全部示范'}:{}),C:'C · Clean','C+R':'C+R · 混合'}):'';
+    if(mode==='paper')return train+choose('lbDim','论文指标',{'SR':'总体 SR',...choices(setting.columns.slice(1))});
+    if(mode==='twin')return [train,
       choose('lbDim','评测环境',choices(board.columns)),
-      choose('lbTrain','训练方式',{all:'全部训练方式',cotrain:'Co-train',sft:'Single SFT'}),
-      choose('lbDepth','深度输入',{all:'全部输入',yes:'有深度',no:'无深度'}),
       choose('lbTask','任务',{'':'全部 50 项',...tasks}),
       `<label><input type="checkbox" data-filter="lbHide" ${query.has('lbHide')?'checked':''}>隐藏标注项 *</label>`
     ].join('');
@@ -71,8 +71,7 @@
     const cols=twin&&task>=0?['Clean','Random']:mode==='gen'?['Gen-Std','Gen-Rand']:
       agent?['Average','Generalization','Precision','Long Horizon','Memory']:perTask?['Score']:board.columns;
     const columns=cols;
-    const title=[type,opts.lbTask,isSR?'SR (%)':'Score',opts.lbDim,opts.lbTrain!=='all'&&opts.lbTrain,
-      opts.lbDepth==='yes'?'有深度':opts.lbDepth==='no'?'无深度':'',opts.lbHide&&'隐藏标注项'].filter(Boolean).join(' · ');
+    const title=[type,opts.lbTask,isSR?'SR (%)':'Score',opts.lbDim,twin&&'C',opts.lbHide&&'隐藏标注项'].filter(Boolean).join(' · ');
     const setting={id:board.id+'-'+mode,unit,direction:'higher',metric,columns,official:true,name:settings.dataset+' · '+title};
     const toRow=(e,i)=>{
       const pairs=mode==='gen'?e.splits:e.values;
@@ -80,15 +79,15 @@
         [c,twin?(task<0?pairs[c]:e.taskScores[c][task]):pairs[c]?.[opts.lbMetric]??null]));
       const marked=Boolean(e.annotation||e.model.includes('*'));
       const method=(e.displayName||e.model)+(twin&&marked&&!e.model.includes('*')?' *':'');
-      const trainingData=twin?[e.track==='sft'?'Single SFT':'Co-train',e.depth?'有深度':'无深度',e.training_note].filter(Boolean).join(' · '):[e.type,e.agent].filter(Boolean).join(' · ');
-      const evaluationNotes=twin?[e.contributor,e.listedAt,e.result_status,e.annotation||e.evaluation_note].filter(Boolean).join(' · '):
-        [e.contributor,agent?'四类任务，不含 Open':type,perTask?opts.lbTask:'',e.star?'规则不同，不参与排名':''].filter(Boolean).join(' · ');
+      const trainingData=twin?['Clean 示范',e.depth?'有深度':'无深度',e.training_note].filter(Boolean).join(' · '):[e.type,e.agent].filter(Boolean).join(' · ');
+      const evaluationNotes=twin?['提交团队 · '+e.contributor,e.listedAt,e.result_status,e.annotation||e.evaluation_note].filter(Boolean).join(' · '):
+        ['提交团队 · '+e.contributor,agent?'四类任务，不含 Open':type,perTask?opts.lbTask:'',e.star?'规则不同，不参与排名':''].filter(Boolean).join(' · ');
       return {id:board.id+'-'+i,method,values,trainingData,evaluationNotes,marked,entry:e,paperId:e.paperLink?.paperId,
         source:board.boardUrl,sourceVersion:board.officialUpdatedAt,locator:title+' · '+method,
         pairs:twin||perTask?null:pairs};
     };
     const rows=board.entries.filter(e=>{
-      if(twin)return (opts.lbTrain==='all'||opts.lbTrain===e.track)&&(opts.lbDepth==='all'||(opts.lbDepth==='yes')===e.depth);
+      if(twin)return true;
       return mode==='real'||(agent===!('Open' in e.values));
     }).map(toRow).filter(r=>!(opts.lbHide&&r.marked));
     const refs=mode==='sim'?board.references.map(toRow):agent?rows.filter(r=>r.entry.star):[];
@@ -113,15 +112,16 @@
     const retired=(query.has('track')&&!setting.trackIds.includes(query.get('track')))
       ||(query.has('dataset')&&query.get('dataset')!==dataset);
     const sources=modes[dataset];
-    const requested=query.get('lbSource');
+    const requested=dataset==='RoboTwin'&&query.get('lbData')==='C+R'?'paper':query.get('lbSource');
     const mode=!sources||query.has('track')||query.has('lbRows')?'paper':
       Object.hasOwn(sources,requested)?requested:Object.keys(sources)[0];
     const official=mode!=='paper';
     const spec=official&&data.officialBoards[mode==='real'?'RoboDojo real':dataset];
-    const ui={mode:'overview',expanded:false};
+    const ui={mode:query.get('lbChart')==='scatter'?'scatter':'overview',expanded:false};
     const names=new Map(papers.map(p=>[p.id,p.name]));
     const figures=g.RadarFigures?Promise.resolve():import(new URL('benchmark-figures.js',document.baseURI).href).catch(()=>null);
-    const [shard]=await Promise.all([official?loadJson(spec.resultUrl):loadSetting(setting,data),figures]);
+    const [shard,profiles]=await Promise.all([official?loadJson(spec.resultUrl):loadSetting(setting,data),
+      loadJson(data.modelIndexUrl),figures]);
     if(!isCurrent())return;
     const board=official?shard:null;
     const params=new URLSearchParams({view:'leaderboards',dataset});
@@ -133,17 +133,22 @@
       ${retired?'<p class="sr-retired" role="status">原链接的独立榜单已下线，当前展示 '+esc(dataset)+' 成功率主榜。</p>':''}
       <section class="sr-board" data-dataset="${esc(dataset)}" data-source="${mode}">
         <header><div><h2>${esc(dataset)}</h2><span>${sourceText}</span></div>
-          <input id="sr-search" type="search" placeholder="查找模型" aria-label="在当前榜单查找模型" autocomplete="off">
+          <div class="sr-search-group">
+            ${select('lbType','方法类型',{all:'全部类型',VLA:'VLA',WAM:'WAM','其他':'其他'},query)}
+            <input id="sr-search" type="search" placeholder="查找模型 / 团队" aria-label="查找模型或团队" autocomplete="off">
+          </div>
         </header>
         ${controls}${chart}<div id="sr-extra"></div>
       </section>`;
     const el=sel=>host.querySelector(sel);
     const active=el('[data-setting-dataset][aria-pressed=true]');
     if(active.offsetLeft+active.offsetWidth>active.parentElement.clientWidth)active.parentElement.scrollLeft=active.offsetLeft-12;
-    function navigate(dataset,lbSource){
-      ui.observer?.disconnect();
+    function navigate(dataset,lbSource,extra={}){
+      ui.observer?.disconnect();ui.tipEvents?.abort();
       const url=new URLSearchParams({view:'leaderboards',dataset});
       if(lbSource)url.set('lbSource',lbSource);
+      if(ui.mode==='scatter')url.set('lbChart','scatter');
+      for(const [key,value] of Object.entries(extra))if(value)url.set(key,value);
       history.replaceState({},'','?'+url);
       g.RadarResearch.renderBoards(host);
     }
@@ -160,6 +165,17 @@
       el('#bf-pair select')?.focus({preventScroll:true});
     };
     const inputs=[...host.querySelectorAll('[data-filter]')];
+    const onMode=next=>{
+      if(next==='scatter')params.set('lbChart',next);else params.delete('lbChart');
+      history.replaceState({},'','?'+params);
+    };
+    function enrich(r){
+      const p=(official?profiles.models[board.id][r.entry.model]:profiles.models.paper[r.id])||{};
+      const team=p.team||r.entry?.contributor||'';
+      const type=p.type||'其他';
+      return {...r,team,type,paramsB:p.paramsB,training:p.training,profileNote:p.note,
+        teamSource:p.teamSource||r.source,profileSource:p.paramsSource||p.source,depth:r.entry?.depth??p.depth,icon:profiles.icons[profiles.aliases[team]]};
+    }
     const draw=()=>{
       const opts={};
       if(sources)params.set('lbSource',mode);
@@ -180,23 +196,35 @@
         setting:selected==='SR'?setting:{...setting,name:setting.name+' · '+selected},
         metric:selected,all:rankRows(selected==='SR'?shard.results:[...shard.results,...(shard.components||[])],selected)
       };
-      const {all,metric}=view;
+      const metric=view.metric;
+      const matches=r=>(opts.lbType==='all'||r.type===opts.lbType)&&
+        (!opts.lbData||opts.lbData==='all'||opts.lbData===r.training);
+      const all=rankRows(view.all.map(enrich).filter(matches),metric);
+      for(const key of ['refs','missing'])if(view[key])view[key]=view[key].map(enrich).filter(matches);
+      if(opts.lbData&&opts.lbData!=='all')view.setting={...view.setting,name:view.setting.name+' · '+opts.lbData};
+      if(opts.lbType!=='all')view.setting={...view.setting,name:view.setting.name+' · '+opts.lbType};
       const rows=filterRows(all,search.value);
       el('#sr-extra').innerHTML=disclosures(view,search.value);
-      el('#bf-note').textContent=official?(mode==='twin'?'* 官网标注项 · 点选查看说明':
+      el('#bf-note').textContent=official?(mode==='twin'?'C · 仅用 Clean 示范':
         (view.setting.unit==='percent'?'SR 成功率':'Score 任务得分')+' · '+(mode==='task'?opts.lbTask:metric)):
-        '论文报告值，训练条件可能不同。';
+        (opts.lbData==='C+R'?'C+R · Clean 与 Random 示范':opts.lbData==='C'?'C · 仅用 Clean 示范':'');
       el('#export-setting-csv').disabled=!rows.length;
       el('#export-setting-csv').onclick=()=>g.RadarWorkspace.action('csv',{track:view.setting,rows});
       if(g.RadarFigures){
-        g.RadarFigures.bind(host,{setting:view.setting,rows,metric,compare,total:all.length,paperName:r=>names.get(r.paperId)||r.paperId,query:search.value},ui);
+        g.RadarFigures.bind(host,{setting:view.setting,rows,metric,compare,onMode,total:all.length,paperName:r=>names.get(r.paperId)||r.paperId,query:search.value},ui);
       }else{
         el('.bf-switch').hidden=true;el('#bf-save').hidden=true;
         el('#bf-plot').innerHTML=rows.map(r=>`<p>${r.rank}. <a href="${esc(r.source)}">${esc(r.method)}</a> <b>${esc(r.values[metric])}${view.setting.unit==='percent'?'%':''}</b></p>`).join('')||'<p>没有匹配的模型</p>';
       }
     };
-    inputs.forEach(input=>input.onchange=()=>{ui.expanded=false;ui.mode='overview';draw();});
-    search.oninput=()=>{ui.expanded=false;ui.mode='overview';draw();};
+    inputs.forEach(input=>input.onchange=()=>{
+      if(mode==='twin'&&input.dataset.filter==='lbData'&&input.value==='C+R'){
+        const dim=el('[data-filter=lbDim]').value;
+        return navigate(dataset,'paper',{lbData:'C+R',lbDim:dim==='Average'?'SR':dim,lbType:el('[data-filter=lbType]').value});
+      }
+      ui.expanded=false;if(ui.mode==='pair')ui.mode='overview';draw();
+    });
+    search.oninput=()=>{ui.expanded=false;if(ui.mode==='pair')ui.mode='overview';draw();};
     draw();
   }
   g.RadarBenchmarkSettings={render,selectBoard,filterRows,sorted};

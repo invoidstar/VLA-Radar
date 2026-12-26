@@ -17,7 +17,7 @@ def test_sidebar_has_four_primary_information_areas_in_order():
 
 def test_discover_contains_browsing_and_topic_shortcuts():
     text=group('discover')
-    for view in ['papers','topics','close-reading']:
+    for view in ['papers','close-reading']:
         assert f'data-view="{view}"' in text
     for retired in ('news','timeline'):
         assert f'data-view="{retired}"' not in INDEX and f'id="{retired}-section"' not in INDEX
@@ -27,7 +27,8 @@ def test_discover_contains_browsing_and_topic_shortcuts():
 def test_evidence_contains_benchmark_and_coverage_only():
     text=group('evidence')
     assert 'data-view="leaderboards"' in text
-    assert 'data-view="coverage"' in text
+    assert 'data-view="coverage"' in text and '研究地图' in text
+    assert 'data-view="topics"' not in INDEX and 'id="topics-section"' not in INDEX
     assert 'data-view="compare"' not in text
 
 def test_workspace_contains_compare_updates_and_export():

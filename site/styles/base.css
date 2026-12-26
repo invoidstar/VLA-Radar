@@ -63,7 +63,10 @@
   #stats{border-radius:0 0 16px 16px;border:1px solid var(--line);border-top:none;background:#fff;padding:15px 0;gap:0;margin:0 0 22px}
   #stats .stat{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 10px;min-height:0;background:none;border:none;border-radius:0;padding:0 5px;box-shadow:none}
   #stats .stat+.stat{border-left:1px solid var(--line)}
-  #stats .stat-icon,#stats small,.section-eyebrow{display:none}
+  #stats .stat .icon{width:13px;height:13px;color:var(--green);opacity:.5}
+  #stats .stat:hover .stat-label{color:var(--green);text-decoration:underline;text-underline-offset:4px}
+  #stats .stat:hover .icon{opacity:1}
+  .section-eyebrow{display:none}
   #stats .stat-number{color:var(--accent);font-size:22px;letter-spacing:0;line-height:1.35}
   #stats .stat-label{color:#405b68;font-size:13px;margin:0}
   #library-section .section-heading{align-items:center;margin-bottom:12px}
@@ -93,6 +96,7 @@
 @media screen and (max-width:1100px){
   .search-panel .filters{grid-template-columns:repeat(3,minmax(0,1fr))}
   #stats .stat{flex-direction:column}
+  #stats .stat .icon{display:none}
   #stats .stat-label{font-size:12px}
 }
 @media screen and (max-width:760px){

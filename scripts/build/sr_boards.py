@@ -113,7 +113,9 @@ def components(config, tracks, results, boards):
 
 def outputs(root, updated, tracks, results, out, hashed, official):
     config = json.loads((Path(root)/"catalog/sr-leaderboards.json").read_text(encoding="utf-8"))
+    from benchmark_models import model_index
     boards = project(config, tracks, results)
+    models_url = hashed("data/benchmark-models", model_index(root, config, official), out)
     partial = components(config, tracks, results, boards)
     index, rows = [], []
     for spec, selected in boards:
@@ -123,5 +125,5 @@ def outputs(root, updated, tracks, results, out, hashed, official):
         index.append({**spec, "resultUrl": path})
         rows.extend(selected)
     meta = dict(schemaVersion=1, updatedAt=updated, settingCount=len(index), resultCount=len(rows))
-    url = hashed("data/board-index", {**meta, "officialBoards": {k: {field: entry[field] for field in ("resultUrl", "entryCount", "sourceUpdatedAt")} for k, entry in official.items()}, "settings": index}, out)
+    url = hashed("data/board-index", {**meta, "modelIndexUrl": models_url, "officialBoards": {k: {field: entry[field] for field in ("resultUrl", "entryCount", "sourceUpdatedAt")} for k, entry in official.items()}, "settings": index}, out)
     return url, {**meta, "settings": [s for s, _ in boards], "results": rows}

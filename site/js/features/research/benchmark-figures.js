@@ -28,84 +28,161 @@
     const step=unit*((hi-lo)/unit<2 ? .25 : (hi-lo)/unit<5 ? .5 : 1);
     return [Math.floor(lo/step)*step,Math.ceil(hi/step)*step];
   }
-  function histogram(values){
-    const [lo,hi]=extent(values);
-    const n=lo===hi?1:Math.min(12,Math.ceil(Math.sqrt(values.length)));
-    const bins=Array(n).fill(0);
-    for(const v of values)bins[Math.min(n-1,Math.floor(scale(v,[lo,hi])*n))]++;
-    return {bins,lo,hi};
+  // Names may mix Han, Latin and symbol glyphs. Measure the actual display width.
+  let ruler;
+  function fitLabel(value,available,size,weight){
+    if(typeof document==='undefined')return compact(value,Math.max(4,Math.floor(available/size*1.7)));
+    ruler??=document.createElement('canvas').getContext('2d');
+    ruler.font=weight+' '+size+'px Inter,Segoe UI,Microsoft YaHei,sans-serif';
+    if(ruler.measureText(value).width<=available-4)return value;
+    const chars=Array.from(value);
+    while(chars.length>1&&ruler.measureText(chars.join('')+'…').width>available-5)chars.pop();
+    return chars.join('')+'…';
   }
   const short=c=>({'Generalization':'Gen.','Long Horizon':'Long','Long-Horizon':'Long','Average no Open':'w/o Open'}[c]||c);
+  const colors={VLA:['#4266b3','#eaf0fc'],WAM:['#077c70','#e1f4ef'],'其他':['#875597','#f5eafa']};
+  const family=r=>Object.hasOwn(colors,r.type)?r.type:'其他';
+  const sizeLabel=n=>!Number.isFinite(n)?'—':n<1?number(1000*n)+'M':number(n)+'B';
+  const teamName=r=>r.team||r.entry?.contributor||'';
+  function initials(r){
+    const s=teamName(r)||r.method;
+    const words=s.match(/[a-z0-9]+/gi)||[];
+    return (words.length>1?words[0][0]+words[1][0]:s.slice(0,2)).toUpperCase();
+  }
+  function logo(r,x,y,d,fg,bg){
+    return r.icon?`<image x="${x-d/2}" y="${y-d/2}" width="${d}" height="${d}" preserveAspectRatio="xMidYMid meet" href="${esc(r.icon)}"/>`:
+      rect(x-d/2,y-d/2,d,d,bg,d/3)+text(x,y+d*.16,initials(r),'middle',fg,Math.min(12,d*.44),720);
+  }
+  function reportLabel(r,metric,unit){
+    return [r.method,teamName(r),r.type,r.paramsB?sizeLabel(r.paramsB):'',r.depth===true?'有深度':r.depth===false?'无深度':'',
+      metric+' '+fmt(r.values[metric],unit)].filter(Boolean).join(' · ');
+  }
   function overview(w,model){
     const {valid,setting,metric,unit}=model;
-    const rows=model.expanded?valid:valid.slice(0,10),small=w<560,step=small?42:41;
-    const h=step*rows.length+65;
-    const columns=setting.columns.filter(c=>c!=='Average no Open'||metric!=='Average').filter(c=>c!==metric&&rows.some(r=>Number.isFinite(r.values[c])))
+    const rows=model.expanded?valid:valid.slice(0,10),small=w<610,step=small?61:57;
+    const h=step*rows.length+45;
+    const columns=setting.columns.filter(c=>c!==metric&&(c!=='Average no Open'||metric!=='Average')&&rows.some(r=>Number.isFinite(r.values[c])))
       .sort((a,b)=>rows.filter(r=>Number.isFinite(r.values[b])).length-rows.filter(r=>Number.isFinite(r.values[a])).length)
-      .slice(0,Math.min(5,Math.max(0,Math.floor((w-491)/74))));
-    const cell=Math.min(94,Math.floor(w*.4/Math.max(1,columns.length)));
+      .slice(0,Math.min(5,Math.max(0,Math.floor((w-636)/70))));
+    const cell=Math.min(90,Math.floor(w*.36/Math.max(1,columns.length)));
     const ranges=columns.map(c=>extent(rows.map(r=>r.values[c]).filter(Number.isFinite)));
-    const x0=Math.round(Math.min(265,w*(small ? .47 : .29))),x2=w-cell*columns.length;
-    const x1=x2-(small?68:96),width=x1-x0;
-    const raw=extent(rows.map(r=>r.values[metric])),domain=tickSpan(raw);
-    const dx=width>320?4:width>160?2:1;
-    let plot=text(4,22,'#','start',muted,12)+text(35,22,'模型','start',muted,12)+text(x2-12,22,small?(unit==='percent'?'SR':'Score'):compact(short(metric),11),'end',mint,12,650);
-    for(let i=0;i<=dx;i++){
-      if(raw[0]===raw[1]&&i!==0)continue;
-      const t=raw[0]===raw[1] ? .5 : i/dx,x=x0+t*width;
-      plot+=text(x,22,axisNumber(domain[0]+t*(domain[1]-domain[0])),'middle',muted,11);
-      plot+=`<line x1="${x}" x2="${x}" y1="33" y2="${h-27}" stroke="${line}" stroke-dasharray="3 3"/>`;
+    const x2=w-cell*columns.length, x1=x2-93;
+    const xType=small?w-96:Math.min(345,Math.floor(w*.345)), xSize=xType+82;
+    const x0=xSize+53, width=x1-x0;
+    const scores=extent(valid.map(r=>r.values[metric])), domain=tickSpan(scores);
+    const labelX=small?51:74;
+    let body=text(4,23,'#','start',muted,12)+text(small?25:38,23,'模型 / 团队','start',muted,12)+
+      text(xType,23,'类型','middle',muted,12)+text(x2-6,23,small?(unit==='percent'?'SR':'Score'):short(metric),'end',mint,12,700);
+    if(!small){
+      body+=text(xSize,23,'参数量','middle',muted,12);
+      if(width>95)body+=text(x0+width/2,23,unit==='percent'?'成功率':'得分','middle',muted,12);
     }
-    columns.forEach((c,i)=>{
-      const {lower,unit}=meta(setting,c);
-      plot+=`<g><title>${esc(c+suffix(unit))}</title>${text(x2+cell*(i+.5),22,compact(short(c),Math.max(5,Math.floor(cell/7)-1))+(lower?' ↓':' ↑'),'middle',muted,11,600)}</g>`;
-    });
-    let body='';
+    columns.forEach((c,i)=>{body+=text(x2+cell*(i+.5),23,compact(short(c),11),'middle',muted,11,600);});
     rows.forEach((r,i)=>{
-      const y=34+(i+.5)*step,v=r.values[metric],x=x0+scale(v,domain)*width;
-      const label=r.method;
-      const tip=[r.method,r.paperId||r.entry?.contributor,metric+' '+fmt(v,unit),...columns.map(c=>c+' '+fmt(r.values[c],meta(setting,c).unit))].join(' · ');
-      body+=`<g data-report="${esc(r.id)}" role="button" tabindex="0" aria-label="${esc(tip)}"><title>${esc(tip)}</title><rect width="${w}" height="${step-1}" y="${y-step/2}" rx="5" class="bf-hit" fill="transparent"/>`;
-      body+=text(4,y+4,r.rank??i+1,'start',r.rank<=3?mint:muted,12,600);
-      body+=text(35,y+4,compact(label,Math.floor((x0-41)/(small?6.7:7.6))),'start',ink,small?12:14,560);
-      body+=rect(x0,y-1,width,2,'#e3eeef',1)+dot(x,y,mint,small?5:6);
-      body+=text(x2-12,y+4,fmt(v,unit),'end',mint,small?12:14,700);
+      const y=38+(i+.5)*step,v=r.values[metric],type=family(r),[fg,bg]=colors[type];
+      const tip=reportLabel(r,metric,unit);
+      const detail=[teamName(r).replace('Open-HumanWAM Team (DAGroup, PKU)','PKU DAGroup'),small&&r.paramsB?sizeLabel(r.paramsB):'',r.depth===true?'有深度':r.depth===false?'无深度':''].filter(Boolean);
+      const capacity=xType-labelX-30;
+      const suffix=detail.slice(1).join(' · ');
+      const infoSize=small?10:11.5;
+      const team=fitLabel(detail[0]||'',capacity-(suffix?6+suffix.length*infoSize:0),infoSize,450);
+      body+=`<g data-report="${esc(r.id)}" role="button" tabindex="0" aria-label="${esc(tip)}"><title>${esc(tip)}</title>${rect(0,y-step/2,w,1,'#edf2f3')}<rect width="${w}" height="${step-1}" y="${y-step/2}" rx="6" class="bf-hit" fill="transparent"/>`;
+      body+=text(4,y+4,r.rank??i+1,'start',r.rank<=3?mint:muted,12,650);
+      body+=logo(r,small?34:51,y,small?20:27,fg,bg);
+      body+=text(labelX,y-3,fitLabel(r.method,capacity,small?12:14,650),'start',ink,small?12:14,650);
+      body+=text(labelX,y+15,fitLabel([team,suffix].filter(Boolean).join(' · '),capacity,infoSize,450),'start',muted,infoSize);
+      body+=rect(xType-22,y-10,44,21,bg,6)+text(xType,y+4,type,'middle',fg,11,680);
+      if(!small){
+        body+=text(xSize,y+4,sizeLabel(r.paramsB),'middle',muted,12.5,550);
+        if(width>32){
+          const x=x0+scale(v,domain)*width;
+          body+=rect(x0,y-1,width,3,'#e7eff0',2)+rect(x0,y-1,x-x0,3,'#93cfc4',2)+dot(x,y,mint,5);
+        }
+      }
+      body+=text(x2-6,y+4,fmt(v,unit),'end',mint,small?12:14,700);
       columns.forEach((c,j)=>{
         const m=meta(setting,c),v=r.values[c],filled=Number.isFinite(v);
         const rate=filled?(m.lower?1-scale(v,ranges[j]):scale(v,ranges[j])):0;
-        const left=x2+j*cell;
-        body+=rect(left+2,y-step/2+2,cell-4,step-4,filled?palette(rate):'#f5f6f7',4);
-        body+=text(left+cell/2,y+4,fmt(v,m.unit),'middle',rate>.63?'#fff':ink,11.5,560);
+        body+=rect(x2+cell*j+4,y-16,cell-8,32,filled?palette(rate*.86):'#f6f8f8',5);
+        body+=text(x2+cell*(j+.5),y+4,fmt(v,m.unit),'middle',rate>.71?'#fff':ink,11.5,550);
       });
       body+='</g>';
     });
-    const legend=columns.length?'分项按列着色，深色表示较高的成功率':'';
-    const footer=text(2,h-6,unit==='percent'?'SR · 任务成功率':'Score · 任务得分','start',muted,11)+text(w-4,h-6,legend,'end',muted,11);
-    return svg(w,h,setting.name+' · '+metric,plot+body+footer);
-  }
-  function distribution(w,model){
-    const {valid,metric,unit,setting}=model;
-    const vs=valid.map(r=>r.values[metric]).sort((a,b)=>a-b);
-    const {bins,lo,hi}=histogram(vs);
-    const h=266,base=209,x0=28,dx=(w-56)/bins.length,max=Math.max(...bins);
-    const n=vs.length,mid=(vs[(n-1)>>1]+vs[n>>1])/2;
-    let body=text(0,18,'报告数','start',muted,12)+text(w,18,'中位数  '+fmt(mid,unit),'end',mint,14,650);
-    for(let i=0;i<=3;i++)body+=rect(x0,base-i*49,w-56,1,line);
-    bins.forEach((count,i)=>{
-      const a=lo+(hi-lo)*(i/bins.length),b=lo+(hi-lo)*((i+1)/bins.length);
-      const x=x0+dx*i,y=base-count/max*147;
-      const label=(i+1===bins.length?'≤ ':'< ')+fmt(b,unit);
-      const tip=lo===hi?fmt(lo,unit):fmt(a,unit)+' ≤ x '+label;
-      const width=Math.min(86,dx*.84);
-      body+=`<g tabindex="0" aria-label="${esc(tip)} · ${count} 条"><title>${esc(tip)} · ${count} 条</title>${rect(x+(dx-width)/2,y,width,base-y,mint,4)}${text(x+dx/2,y-8,count,'middle',ink,12,600)}</g>`;
-      if(i===0||w>bins.length*90||i%Math.ceil(bins.length*90/w)===0&&i<bins.length-1)
-        body+=text(lo===hi?w/2:x,base+20,Number(a.toPrecision(4)),'middle',muted,11);
-    });
-    if(hi>lo)body+=text(w-x0,base+20,axisNumber(hi),'middle',muted,11);
-    body+=text(w/2,260,metric+' '+suffix(unit),'middle',muted,12);
-    return svg(w,h,setting.name+' · 分布',body);
+    return svg(w,h,setting.name+' · '+metric,body);
   }
 
+  // Offset dots vertically to clear their neighbours. The horizontal score never moves.
+  function pack(points){
+    const placed=[];
+    for(const p of [...points].sort((a,b)=>b.r-a.r)){
+      const near=placed.filter(q=>Math.abs(q.x-p.x)<p.r+q.r+3);
+      const offsets=[0];
+      for(const q of near){
+        const delta=Math.sqrt((p.r+q.r+3)**2-(p.x-q.x)**2);
+        offsets.push(q.y+delta,q.y-delta);
+      }
+      p.y=offsets.sort((a,b)=>Math.abs(a)-Math.abs(b)).find(y=>
+        near.every(q=>Math.hypot(q.x-p.x,q.y-y)>=p.r+q.r+2.999));
+      placed.push(p);
+    }
+    return points;
+  }
+  function scatter(w,model){
+    const {valid,setting,metric,unit}=model;
+    const small=w<550, left=small?23:86, right=w-32;
+    const scores=extent(valid.map(r=>r.values[metric]));
+    const domain=tickSpan(scores);
+    // Expand the high-success region when most observations approach the ceiling.
+    const magnified=unit==='percent'&&domain[1]===100&&domain[0]<95&&
+      valid.filter(r=>r.values[metric]>=95).length>valid.length*.65;
+    const position=v=>magnified?1-Math.sqrt((100-v)/(100-domain[0])):scale(v,domain);
+    const maxSize=Math.max(0,...valid.map(r=>r.paramsB||0));
+    const maxR=small?18:25, baseR=small?9:11;
+    const radius=n=>!n?baseR:Math.sqrt(baseR**2+(maxR**2-baseR**2)*n/maxSize);
+    let body='', top=50, lanes=[];
+    for(const type of Object.keys(colors)){
+      const pts=pack(valid.filter(r=>family(r)===type).map(row=>({
+        row,r:radius(row.paramsB),x:left+position(row.values[metric])*(right-left)
+      })));
+      if(!pts.length)continue;
+      const low=Math.min(-31,...pts.map(p=>p.y-p.r)),high=Math.max(31,...pts.map(p=>p.y+p.r));
+      const mid=top-low+15+(small?22:0),end=mid+high+15;
+      body+=rect(0,top,w,end-top,lanes.length%2?'#f9fbfc':'#f4f8f9',8);
+      lanes.push({pts,type,top,mid});top=end+4;
+    }
+    const ticks=small?3:6, h=top+56;
+    for(let i=0;i<=ticks;i++){
+      const x=left+(right-left)*i/ticks;
+      const val=magnified?100-(100-domain[0])*(1-i/ticks)**2:domain[0]+(domain[1]-domain[0])*i/ticks;
+      body+=text(x,34,Number(val.toFixed(2)),'middle',muted,11);
+      body+=`<line x1="${x}" x2="${x}" y1="45" y2="${top-4}" stroke="#d9e4e6" stroke-dasharray="3 4"/>`;
+    }
+    body+=text(left,13,metric+(unit==='percent'?' (%)':' · Score')+' →','start',mint,12,650);
+    if(magnified)body+=text(right,13,'高分段放大 · 平方根刻度','end',muted,11);
+    for(const {pts,type,mid,top} of lanes){
+      const [fg,bg]=colors[type];
+      body+=text(10,small?top+19:mid+3,type+' · '+pts.length,'start',fg,small?11:12,650);
+      for(const {row,x,y:dy,r} of pts){
+        const y=mid+dy,tip=reportLabel(row,metric,unit);
+        body+=`<g data-report="${esc(row.id)}" role="button" tabindex="0" aria-label="${esc(tip)}"><title>${esc(tip)}</title>
+          <circle cx="${x}" cy="${y}" r="${r}" fill="${row.paramsB?bg:'#fff'}" stroke="${fg}" stroke-width="1.6" ${row.paramsB?'':'stroke-dasharray="3 2"'} />
+          ${logo(row,x,y,r*1.32,fg,row.paramsB?bg:'#fff')}</g>`;
+      }
+    }
+    const y=top+27;
+    if(maxSize){
+      body+=text(3,y+4,'参数量','start',muted,11);
+      let x=52;
+      for(const value of [maxSize/10,maxSize]){
+        const r=radius(value);
+        body+=`<circle cx="${x+r}" cy="${y}" r="${r}" stroke="${mint}" fill="#edf7f5"/>`;
+        body+=text(x+2*r+5,y+4,sizeLabel(Number(value.toPrecision(2))),'start',muted,11);
+        x+=2*r+(small?40:58);
+      }
+    }
+    if(valid.some(r=>!r.paramsB))body+=text(w-4,y+4,small?'虚线 · 未知':'虚线圈 · 参数量未知','end',muted,11);
+    return svg(w,h,setting.name+' · '+metric+' · 散点图',body);
+  }
   function pairPlot(w,model,a,b){
     const {setting,metric}=model;
     const cols=[metric,...setting.columns.filter(c=>c!==metric)]
@@ -166,16 +243,18 @@
     const reports=rows.map(r=>`<option value="${esc(r.id)}">${esc(label(r))}</option>`).join('');
     const choose=(val,except)=>ids.has(val)&&val!==except?val:(valid.find(r=>r.id!==except)||rows.find(r=>r.id!==except))?.id;
     ui.a=choose(ui.a);ui.b=choose(ui.b,ui.a);
-    const caption=()=>ui.mode==='pair'?'向左 B 较优，向右 A 较优 · pp 为百分点':ui.mode==='hist'?'每个模型计一次':setting.official?'点选模型查看官方记录':'点选模型查看训练条件与论文';
+    const caption=()=>ui.mode==='pair'?'向左 B 较优，向右 A 较优 · pp 为百分点':ui.mode==='scatter'?'圆越大，参数越多 · 点选查看详情':'点选模型查看详情';
     function draw(){
       if(!host.isConnected)return;
       const w=Math.max(268,Math.floor(mount.getBoundingClientRect().width));
+      mount.dataset.figureMode=ui.mode;
+      host.querySelector('#bf-hover').hidden=true;
       if(!valid.length&&ui.mode!=='pair'){
         mount.innerHTML='<p class="bf-empty">没有匹配的模型</p>';download.disabled=true;return;
       }
       download.disabled=false;
       if(ui.mode==='pair')mount.innerHTML=pairPlot(w,data,ids.get(ui.a),ids.get(ui.b));
-      else if(ui.mode==='hist')mount.innerHTML=distribution(w,data);
+      else if(ui.mode==='scatter')mount.innerHTML=scatter(w,data);
       else mount.innerHTML=overview(w,{...data,expanded:ui.expanded});
     }
     function paint(){
@@ -184,6 +263,7 @@
         b.setAttribute('aria-pressed',String(b.dataset.figure===ui.mode));
         if(b.dataset.figure==='pair')b.disabled=!rows.length||model.total<2;
       }
+      model.onMode?.(ui.mode);
       if(info.open)info.close();
       pair.hidden=ui.mode!=='pair';
       more.hidden=ui.mode!=='overview'||rows.length<=10;
@@ -209,26 +289,54 @@
       info.innerHTML=`<button type="button" aria-label="关闭" data-info-close>×</button>
         <h3 id="sr-method">${esc(r.method)}</h3>
         <p>${esc(setting.name)}</p>
+        <div class="bf-profile">${r.icon?`<img src="${esc(r.icon)}" alt="" width="24" height="24">`:''}
+          <strong>${esc(teamName(r))}</strong><span>${esc(r.type)}</span>
+          ${r.paramsB?`<span>${esc(sizeLabel(r.paramsB))} 参数</span>`:''}
+          ${r.training?`<span>训练 · ${esc(r.training)}</span>`:''}
+          ${typeof r.depth==='boolean'?`<span>${r.depth?'有':'无'}深度</span>`:''}
+        </div>
+        ${r.profileNote?`<p>${esc(r.profileNote)}</p>`:''}
         ${r.pairs?'<h4>Score / SR</h4>':''}<div class="sr-numbers">${details.map(c=>`<span>${esc(c)} <b>${esc(r.pairs?fmt(r.pairs[c]?.score,'score')+' / '+fmt(r.pairs[c]?.sr,'percent'):fmt(r.values[c],unit))}</b></span>`).join('')}</div>
         <h4>${setting.official?'提交信息':'训练数据'}</h4><p>${esc(r.trainingData)}</p>
         <h4>评测说明</h4><p>${esc(r.evaluationNotes)}</p>
-        ${r.entry?.paperLink?'<p>'+esc(r.entry.paperLink.relation)+'</p>':''}
+
         <h4>结果出处</h4><p>${esc(r.sourceVersion)} · ${esc(r.locator)}</p>
         <div class="sr-actions">
           ${r.paperId?`<button type="button" data-paper="${esc(r.paperId)}">${esc(paperName(r))} ${setting.official?'相关笔记':'笔记'}</button>`:''}
           <a href="${esc(source)}" target="_blank" rel="noopener noreferrer">${setting.official?'官网':'原文'} ↗</a>
           ${/^https:\/\//.test(r.entry?.resourceLink||r.entry?.report_url||'')?`<a href="${esc(r.entry.resourceLink||r.entry.report_url)}" target="_blank" rel="noopener noreferrer">提交资料 ↗</a>`:''}
+          ${r.teamSource&&r.teamSource!==r.source&&r.teamSource!==r.profileSource?`<a href="${esc(r.teamSource)}" target="_blank" rel="noopener noreferrer">团队来源 ↗</a>`:''}
+          ${r.profileSource&&r.profileSource!==r.source&&r.paramsB?`<a href="${esc(r.profileSource)}" target="_blank" rel="noopener noreferrer">参数来源 ↗</a>`:''}
           <button type="button" data-pair-start ${model.total<2?"disabled":""}>加入对比</button>
         </div>`;
       info.querySelector('[data-pair-start]').onclick=()=>model.compare(r.id);
       if(r.paperId)info.querySelector('[data-paper]').onclick=()=>info.close();
       info.querySelector('[data-info-close]').onclick=()=>info.close();
-      info.showModal();
+      tip.hidden=true;info.showModal();
     }
     more.onclick=()=>{
       ui.expanded=!ui.expanded;paint();
       if(!ui.expanded)host.querySelector('.sr-board').scrollIntoView({block:'start'});
     };
+    const tip=host.querySelector('#bf-hover');
+    function hint(e){
+      const point=e.target.closest('[data-report]'),r=ids.get(point?.dataset.report);
+      tip.hidden=!r||ui.mode!=='scatter';
+      if(tip.hidden)return;
+      tip.textContent=reportLabel(r,metric,unit);
+      const box=point.getBoundingClientRect(),base=tip.offsetParent.getBoundingClientRect();
+      tip.style.left=Math.max(0,Math.min(base.width-tip.offsetWidth,box.left-base.left+box.width/2-tip.offsetWidth/2))+'px';
+      tip.style.top=(box.top>tip.offsetHeight+14?box.top-tip.offsetHeight-8-base.top:box.bottom+8-base.top)+'px';
+    }
+    const hideHint=()=>{tip.hidden=true;};
+    ui.tipEvents?.abort();
+    ui.tipEvents=new AbortController();
+    const events={signal:ui.tipEvents.signal};
+    mount.addEventListener('focusin',hint,events);
+    mount.addEventListener('focusout',hideHint,events);
+    mount.onpointerover=hint;
+    mount.onpointerleave=hideHint;
+    mount.onscroll=hideHint;
     mount.onclick=e=>inspect(e.target.closest('[data-report]'));
     mount.onkeydown=e=>{if(e.target.dataset.report&&['Enter',' '].includes(e.key)){e.preventDefault();inspect(e.target);}};
     buttons.forEach(b=>b.onclick=()=>{
@@ -258,6 +366,6 @@
     ui.observer=observer;observer.observe(mount);
     paint();
   }
-  g.RadarFigures={bind,histogram,meta,overview,distribution,pairPlot,tickSpan};
+  g.RadarFigures={bind,meta,overview,scatter,pack,pairPlot,tickSpan};
   if(typeof module!=='undefined')module.exports=g.RadarFigures;
 })(typeof window!=='undefined'?window:globalThis);

@@ -146,7 +146,7 @@ def build(root,check=False):
         if not f.exists() or f.read_text(encoding='utf-8')!=text:
             stale.append(path)
             if not check:f.parent.mkdir(parents=True,exist_ok=True);f.write_text(text,encoding='utf-8')
-    patterns=['data/tools/*.json','data/news/*.json','data/experience/*.json','data/details/p*.json','data/boards/*.json','data/settings/*.json','data/paper-results/*.json','data/reproducibility/*.json','data/search-index.*.json','data/board-index.*.json','data/official-boards/*.json','data/close-readings/*.json']
+    patterns=['data/tools/*.json','data/news/*.json','data/experience/*.json','data/details/p*.json','data/boards/*.json','data/settings/*.json','data/paper-results/*.json','data/reproducibility/*.json','data/search-index.*.json','data/board-index.*.json','data/benchmark-models.*.json','data/official-boards/*.json','data/close-readings/*.json']
     for pattern in patterns:
         for p in root.glob(pattern):
             if p.relative_to(root).as_posix() not in generated:

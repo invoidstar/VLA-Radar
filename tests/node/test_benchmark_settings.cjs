@@ -37,15 +37,23 @@ for(const s of index.settings){
      const chart=F.overview(w,model),full=F.overview(w,{...model,expanded:true});
      a.equal(chart.match(/data-report=/g).length,Math.min(10,results.length));
      a.equal(full.match(/data-report=/g).length,results.length);
-     for(const svg of [chart,full,F.distribution(w,model),F.pairPlot(w,model,...results.slice(0,2))]){
+     for(const svg of [chart,full,F.scatter(w,model),F.pairPlot(w,model,...results.slice(0,2))]){
        a(!/NaN|undefined|Infinity|width="-/.test(svg));
      }
    }
  });
 }
-ok('histogram retains both endpoints, ties and zero',()=>{
- a.deepEqual(F.histogram([0,0,0]).bins,[3]);
- a.deepEqual(F.histogram([0,1,2,2]).bins,[1,3]);
+ok('scatter retains ties without moving scores or hiding a point',()=>{
+ const pts=F.pack(Array.from({length:16},(_,i)=>({x:120+i%3,r:10+i%4})));
+ pts.forEach((p,i)=>{
+   a.equal(p.x,120+i%3);
+   for(const q of pts.slice(0,i))a(Math.hypot(p.x-q.x,p.y-q.y)>p.r+q.r);
+ });
+ const valid=[...raw].map((r,i)=>({...r,paramsB:[null,1,7][i],type:'VLA'}));
+ const chart=F.scatter(500,{valid,metric:'Time',unit:'seconds',setting:mixed});
+ a.equal(chart.match(/data-report=/g).length,3);
+ a(chart.includes('stroke-dasharray="3 2"'));
+ a(!chart.includes('<example>'));
 });
 ok('figures keep units, escape source text and omit missing deltas',()=>{
  const model={rows:raw,valid:raw,metric:'Time',setting:mixed,unit:'seconds'};
@@ -53,7 +61,7 @@ ok('figures keep units, escape source text and omit missing deltas',()=>{
    const plot=F.overview(w,model),pair=F.pairPlot(w,model,raw[0],raw[1]);
    a(plot.includes('0.015 s')&&plot.includes('&lt;example&gt;'));
    a(pair.includes('-0.015 s')&&pair.includes('—'));
-   for(const svg of [plot,pair,F.distribution(w,model)])a(!/NaN|undefined|Infinity|<example>/.test(svg));
+   for(const svg of [plot,pair,F.scatter(w,model)])a(!/NaN|undefined|Infinity|<example>/.test(svg));
  }
 });
 ok('small deltas compare percentage points without rounding to a tie',()=>{

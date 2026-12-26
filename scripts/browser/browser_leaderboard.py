@@ -163,12 +163,18 @@ try:
             svg.tag=='{http://www.w3.org/2000/svg}svg' and 'LIBERO' in content and 'A − B' in content)
         page.screenshot(path=str(OUT/'sr-pair.png'))
 
-        page.locator('[data-figure="hist"]').click()
-        histogram=page.locator('#bf-plot svg')
-        yes('distribution identifies the median','中位数' in histogram.text_content())
-        counts=histogram.locator('g[aria-label]').evaluate_all('(els)=>els.map(el=>el.getAttribute("aria-label"))')
-        yes('histogram covers all ranks, including reports below the initial ten',
-            sum(int(m.group(1)) for label in counts if (m:=re.search(r'(\d+) 条$',label)))==len(ids))
+        page.locator('[data-figure="scatter"]').click()
+        scatter=page.locator('#bf-plot svg')
+        yes('scatter shows even the lower-ranked reports',sorted(visible_ids(page))==sorted(ids))
+        yes('scatter uses team logos and distinguishes missing parameter counts',
+            scatter.locator('[data-report] image').count()>0 and
+            scatter.locator('[data-report] circle[stroke-dasharray]').count()>0)
+        scatter.locator('[data-report]').first.focus()
+        yes('keyboard can inspect a scatter point',page.locator('#bf-hover').is_visible())
+        page.keyboard.press('Enter')
+        dialog.wait_for()
+        yes('scatter links to the same evidence',dialog.locator('.bf-profile').is_visible())
+        page.keyboard.press('Escape')
         page.locator('[data-figure="overview"]').click()
         page.wait_for_selector('#bf-plot [data-report]')
         with page.expect_download() as download:
