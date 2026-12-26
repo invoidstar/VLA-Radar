@@ -44,12 +44,12 @@ for(const s of index.settings){
  });
 }
 ok('scatter retains ties without moving scores or hiding a point',()=>{
- const pts=F.pack(Array.from({length:16},(_,i)=>({x:120+i%3,r:10+i%4})));
+ const pts=F.pack(Array.from({length:16},(_,i)=>({x:120+i%3,y:90,r:10+i%4})),[0,0,280,230]);
  pts.forEach((p,i)=>{
-   a.equal(p.x,120+i%3);
-   for(const q of pts.slice(0,i))a(Math.hypot(p.x-q.x,p.y-q.y)>p.r+q.r);
+   a.equal(p.x,120+i%3);a.equal(p.y,90);
+   for(const q of pts.slice(0,i))a(Math.hypot(p.cx-q.cx,p.cy-q.cy)>p.r+q.r);
  });
- const valid=[...raw].map((r,i)=>({...r,paramsB:[null,1,7][i],type:'VLA'}));
+ const valid=raw.map((r,i)=>({...r,date:'2026-01-0'+(i+1),paramsB:[null,1,7][i],type:'VLA'}));
  const chart=F.scatter(500,{valid,metric:'Time',unit:'seconds',setting:mixed});
  a.equal(chart.match(/data-report=/g).length,3);
  a(chart.includes('stroke-dasharray="3 2"'));

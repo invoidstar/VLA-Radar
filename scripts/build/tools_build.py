@@ -50,7 +50,7 @@ def bibliography(root,papers):
   if b.get('DOI'):assert re.fullmatch(r'10\.\d{4,9}/\S+',b['DOI'])
  return obj
 
-def outputs(root,records,tracks,results,experience,indexurl):
+def outputs(root,records,tracks,results,observations):
  root=Path(root);out={};papers={r['paper']['id']:r for r in records}
  def shard(name,v):
   s=text(v);path='data/tools/'+name+'.'+hashlib.sha256(s.encode()).hexdigest()[:16]+'.json';out[path]=s;return path
@@ -60,15 +60,14 @@ def outputs(root,records,tracks,results,experience,indexurl):
  replaced={r['supersedes'] for r in results if r['evidence']=='checked' and r['supersedes']}
  for r in results:
   if r['evidence']=='checked' and r['id'] not in replaced:pds[r['paperId']].add(tid[r['trackId']]['dataset'])
- ix=json.loads(experience[indexurl]);streams=json.loads(experience[ix['updatesUrl']])['streams']['all'];events=[]
- for part in streams:
-  for e in json.loads(experience[part['url']])['events']:
-   if e.get('mode')=='snapshot' or not e.get('observedAt') or not e.get('paperId'):continue
-   pid=e['paperId'];ds=pds[pid]
-   if e['kind']=='result':
-    track_changes=[c.get('after') for c in e.get('changes',[]) if c.get('field')=='trackId'];known=[tid[t]['dataset'] for t in track_changes if t in tid]
-    if known:ds=set(known)
-   events.append({'id':e['id'],'kind':e['kind'],'paperId':pid,'title':e['title'],'date':e.get('date'),'observedAt':e['observedAt'],'mode':e['mode'],'summary':e['summary'],'topics':papers[pid]['paper']['topics'],'datasets':sorted(ds)})
+ events=[]
+ for e in observations:
+  if e.get('mode')=='snapshot' or not e.get('observedAt') or not e.get('paperId'):continue
+  pid=e['paperId'];ds=pds[pid]
+  if e['kind']=='result':
+   track_changes=[c.get('after') for c in e.get('changes',[]) if c.get('field')=='trackId'];known=[tid[t]['dataset'] for t in track_changes if t in tid]
+   if known:ds=set(known)
+  events.append({'id':e['id'],'kind':e['kind'],'paperId':pid,'title':e['title'],'date':e.get('date'),'observedAt':e['observedAt'],'mode':e['mode'],'summary':e['summary'],'topics':papers[pid]['paper']['topics'],'datasets':sorted(ds)})
  events.sort(key=lambda e:(e['observedAt'],e['id']),reverse=True)
  manifest={'schemaVersion':1,'datasets':datasets,'paperDatasets':{pid:sorted(ds) for pid,ds in pds.items() if ds},'bibliographyUrl':biburl,'events':split('events',events),'scope':'Public observed records only; no snapshots treated as new. Dataset matches use checked evidence.'}
  return out,shard('index',manifest)

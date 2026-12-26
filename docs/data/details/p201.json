@@ -1,0 +1,521 @@
+{
+  "schemaVersion": 2,
+  "paper": {
+    "id": "p201",
+    "name": "ManipScope",
+    "title": "ManipScope: A Diagnostic Benchmark for Instruction Following and Generalization in Robotic Manipulation",
+    "team": "Jiacheng Li, Yaping Li, Congsheng Xu et al.",
+    "venue": "arXiv",
+    "publicationType": "preprint",
+    "publicationStatus": "arXiv v1 预印本",
+    "firstPublished": "2026-11-20",
+    "dateNote": "首次公开日期以 arXiv v1 为据。",
+    "collectionMonth": "2026-12",
+    "versionNote": "已核对 arXiv 2611.27305v1 方法与原表，首发日保留 v1 日期。",
+    "topics": [
+      "evaluation",
+      "action"
+    ],
+    "tags": [
+      "目标重分配",
+      "技能迁移",
+      "选择偏差"
+    ],
+    "priority": "deep",
+    "contribution": "固定物体与机器人初始状态，逐一改写目标指令，区分选错对象与不会操作。",
+    "findings": "十个检查点的重分配测试中，只有 3.9% 的状态能随每条指令正确换目标。",
+    "limitations": "任务名输入、基础技能缺失和代理接口差异限制模型间比较。",
+    "insight": "比起单次完成，更能检验语言依赖的是同一画面下指令改变能否改变动作。",
+    "readingFocus": "ManipScope",
+    "evidence": "checked",
+    "evidenceNote": "作者报告及实验条件，未独立复现。",
+    "hasCautionaryResult": true,
+    "sources": [
+      {
+        "label": "首发版本",
+        "url": "https://arxiv.org/abs/2611.27305v1"
+      },
+      {
+        "label": "正文与实验 · v1",
+        "url": "https://arxiv.org/html/2611.27305v1"
+      }
+    ],
+    "paperUrl": "https://arxiv.org/abs/2611.27305v1",
+    "arxiv": "2611.27305",
+    "doi": ""
+  },
+  "publication": {
+    "firstArxivAt": "2026-11-20",
+    "firstArxivSource": "https://arxiv.org/abs/2611.27305v1",
+    "latestArxivVersion": "v1",
+    "latestArxivAt": "2026-11-20",
+    "status": "preprint",
+    "venue": "arXiv",
+    "doi": "",
+    "acceptedAt": null,
+    "publishedAt": null,
+    "lastCheckedAt": "2026-12-22",
+    "history": [
+      {
+        "kind": "arxiv_first",
+        "date": "2026-11-20",
+        "observedAt": "2026-12-22",
+        "venue": "arXiv",
+        "source": "https://arxiv.org/abs/2611.27305v1",
+        "note": "原始提交日期。"
+      }
+    ],
+    "alerts": []
+  },
+  "note": {
+    "status": "expanded",
+    "updatedAt": "2026-12-22",
+    "verifiedAt": "2026-12-22",
+    "version": "arXiv 2611.27305v1 · 方法与实验",
+    "sections": [
+      {
+        "id": "reading-1",
+        "title": "完成一条请求并不能证明读懂它",
+        "body": "若模型总拿起红色方块，只要任务也要求红色，常规结果就会记为成功。这里让初始位置保持不变，仅把目标改成另一个方块。同一状态对应多条要求，策略必须根据语言改变动作才能通过全部测试，从而排除固定颜色偏好带来的偶然命中。",
+        "sources": [
+          {
+            "label": "arXiv 2611.27305v1 · S1",
+            "url": "https://arxiv.org/html/2611.27305v1#S1"
+          }
+        ]
+      },
+      {
+        "id": "reading-2",
+        "title": "从熟悉的动作中构造新要求",
+        "body": "四十八个保留场景均能追溯到原有 RoboTwin 技能。六个任务族依次涉及换物体、换空间关系、按属性选取、理解指代、串联技能和混合组合。策略只能利用原始示范，评估不提供新场景的示范。不同难度层的任务族并不齐全，空格表示没有这类任务。",
+        "sources": [
+          {
+            "label": "arXiv 2611.27305v1 · A1.T5",
+            "url": "https://arxiv.org/html/2611.27305v1#A1.T5"
+          }
+        ]
+      },
+      {
+        "id": "reading-3",
+        "title": "检查点和执行路径都要核对",
+        "body": "十二种策略每个场景执行一百次。评估 WLA 时绕开世界专家和子任务生成，FastWAM 略去未来视频生成，G0.5 关闭思维链和自回归动作生成。分数描述这些具体运行路径。X-VLA 使用任务名，π0 在源任务也很难成功，二者不进入十模型的指令归因统计。",
+        "sources": [
+          {
+            "label": "arXiv 2611.27305v1 · S5.SS1",
+            "url": "https://arxiv.org/html/2611.27305v1#S5.SS1"
+          }
+        ]
+      },
+      {
+        "id": "reading-4",
+        "title": "接触、选择与完成是三件事",
+        "body": "夹爪碰到干扰物有可能仅仅是擦过。补录夹爪状态的 2,400 次执行显示，失败回合中有 83% 抓过非目标，成功回合也有 5.8%。抓住错误物体比首次触碰更接近实际选择，但即便首先抓对目标，接下来的搬运或放置仍可能失败。",
+        "sources": [
+          {
+            "label": "arXiv 2611.27305v1 · S5.SS2",
+            "url": "https://arxiv.org/html/2611.27305v1#S5.SS2"
+          }
+        ]
+      },
+      {
+        "id": "reading-5",
+        "title": "反事实检查怎样计分",
+        "body": "每个选取场景取十个初态，再遍历可选目标。十个检查点的合并行在表四四舍五入为 4%，正文给出 3.9%。其中 68% 总是选择同一物体。若只挑一个目标来测，固定偏好偶然猜对的部分也会被计入。这里检验每个初态内所有要求能否同时成立。",
+        "sources": [
+          {
+            "label": "arXiv 2611.27305v1 · S5.T4",
+            "url": "https://arxiv.org/html/2611.27305v1#S5.T4"
+          }
+        ]
+      },
+      {
+        "id": "reading-6",
+        "title": "ManipScope · Table 1 成功率",
+        "body": "四十八场景每个一百回合。Overall 对六个任务族等权，Pooled 对全部 4,800 回合等权。\n采用各自 RoboTwin 2.0 训练检查点，不在保留场景适配。\nG0.5 在两种口径下均表现较好。X-WAM 和 LingBot-VA 则会随权重变化交换次序，说明总体比较需要同时注明任务构成。\n按表内数值复算，G0.5 相比 LingBot-VA，Overall 高 2.11 个百分点，Pooled 高 2.96 个百分点。\n在所摘录的 12 个条件里，Overall 的两端分别是 G0.5（40.4%）和 π0（12.75%），跨度 27.65 个百分点。处于两端之间的读数包括LingBot-VA 的 38.29%、X-WAM 的 37.29%、Motus 的 35.03%。",
+        "sources": [
+          {
+            "label": "arXiv 2611.27305v1 · S5.T1",
+            "url": "https://arxiv.org/html/2611.27305v1#S5.T1"
+          }
+        ]
+      },
+      {
+        "id": "reading-7",
+        "title": "ManipScope · Table 1 成功率",
+        "body": "中间难度 L2 包含 29 个场景，是唯一同时覆盖所有六个任务族的一层。\n沿用主表同一批策略与检查点，按原表第二行摘取。\n对属性的选择与对指代的理解差距明显。X-VLA 的任务名输入改变了指令通道，保留其原始结果，避免将其与完整语言输入的模型做语义能力排序。\n按表内数值复算，G0.5 相比 LingBot-VA，Object 低 1.17 个百分点，Spatial 高 25.83 个百分点，Attribute 高 19.2 个百分点，Reference 低 11 个百分点，Sequence 高 2.25 个百分点，Mixed 低 22.5 个百分点。两者在 Mixed 与 Spatial 上的优劣次序相反。\n换一个问题看，若每个分项都允许其余 11 行中表现最好的一行出场，G0.5 在 6 项中有 2 项单独领先、0 项持平。Mixed 上，LingBot-VA 给出的参照是 42%，G0.5 为 19.5%，两者相差 22.5 个百分点。Attribute 上，DM0.5 给出的参照是 71.6%，G0.5 为 78.6%，两者相差 7 个百分点。",
+        "sources": [
+          {
+            "label": "arXiv 2611.27305v1 · S5.T1",
+            "url": "https://arxiv.org/html/2611.27305v1#S5.T1"
+          }
+        ]
+      },
+      {
+        "id": "reading-8",
+        "title": "ManipScope · Table 1 成功率",
+        "body": "L3 共十个场景，空间一项、属性两项、序列两项、混合五项。\n无物体或指代任务，原表空缺不转换为零。\n混合任务中 G0.5 较强，而单看空间、属性和序列又会得到不同印象。一项空间任务的结果无法代表全部空间泛化。\n按表内数值复算，G0.5 相比 LingBot-VA，Spatial 低 34 个百分点，Attribute 低 22 个百分点，Sequence 低 19 个百分点，Mixed 高 15 个百分点。两者在 Spatial 与 Mixed 上的优劣次序相反。\n换一个问题看，若每个分项都允许其余 11 行中表现最好的一行出场，G0.5 在 4 项中有 1 项单独领先、0 项持平。Spatial 上，LingBot-VA 给出的参照是 53%，G0.5 为 19%，两者相差 34 个百分点。Mixed 上，π0.5 给出的参照是 12.4%，G0.5 为 24.8%，两者相差 12.4 个百分点。",
+        "sources": [
+          {
+            "label": "arXiv 2611.27305v1 · S5.T1",
+            "url": "https://arxiv.org/html/2611.27305v1#S5.T1"
+          }
+        ]
+      },
+      {
+        "id": "reading-9",
+        "title": "ManipScope · Table 2 成功率",
+        "body": "每场景前五个种子，每系统二百四十次，保留任务族与逐回合两种汇总方式。\n代理观测接口、指令投递和调用预算各异，与百次策略表分开。\n两个 Astra 的任务族得分接近，平均整回合耗时却是 730.4 与 284.5 秒。考察部署时还应考虑等待时间以及每次调用可以使用的工具。\n按表内数值复算，GPT-6 Astra 相比 GPT-6.2 Astra，Overall 高 0.7 个百分点，Pooled 高 0.83 个百分点。\n在所摘录的 5 个条件里，Overall 的两端分别是 GPT-6 Astra（76.35%）和 Gemini 3.8 Flash（24.35%），跨度 52 个百分点。处于两端之间的读数包括GPT-6.2 Astra 的 75.65%、Opus 5.5 的 62.76%、Gemini 4 Argon 的 29.48%。",
+        "sources": [
+          {
+            "label": "arXiv 2611.27305v1 · S5.T2",
+            "url": "https://arxiv.org/html/2611.27305v1#S5.T2"
+          }
+        ]
+      }
+    ],
+    "coverage": {
+      "level": "deep",
+      "scope": "primary-methods-experiments",
+      "source": "https://arxiv.org/html/2611.27305v1"
+    },
+    "figures": [],
+    "tables": [
+      {
+        "title": "ManipScope · Table 1（%）",
+        "columns": [
+          "方法或配置",
+          "Overall",
+          "Pooled"
+        ],
+        "rows": [
+          [
+            "π0",
+            "12.75",
+            "13.33"
+          ],
+          [
+            "X-VLA",
+            "22.23",
+            "22.42"
+          ],
+          [
+            "FastWAM",
+            "24.18",
+            "26.56"
+          ],
+          [
+            "WLA",
+            "25.35",
+            "26.71"
+          ],
+          [
+            "StarVLA",
+            "27.90",
+            "29.38"
+          ],
+          [
+            "AHA-WAM",
+            "28.63",
+            "31.27"
+          ],
+          [
+            "π0.5",
+            "31.36",
+            "32.65"
+          ],
+          [
+            "DM0.5",
+            "34.14",
+            "36.21"
+          ],
+          [
+            "Motus",
+            "35.03",
+            "37.00"
+          ],
+          [
+            "X-WAM",
+            "37.29",
+            "40.29"
+          ],
+          [
+            "LingBot-VA",
+            "38.29",
+            "39.92"
+          ],
+          [
+            "G0.5",
+            "40.40",
+            "42.88"
+          ]
+        ],
+        "locator": "Table 1",
+        "caption": "四十八场景每个一百回合。Overall 对六个任务族等权，Pooled 对全部 4,800 回合等权。"
+      },
+      {
+        "title": "ManipScope · Table 1（%）",
+        "columns": [
+          "方法或配置",
+          "Object",
+          "Spatial",
+          "Attribute",
+          "Reference",
+          "Sequence",
+          "Mixed"
+        ],
+        "rows": [
+          [
+            "π0",
+            "24.50",
+            "4.83",
+            "17.80",
+            "10.50",
+            "27.25",
+            "0.50"
+          ],
+          [
+            "X-VLA",
+            "25.33",
+            "9.33",
+            "25.80",
+            "10.33",
+            "66.75",
+            "0.00"
+          ],
+          [
+            "FastWAM",
+            "43.67",
+            "11.67",
+            "51.40",
+            "11.83",
+            "24.50",
+            "12.00"
+          ],
+          [
+            "WLA",
+            "40.00",
+            "9.33",
+            "48.20",
+            "16.17",
+            "45.75",
+            "15.00"
+          ],
+          [
+            "StarVLA",
+            "44.17",
+            "11.00",
+            "50.60",
+            "13.67",
+            "54.00",
+            "12.00"
+          ],
+          [
+            "AHA-WAM",
+            "43.33",
+            "12.33",
+            "69.60",
+            "14.83",
+            "28.25",
+            "17.50"
+          ],
+          [
+            "π0.5",
+            "52.00",
+            "14.17",
+            "56.00",
+            "21.50",
+            "39.25",
+            "39.00"
+          ],
+          [
+            "DM0.5",
+            "43.17",
+            "26.83",
+            "71.60",
+            "15.33",
+            "49.50",
+            "41.50"
+          ],
+          [
+            "Motus",
+            "51.33",
+            "35.83",
+            "53.00",
+            "15.67",
+            "59.00",
+            "10.00"
+          ],
+          [
+            "X-WAM",
+            "73.17",
+            "11.17",
+            "64.20",
+            "23.67",
+            "42.25",
+            "4.50"
+          ],
+          [
+            "LingBot-VA",
+            "52.67",
+            "16.00",
+            "59.40",
+            "28.50",
+            "45.75",
+            "42.00"
+          ],
+          [
+            "G0.5",
+            "51.50",
+            "41.83",
+            "78.60",
+            "17.50",
+            "48.00",
+            "19.50"
+          ]
+        ],
+        "locator": "Table 1",
+        "caption": "中间难度 L2 包含 29 个场景，是唯一同时覆盖所有六个任务族的一层。"
+      },
+      {
+        "title": "ManipScope · Table 1（%）",
+        "columns": [
+          "方法或配置",
+          "Spatial",
+          "Attribute",
+          "Sequence",
+          "Mixed"
+        ],
+        "rows": [
+          [
+            "π0",
+            "0.00",
+            "8.00",
+            "0.00",
+            "0.00"
+          ],
+          [
+            "X-VLA",
+            "11.00",
+            "21.50",
+            "4.00",
+            "1.00"
+          ],
+          [
+            "FastWAM",
+            "14.00",
+            "30.50",
+            "0.00",
+            "0.20"
+          ],
+          [
+            "WLA",
+            "39.00",
+            "18.50",
+            "0.00",
+            "0.00"
+          ],
+          [
+            "StarVLA",
+            "36.00",
+            "30.00",
+            "0.00",
+            "2.80"
+          ],
+          [
+            "AHA-WAM",
+            "17.00",
+            "30.00",
+            "3.00",
+            "0.20"
+          ],
+          [
+            "π0.5",
+            "42.00",
+            "24.00",
+            "17.50",
+            "12.40"
+          ],
+          [
+            "DM0.5",
+            "16.00",
+            "17.00",
+            "0.50",
+            "3.60"
+          ],
+          [
+            "Motus",
+            "17.00",
+            "39.00",
+            "6.00",
+            "7.00"
+          ],
+          [
+            "X-WAM",
+            "34.00",
+            "36.00",
+            "18.50",
+            "8.20"
+          ],
+          [
+            "LingBot-VA",
+            "53.00",
+            "53.50",
+            "27.50",
+            "9.80"
+          ],
+          [
+            "G0.5",
+            "19.00",
+            "31.50",
+            "8.50",
+            "24.80"
+          ]
+        ],
+        "locator": "Table 1",
+        "caption": "L3 共十个场景，空间一项、属性两项、序列两项、混合五项。"
+      },
+      {
+        "title": "ManipScope · Table 2（%）",
+        "columns": [
+          "方法或配置",
+          "Overall",
+          "Pooled"
+        ],
+        "rows": [
+          [
+            "Gemini 3.8 Flash",
+            "24.35",
+            "24.17"
+          ],
+          [
+            "Gemini 4 Argon",
+            "29.48",
+            "29.58"
+          ],
+          [
+            "Opus 5.5",
+            "62.76",
+            "62.08"
+          ],
+          [
+            "GPT-6.2 Astra",
+            "75.65",
+            "76.25"
+          ],
+          [
+            "GPT-6 Astra",
+            "76.35",
+            "77.08"
+          ]
+        ],
+        "locator": "Table 2",
+        "caption": "每场景前五个种子，每系统二百四十次，保留任务族与逐回合两种汇总方式。"
+      }
+    ],
+    "benchmarkReview": {
+      "status": "extracted",
+      "checkedAt": "2026-12-22",
+      "note": "已核对 ManipScope 相关的原表与评测条件。任务名输入、基础技能缺失和代理接口差异限制模型间比较。"
+    }
+  }
+}

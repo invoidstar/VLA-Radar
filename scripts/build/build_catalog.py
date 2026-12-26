@@ -123,14 +123,16 @@ def outputs(root):
         extra={'detailUrl':detail,'resultUrl':result,'noteStatus':r['note']['status'],'resources':resources.get(p['id'],{}),
                'relations':relation_views[p['id']],'reproducibilityUrl':repro_url,
                'lifecycle':{k:r['publication'][k] for k in ('firstArxivAt','latestArxivVersion','status','lastCheckedAt')}}
+        if extra['resources'].get('code'):
+            extra['codeStatus']=reproducibility_views[p['id']]['items']['code']['status']
         summaries.append({**p,**extra,'detailUrl':f'data/details/{p["id"]}.json?v={hashlib.sha256(dumps(r).encode()).hexdigest()[:16]}'});light.append({**{k:p[k] for k in sorted(cardkeys)},**extra})
     out['data/catalog.json']=dumps({'schemaVersion':1,**meta,'papers':summaries}) # old integrations
     searchkeys={'id','name','title','team','tags','topics','contribution','findings','insight','limitations','venue','publicationStatus','arxiv','firstPublished'}
     searchurl=hashed('data/search-index',{'schemaVersion':1,'topics':m['topics'],'papers':[{k:r['paper'][k] for k in sorted(searchkeys)} for r in records]},out)
     official=official_board_outputs(root,out,paper_ids,hashed)
     boardurl,leaderboards=sr_outputs(root,m['updatedAt'],comparison_tracks,comparison_results,out,hashed,official)
-    experience,indexurl=experience_outputs(root,records,comparison_tracks,comparison_results);out.update(experience)
-    tools,toolsurl=tools_outputs(root,records,comparison_tracks,comparison_results,experience,indexurl);out.update(tools)
+    experience,indexurl,events=experience_outputs(root,records,comparison_tracks,comparison_results);out.update(experience)
+    tools,toolsurl=tools_outputs(root,records,comparison_tracks,comparison_results,events);out.update(tools)
     # V3.1: validate each original paragraph/source pointer and emit only public commentary shards.
     # Never load original PDF bytes, full translations or Base64 figures into the site catalog.
     readings, reading_index = close_reading_outputs(root, records, tracks, leaderboards['results'])

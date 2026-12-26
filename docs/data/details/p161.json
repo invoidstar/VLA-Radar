@@ -1,0 +1,382 @@
+{
+  "schemaVersion": 2,
+  "paper": {
+    "id": "p161",
+    "name": "SwiftWAM",
+    "title": "SwiftWAM: Rolling Multi-Horizon Latent World-Action Models from Scratch for Real-Time Manipulation",
+    "team": "Chen, Hao, Lv, Guodong, Zhang, Kewei et al.",
+    "venue": "arXiv",
+    "publicationType": "preprint",
+    "publicationStatus": "arXiv v1 预印本",
+    "firstPublished": "2026-12-17",
+    "dateNote": "首次公开日期以 arXiv v1 为据。",
+    "collectionMonth": "2026-12",
+    "versionNote": "已核对 arXiv 2612.29342v1 方法、实验与附录。",
+    "topics": [
+      "world",
+      "efficiency",
+      "memory"
+    ],
+    "tags": [
+      "滚动潜变量",
+      "逆动力学",
+      "异步控制"
+    ],
+    "priority": "deep",
+    "contribution": "冻结编码器，把受语言约束的视觉规划与不直接接收语言的动作解码分开，让远期预测和高频控制并行。",
+    "findings": "RoboTwin 2.0 C2R 三维重渲染训练下 Easy 85.36%、Hard 72.10%；异步版 Hard 72.58%。",
+    "limitations": "三维增强显著改变 Hard 成绩。单卡延迟依赖量化、缓存与执行步数。",
+    "insight": "对同一视觉计划反复修正可减少重新采样成本，但需要单独测试缓存过时和遮挡后的恢复。",
+    "readingFocus": "S4.T1、S4.T2、S4.T3",
+    "evidence": "checked",
+    "evidenceNote": "作者报告及实验条件，未独立复现。",
+    "hasCautionaryResult": true,
+    "sources": [
+      {
+        "label": "arXiv v1",
+        "url": "https://arxiv.org/abs/2612.29342v1"
+      },
+      {
+        "label": "论文正文与实验",
+        "url": "https://arxiv.org/html/2612.29342v1"
+      }
+    ],
+    "paperUrl": "https://arxiv.org/abs/2612.29342v1",
+    "arxiv": "2612.29342",
+    "doi": ""
+  },
+  "publication": {
+    "firstArxivAt": "2026-12-17",
+    "firstArxivSource": "https://arxiv.org/abs/2612.29342v1",
+    "latestArxivVersion": "v1",
+    "latestArxivAt": "2026-12-17",
+    "status": "preprint",
+    "venue": "arXiv",
+    "doi": "",
+    "acceptedAt": null,
+    "publishedAt": null,
+    "lastCheckedAt": "2026-12-22",
+    "history": [
+      {
+        "kind": "arxiv_first",
+        "date": "2026-12-17",
+        "observedAt": "2026-12-22",
+        "venue": "arXiv",
+        "source": "https://arxiv.org/abs/2612.29342v1",
+        "note": "首版提交，未据此推断会议或期刊状态。"
+      }
+    ],
+    "alerts": []
+  },
+  "note": {
+    "status": "expanded",
+    "updatedAt": "2026-12-22",
+    "verifiedAt": "2026-12-22",
+    "version": "arXiv 2612.29342v1 · 正文与附录",
+    "sections": [
+      {
+        "id": "reading-1",
+        "title": "要缩短哪一段等待时间",
+        "body": "当机器人根据画面重新规划时，视觉编码、未来预测和动作解码都有可能占据控制周期。把视频模型做小只解决其中一项。SwiftWAM 将问题拆成两个不同频率的过程。后端更新一段有语言约束的视觉计划，前端结合当前手腕视角和本体状态把近端计划转换成动作。这个拆分让作者能测试两个独立命题，一是小模型能否学会任务，二是计划略有延迟时动作还能否正确执行。",
+        "sources": [
+          {
+            "label": "arXiv 2612.29342v1 · S1",
+            "url": "https://arxiv.org/html/2612.29342v1#S1"
+          }
+        ]
+      },
+      {
+        "id": "reading-2",
+        "title": "从头训练的范围",
+        "body": "冻结的 DINOv2-S 或 DINOv3-S 把图像变成紧凑特征，语言也有外部表征。随机初始化的是策略和世界模型里的可训练部分。这样省去训练一个可还原到像素的视频生成器，仍然借用了通用视觉表示。比较参数量时要问论文报告的是可训练参数、推理实际驻留的权重，还是某个模块的大小，这三种口径会直接影响对部署成本的估计。",
+        "sources": [
+          {
+            "label": "arXiv 2612.29342v1 · S3",
+            "url": "https://arxiv.org/html/2612.29342v1#S3"
+          }
+        ]
+      },
+      {
+        "id": "reading-3",
+        "title": "近端要连续，远端要能改主意",
+        "body": "图 2 将接下来第 1 到第 8 帧密集排列，在第 16 到第 64 帧之间另外放稀疏位置。近端计划决定马上执行的动作，频繁改变会导致抖动。远端更像对目标状态的预估，距离较远时需要保留修正空间。训练使用流匹配，部分训练样本按时间位置分配单调变化的噪声水平，使同一次前向传播同时接触较清晰的近端与不确定的远端。",
+        "sources": [
+          {
+            "label": "arXiv 2612.29342v1 · S3",
+            "url": "https://arxiv.org/html/2612.29342v1#S3"
+          }
+        ]
+      },
+      {
+        "id": "reading-4",
+        "title": "上一轮生成的未来怎样复用",
+        "body": "回合开始时先做四步 Euler 积分建立缓存。之后按未来帧的绝对时间取回相同位置的预测，缺失的稀疏远端可以在前后八帧范围内借最近条目。取出的估计重新加入噪声，按当前条件做一次带引导的更新，再写回下一轮会用到的位置。因而一次更新主要是对已有计划的修改。启动开销、稳定阶段吞吐和突发变化之后的恢复时间应分开记录。",
+        "sources": [
+          {
+            "label": "arXiv 2612.29342v1 · S3",
+            "url": "https://arxiv.org/html/2612.29342v1#S3"
+          }
+        ]
+      },
+      {
+        "id": "reading-5",
+        "title": "动作专家刻意看不到的信号",
+        "body": "逆动力学模块接收最近四个主相机特征、八帧近端计划、当前腕部特征与机器人自身状态。语言嵌入和远端位置没有直接接到这个动作头。训练时可以提供真实的近端特征，测试时换成模型预测。这样任务语义必须通过视觉计划传递，也暴露了分布偏移问题。若语言所指的物体无法从近端计划中分辨，控制器即使学会精准运动也未必能选对目标。",
+        "sources": [
+          {
+            "label": "arXiv 2612.29342v1 · S3",
+            "url": "https://arxiv.org/html/2612.29342v1#S3"
+          }
+        ]
+      },
+      {
+        "id": "reading-6",
+        "title": "异步执行改变了对时延的要求",
+        "body": "异步版解码当前动作时复用缓存计划，把下一次世界模型更新放到并行路径中。实机使用双臂 COBOT MAGIC、三个同步相机和一张 24 GB RTX 4090。论文区分未编译、量化编译以及 TensorRT 加跨步去重的配置。最后一种下世界模型更新约 19.4 毫秒，动作模块回复约 4.6 毫秒，请求端到端中位数约 7.5 毫秒。不能将两项计算时间相加后当成并行请求延迟。",
+        "sources": [
+          {
+            "label": "arXiv 2612.29342v1 · S4",
+            "url": "https://arxiv.org/html/2612.29342v1#S4"
+          }
+        ]
+      },
+      {
+        "id": "reading-7",
+        "title": "哪个对照能证明远期计划有用",
+        "body": "优先看附录表 8 的配对实验，固定架构、训练数据、逆动力学模块和推理设置，只去掉稀疏远端位置。随后再看表 9 中改变计划内容或重新规划的结果。第一组测试远期目标的训练和推理价值，第二组更接近动作解码是否实际读取了计划。若把异步执行、历史长度和训练增强一起更改，单个成功率差无法排除容量或数据覆盖的影响。",
+        "sources": [
+          {
+            "label": "arXiv 2612.29342v1 · S5",
+            "url": "https://arxiv.org/html/2612.29342v1#S5"
+          }
+        ]
+      },
+      {
+        "id": "reading-8",
+        "title": "选择复现起点",
+        "body": "先在同一任务固定视觉编码器、执行步长和训练示范，分别测同步与异步推理，额外记录控制器实际读取的计划时间戳。再对遮挡、目标位置突变和语言改变做分组，比较首次纠正动作出现的时间。这样能直接判断减少等待是否以陈旧计划为代价。最后才考虑三维重渲染，因为它同时改善了训练覆盖，很容易把数据收益误认为调度收益。",
+        "sources": [
+          {
+            "label": "arXiv 2612.29342v1 · S6",
+            "url": "https://arxiv.org/html/2612.29342v1#S6"
+          }
+        ]
+      },
+      {
+        "id": "reading-9",
+        "title": "RoboTwin · Table 1 成功率",
+        "body": "RoboTwin 2.0 C2R，50 项任务，Easy 与 Hard 各每任务 100 回合，按两列等权平均。\nClean 每任务 50 条干净示范。2D 添加像素增强，3D 用干净轨迹重渲染。单独列出异步执行与参数配平组。\n从 Clean 到 3D，同步策略的 Easy 仅增加 1.44 个百分点，Hard 却增加 60.14 个百分点。异步切换对两列的影响方向也不同。应先控制数据条件，再比较两种调度方式。",
+        "sources": [
+          {
+            "label": "arXiv 2612.29342v1 · S4.T1",
+            "url": "https://arxiv.org/html/2612.29342v1#S4.T1"
+          }
+        ]
+      },
+      {
+        "id": "reading-10",
+        "title": "LIBERO · Table 2 成功率",
+        "body": "标准 LIBERO 四套件的 Std 列。保留单个检查点的标准测试，语言改写与重排另看原表第二部分。\nStd 用 2000 条示范，2D 在此基础上做像素增强，Synth 额外使用约 3.1 万条合成示范与文本改写。\n标准测试中二维增强表现略高。转到 PRO-Pos，二维版只有 0.3%，合成版达到 36.5%。这项变化需要结合训练重排和测试扰动的重叠来解释。",
+        "sources": [
+          {
+            "label": "arXiv 2612.29342v1 · S4.T2",
+            "url": "https://arxiv.org/html/2612.29342v1#S4.T2"
+          }
+        ]
+      },
+      {
+        "id": "reading-11",
+        "title": "LIBERO-Plus · Table 2 成功率",
+        "body": "LIBERO-Plus 视觉泛化的汇总成功率，取表 2a 的 Plus 列。\n四种模型沿用各自的标准、像素增强和合成增强数据。合成扰动覆盖了部分 Plus 条件。\n从标准训练到合成训练，Plus 的变化为 28.8 个百分点，标准 LIBERO 同时只改变 1.6 个百分点。把这两个增量并排放置，比单看最终均值更容易看出增强在何处发挥作用。",
+        "sources": [
+          {
+            "label": "arXiv 2612.29342v1 · S4.T2",
+            "url": "https://arxiv.org/html/2612.29342v1#S4.T2"
+          }
+        ]
+      },
+      {
+        "id": "reading-12",
+        "title": "MIKASA-Robo-VLA · Table 3 成功率",
+        "body": "14 项记忆任务，每项 100 回合，包含五项新建的可见提示对照。隐藏提示、可见提示和长程任务分列。\n使用全回合池化历史。前两行比较冻结编码器，后三行是固定单个动作解码头的受控消融。\n保留完整历史但移除远槽时，隐藏提示成功率下降 23.2 个百分点，长程组反而略升。若只提供最近八帧，隐藏与可见的差距达到 27.5 个百分点。总体均值不能代表记忆任务的每个子类。",
+        "sources": [
+          {
+            "label": "arXiv 2612.29342v1 · S4.T3",
+            "url": "https://arxiv.org/html/2612.29342v1#S4.T3"
+          }
+        ]
+      }
+    ],
+    "coverage": {
+      "level": "deep",
+      "scope": "primary-methods-experiments",
+      "source": "https://arxiv.org/html/2612.29342v1"
+    },
+    "figures": [],
+    "tables": [
+      {
+        "title": "RoboTwin · Table 1（%）",
+        "columns": [
+          "方法或配置",
+          "Easy",
+          "Hard",
+          "Average"
+        ],
+        "rows": [
+          [
+            "SwiftWAM Clean",
+            "83.92",
+            "11.96",
+            "47.94"
+          ],
+          [
+            "SwiftWAM-Async Clean",
+            "84.48",
+            "12.56",
+            "48.52"
+          ],
+          [
+            "SwiftWAM 2D",
+            "85.82",
+            "36.08",
+            "60.95"
+          ],
+          [
+            "SwiftWAM-Async 2D",
+            "84.4",
+            "35.38",
+            "59.89"
+          ],
+          [
+            "SwiftWAM 3D",
+            "85.36",
+            "72.1",
+            "78.73"
+          ],
+          [
+            "SwiftWAM-Async 3D",
+            "84.22",
+            "72.58",
+            "78.4"
+          ],
+          [
+            "SwiftWAM 3D (0.61B)",
+            "83.2",
+            "70.7",
+            "76.95"
+          ]
+        ],
+        "locator": "Table 1",
+        "caption": "RoboTwin 2.0 C2R，50 项任务，Easy 与 Hard 各每任务 100 回合，按两列等权平均。"
+      },
+      {
+        "title": "LIBERO · Table 2（%）",
+        "columns": [
+          "方法或配置",
+          "Average"
+        ],
+        "rows": [
+          [
+            "SwiftWAM Std",
+            "94.6"
+          ],
+          [
+            "SwiftWAM 2D",
+            "96.5"
+          ],
+          [
+            "SwiftWAM Synth",
+            "96.2"
+          ],
+          [
+            "SwiftWAM-Async Synth",
+            "95.5"
+          ]
+        ],
+        "locator": "Table 2",
+        "caption": "标准 LIBERO 四套件的 Std 列。保留单个检查点的标准测试，语言改写与重排另看原表第二部分。"
+      },
+      {
+        "title": "LIBERO-Plus · Table 2（%）",
+        "columns": [
+          "方法或配置",
+          "Average"
+        ],
+        "rows": [
+          [
+            "SwiftWAM Std",
+            "52.3"
+          ],
+          [
+            "SwiftWAM 2D",
+            "67.4"
+          ],
+          [
+            "SwiftWAM Synth",
+            "81.1"
+          ],
+          [
+            "SwiftWAM-Async Synth",
+            "80.4"
+          ]
+        ],
+        "locator": "Table 2",
+        "caption": "LIBERO-Plus 视觉泛化的汇总成功率，取表 2a 的 Plus 列。"
+      },
+      {
+        "title": "MIKASA-Robo-VLA · Table 3（%）",
+        "columns": [
+          "方法或配置",
+          "GAR-Hid",
+          "GAR-Vis",
+          "RC-Long",
+          "Average"
+        ],
+        "rows": [
+          [
+            "SwiftWAM-Hist DINOv3-S",
+            "66.4",
+            "64.9",
+            "12.3",
+            "51.4"
+          ],
+          [
+            "SwiftWAM-Hist DINOv2-S",
+            "54.8",
+            "50.0",
+            "20",
+            "44"
+          ],
+          [
+            "Full history + far",
+            "59.7",
+            "58.7",
+            "11.7",
+            "47"
+          ],
+          [
+            "Full history without far",
+            "36.5",
+            "44.1",
+            "15.4",
+            "34.6"
+          ],
+          [
+            "Recent-8",
+            "25.8",
+            "53.3",
+            "12",
+            "32.8"
+          ]
+        ],
+        "locator": "Table 3",
+        "caption": "14 项记忆任务，每项 100 回合，包含五项新建的可见提示对照。隐藏提示、可见提示和长程任务分列。"
+      }
+    ],
+    "benchmarkReview": {
+      "status": "extracted",
+      "checkedAt": "2026-12-22",
+      "note": "已从 S4.T1、S4.T2、S4.T3 摘取与协议可对应的结果。内部对照、作者转引和官网提交分开展示。"
+    }
+  }
+}

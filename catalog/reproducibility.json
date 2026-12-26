@@ -202,10 +202,17 @@
       }
     },
     "p019": {
-      "verifiedAt": "2026-09-25",
+      "verifiedAt": "2026-12-26",
       "level": "baseline",
-      "note": "Baseline official-resource review completed. Project and Code are already verified in the Resources registry; no additional reproducibility dimension is promoted without explicit source evidence.",
-      "items": {}
+      "note": "已核对作者仓库的文件列表及发布清单。",
+      "items": {
+        "code": {
+          "status": "partial",
+          "note": "仓库含 README 与展示素材。训练、评测代码和模型检查点仍列为待发布。",
+          "url": "https://github.com/huhuhushou/SparkVLA",
+          "source": "https://github.com/huhuhushou/SparkVLA/tree/ae90ec94ccc77a1e6745e4f5bcc94e05502d8cbf"
+        }
+      }
     },
     "p020": {
       "verifiedAt": "2026-09-25",
@@ -1105,10 +1112,17 @@
       }
     },
     "p101": {
-      "verifiedAt": "2026-09-25",
+      "verifiedAt": "2026-12-26",
       "level": "baseline",
-      "note": "Baseline official-resource review completed. Project and Code are already verified in the Resources registry; no additional reproducibility dimension is promoted without explicit source evidence.",
-      "items": {}
+      "note": "该综述提供按方法组织的文献清单与论文解读。",
+      "items": {
+        "code": {
+          "status": "partial",
+          "note": "作者仓库用于整理文献和生成阅读页面，具体方法的实现请查阅各篇原论文。",
+          "url": "https://github.com/RCL-Robotics/Awesome-World-Action-Models",
+          "source": "https://github.com/RCL-Robotics/Awesome-World-Action-Models/tree/7985fa2d32a18cafa2219c3e06548c3a78e9f55f"
+        }
+      }
     },
     "p102": {
       "verifiedAt": "2026-09-25",
@@ -1463,10 +1477,17 @@
       }
     },
     "p124": {
-      "verifiedAt": "2026-10-06",
+      "verifiedAt": "2026-12-26",
       "level": "baseline",
-      "note": "Baseline official-resource review completed. The official ForeAct3D code repository is recorded in Resources; other release dimensions remain unknown unless explicitly evidenced.",
-      "items": {}
+      "note": "已核对作者仓库的文件列表及项目说明。",
+      "items": {
+        "code": {
+          "status": "partial",
+          "note": "仓库提供方法说明、实验图片和许可证，尚无模型训练或推理代码。",
+          "url": "https://github.com/anthonytao80-crypto/ForeAct3D",
+          "source": "https://github.com/anthonytao80-crypto/ForeAct3D/tree/3fb3b46b6d48df4dd851ed86d400edd24b7ad42f"
+        }
+      }
     },
     "p125": {
       "verifiedAt": "2026-10-13",
@@ -2022,10 +2043,41 @@
       }
     },
     "p171": {
-      "level": "baseline",
-      "verifiedAt": "2026-12-22",
-      "note": "已检查原文及公开摘要，未核实与该版本对应的可运行实现。",
-      "items": {}
+      "level": "deep",
+      "verifiedAt": "2026-12-26",
+      "note": "按官方代码和权重说明核对发布范围。未运行训练或仿真。",
+      "items": {
+        "code": {
+          "status": "available",
+          "note": "提供推理、仿真评测和后训练代码。",
+          "url": "https://github.com/kairos-agi/kairos32",
+          "source": "https://github.com/kairos-agi/kairos32/tree/bdb03b73e29abbac1faed608bc5d92c4cd1f82ec"
+        },
+        "training": {
+          "status": "partial",
+          "note": "后训练支持 LeRobot 格式数据。",
+          "url": "https://github.com/kairos-agi/kairos32",
+          "source": "https://github.com/kairos-agi/kairos32/tree/bdb03b73e29abbac1faed608bc5d92c4cd1f82ec"
+        },
+        "weights": {
+          "status": "available",
+          "note": "Base 和 Generalist 权重分别发布，文本编码器和视频 VAE 需另行获取。",
+          "url": "https://huggingface.co/collections/ACERobotics/kairos32",
+          "source": "https://github.com/kairos-agi/kairos32/tree/bdb03b73e29abbac1faed608bc5d92c4cd1f82ec"
+        },
+        "inference": {
+          "status": "available",
+          "note": "包含 LIBERO 开环推理例程和参考预测。",
+          "url": "https://github.com/kairos-agi/kairos32/tree/main/examples/base_openloop_libero",
+          "source": "https://github.com/kairos-agi/kairos32/tree/bdb03b73e29abbac1faed608bc5d92c4cd1f82ec"
+        },
+        "evaluation": {
+          "status": "partial",
+          "note": "Generalist 提供仿真评测入口。",
+          "url": "https://github.com/kairos-agi/kairos32",
+          "source": "https://github.com/kairos-agi/kairos32/tree/bdb03b73e29abbac1faed608bc5d92c4cd1f82ec"
+        }
+      }
     },
     "p172": {
       "level": "baseline",

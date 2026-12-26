@@ -12,11 +12,10 @@
   const priorityOrder = {deep:0,selective:1,overview:2};
   const statusText = {unread:'未读',reading:'阅读中',read:'已读'};
   const evidenceText = {checked:'已复核片段',notes:'笔记待复核',metadata:'出版 / 摘要证据'};
-  const views = {radar:'My Radar',papers:'文献库','close-reading':'论文精读',reading:'我的阅读',leaderboards:'Benchmark',reader:'专注阅读',compare:'论文对比',updates:'更新中心',coverage:'研究地图',about:'关于与维护'};
+  const views = {radar:'My Radar',papers:'文献库','close-reading':'论文精读',reading:'我的阅读',leaderboards:'Benchmark',reader:'专注阅读',compare:'论文对比',coverage:'研究地图',about:'关于本站'};
   const paths = {
     library:'<path d="M4 4h4v16H4zM10 4h4v16h-4zM16 5l3-1 4 15-3 1z"/>',
     grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
-    clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
     bookmark:'<path d="M6 4h12v17l-6-4-6 4z"/>',
     info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/>',
     shield:'<path d="m12 3 8 3v6c0 4-4 7-8 9-4-2-8-5-8-9V6zM8 12l3 3 5-6"/>',
@@ -42,6 +41,8 @@
   const math = s => window.RadarMath?.renderParagraphs?window.RadarMath.renderParagraphs(s):`<p>${esc(s)}</p>`;
   const norm = s => String(s||'').normalize('NFKC').toLowerCase().replace(/[‐‑–—]/g,'-').replace(/π/g,'pi').replace(/τ/g,'tau').trim();
   function safeUrl(url){try{const u=new URL(url);return /^https?:$/.test(u.protocol)?u.href:'#';}catch{return '#';}}
+  // A repository may contain only a paper, a project page or a release notice.
+  const hasCode = p => p.codeStatus==='available' && safeUrl(p.resources?.code)!=='#';
   let searchClient, searchScores=new Map(), searchQuery="", renderSequence=0, detailSequence=0;
   let data, index=[], topicMap={}, reading={}, storageAvailable=true;
   let state={view:'papers',q:'',topic:'',month:'',year:'',week:'',venue:'',priority:'',status:'',resource:'',sort:'recommended',layout:'cards',page:1};
@@ -82,6 +83,7 @@
     $('#search').value=state.q;
     populateTimeControls();
     for(const k of ['topic','month','year','week','venue','priority','status'])$('#filter-'+k).value=state[k];
+    $('#filter-code').setAttribute('aria-pressed',String(state.resource==='code'));
     $('#sort').value=state.sort;
     for(const layout of ['cards','table']){const el=$('#layout-'+layout);el.classList.toggle('active',layout===state.layout);el.setAttribute('aria-pressed',String(layout===state.layout));}
     $$('.nav-link[data-view]').forEach(el=>{el.classList.toggle('active',el.dataset.view===state.view);if(el.dataset.view===state.view)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');});
@@ -92,11 +94,11 @@
     if(state.view!=='leaderboards')window.RadarResearch.cancelBoards();
     $('#hero').classList.toggle('hidden',state.view!=='papers');$('#stats').classList.toggle('hidden',state.view!=='papers');
     $('#library-section').classList.toggle('hidden',!['papers','reading'].includes(state.view));
-    for(const v of ['radar','about','leaderboards','reader','compare','updates','coverage','close-reading'])$('#'+v+'-section').classList.toggle('hidden',state.view!==v);
+    for(const v of ['radar','about','leaderboards','reader','compare','coverage','close-reading'])$('#'+v+'-section').classList.toggle('hidden',state.view!==v);
     $('#reading-notice').classList.toggle('hidden',state.view!=='reading');
     $('#section-title').textContent=state.view==='reading'?'我的阅读清单':'检索与筛选';
     updateControls();if(['papers','reading'].includes(state.view))renderResults();if(state.view==='leaderboards')window.RadarResearch.renderBoards($('#leaderboards-content'));
-    if(state.view==='radar'){window.RadarWorkspace.leave();window.RadarTools.show($('#radar-content'));}else if(['reader','compare','updates','coverage'].includes(state.view))window.RadarWorkspace.show(state.view);else window.RadarWorkspace.leave();
+    if(state.view==='radar'){window.RadarWorkspace.leave();window.RadarTools.show($('#radar-content'));}else if(['reader','compare','coverage'].includes(state.view))window.RadarWorkspace.show(state.view);else window.RadarWorkspace.leave();
     if(state.view==='close-reading')window.RadarCloseReading?.show($('#close-reading-content'),data.closeReadings||[],data);
     document.title=`${views[state.view]} · VLA Research Radar`;
   }
@@ -111,7 +113,7 @@
     const stats=[
       ['all',data.papers.length,'全部论文'],
       ['month',data.papers.filter(p=>p.collectionMonth===latest).length,Number(latest.slice(-2))+' 月收录'],
-      ['code',data.papers.filter(p=>p.resources?.code).length,'附代码仓库'],
+      ['code',data.papers.filter(hasCode).length,'开源代码'],
       ['close-reading',data.closeReadings?.length||0,'论文精读']
     ];
     $('#stats').innerHTML=stats.map(([key,count,label])=>`<button class="stat" data-jump="${key}" aria-label="查看${label}，${count} 篇"><span class="stat-number">${count}</span><span class="stat-label">${label}</span>${icon('arrow')}</button>`).join('');
@@ -131,7 +133,7 @@
     addOptions('#filter-venue',[...new Set(data.papers.map(p=>p.venue))].sort().map(v=>[v,v]));
     index=data.papers.map(p=>({paper:p,year:Dates.yearOf(p.firstPublished),week:Dates.isoWeek(p.firstPublished)}));
     window.RadarResearch.configure(data);
-    window.RadarWorkspace.configure(data,{notify,closePaper,navigate:(view,params={})=>{if($('#paper-dialog').open)closePaper();const u=new URL(location.href);u.search='';u.hash='';u.searchParams.set('view',view);for(const [k,v]of Object.entries(params))if(v)u.searchParams.set(k,v);history.pushState({},'',u);parseUrl();showView();closeSidebar();window.scrollTo({top:0,behavior:'instant'});},filtered:()=>filtered,local,setStatus:(id,status)=>{if(!['unread','reading','read'].includes(status))return;reading[id]={...local(id),status};saveState();renderResults();},copy,download});
+    window.RadarWorkspace.configure(data,{notify,closePaper,hasCode,navigate:(view,params={})=>{if($('#paper-dialog').open)closePaper();const u=new URL(location.href);u.search='';u.hash='';u.searchParams.set('view',view);for(const [k,v]of Object.entries(params))if(v)u.searchParams.set(k,v);history.pushState({},'',u);parseUrl();showView();closeSidebar();window.scrollTo({top:0,behavior:'instant'});},filtered:()=>filtered,local,setStatus:(id,status)=>{if(!['unread','reading','read'].includes(status))return;reading[id]={...local(id),status};saveState();renderResults();},copy,download});
     searchClient=window.RadarSearchClient.create(data.searchUrl,window.__RADAR_DATA__?data:null);
     populateTimeControls();
   }
@@ -191,7 +193,7 @@
     for(const entry of index){const p=entry.paper, l=local(p.id);
       if(state.view==='reading'&&!l.saved&&l.status==='unread')continue;
       if(state.topic&&!p.topics.includes(state.topic))continue;
-      if(state.resource==='code'&&!p.resources?.code)continue;
+      if(state.resource==='code'&&!hasCode(p))continue;
       if(state.month&&p.collectionMonth!==state.month)continue;
       if(state.year&&entry.year!==state.year)continue;
       const pubWeek=entry.week;
@@ -213,7 +215,7 @@
     });return matches.map(x=>x.paper);
   }
   function badge(p){return `<span class="priority ${p.priority}">${p.priority==='deep'?icon('spark'):''}${priorityText[p.priority]}</span>`;}
-  function resourcesHtml(p,compact=false){const r=p.resources||{},items=[];if(r.project)items.push(['project','项目主页',r.project,'external']);if(r.code)items.push(['code','开源代码',r.code,'github']);return items.length?`<div class="paper-resources ${compact?'compact':''}" aria-label="官方资源">${items.map(([kind,label,href,ico])=>`<a class="paper-resource ${kind}" href="${esc(safeUrl(href))}" target="_blank" rel="noopener noreferrer">${icon(ico)}${label}</a>`).join('')}</div>`:'';}
+  function resourcesHtml(p,compact=false){const r=p.resources||{},items=[];if(r.project)items.push(['project','项目主页',r.project,'external']);if(r.code)items.push(hasCode(p)?['code','开源代码',r.code,'github']:['repository','资料仓库',r.code,'github']);return items.length?`<div class="paper-resources ${compact?'compact':''}" aria-label="官方资源">${items.map(([kind,label,href,ico])=>`<a class="paper-resource ${kind}" href="${esc(safeUrl(href))}" target="_blank" rel="noopener noreferrer">${icon(ico)}${label}</a>`).join('')}</div>`:'';}
 
   function relationsHtml(p){
     const rel=p.relations||{},previous=rel.previous||[],followups=rel.followups||[],series=rel.series||[];
@@ -247,7 +249,7 @@
     const resources=p.resources||{},items={};
     for(const dim of ['project','code','weights','dataset','training','inference','evaluation','license']){
       if(dim==='project'&&resources.project){const url=resources.project;items[dim]={status:'available',note:'Official project page',url,source:url};}
-      else if(dim==='code'&&resources.code){const url=resources.code;items[dim]={status:'available',note:'Official public code repository/link',url,source:url};}
+      else if(dim==='code'&&resources.code){const url=resources.code;items[dim]={status:p.codeStatus||'unknown',note:hasCode(p)?'作者提供的公开代码。':'作者提供的资料仓库。',url,source:url};}
       else items[dim]={status:'unknown',note:'Not yet independently audited in VLA-Radar.',url:null,source:null};
     }
     return {verifiedAt:null,level:null,note:'No reproducibility audit record yet.',items};
@@ -264,10 +266,10 @@
   }
 
   function saveButton(p){const saved=local(p.id).saved;return `<button class="save-btn ${saved?'saved':''}" data-save="${p.id}" aria-label="${saved?'取消收藏':'收藏'} ${esc(p.name)}" aria-pressed="${saved}">${icon('bookmark')}</button>`;}
-  function card(p){const t=topicMap[p.topics[0]],l=local(p.id);return `<article class="paper-card">
+  function card(p){const t=topicMap[p.topics[0]],l=local(p.id);return `<article class="paper-card${hasCode(p)?' has-code':''}">
     <div class="paper-card-main"><div class="paper-card-top"><button class="paper-name" data-paper="${p.id}">${highlight(p.name)}</button>${badge(p)}</div><p class="paper-title">${highlight(p.title)}</p><div class="paper-meta"><span class="venue-label">${esc(p.venue)}</span><span class="meta-sep">/</span><time>${esc(p.firstPublished||'首发待核验')}</time>${weekBadge(p)}<span class="meta-sep">/</span><span class="team-short" title="${esc(p.team)}">${highlight(p.team.split('\n')[0])}</span></div><div class="finding-preview"><span class="finding-label">KEY RESULT</span><span class="finding-text">${highlight(p.findings)}</span></div></div>
     <div class="paper-card-right"><div><span class="topic-label ${esc(t.color)}"><i class="topic-dot"></i>${esc(t.name)}</span><div class="paper-tags">${p.tags.slice(0,3).map(tag=>`<button class="tag" data-query="${esc(tag)}">${esc(tag)}</button>`).join('')}</div>${resourcesHtml(p,true)}${l.status!=='unread'?`<div class="read-badge">${l.status==='read'?'✓ ':''}${statusText[l.status]} · 本地</div>`:''}</div><div class="paper-card-actions"><button class="detail-btn" data-paper="${p.id}">阅读笔记 ${icon('arrow')}</button><button class="compare-pick" data-compare="${p.id}" aria-label="加入对比 ${esc(p.name)}">＋ 对比</button><button class="focus-pick" data-focus="${p.id}">专注阅读</button><button class="follow-pick" data-follow-paper="${p.id}" aria-pressed="false">＋ 关注</button>${saveButton(p)}</div></div></article>`;}
-  function table(papers){return `<div class="table-scroll"><table class="papers-table"><thead><tr><th>论文 / 团队</th><th>方向</th><th>首发 / 出处</th><th>具体结论 · 作者报告</th><th>阅读建议</th><th>收藏</th></tr></thead><tbody>${papers.map(p=>`<tr><td class="table-name"><button class="paper-name" data-paper="${p.id}">${highlight(p.name)}</button><div class="table-sub">${highlight(p.team.split('\n')[0])}</div>${resourcesHtml(p,true)}</td><td>${esc(topicMap[p.topics[0]].name)}</td><td class="table-small">${esc(p.firstPublished||'待核验')}<div>${weekBadge(p)}</div><div>${esc(p.venue)}</div></td><td class="table-finding">${highlight(p.findings)}</td><td>${badge(p)}</td><td>${saveButton(p)}</td></tr>`).join('')}</tbody></table></div>`;}
+  function table(papers){return `<div class="table-scroll"><table class="papers-table"><thead><tr><th>论文 / 团队</th><th>方向</th><th>首发 / 出处</th><th>具体结论 · 作者报告</th><th>阅读建议</th><th>收藏</th></tr></thead><tbody>${papers.map(p=>`<tr${hasCode(p)?' class="has-code"':''}><td class="table-name"><button class="paper-name" data-paper="${p.id}">${highlight(p.name)}</button><div class="table-sub">${highlight(p.team.split('\n')[0])}</div>${resourcesHtml(p,true)}</td><td>${esc(topicMap[p.topics[0]].name)}</td><td class="table-small">${esc(p.firstPublished||'待核验')}<div>${weekBadge(p)}</div><div>${esc(p.venue)}</div></td><td class="table-finding">${highlight(p.findings)}</td><td>${badge(p)}</td><td>${saveButton(p)}</td></tr>`).join('')}</tbody></table></div>`;}
   async function renderResults(){
     updateFilterLabel();
     const request=++renderSequence,query=norm(state.q);
@@ -279,9 +281,9 @@
     if(request!==renderSequence)return;
     filtered=getFiltered();const pages=Math.ceil(filtered.length/PAGE_SIZE);state.page=Math.max(1,Math.min(state.page,pages||1));
     $('#result-count').textContent=`${filtered.length} 篇文献`;
-    const filters=[['q',state.q&&'检索：'+state.q],['topic',topicMap[state.topic]?.name],['resource',state.resource&&'附代码仓库'],['month',state.month&&'收录批次：'+state.month],['year',state.year&&'首发年：'+state.year],['week',state.week&&(state.week===TIME_UNKNOWN?'日期未精确到日':Dates.label(state.week,true))],['venue',state.venue],['priority',priorityText[state.priority]],['status',state.status==='saved'?'已收藏':statusText[state.status]]].filter(([,v])=>v);
+    const filters=[['q',state.q&&'检索：'+state.q],['topic',topicMap[state.topic]?.name],['resource',state.resource&&'开源代码'],['month',state.month&&'收录批次：'+state.month],['year',state.year&&'首发年：'+state.year],['week',state.week&&(state.week===TIME_UNKNOWN?'日期未精确到日':Dates.label(state.week,true))],['venue',state.venue],['priority',priorityText[state.priority]],['status',state.status==='saved'?'已收藏':statusText[state.status]]].filter(([,v])=>v);
     $('#active-filters').innerHTML=filters.map(([key,v])=>`<button class="filter-chip" data-clear="${key}">${esc(v)} ×</button>`).join('');
-    if(!filtered.length){const isReading=state.view==='reading'&&!Object.keys(reading).some(id=>local(id).saved||local(id).status!=='unread');$('#results').innerHTML=`<div class="empty-state">${icon(isReading?'bookmark':'search')}<h3>${isReading?'从一篇感兴趣的论文开始':'没有找到匹配的文献'}</h3><p>${isReading?'在文献卡片上点击收藏，或在详情中标记阅读状态。清单只保存在当前浏览器。':'试试减少关键词、改用方法名或清除筛选。搜索仅覆盖当前文献库，不代表外部没有相关研究。'}</p><button class="btn" ${isReading?'data-view="papers"':'data-reset="true"'}>${isReading?'去浏览文献':'清除筛选'}</button></div>`;$('#pagination').innerHTML='';return;}
+    if(!filtered.length){const isReading=state.view==='reading'&&!Object.keys(reading).some(id=>local(id).saved||local(id).status!=='unread');$('#results').innerHTML=`<div class="empty-state">${icon(isReading?'bookmark':'search')}<h3>${isReading?'从一篇感兴趣的论文开始':'没有找到匹配的文献'}</h3><p>${isReading?'在文献卡片上点击收藏，或在详情中标记阅读状态。清单只保存在当前浏览器。':'试试减少关键词、改用方法名或清除筛选。'}</p><button class="btn" ${isReading?'data-view="papers"':'data-reset="true"'}>${isReading?'去浏览文献':'清除筛选'}</button></div>`;$('#pagination').innerHTML='';return;}
     const page=filtered.slice((state.page-1)*PAGE_SIZE,state.page*PAGE_SIZE);
     $('#results').innerHTML=state.layout==='table'?table(page):`<div class="paper-list">${page.map(card).join('')}</div>`;
     window.RadarExperience?.refreshPicks();
@@ -301,7 +303,7 @@
     try{
       detailRecord=await window.RadarResearch.detail(brief);
       if(request!==detailSequence)return;
-      if(detailRecord)p={...detailRecord.paper,detailUrl:brief.detailUrl,resultUrl:brief.resultUrl,resources:brief.resources||{},relations:brief.relations||{previous:[],followups:[],series:[]},reproducibility:baseReproducibility(brief)};
+      if(detailRecord)p={...detailRecord.paper,detailUrl:brief.detailUrl,resultUrl:brief.resultUrl,codeStatus:brief.codeStatus,resources:brief.resources||{},relations:brief.relations||{previous:[],followups:[],series:[]},reproducibility:baseReproducibility(brief)};
     }catch(error){
       if(request!==detailSequence)return;
       $('#paper-detail').innerHTML='<h2 id="dialog-title">'+esc(brief.name)+'</h2><p class="research-warning">详细笔记暂不可用，网站可能已更新。请刷新页面后重试。</p>';
@@ -321,9 +323,9 @@
       ${resourcesHtml(p)}
       <div class="source-links">${p.sources.map(s=>`<a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener noreferrer">${icon('external')}${esc(s.label)}</a>`).join('')}</div>
       <div class="dialog-actions"><div class="action-group"><a class="btn primary" href="${esc(safeUrl(p.paperUrl))}" target="_blank" rel="noopener noreferrer">阅读原文 ${icon('external')}</a><button class="btn" data-save="${p.id}">${icon('bookmark')}${l.saved?'已收藏':'收藏'}</button><button class="btn" data-bib="${p.id}">BibTeX</button><button class="btn" data-share-paper="${p.id}">${icon('link')}分享</button></div><label class="status-label">本地进度<select class="status-select" id="detail-status" data-id="${p.id}">${Object.entries(statusText).map(([v,t])=>`<option value="${v}" ${l.status===v?'selected':''}>${t}</option>`).join('')}</select></label></div>`;
-    $('#paper-detail').insertAdjacentHTML('afterbegin',`<div class="quick-note-tools"><button class="btn primary" data-focus="${p.id}">进入专注阅读 ↗</button><button class="btn" data-compare="${p.id}">＋ 加入对比</button><span>先看结论，再沿章节深入。</span></div>`);
+    $('#paper-detail').insertAdjacentHTML('afterbegin',`<div class="quick-note-tools"><button class="btn primary" data-focus="${p.id}">进入专注阅读 ↗</button><button class="btn" data-compare="${p.id}">＋ 加入对比</button></div>`);
     const edition=(data.closeReadings||[]).find(entry=>entry.paperId===p.id);
-    if(edition)$('#paper-detail').insertAdjacentHTML('afterbegin',`<div class="quick-note-tools"><a class="btn primary" href="${esc(edition.href)}">阅读原稿逐段论证精读 ↗</a><span>${edition.units} 个来源定位单元 · ${esc(edition.sourceVersion)}</span></div>`);
+    if(edition)$('#paper-detail').insertAdjacentHTML('afterbegin',`<div class="quick-note-tools"><a class="btn primary" href="${esc(edition.href)}">逐段精读 ↗</a><span>${edition.units} 条批注 · ${esc(edition.sourceVersion)}</span></div>`);
     const host=$('#paper-detail');
     // Pass the already fetched note to avoid a second detail resolution.
     window.RadarResearch.enhance(p,host,detailRecord);
@@ -401,6 +403,11 @@
     });
     $('#search').addEventListener('input',e=>{clearTimeout(queryTimer);queryTimer=setTimeout(()=>{state.q=e.target.value;state.page=1;syncUrl();renderResults();},160);});
     for(const key of ['topic','month','year','week','venue','priority','status'])$('#filter-'+key).addEventListener('change',e=>{state[key]=e.target.value;if(key==='year')state.week='';if(key==='week'&&Dates.fromKey(state.week))state.year=Dates.fromKey(state.week).year;state.page=1;syncUrl();updateControls();renderResults();});
+    $('#filter-code').addEventListener('click',()=>{
+      state.resource=state.resource==='code'?'':'code';
+      state.page=1;
+      syncUrl(true);updateControls();renderResults();
+    });
     $('#sort').addEventListener('change',e=>{state.sort=e.target.value;state.page=1;syncUrl();renderResults();});
     for(const layout of ['cards','table'])$('#layout-'+layout).addEventListener('click',()=>{state.layout=layout;updateControls();renderResults();});
     $('#more-filters').addEventListener('click',event=>{
@@ -430,7 +437,7 @@
       for(const p of data.papers)if(!p.id||!p.name||!p.title||!Array.isArray(p.topics))throw new Error('Invalid paper record');
       readState();parseUrl();populate();bind();showView();hashPaper();
       window.RadarTest={search:async q=>(await searchClient.query(q)).map(e=>e[0]),count:data.papers.length};
-    }catch(error){console.error('VLA Radar could not load:',error);$('#updated-at').textContent='数据暂未载入';$('#result-count').textContent='载入失败';$('#results').innerHTML=`<div class="empty-state">${icon('info')}<h3>暂时无法读取文献数据</h3><p>请刷新页面，或检查 data/library.json 是否为有效 JSON。本地预览请先运行 python scripts/build/stage_site.py --output _site，再从 _site 启动 HTTP server。</p><a class="btn" href="${REPO}" target="_blank" rel="noopener noreferrer">前往 GitHub 查看数据</a></div>`;}
+    }catch(error){console.error('VLA Radar could not load:',error);$('#updated-at').textContent='数据暂未载入';$('#result-count').textContent='载入失败';$('#results').innerHTML=`<div class="empty-state">${icon('info')}<h3>暂时无法读取文献数据</h3><p>请刷新页面或稍后重试。</p><a class="btn" href="${REPO}" target="_blank" rel="noopener noreferrer">前往 GitHub 查看数据</a></div>`;}
   }
   start();
 })();

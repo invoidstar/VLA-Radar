@@ -71,6 +71,14 @@ class SRBoardTests(unittest.TestCase):
         twin = meta['models']['robotwin2']
         self.assertEqual({p['training'] for p in twin.values()}, {'C'})
         self.assertEqual(twin['π0']['team'], 'Physical Intelligence')
+        self.assertEqual(meta['aliases'][twin['PICA-WAM']['team']], 'sjtu.png')
+        for submissions in meta['models'].values():
+            for profile in submissions.values():
+                self.assertNotEqual(profile['type'],'其他')
+                self.assertIn(profile['dateKind'],('published','listed'))
+                self.assertTrue(profile['dateSource'].startswith('https://'))
+                if profile.get('paramsEstimated'):
+                    self.assertTrue(profile['paramsB'] and profile['note'] and profile['paramsSource'])
         self.assertIn(meta['aliases'][twin['π0']['team']], meta['icons'])
         rows = meta['models']['paper']
         self.assertEqual(rows['r-lajepa-twin-full-8']['training'], 'C+R')

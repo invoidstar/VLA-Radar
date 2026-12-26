@@ -23,7 +23,7 @@
         <button data-figure="overview">排名</button><button data-figure="scatter">散点图</button>
         <button data-figure="pair">两两比较</button>
       </div>
-      <span id="bf-desc"></span>
+      <span id="bf-desc"></span><label id="bf-spread" hidden><input type="checkbox"> 分开重叠点</label>
       <button id="bf-save" title="保存当前图表" aria-label="下载 SVG 矢量图">↓ SVG</button>
       <button id="export-setting-csv" title="导出筛选结果" aria-label="下载 CSV 数据">↓ CSV</button>
     </div>
@@ -79,7 +79,7 @@
         [c,twin?(task<0?pairs[c]:e.taskScores[c][task]):pairs[c]?.[opts.lbMetric]??null]));
       const marked=Boolean(e.annotation||e.model.includes('*'));
       const method=(e.displayName||e.model)+(twin&&marked&&!e.model.includes('*')?' *':'');
-      const trainingData=twin?['Clean 示范',e.depth?'有深度':'无深度',e.training_note].filter(Boolean).join(' · '):[e.type,e.agent].filter(Boolean).join(' · ');
+      const trainingData=twin?['Clean 示范',e.training_note].filter(Boolean).join(' · '):[e.type,e.agent].filter(Boolean).join(' · ');
       const evaluationNotes=twin?['提交团队 · '+e.contributor,e.listedAt,e.result_status,e.annotation||e.evaluation_note].filter(Boolean).join(' · '):
         ['提交团队 · '+e.contributor,agent?'四类任务，不含 Open':type,perTask?opts.lbTask:'',e.star?'规则不同，不参与排名':''].filter(Boolean).join(' · ');
       return {id:board.id+'-'+i,method,values,trainingData,evaluationNotes,marked,entry:e,paperId:e.paperLink?.paperId,
@@ -117,7 +117,7 @@
       Object.hasOwn(sources,requested)?requested:Object.keys(sources)[0];
     const official=mode!=='paper';
     const spec=official&&data.officialBoards[mode==='real'?'RoboDojo real':dataset];
-    const ui={mode:query.get('lbChart')==='scatter'?'scatter':'overview',expanded:false};
+    const ui={mode:mode!=='task'&&query.get('lbChart')==='scatter'?'scatter':'overview',expanded:false};
     const names=new Map(papers.map(p=>[p.id,p.name]));
     const figures=g.RadarFigures?Promise.resolve():import(new URL('benchmark-figures.js',document.baseURI).href).catch(()=>null);
     const [shard,profiles]=await Promise.all([official?loadJson(spec.resultUrl):loadSetting(setting,data),
@@ -125,16 +125,21 @@
     if(!isCurrent())return;
     const board=official?shard:null;
     const params=new URLSearchParams({view:'leaderboards',dataset});
+    const group=official?profiles.models[board.id]:profiles.models.paper;
+    const used=new Set((official?board.entries:[...shard.results,...(shard.components||[])]).map(e=>group[e.model||e.id]?.type));
+    const families=Object.fromEntries(['VLA','WAM','VA','扩散策略','模仿学习','智能体','多模态模型','大语言模型'].filter(k=>used.has(k)).map(k=>[k,k]));
     const controls=sources?`<div class="sr-scopes"><div role="group" aria-label="榜单来源与分组">${Object.entries(sources).map(([key,title])=>
       `<button data-scope="${key}" aria-pressed="${key===mode}">${title}</button>`).join('')}</div>
       <div class="sr-filters">${filters(mode,board,setting,query)}</div></div>`:'';
+    const ranking=(!sources?filters(mode,board,setting,query):'');
     const sourceText=official?`<a href="${esc(board.boardUrl)}" target="_blank" rel="noopener noreferrer">官网 ↗</a> · ${esc(board.officialUpdatedAt)}`:esc(setting.scope);
     host.innerHTML=`<nav class="sr-tabs" aria-label="数据集">${settings.map(s=>`<button data-setting-dataset="${esc(s.dataset)}" aria-pressed="${s===setting}">${esc(s.dataset)}</button>`).join('')}</nav>
       ${retired?'<p class="sr-retired" role="status">原链接的独立榜单已下线，当前展示 '+esc(dataset)+' 成功率主榜。</p>':''}
       <section class="sr-board" data-dataset="${esc(dataset)}" data-source="${mode}">
         <header><div><h2>${esc(dataset)}</h2><span>${sourceText}</span></div>
           <div class="sr-search-group">
-            ${select('lbType','方法类型',{all:'全部类型',VLA:'VLA',WAM:'WAM','其他':'其他'},query)}
+            ${ranking}
+            ${select('lbType','方法类型',{all:'全部类型',...families},query)}
             <input id="sr-search" type="search" placeholder="查找模型 / 团队" aria-label="查找模型或团队" autocomplete="off">
           </div>
         </header>
@@ -159,6 +164,16 @@
       if(btn.dataset.scope!==mode)navigate(dataset,btn.dataset.scope);
     });
     const search=el('#sr-search');
+    const dim=el('[data-filter=lbDim]');
+    if(dim){
+      dim.setAttribute('aria-label','降序排列');
+      dim.title='选择指标，按数值从高到低排列';
+      for(const opt of dim.options)opt.textContent+=' ↓';
+    }
+    const score=el('[data-filter=lbMetric]');
+    const graph=el('[data-figure=scatter]');
+    if(mode==='task'){graph.disabled=true;graph.title='官网逐任务只提供 Score';}
+    if(ui.mode==='scatter'&&score)score.value='sr';
     const compare=id=>{
       search.value='';ui.mode='pair';ui.a=id;draw();
       el('#bf-pair').scrollIntoView({block:'nearest'});
@@ -172,11 +187,25 @@
     function enrich(r){
       const p=(official?profiles.models[board.id][r.entry.model]:profiles.models.paper[r.id])||{};
       const team=p.team||r.entry?.contributor||'';
-      const type=p.type||'其他';
+      const type=p.type;
+      const inputs=[...(p.inputs||[])];
+      if(r.entry?.depth&&!inputs.includes('深度')&&!inputs.includes('点云'))inputs.push('深度');
       return {...r,team,type,paramsB:p.paramsB,training:p.training,profileNote:p.note,
-        teamSource:p.teamSource||r.source,profileSource:p.paramsSource||p.source,depth:r.entry?.depth??p.depth,icon:profiles.icons[profiles.aliases[team]]};
+        teamSource:p.teamSource||p.source,profileSource:p.paramsSource||p.source,inputs,inputSource:p.inputSource,
+        paramsEstimated:p.paramsEstimated,date:p.date,dateSource:p.dateSource,dateKind:p.dateKind,
+        icon:profiles.icons[profiles.aliases[team]]};
     }
+    const onMetric=value=>{
+      if(dim&&[...dim.options].some(o=>o.value===value&&!o.disabled)){
+        dim.value=value;dim.onchange();dim.focus({preventScroll:true});
+      }
+    };
+    const switchToSR=()=>{
+      if(!score||score.value==='sr')return false;
+      score.value='sr';ui.mode='scatter';draw();return true;
+    };
     const draw=()=>{
+      if(score&&score.value!=='sr'&&ui.mode==='scatter')ui.mode='overview';
       const opts={};
       if(sources)params.set('lbSource',mode);
       if(mode==='twin'){
@@ -211,7 +240,7 @@
       el('#export-setting-csv').disabled=!rows.length;
       el('#export-setting-csv').onclick=()=>g.RadarWorkspace.action('csv',{track:view.setting,rows});
       if(g.RadarFigures){
-        g.RadarFigures.bind(host,{setting:view.setting,rows,metric,compare,onMode,total:all.length,paperName:r=>names.get(r.paperId)||r.paperId,query:search.value},ui);
+        g.RadarFigures.bind(host,{setting:view.setting,rows,metric,compare,onMode,onMetric,switchToSR,total:all.length,paperName:r=>names.get(r.paperId)||r.paperId,query:search.value},ui);
       }else{
         el('.bf-switch').hidden=true;el('#bf-save').hidden=true;
         el('#bf-plot').innerHTML=rows.map(r=>`<p>${r.rank}. <a href="${esc(r.source)}">${esc(r.method)}</a> <b>${esc(r.values[metric])}${view.setting.unit==='percent'?'%':''}</b></p>`).join('')||'<p>没有匹配的模型</p>';

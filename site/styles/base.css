@@ -73,7 +73,7 @@
   #section-title{font-size:19px;margin:0;letter-spacing:0}
   .section-tools .btn{font-size:12px;background:#fff;border-color:var(--line);padding:7px 12px}
   .section-tools .btn:hover{color:var(--accent);border-color:var(--accent)}
-  .search-panel{display:grid;grid-template-columns:1fr minmax(120px,16%) minmax(130px,19%);gap:12px;padding:16px 18px;align-items:end}
+  .search-panel{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(120px,16%) minmax(130px,19%);gap:12px;padding:16px 18px;align-items:end}
   .search-panel .search-box{border-radius:8px;background:var(--bg);border:1px solid var(--line);padding:0 12px;height:40px;min-width:0}
   .search-panel .search-box input{font-size:14px;min-width:0}
   .search-panel .search-box:focus-within{border-color:var(--accent);background:white}
@@ -92,9 +92,34 @@
   .paper-card .paper-meta,.paper-card .topic-label,.paper-card .tag{font-size:12px}
   .paper-card:hover{border-color:#a7d1c9;box-shadow:0 6px 22px #184c4410;transform:none}
   .paper-card-actions button{font-size:12px}
+  #filter-code{min-height:40px;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 12px;border:1px solid #9bbeb7;border-radius:8px;color:#15574f;background:white;font-size:13px;font-weight:600}
+  #filter-code:hover{background:var(--accent-soft)}
+  #filter-code[aria-pressed=true]{background:#14574e;color:white;border-color:#14574e}
+  #filter-code .icon{width:15px;height:15px}
+  #filter-code [data-icon=check],#filter-code[aria-pressed=true] [data-icon=github]{display:none}
+  #filter-code[aria-pressed=true] [data-icon=check]{display:inline-flex}
+  .paper-card.has-code{border-color:#37786f;box-shadow:inset 3px 0 #37786f}
+  .paper-card.has-code:hover{border-color:#125e53;box-shadow:inset 3px 0 #125e53,0 5px 17px #184c4412}
+  .papers-table th,.papers-table td,.papers-table .table-finding{font-size:13px;color:var(--muted)}
+  .papers-table th{white-space:nowrap}
+  .papers-table .paper-name{font-size:15px;color:var(--ink)}
+  .papers-table .table-sub{font-size:12px;overflow-wrap:anywhere}
+  .papers-table .has-code{--row-line:inset 0 1px #729c96,inset 0 -1px #729c96}
+  .papers-table .has-code:has(+.has-code){--row-line:inset 0 1px #729c96}
+  .papers-table .has-code td{box-shadow:var(--row-line)}
+  .papers-table .has-code td:first-child{box-shadow:inset 4px 0 #37786f,var(--row-line)}
+  .papers-table .has-code td:last-child{box-shadow:inset -1px 0 #729c96,var(--row-line)}
+  .paper-resources .paper-resource,.paper-resources.compact .paper-resource{font-size:12px;line-height:1.5;padding:5px 8px;border-color:var(--line);color:var(--muted);background:white}
+  .paper-resources .paper-resource:hover{border-color:#729c96;color:#14574e;background:#f5fbf8}
+  .paper-resources .paper-resource.code{background:#184f47;color:#fff;border-color:#184f47}
+  .paper-resources .paper-resource.code:hover{background:var(--accent)}
+  .filter-chip{font-size:12px;background:var(--accent-soft);color:#14574e}
+  .results-toolbar strong,.sort-label select{font-size:13px;color:var(--ink)}
 }
 @media screen and (max-width:1100px){
+  .search-panel{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
   .search-panel .filters{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .search-panel .search-box kbd{display:none}
   #stats .stat{flex-direction:column}
   #stats .stat .icon{display:none}
   #stats .stat-label{font-size:12px}
@@ -114,15 +139,19 @@
   .search-panel,.search-panel .filters{grid-template-columns:repeat(2,minmax(0,1fr));padding:12px;gap:9px}
   .search-panel .filters{padding:0}
   .search-panel .search-box{grid-column:1/-1}
-  .search-panel .search-box kbd{display:none}
   .search-panel :is(.filters,.time-filters) label{font-size:11px;gap:2px}
   .paper-card .finding-preview{display:block}
+  #filter-code{font-size:12px;padding:0 5px}
+  .results-toolbar{flex-wrap:wrap;gap:6px}
+  .results-toolbar strong,.sort-label select{font-size:12px}
+  .paper-card .paper-card-right{align-items:flex-start;flex-direction:column}
+  .paper-card-right .paper-resources.compact{margin:0}
 }
 
 
 #more-filters{display:none}
 @media screen and (max-width:760px){
-  #more-filters{display:block;grid-column:1/-1;padding:8px;background:white;color:var(--accent);border:1px solid var(--line);border-radius:8px;font-size:13px}
+  #more-filters{display:block;padding:8px;background:white;color:var(--accent);border:1px solid var(--line);border-radius:8px;font-size:13px}
   #more-filters[aria-expanded=false]~:is(#date-fields,#paper-fields,#time-context){display:none}
   .paper-card :is(.paper-card-main,.paper-card-right,.paper-card-actions,.paper-meta){min-width:0;max-width:100%;flex-wrap:wrap}
   .paper-card :is(.team-short,.paper-title,.finding-text,.paper-name){overflow-wrap:anywhere;max-width:100%}

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="VLA-Radar 论文精读，逐段对照 arXiv 原文、公式与图表，阅读中文研究批注。">
+  <meta name="referrer" content="no-referrer">
+  <title>论文精读 · VLA-Radar</title>
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="stylesheet" href="../reader.css?v=04bb383028fa">
+  <script src="../reader.js?v=a1e9a2f945d7" defer></script>
+</head>
+<body class="source-open">
+<a class="skip" href="#reading-units">跳到中文批注</a>
+<header>
+  <div class="mast">
+    <a class="brand" href="../../index.html?view=close-reading" aria-label="返回论文精读列表"><span>←</span> 论文精读</a>
+    <h1 id="paper-title">正在载入…</h1>
+    <button id="overview" aria-haspopup="dialog">导读</button>
+    <button id="settings" aria-haspopup="dialog" aria-label="阅读设置" title="阅读设置">Aa</button>
+  </div>
+  <div class="bar">
+    <button id="chapters" aria-haspopup="dialog"><span aria-hidden="true">☰</span> 目录</button>
+    <span id="chapter-name"></span>
+    <div class="step">
+      <button id="prev" aria-label="上一条批注" title="上一条批注（←）">←</button>
+      <output id="position"></output>
+      <button id="next" aria-label="下一条批注" title="下一条批注（→）">→</button>
+    </div>
+    <div class="views">
+      <button id="source-toggle" aria-controls="original-panel" aria-pressed="true" aria-expanded="true">收起原文</button>
+      <button id="full-source" aria-pressed="false">原文全屏</button>
+    </div>
+  </div>
+  <div class="progress"><div id="progress-bar"></div></div>
+</header>
+<main id="reading">
+  <aside id="original-panel" aria-label="论文原文">
+    <div class="pane-head">
+      <strong>原文</strong><span id="source-page"></span>
+      <div class="finder"><input disabled id="source-find" type="search" placeholder="搜索原文" aria-label="检索英文原文">
+        <output id="source-hits"></output><button id="source-prev" aria-label="上一处">↑</button><button id="source-next" aria-label="下一处">↓</button>
+      </div>
+      <a id="source-external" href="https://arxiv.org/" target="_blank" rel="noopener noreferrer">arXiv ↗</a>
+    </div>
+    <div id="original-html" lang="en" tabindex="0" role="region" aria-label="arXiv 原文"></div>
+    <div class="source-foot"><button id="refocus">回到标注</button><span class="original-fallback" role="status"></span></div>
+  </aside>
+  <section id="notes" aria-label="精读批注">
+    <div class="pane-head">
+      <strong>中文批注</strong>
+      <label class="follow"><input type="checkbox" id="follow" checked>联动原文</label>
+      <input id="unit-search" type="search" placeholder="搜索批注或编号" aria-label="搜索精读单元">
+      <output id="search-status" role="status"></output>
+    </div>
+    <div id="mobile-load" role="status"></div>
+    <p id="error" hidden role="alert"></p>
+    <div id="reading-units" tabindex="0"><p class="loading">正在读取批注…</p></div>
+  </section>
+</main>
+<dialog id="contents" aria-label="阅读目录">
+  <div class="dialog-head"><h2>阅读目录</h2><button aria-label="关闭">×</button></div>
+  <nav id="chapter-nav" aria-label="论文章节"></nav>
+  <h3>图表、公式与算法</h3><nav id="assets"></nav>
+</dialog>
+<dialog id="preferences" aria-label="阅读设置">
+  <div class="dialog-head"><h2>阅读设置</h2><button aria-label="关闭">×</button></div>
+  <div class="options">
+    <label>正文字号 <select id="type-size"><option value="15">小</option><option value="17" selected>标准</option><option value="19">大</option><option value="21">特大</option></select></label>
+    <label>批注语言 <select id="language-mode"><option value="bilingual">中文与英文关键词</option><option value="zh">仅中文</option></select></label>
+    <label>显示研究点评<input id="notes-toggle" type="checkbox" checked></label>
+    <div>关键词高亮</div>
+    <div class="legend">
+      <button data-dimension="thesis" aria-pressed="true">论点</button>
+      <button data-dimension="concept" aria-pressed="true">概念</button>
+      <button data-dimension="evidence" aria-pressed="true">证据</button>
+      <button data-dimension="concession" aria-pressed="true">反思</button>
+      <button data-dimension="method" aria-pressed="true">方法</button>
+    </div>
+    <label class="source-import">本机双语文件<input id="original-html-file" type="file" accept=".html,.htm,text/html" aria-label="导入 SLA 双语 HTML"></label>
+    <p id="inline-source-status" role="status"></p>
+    <button id="print-button">打印批注 / 保存 PDF</button>
+  </div>
+  <p>使用 ← 和 → 切换批注，Esc 退出弹窗或原文全屏。双栏阅读时点选原文中带编号的段落即可查看对应批注。</p>
+</dialog>
+<dialog id="argument-map" aria-labelledby="map-title">
+  <div class="dialog-head"><h2 id="map-title">论文导读</h2><button aria-label="关闭">×</button></div>
+  <div id="overview-content"></div>
+</dialog>
+<dialog id="zoom" aria-label="查看原图"><div class="dialog-head"><h2>原图</h2><button aria-label="关闭">×</button></div><div id="image-scroll"></div></dialog>
+<button id="clear-source" hidden>退出本地原文</button>
+</body>
+</html>

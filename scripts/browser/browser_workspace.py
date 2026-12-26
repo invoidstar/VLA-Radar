@@ -57,6 +57,19 @@ try:
    stat=page.locator(f'#stats [data-jump="{jump}"]')
    stat.click()
    yes('count matches shortcut '+jump,page.locator('#result-count').inner_text().split()[0]==stat.locator('.stat-number').inner_text())
+   if jump=='code':
+    yes('code shortcut activates the filter',page.locator('#filter-code').get_attribute('aria-pressed')=='true')
+  papers=json.loads((PUBLIC_ROOT/'data/library.json').read_text(encoding='utf-8'))['papers']
+  available=[paper for paper in papers if paper.get('resources',{}).get('code') and paper['codeStatus']=='available']
+  page.locator('#filter-code').click()
+  yes('filter shows only released code',page.locator('#result-count').inner_text().split()[0]==str(len(available)) and 'resource=code' in page.url)
+  page.reload(wait_until='networkidle')
+  yes('shared code filter restores marked cards',page.locator('#filter-code').get_attribute('aria-pressed')=='true' and page.locator('.paper-card.has-code .paper-resource.code').count()==min(len(available),12))
+  page.locator('#layout-table').click()
+  yes('compact rows preserve code links',page.locator('.papers-table .has-code .paper-resource.code').count()==min(len(available),12))
+  page.locator('[data-clear="resource"]').click()
+  yes('clear code chip resets button and URL',page.locator('#filter-code').get_attribute('aria-pressed')=='false' and 'resource=' not in page.url)
+  page.locator('#layout-cards').click()
   page.locator('[data-jump="close-reading"]').click()
   page.wait_for_selector('.close-card')
   page.goto(base+'?view=topics',wait_until='networkidle');page.wait_for_selector('.heat-cell')
@@ -74,9 +87,8 @@ try:
   yes('dataset search filters columns',page.locator('.heatmap thead th').count()>=2 and page.locator('.heatmap thead th').count()<100)
   page.locator('[data-range="main"]').click()
   page.set_viewport_size({'width':390,'height':844});yes('heatmap scroll contained on mobile',page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'));page.screenshot(path=str(OUT/'coverage-mobile.png'));page.set_viewport_size({'width':1440,'height':1000})
-  page.goto(base+'?view=updates',wait_until='networkidle');page.wait_for_selector('.update-event');yes('updates list has real records',page.locator('.update-event').count()>0)
-  page.locator('#updates-kind').select_option('site');page.wait_for_selector('.update-marker.site');yes('updates type filtering',page.locator('.update-marker.site').count()>=1);page.locator('.update-diff summary').first.click();yes('actual feature changes can be expanded',page.locator('.update-diff[open]').count()>0);page.screenshot(path=str(OUT/'updates-desktop.png'))
-  page.locator('#updates-mark').click();yes('mark seen stays local',bool(page.evaluate('localStorage.getItem("vla-radar.updates-seen.v1")')))
+  page.goto(base+'?view=updates',wait_until='networkidle');page.wait_for_selector('.paper-card')
+  yes('retired update links resolve to the library',page.locator('.nav-link[data-view="papers"][aria-current="page"]').count()==1 and page.locator('#updates-section').count()==0)
   page.goto(base+'?view=leaderboards&dataset=RoboTwin',wait_until='networkidle')
   overview='.sr-board[data-dataset="RoboTwin"] #bf-plot [data-report]'
   page.wait_for_selector(overview)

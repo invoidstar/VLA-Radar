@@ -8,11 +8,11 @@ class ToolBuildTests(unittest.TestCase):
  def setUp(self):
   self.m,self.rs,self.ts,self.rr=read_catalog(ROOT)
  def test_deterministic(self):
-  ex,ix=experience(ROOT,self.rs,self.ts,self.rr)
-  a,ai=outputs(ROOT,self.rs,self.ts,self.rr,ex,ix);b,bi=outputs(ROOT,self.rs,self.ts,self.rr,ex,ix)
+  _,_,observations=experience(ROOT,self.rs,self.ts,self.rr)
+  a,ai=outputs(ROOT,self.rs,self.ts,self.rr,observations);b,bi=outputs(ROOT,self.rs,self.ts,self.rr,observations)
   self.assertEqual((a,ai),(b,bi));self.assertNotIn('seenAt',json.dumps(a));self.assertLess(len(a[ai].encode()),120000)
  def test_snapshot_exclusion(self):
-  ex,ix=experience(ROOT,self.rs,self.ts,self.rr);a,ai=outputs(ROOT,self.rs,self.ts,self.rr,ex,ix)
+  _,_,observations=experience(ROOT,self.rs,self.ts,self.rr);a,ai=outputs(ROOT,self.rs,self.ts,self.rr,observations)
   for part in json.loads(a[ai])['events']:
    for e in json.loads(a[part['url']])['items']:
     self.assertNotEqual(e['mode'],'snapshot');self.assertTrue(e['observedAt'])

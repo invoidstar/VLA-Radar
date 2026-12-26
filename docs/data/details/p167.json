@@ -1,0 +1,323 @@
+{
+  "schemaVersion": 2,
+  "paper": {
+    "id": "p167",
+    "name": "MiDiVLA",
+    "title": "MiDiVLA: Pretraining Vision-Language-Action Models with Multi-Scale Decoupled Latent Actions from Internet Videos",
+    "team": "Zhao, Weiyu, Xie, Haozhe, Yang, Shuo et al.",
+    "venue": "arXiv",
+    "publicationType": "preprint",
+    "publicationStatus": "arXiv v1 预印本",
+    "firstPublished": "2026-12-10",
+    "dateNote": "首次公开日期以 arXiv v1 为据。",
+    "collectionMonth": "2026-12",
+    "versionNote": "已核对 arXiv 2612.16918v1 正文、图表与训练细节。",
+    "topics": [
+      "pretraining",
+      "action"
+    ],
+    "tags": [
+      "隐动作",
+      "视频预训练",
+      "多尺度量化"
+    ],
+    "priority": "deep",
+    "contribution": "把视频帧间变化分解为粗尺度动作和细尺度残差，仅用首层九个离散符号为策略预训练提供标签。",
+    "findings": "SimplerEnv 四任务成功率随预训练源分别为 60.4%、59.4%、64.6%。真机 EgoDex 组均值 61.7%。",
+    "limitations": "表示探针不能替代控制闭环，仍需低层动作微调。多步合成仅在特定采样跨度上验证。",
+    "insight": "先比较同一模型不同尺度的监督，再比较不同预训练源，能减少把数据增益归于结构的风险。",
+    "readingFocus": "S6.T4、S6.F9",
+    "evidence": "checked",
+    "evidenceNote": "作者报告及实验条件，未独立复现。",
+    "hasCautionaryResult": true,
+    "sources": [
+      {
+        "label": "arXiv v1",
+        "url": "https://arxiv.org/abs/2612.16918v1"
+      },
+      {
+        "label": "论文正文与实验",
+        "url": "https://arxiv.org/html/2612.16918v1"
+      }
+    ],
+    "paperUrl": "https://arxiv.org/abs/2612.16918v1",
+    "arxiv": "2612.16918",
+    "doi": ""
+  },
+  "publication": {
+    "firstArxivAt": "2026-12-10",
+    "firstArxivSource": "https://arxiv.org/abs/2612.16918v1",
+    "latestArxivVersion": "v1",
+    "latestArxivAt": "2026-12-10",
+    "status": "preprint",
+    "venue": "arXiv",
+    "doi": "",
+    "acceptedAt": null,
+    "publishedAt": null,
+    "lastCheckedAt": "2026-12-22",
+    "history": [
+      {
+        "kind": "arxiv_first",
+        "date": "2026-12-10",
+        "observedAt": "2026-12-22",
+        "venue": "arXiv",
+        "source": "https://arxiv.org/abs/2612.16918v1",
+        "note": "首版提交，未据此推断会议或期刊状态。"
+      }
+    ],
+    "alerts": []
+  },
+  "note": {
+    "status": "expanded",
+    "updatedAt": "2026-12-22",
+    "verifiedAt": "2026-12-22",
+    "version": "arXiv 2612.16918v1 · 正文与图表",
+    "sections": [
+      {
+        "id": "reading-1",
+        "title": "无动作标注的视频能教给机器人什么",
+        "body": "相邻两帧之间的像素变化既记录手把物体推到哪里，也携带纹理、遮挡和机位的改变。如果一个编码器把这些信息都压成标签，策略可能会努力预测背景细节。论文将问题拆为两步，先检验不同尺度承担了哪些信息，再规定哪些尺度有资格成为策略的训练目标。观察重建画质只能回答第一步的一部分。",
+        "sources": [
+          {
+            "label": "arXiv 2612.16918v1 · S1",
+            "url": "https://arxiv.org/html/2612.16918v1#S1"
+          }
+        ]
+      },
+      {
+        "id": "reading-2",
+        "title": "读干预矩阵时应看哪里",
+        "body": "扰动某一级表示并观察预测是否退回起始帧，是探测动作信息分配的一种办法。需要注意，训练目标本身就奖励指定层受损时退回起始状态，因而矩阵对角线上的强响应是预期现象。更有价值的是非对角元素。如果约束细尺度后，破坏更早尺度依旧改变运动预测，说明模型仍能借用上游通路传递动作信号。",
+        "sources": [
+          {
+            "label": "arXiv 2612.16918v1 · S3",
+            "url": "https://arxiv.org/html/2612.16918v1#S3"
+          }
+        ]
+      },
+      {
+        "id": "reading-3",
+        "title": "为何第一层承担动作",
+        "body": "逆动力学模型从图像对编码状态转移，量化器以粗到细的顺序逐级处理残差。第一层之前没有其他尺度可以先把运动信息送给解码器。作者在查码本之前扰动连续特征，噪声的量级跟训练集中这一层的经验方差相关。此时预测被要求接近原始状态，正常分支则仍应重建后续帧。两种目标共同要求粗层携带改变状态所需的信息。",
+        "sources": [
+          {
+            "label": "arXiv 2612.16918v1 · S4",
+            "url": "https://arxiv.org/html/2612.16918v1#S4"
+          }
+        ]
+      },
+      {
+        "id": "reading-4",
+        "title": "时间合成约束有何局限",
+        "body": "给定大致等间隔的三帧，分别提取前半段和后半段的首层动作嵌入，直接相加后从第一帧预测第三帧。这迫使表示保留一些可以跨时间复用的变化。相加操作本身不区分顺序，且第二段编码已经用到了中间状态。由此不能推出机器人可以任意交换抓取和释放的顺序，也不能把这项训练当作开放环多步规划实验。",
+        "sources": [
+          {
+            "label": "arXiv 2612.16918v1 · S4",
+            "url": "https://arxiv.org/html/2612.16918v1#S4"
+          }
+        ]
+      },
+      {
+        "id": "reading-5",
+        "title": "五十个符号中只保留九个",
+        "body": "动力学模型把图像缩放到 256 像素见方，三层网格边长依次是三、四、五，分别对应九、十六、二十五个位置。码本大小为 128。完整的五十个位置可以共同参与视觉重建；制作预训练伪标签时只保留最粗层。这里减少的是每次转移需要预测的目标序列长度，不能按相同比例推算端到端推理加速。",
+        "sources": [
+          {
+            "label": "arXiv 2612.16918v1 · S6",
+            "url": "https://arxiv.org/html/2612.16918v1#S6"
+          }
+        ]
+      },
+      {
+        "id": "reading-6",
+        "title": "从离散伪标签到可执行控制",
+        "body": "视频帧对只在生成训练标签时提供未来信息。策略预训练使用冻结的 VQGAN 视觉分词器和 LWM-Chat-1M 主干，从图像与语言自回归预测粗层符号。下游接入带真实动作的遥操作轨迹，在隐动作头的倒数第二层后连接新的执行头，同时保留隐动作辅助监督。部署所需的低层映射由机器人数据校准，九个符号不能直接发给机械臂。",
+        "sources": [
+          {
+            "label": "arXiv 2612.16918v1 · S4.F5",
+            "url": "https://arxiv.org/html/2612.16918v1#S4.F5"
+          }
+        ]
+      },
+      {
+        "id": "reading-7",
+        "title": "对齐预算再解释方法差异",
+        "body": "在作者比较的 LAPA、UniVLA 和 MiDiVLA 中，视觉分词器与语言主干共享配置，变化集中于生成隐动作标签的模块。策略预训练为一万八千步，批量二百五十六。下游每条样本含七个低层动作符号与九个首尺度符号，批量一百二十八，微调一千五百步。这使同一预训练来源内的对照更容易解释，跨来源比较仍受动作分布影响。",
+        "sources": [
+          {
+            "label": "arXiv 2612.16918v1 · S6",
+            "url": "https://arxiv.org/html/2612.16918v1#S6"
+          }
+        ]
+      },
+      {
+        "id": "reading-8",
+        "title": "回归探针不能代替操作成功率",
+        "body": "LARY 的连续动作回归平均均方误差为 0.58，表中 LAPA-DINOv3 为 0.60。RoboCOIN 一栏从 0.80 降到 0.59，其他数据集未全部领先。探针测量给定表示后能够恢复多少已知动作，策略还必须在自己引起的状态分布下持续决策。这个误差越低越好，应与分类准确率、实际任务成功率分开阅读。",
+        "sources": [
+          {
+            "label": "arXiv 2612.16918v1 · S5.T2",
+            "url": "https://arxiv.org/html/2612.16918v1#S5.T2"
+          }
+        ]
+      },
+      {
+        "id": "reading-9",
+        "title": "单开时间合成反而退步",
+        "body": "两个辅助分支均关闭时平均成功率为 51.0%。只用时间合成为 47.9%，只用退化约束为 57.3%，一起使用为 60.4%。单项效果和组合后的边际效果方向不同。一种解释是只有先限制信息的存放位置，跨时间相加才更容易作用于动作。但这个消融只能确认相互作用的迹象，尚未排除训练稳定性等因素。",
+        "sources": [
+          {
+            "label": "arXiv 2612.16918v1 · S6.T6",
+            "url": "https://arxiv.org/html/2612.16918v1#S6.T6"
+          }
+        ]
+      },
+      {
+        "id": "reading-10",
+        "title": "时间跨度改变后探针如何变化",
+        "body": "作者把 LARY 的 VLABench 部分按帧间跨度五、十五、三十重新测量，MiDiVLA 的误差依次为 0.32、0.32、0.39。原表平均 0.34，比同表 UniVLA 的 0.70 低。最后一档有反弹，所以跨跨度保留了相对优势并不代表对时间采样完全不敏感。帧差还受原始视频帧率影响，不能直接换算成固定的机器人控制周期。",
+        "sources": [
+          {
+            "label": "arXiv 2612.16918v1 · S6.T3",
+            "url": "https://arxiv.org/html/2612.16918v1#S6.T3"
+          }
+        ]
+      },
+      {
+        "id": "reading-11",
+        "title": "把层数和标签数分开读",
+        "body": "只有三级网格中最粗的一级时，九个动作位置要独自承担重建，任务平均为 50.0%。加上十六个残差位置后，策略监督仍然只需九个动作符号，平均已变为 58.3%。这组对照和表七讨论的变量恰好不同。前者改变给视觉重建分配的容量，后者在动力学模型不变时改变给策略的标签。两者共同支持把丰富的视觉编码与紧凑的策略监督分开设计。",
+        "sources": [
+          {
+            "label": "arXiv 2612.16918v1 · S6.T5",
+            "url": "https://arxiv.org/html/2612.16918v1#S6.T5"
+          }
+        ]
+      },
+      {
+        "id": "reading-12",
+        "title": "全尺度监督为何值得保留作对照",
+        "body": "固定动力学模型和两个辅助分支，只改变策略预测的标签。首尺度为 60.4%，中间与末级单独使用均为 45.8%，全部尺度为 54.2%。这个对照支持精简伪标签，但更多尺度也意味着更长的预测序列和不同的学习负担。若要断言差异完全来自外观泄漏，还需要控制序列长度与计算预算。",
+        "sources": [
+          {
+            "label": "arXiv 2612.16918v1 · S6.T7",
+            "url": "https://arxiv.org/html/2612.16918v1#S6.T7"
+          }
+        ]
+      },
+      {
+        "id": "reading-13",
+        "title": "SimplerEnv · Table IV 成功率",
+        "body": "四项操作只记录任务完成率，按原表顺序读取 Succ. 列。\n按行区分 SSv2、BridgeData V2 和 EgoDex 预训练，保留各自结果。\n同一列组中还给出了抓取成功率。例如 EgoDex 的平均抓取为 68.8%，只有后续放置也完成才计入 64.6% 的任务成功率。",
+        "sources": [
+          {
+            "label": "arXiv 2612.16918v1 · S6.T4",
+            "url": "https://arxiv.org/html/2612.16918v1#S6.T4"
+          }
+        ]
+      },
+      {
+        "id": "reading-14",
+        "title": "MiDiVLA real · Figure 9 成功率",
+        "body": "Franka Research 3 真机四任务，三个随机种子，每项每种子 25 次。\nEgoDex 预训练，真实动作微调。数值取自图九配套正文。\n堆杯仅有 36%，明显弱于推倒盒子。接触对齐与目标选择分别可能受到时间采样和语言定位的影响，现有结果不能分离两者的因果贡献。",
+        "sources": [
+          {
+            "label": "arXiv 2612.16918v1 · S6.F9",
+            "url": "https://arxiv.org/html/2612.16918v1#S6.F9"
+          }
+        ]
+      }
+    ],
+    "coverage": {
+      "level": "deep",
+      "scope": "primary-methods-experiments",
+      "source": "https://arxiv.org/html/2612.16918v1"
+    },
+    "figures": [],
+    "tables": [
+      {
+        "title": "SimplerEnv · Table IV（%）",
+        "columns": [
+          "方法或配置",
+          "Stack cube",
+          "Put carrot",
+          "Put spoon",
+          "Put eggplant",
+          "Average"
+        ],
+        "rows": [
+          [
+            "MiDiVLA · SSv2",
+            "62.5",
+            "41.7",
+            "75",
+            "62.5",
+            "60.4"
+          ],
+          [
+            "MiDiVLA · BridgeData V2",
+            "50",
+            "50",
+            "75",
+            "62.5",
+            "59.4"
+          ],
+          [
+            "MiDiVLA · EgoDex",
+            "62.5",
+            "50",
+            "79.2",
+            "66.7",
+            "64.6"
+          ]
+        ],
+        "locator": "Table IV",
+        "caption": "四项操作只记录任务完成率，按原表顺序读取 Succ. 列。"
+      },
+      {
+        "title": "MiDiVLA real · Figure 9（%）",
+        "columns": [
+          "方法或配置",
+          "Carrot",
+          "Boxes",
+          "Cups",
+          "Fruits",
+          "Average"
+        ],
+        "rows": [
+          [
+            "LAPA",
+            "45.3",
+            "54.7",
+            "12",
+            "42.7",
+            "38.7"
+          ],
+          [
+            "UniVLA",
+            "58.7",
+            "68",
+            "29.3",
+            "41.3",
+            "49.3"
+          ],
+          [
+            "MiDiVLA",
+            "73.3",
+            "82.7",
+            "36",
+            "54.7",
+            "61.7"
+          ]
+        ],
+        "locator": "Figure 9",
+        "caption": "Franka Research 3 真机四任务，三个随机种子，每项每种子 25 次。"
+      }
+    ],
+    "benchmarkReview": {
+      "status": "extracted",
+      "checkedAt": "2026-12-22",
+      "note": "已从 S6.T4、S6.F9 摘取与协议可对应的结果。内部对照、作者转引和官网提交分开展示。"
+    }
+  }
+}

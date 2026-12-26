@@ -1,0 +1,304 @@
+{
+  "schemaVersion": 2,
+  "paper": {
+    "id": "p171",
+    "name": "Kairos 3.2",
+    "title": "Kairos3.2: Steerability-Centric Scaling of World-Action Pretraining for Reliable Embodied Agents",
+    "team": "Shan You, Fei Wang, Wenhao Li et al.",
+    "venue": "arXiv",
+    "publicationType": "preprint",
+    "publicationStatus": "arXiv v1 预印本",
+    "firstPublished": "2026-12-01",
+    "dateNote": "首次公开日期以 arXiv v1 为据。",
+    "collectionMonth": "2026-12",
+    "versionNote": "已核对 arXiv 2612.00978v1 方法与原表，首发日保留 v1 日期。",
+    "topics": [
+      "world",
+      "pretraining",
+      "action"
+    ],
+    "tags": [
+      "指令树",
+      "跨本体",
+      "世界模型反馈"
+    ],
+    "priority": "deep",
+    "contribution": "用多粒度指令树、统一动作空间和联合去噪训练可由上层规划器调用的执行模型，再用预测结果筛选备选动作。",
+    "findings": "RoboTwin 2.0 独立执行平均 82.8%，接入代理 90.6%，再加入世界模型反馈 91.3%。",
+    "limitations": "代理模式引入在线拆解与额外计算；不能把系统成绩标成单策略自主成功率。",
+    "insight": "先固定执行器，分开衡量在线指令和候选重选的边际价值。",
+    "readingFocus": "RoboTwin、LIBERO-Plus、RoboCasa",
+    "evidence": "checked",
+    "evidenceNote": "作者报告及实验条件，未独立复现。",
+    "hasCautionaryResult": true,
+    "sources": [
+      {
+        "label": "首发版本",
+        "url": "https://arxiv.org/abs/2612.00978v1"
+      },
+      {
+        "label": "正文与实验 · v1",
+        "url": "https://arxiv.org/html/2612.00978v1"
+      }
+    ],
+    "paperUrl": "https://arxiv.org/abs/2612.00978v1",
+    "arxiv": "2612.00978",
+    "doi": ""
+  },
+  "publication": {
+    "firstArxivAt": "2026-12-01",
+    "firstArxivSource": "https://arxiv.org/abs/2612.00978v1",
+    "latestArxivVersion": "v1",
+    "latestArxivAt": "2026-12-01",
+    "status": "preprint",
+    "venue": "arXiv",
+    "doi": "",
+    "acceptedAt": null,
+    "publishedAt": null,
+    "lastCheckedAt": "2026-12-22",
+    "history": [
+      {
+        "kind": "arxiv_first",
+        "date": "2026-12-01",
+        "observedAt": "2026-12-22",
+        "venue": "arXiv",
+        "source": "https://arxiv.org/abs/2612.00978v1",
+        "note": "原始提交日期。"
+      }
+    ],
+    "alerts": []
+  },
+  "note": {
+    "status": "expanded",
+    "updatedAt": "2026-12-22",
+    "verifiedAt": "2026-12-22",
+    "version": "arXiv 2612.00978v1 · 方法与实验",
+    "sections": [
+      {
+        "id": "reading-1",
+        "title": "为何单条指令不足以描述能力",
+        "body": "同一段取杯视频既可以叫作准备饮品，也可以叫作靠近杯子、闭合夹爪。若训练中只出现最上层目标，上层规划器临时要求调整抓取位置时，执行器未必理解短指令。指令树为同一行为提供任务、子任务和原子操作级别的描述。它让多个粒度的指令都成为训练信号，执行时规划器可以根据当前状态决定下一条指令需要多具体。",
+        "sources": [
+          {
+            "label": "arXiv 2612.00978v1 · S1.F1",
+            "url": "https://arxiv.org/html/2612.00978v1#S1.F1"
+          }
+        ]
+      },
+      {
+        "id": "reading-2",
+        "title": "从第一视角运动到本体动作",
+        "body": "作者将第一视角预训练扩展到二十万小时，同时保留两种动作表达。三十二维隐动作从视觉变化提取可复用的运动模式，二百五十六维 OmniUAS 统一物理控制接口，Latent2Real 用于衔接这两种表达。理解表一时应区分统一表示占用的槽位与某个机器人实际拥有的自由度。前者容纳不同身体的状态，不代表一个平台能独立执行全部维度。",
+        "sources": [
+          {
+            "label": "arXiv 2612.00978v1 · S2.T1",
+            "url": "https://arxiv.org/html/2612.00978v1#S2.T1"
+          }
+        ]
+      },
+      {
+        "id": "reading-3",
+        "title": "动作和视频如何交换信息",
+        "body": "嵌套专家结构把未来视频预测与隐动作、物理动作的去噪放在同一系统中。单次前向的未来视频分支提供动态上下文，让动作侧在决定控制量之前看见预测特征。两类动作共享部分计算，又有分开的前馈变换。视觉预训练有助于认识运动，真正落在具体关节或末端接口上的映射仍须由机器人数据确定。",
+        "sources": [
+          {
+            "label": "arXiv 2612.00978v1 · S1",
+            "url": "https://arxiv.org/html/2612.00978v1#S1"
+          }
+        ]
+      },
+      {
+        "id": "reading-4",
+        "title": "谁在部署时发出指令",
+        "body": "独立模式只在回合开始收到基准的原始任务，后续自行闭环执行。代理模式则有额外推理模型，能够监测实际进展、拆解目标并动态改写下发指令。评测器可以保持相同，系统得到的在线指导却不同。表六中的横线可能表示未报告或协议不匹配，尤其不能把独立策略的标准 LIBERO 成绩补到代理行。",
+        "sources": [
+          {
+            "label": "arXiv 2612.00978v1 · S5.SS2",
+            "url": "https://arxiv.org/html/2612.00978v1#S5.SS2"
+          }
+        ]
+      },
+      {
+        "id": "reading-5",
+        "title": "对备选动作做有条件的替换",
+        "body": "没有世界模型反馈时，即使上层代理更新了指令，执行器仍然选择默认动作。加入反馈后，系统预测不同候选的执行后果，只有备选相较默认动作的估计优势符合条件才替换。这个选择规则同时承担两种风险：预测过于自信会丢掉原本正确的轨迹，预测过于保守则无法挽回失败。仅看生成视频的质量难以推断控制收益。",
+        "sources": [
+          {
+            "label": "arXiv 2612.00978v1 · S5.SS3",
+            "url": "https://arxiv.org/html/2612.00978v1#S5.SS3"
+          }
+        ]
+      },
+      {
+        "id": "reading-6",
+        "title": "为什么要扰动图像再决定",
+        "body": "筛选候选并非直接取一次评分的最大值。作者还要求它相对默认动作的优势在小幅图像扰动下保持稳定。如果每个备选都过不了这一步，系统仍执行原动作。这个细节很重要，扩大候选池也会扩大挑中偶然高分的机会。可以分别记录备选被接受的频率、替换后成功的比例，以及默认动作本来能完成的任务损失了多少，作为后续验证选择器的三个量。",
+        "sources": [
+          {
+            "label": "arXiv 2612.00978v1 · S5.I4.i2.p1.1",
+            "url": "https://arxiv.org/html/2612.00978v1#S5.I4.i2.p1.1"
+          }
+        ]
+      },
+      {
+        "id": "reading-7",
+        "title": "演示作为额外上下文",
+        "body": "G1 的表四在同一段任务文本之外，给经过上下文学习训练的策略额外提供一段人类示范视频。相比只给文本的基线，训练方式和测试时获得的证据都发生了变化。遇到用词含糊、目标姿态难以描述的任务，演示可以补充终点约束。读取这组结果时应把示范列为输入预算，避免把带示例的成功率计入纯语言零样本。",
+        "sources": [
+          {
+            "label": "arXiv 2612.00978v1 · S5.T4",
+            "url": "https://arxiv.org/html/2612.00978v1#S5.T4"
+          }
+        ]
+      },
+      {
+        "id": "reading-8",
+        "title": "指令树本身贡献多少",
+        "body": "在 RoboCasa50 上，比较两个后训练两万步的检查点，规划器和调用预算固定。仅任务级指令为 81.1%，使用层级指令树后为 82.4%。这 1.3 个百分点对应的是训练标签粒度的变化。表八中把整个代理接入执行器产生的收益还包括在线观察、子任务重写与反馈，不能全部归给树形标注。",
+        "sources": [
+          {
+            "label": "arXiv 2612.00978v1 · S5.T9",
+            "url": "https://arxiv.org/html/2612.00978v1#S5.T9"
+          }
+        ]
+      },
+      {
+        "id": "reading-9",
+        "title": "预测未来带来的计算代价",
+        "body": "保留联合去噪、去掉单次未来预测时，模型模式为 73.67%，耗时 137.47 毫秒。保留预测、去掉联合去噪得到 76.92% 与 154.65 毫秒。两项都启用为 80.92% 与 161.97 毫秒。相对于第一种配置，额外 24.50 毫秒换取 7.25 个百分点，实时控制是否值得采用还取决于动作块能覆盖的时间。",
+        "sources": [
+          {
+            "label": "arXiv 2612.00978v1 · S5.T10",
+            "url": "https://arxiv.org/html/2612.00978v1#S5.T10"
+          }
+        ]
+      },
+      {
+        "id": "reading-10",
+        "title": "参数共享的边界",
+        "body": "全部共享时模型模式成功率 77.75%，完全分开时为 78.33%，共享注意力和条件处理、单独使用前馈层时升至 80.92%。两端方案的推理时间都略低于中间方案。这个结果更适合用来选择动作专家内部的结构，尚不足以证明任意两个数据模态都适合共享注意力或分开前馈网络。",
+        "sources": [
+          {
+            "label": "arXiv 2612.00978v1 · S5.T11",
+            "url": "https://arxiv.org/html/2612.00978v1#S5.T11"
+          }
+        ]
+      },
+      {
+        "id": "reading-11",
+        "title": "RoboTwin · Table 8 成功率",
+        "body": "RoboTwin 2.0 干净示范训练，分别测试干净和随机场景。\n同一执行器比较无代理、代理在线下发指令、代理加世界模型候选筛选。\n第一步平均增加 7.8 个百分点，第二步仅再增加 0.7。表八最后一列的 8.5 以独立执行器为参照，不能当作世界模型单项增益。\n按表内数值复算，Kairos 3.2 + Agent + WM 相比 Kairos 3.2 + Agent，Clean 高 0.5 个百分点，Random 高 1 个百分点，Average 高 0.7 个百分点。",
+        "sources": [
+          {
+            "label": "arXiv 2612.00978v1 · S5.T8",
+            "url": "https://arxiv.org/html/2612.00978v1#S5.T8"
+          }
+        ]
+      },
+      {
+        "id": "reading-12",
+        "title": "LIBERO-Plus · Table 6 成功率",
+        "body": "LIBERO-Plus 原始任务的完整成功率。\n通才检查点与高层推理系统分行，保留不同的在线指令预算。\n未将仅评估四百回合的其他方法纳入这一对照。该结果对应整个代理系统，无法据此独立评价语言编码器。\n按表内数值复算，Kairos 3.2 + Agent 相比 Kairos 3.2，Average 高 3.6 个百分点。",
+        "sources": [
+          {
+            "label": "arXiv 2612.00978v1 · S5.T6",
+            "url": "https://arxiv.org/html/2612.00978v1#S5.T6"
+          }
+        ]
+      },
+      {
+        "id": "reading-13",
+        "title": "RoboCasa · Table 6 成功率",
+        "body": "RoboCasa50，二十四项厨房原子任务，每项五十条人工示范。\n正文主表评测，区别于表九至十一固定两万步的消融，亦区别于 RoboCasa365。\n在这个任务集合上，高层介入的增益小于 RoboTwin。两个集合的任务长度与失误恢复机会不同，不能从差距反推代理的通用推理水平。\n按表内数值复算，Kairos 3.2 + Agent 相比 Kairos 3.2，Average 高 1.1 个百分点。",
+        "sources": [
+          {
+            "label": "arXiv 2612.00978v1 · S5.T6",
+            "url": "https://arxiv.org/html/2612.00978v1#S5.T6"
+          }
+        ]
+      }
+    ],
+    "coverage": {
+      "level": "deep",
+      "scope": "primary-methods-experiments",
+      "source": "https://arxiv.org/html/2612.00978v1"
+    },
+    "figures": [],
+    "tables": [
+      {
+        "title": "RoboTwin · Table 8（%）",
+        "columns": [
+          "方法或配置",
+          "Clean",
+          "Random",
+          "Average"
+        ],
+        "rows": [
+          [
+            "Kairos 3.2",
+            "86.1",
+            "79.5",
+            "82.8"
+          ],
+          [
+            "Kairos 3.2 + Agent",
+            "92.3",
+            "88.9",
+            "90.6"
+          ],
+          [
+            "Kairos 3.2 + Agent + WM",
+            "92.8",
+            "89.9",
+            "91.3"
+          ]
+        ],
+        "locator": "Table 8",
+        "caption": "RoboTwin 2.0 干净示范训练，分别测试干净和随机场景。"
+      },
+      {
+        "title": "LIBERO-Plus · Table 6（%）",
+        "columns": [
+          "方法或配置",
+          "Average"
+        ],
+        "rows": [
+          [
+            "Kairos 3.2",
+            "92.9"
+          ],
+          [
+            "Kairos 3.2 + Agent",
+            "96.5"
+          ]
+        ],
+        "locator": "Table 6",
+        "caption": "LIBERO-Plus 原始任务的完整成功率。"
+      },
+      {
+        "title": "RoboCasa · Table 6（%）",
+        "columns": [
+          "方法或配置",
+          "Average"
+        ],
+        "rows": [
+          [
+            "Kairos 3.2",
+            "83.1"
+          ],
+          [
+            "Kairos 3.2 + Agent",
+            "84.2"
+          ]
+        ],
+        "locator": "Table 6",
+        "caption": "RoboCasa50，二十四项厨房原子任务，每项五十条人工示范。"
+      }
+    ],
+    "benchmarkReview": {
+      "status": "extracted",
+      "checkedAt": "2026-12-22",
+      "note": "已核对 RoboTwin、LIBERO-Plus、RoboCasa 相关的原表与评测条件。代理模式引入在线拆解与额外计算；不能把系统成绩标成单策略自主成功率。"
+    }
+  }
+}

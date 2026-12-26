@@ -40,8 +40,10 @@
     return chars.join('')+'…';
   }
   const short=c=>({'Generalization':'Gen.','Long Horizon':'Long','Long-Horizon':'Long','Average no Open':'w/o Open'}[c]||c);
-  const colors={VLA:['#4266b3','#eaf0fc'],WAM:['#077c70','#e1f4ef'],'其他':['#875597','#f5eafa']};
-  const family=r=>Object.hasOwn(colors,r.type)?r.type:'其他';
+  const colors={VLA:['#4266b3','#eaf0fc'],WAM:['#077c70','#e1f4ef'],VA:['#586d84','#e8f0f5'],
+    '扩散策略':['#aa551c','#fff0df'],'模仿学习':['#706128','#f6f2de'],'智能体':['#875597','#f5eafa'],
+    '多模态模型':['#5555a0','#eeeffc'],'大语言模型':['#835061','#fdeef3'],'':['#526b79','#edf2f3']};
+  const family=r=>Object.hasOwn(colors,r.type)?r.type:'';
   const sizeLabel=n=>!Number.isFinite(n)?'—':n<1?number(1000*n)+'M':number(n)+'B';
   const teamName=r=>r.team||r.entry?.contributor||'';
   function initials(r){
@@ -53,8 +55,11 @@
     return r.icon?`<image x="${x-d/2}" y="${y-d/2}" width="${d}" height="${d}" preserveAspectRatio="xMidYMid meet" href="${esc(r.icon)}"/>`:
       rect(x-d/2,y-d/2,d,d,bg,d/3)+text(x,y+d*.16,initials(r),'middle',fg,Math.min(12,d*.44),720);
   }
+  const parameters=r=>(r.paramsEstimated?'≈':'')+sizeLabel(r.paramsB);
+  const dateLabel=r=>r.date?(r.dateKind==='listed'?'上榜 ':'首发 ')+r.date:'';
+  const modalities=r=>(r.inputs||[]).join(' / ');
   function reportLabel(r,metric,unit){
-    return [r.method,teamName(r),r.type,r.paramsB?sizeLabel(r.paramsB):'',r.depth===true?'有深度':r.depth===false?'无深度':'',
+    return [r.method,teamName(r),r.type,dateLabel(r),r.paramsB?parameters(r):'',modalities(r),
       metric+' '+fmt(r.values[metric],unit)].filter(Boolean).join(' · ');
   }
   function overview(w,model){
@@ -67,22 +72,25 @@
     const cell=Math.min(90,Math.floor(w*.36/Math.max(1,columns.length)));
     const ranges=columns.map(c=>extent(rows.map(r=>r.values[c]).filter(Number.isFinite)));
     const x2=w-cell*columns.length, x1=x2-93;
-    const xType=small?w-96:Math.min(345,Math.floor(w*.345)), xSize=xType+82;
+    const xType=small?w-100:Math.min(345,Math.floor(w*.345)), xSize=xType+82;
     const x0=xSize+53, width=x1-x0;
     const scores=extent(valid.map(r=>r.values[metric])), domain=tickSpan(scores);
     const labelX=small?51:74;
     let body=text(4,23,'#','start',muted,12)+text(small?25:38,23,'模型 / 团队','start',muted,12)+
-      text(xType,23,'类型','middle',muted,12)+text(x2-6,23,small?(unit==='percent'?'SR':'Score'):short(metric),'end',mint,12,700);
+      text(xType,23,'类型','middle',muted,12)+text(x2-6,23,fitLabel(short(metric)+' ↓',small?68:92,12,700),'end',mint,12,700);
     if(!small){
       body+=text(xSize,23,'参数量','middle',muted,12);
       if(width>95)body+=text(x0+width/2,23,unit==='percent'?'成功率':'得分','middle',muted,12);
     }
-    columns.forEach((c,i)=>{body+=text(x2+cell*(i+.5),23,compact(short(c),11),'middle',muted,11,600);});
+    columns.forEach((c,i)=>{
+      body+=`<g data-sort="${esc(c)}" role="button" tabindex="0" aria-label="按 ${esc(c)} 降序"><title>按 ${esc(c)} 降序</title>`;
+      body+=rect(x2+cell*i,2,cell,34,'transparent')+text(x2+cell*(i+.5),23,fitLabel(short(c)+' ↓',cell,11,600),'middle',muted,11,600)+'</g>';
+    });
     rows.forEach((r,i)=>{
       const y=38+(i+.5)*step,v=r.values[metric],type=family(r),[fg,bg]=colors[type];
       const tip=reportLabel(r,metric,unit);
-      const detail=[teamName(r).replace('Open-HumanWAM Team (DAGroup, PKU)','PKU DAGroup'),small&&r.paramsB?sizeLabel(r.paramsB):'',r.depth===true?'有深度':r.depth===false?'无深度':''].filter(Boolean);
-      const capacity=xType-labelX-30;
+      const detail=[teamName(r).replace('Open-HumanWAM Team (DAGroup, PKU)','PKU DAGroup'),small&&r.paramsB?parameters(r):'',modalities(r)].filter(Boolean);
+      const capacity=xType-labelX-36;
       const suffix=detail.slice(1).join(' · ');
       const infoSize=small?10:11.5;
       const team=fitLabel(detail[0]||'',capacity-(suffix?6+suffix.length*infoSize:0),infoSize,450);
@@ -91,9 +99,9 @@
       body+=logo(r,small?34:51,y,small?20:27,fg,bg);
       body+=text(labelX,y-3,fitLabel(r.method,capacity,small?12:14,650),'start',ink,small?12:14,650);
       body+=text(labelX,y+15,fitLabel([team,suffix].filter(Boolean).join(' · '),capacity,infoSize,450),'start',muted,infoSize);
-      body+=rect(xType-22,y-10,44,21,bg,6)+text(xType,y+4,type,'middle',fg,11,680);
+      body+=rect(xType-31,y-10,62,21,bg,6)+text(xType,y+4,type,'middle',fg,11,680);
       if(!small){
-        body+=text(xSize,y+4,sizeLabel(r.paramsB),'middle',muted,12.5,550);
+        body+=text(xSize,y+4,parameters(r),'middle',muted,12.5,550);
         if(width>32){
           const x=x0+scale(v,domain)*width;
           body+=rect(x0,y-1,width,3,'#e7eff0',2)+rect(x0,y-1,x-x0,3,'#93cfc4',2)+dot(x,y,mint,5);
@@ -111,77 +119,87 @@
     return svg(w,h,setting.name+' · '+metric,body);
   }
 
-  // Offset dots vertically to clear their neighbours. The horizontal score never moves.
-  function pack(points){
+  // Every displaced badge has a leader ending at its exact date and success rate.
+  function pack(points,bounds){
     const placed=[];
+    const [left,top,right,bottom]=bounds;
     for(const p of [...points].sort((a,b)=>b.r-a.r)){
-      const near=placed.filter(q=>Math.abs(q.x-p.x)<p.r+q.r+3);
-      const offsets=[0];
-      for(const q of near){
-        const delta=Math.sqrt((p.r+q.r+3)**2-(p.x-q.x)**2);
-        offsets.push(q.y+delta,q.y-delta);
+      let best=Infinity;
+      for(let d=0;d<=Math.hypot(right-left,bottom-top);d+=3){
+        const steps=Math.max(1,Math.ceil(2*Math.PI*d/5));
+        for(let k=0;k<steps;k++){
+          const theta=2*Math.PI*k/steps;
+          const x=p.x+d*Math.cos(theta),y=p.y+d*Math.sin(theta);
+          if(x-p.r<left||x+p.r>right||y-p.r<top||y+p.r>bottom)continue;
+          const cost=d+Math.abs(y-p.y)*.45;
+          if(cost>=best||placed.some(q=>Math.hypot(q.cx-x,q.cy-y)<p.r+q.r+2))continue;
+          best=cost;p.cx=x;p.cy=y;
+        }
+        if(d>=best)break;
       }
-      p.y=offsets.sort((a,b)=>Math.abs(a)-Math.abs(b)).find(y=>
-        near.every(q=>Math.hypot(q.x-p.x,q.y-y)>=p.r+q.r+2.999));
+      p.cx??=p.x;p.cy??=p.y;
       placed.push(p);
     }
     return points;
   }
+  const stamp=r=>Date.parse(r.date+'T00:00:00Z');
   function scatter(w,model){
     const {valid,setting,metric,unit}=model;
-    const small=w<550, left=small?23:86, right=w-32;
-    const scores=extent(valid.map(r=>r.values[metric]));
-    const domain=tickSpan(scores);
-    // Expand the high-success region when most observations approach the ceiling.
-    const magnified=unit==='percent'&&domain[1]===100&&domain[0]<95&&
-      valid.filter(r=>r.values[metric]>=95).length>valid.length*.65;
-    const position=v=>magnified?1-Math.sqrt((100-v)/(100-domain[0])):scale(v,domain);
-    const maxSize=Math.max(0,...valid.map(r=>r.paramsB||0));
-    const maxR=small?18:25, baseR=small?9:11;
+    const small=w<550,left=small?49:67,right=w-(small?18:35),top=43;
+    const bottom=top+Math.max(small?339:352,Math.ceil(valid.length*6.5));
+    const dated=valid.filter(r=>Number.isFinite(stamp(r)));
+    if(!dated.length)return svg(w,120,setting.name,text(14,56,'暂无已核实日期', 'start',muted));
+    const [start,end]=extent(dated.map(stamp));
+    const [lo,hi]=tickSpan(extent(dated.map(r=>r.values[metric])));
+    const domain=unit==='percent'?[Math.max(0,lo),Math.min(100,hi)]:[lo,hi];
+    const maxSize=Math.max(0,...dated.map(r=>r.paramsB||0));
+    const maxR=model.spread?(small?15:24):(small?10:16),baseR=small?6:8;
+    // A bounded floor keeps small policies and team badges selectable.
     const radius=n=>!n?baseR:Math.sqrt(baseR**2+(maxR**2-baseR**2)*n/maxSize);
-    let body='', top=50, lanes=[];
-    for(const type of Object.keys(colors)){
-      const pts=pack(valid.filter(r=>family(r)===type).map(row=>({
-        row,r:radius(row.paramsB),x:left+position(row.values[metric])*(right-left)
-      })));
-      if(!pts.length)continue;
-      const low=Math.min(-31,...pts.map(p=>p.y-p.r)),high=Math.max(31,...pts.map(p=>p.y+p.r));
-      const mid=top-low+15+(small?22:0),end=mid+high+15;
-      body+=rect(0,top,w,end-top,lanes.length%2?'#f9fbfc':'#f4f8f9',8);
-      lanes.push({pts,type,top,mid});top=end+4;
+    const pts=dated.map(row=>({row,r:radius(row.paramsB),
+      x:left+scale(stamp(row),[start,end])*(right-left),
+      y:bottom-scale(row.values[metric],domain)*(bottom-top)
+    }));
+    if(model.spread)pack(pts,[left-8,top-12,w-3,bottom+13]);
+    else for(const p of pts){p.cx=p.x;p.cy=p.y;}
+    const listed=dated.filter(r=>r.dateKind==='listed').length;
+    const label=listed===dated.length?'上榜日期':listed?'上榜 / 首发日期':'论文首发日期';
+    let body=text(5,16,(unit==='percent'?'成功率 (%)':'得分')+' · '+short(metric),'start',mint,12,680)
+      +text(w-4,16,label+' →','end',muted,11,550);
+    const rule=(x,y,x2,y2,dash='')=>`<line x1="${x}" y1="${y}" x2="${x2}" y2="${y2}" stroke="${line}" stroke-dasharray="${dash||'none'}"/>`;
+    for(let i=0;i<=5;i++){
+      const v=domain[0]+(domain[1]-domain[0])*i/5;
+      const y=bottom-(bottom-top)*i/5;
+      body+=rule(left,y,right,y)+text(left-12,y+4,axisNumber(Number(v.toFixed(2))),'end',muted,11);
     }
-    const ticks=small?3:6, h=top+56;
+    const ticks=Math.min(Math.ceil((end-start)/86400000),Math.max(1,Math.floor((right-left)/105)));
     for(let i=0;i<=ticks;i++){
-      const x=left+(right-left)*i/ticks;
-      const val=magnified?100-(100-domain[0])*(1-i/ticks)**2:domain[0]+(domain[1]-domain[0])*i/ticks;
-      body+=text(x,34,Number(val.toFixed(2)),'middle',muted,11);
-      body+=`<line x1="${x}" x2="${x}" y1="45" y2="${top-4}" stroke="#d9e4e6" stroke-dasharray="3 4"/>`;
+      const fraction=ticks?i/ticks:.5,x=left+fraction*(right-left);
+      const date=new Date(start+Math.round(fraction*(end-start)/86400000)*86400000).toISOString().slice(0,10);
+      body+=rule(x,top,x,bottom,'3 5')+text(x,bottom+32,date,i===ticks&&ticks?'end':'middle',muted,11);
     }
-    body+=text(left,13,metric+(unit==='percent'?' (%)':' · Score')+' →','start',mint,12,650);
-    if(magnified)body+=text(right,13,'高分段放大 · 平方根刻度','end',muted,11);
-    for(const {pts,type,mid,top} of lanes){
-      const [fg,bg]=colors[type];
-      body+=text(10,small?top+19:mid+3,type+' · '+pts.length,'start',fg,small?11:12,650);
-      for(const {row,x,y:dy,r} of pts){
-        const y=mid+dy,tip=reportLabel(row,metric,unit);
-        body+=`<g data-report="${esc(row.id)}" role="button" tabindex="0" aria-label="${esc(tip)}"><title>${esc(tip)}</title>
-          <circle cx="${x}" cy="${y}" r="${r}" fill="${row.paramsB?bg:'#fff'}" stroke="${fg}" stroke-width="1.6" ${row.paramsB?'':'stroke-dasharray="3 2"'} />
-          ${logo(row,x,y,r*1.32,fg,row.paramsB?bg:'#fff')}</g>`;
-      }
+    for(const {cx,cy,x,y,row} of pts){
+      if(cx===x&&cy===y)continue;
+      body+=`<line x1="${cx}" x2="${x}" y1="${cy}" y2="${y}" stroke="#88a2af" stroke-width="1"/>`+dot(x,y,colors[family(row)][0],3);
     }
-    const y=top+27;
+    for(const {row,cx:x,cy:y,r} of [...pts].sort((a,b)=>b.r-a.r)){
+      const [fg,bg]=colors[family(row)],tip=reportLabel(row,metric,unit);
+      body+=`<g data-report="${esc(row.id)}" role="button" tabindex="0" aria-label="${esc(tip)}"><title>${esc(tip)}</title>
+        <circle cx="${x}" cy="${y}" r="${r}" fill="${row.paramsB?bg:'#fff'}" stroke="${fg}" stroke-width="1.6" ${row.paramsB?'':'stroke-dasharray="3 2"'} />
+        ${logo(row,x,y,r*1.33,fg,row.paramsB?bg:'#fff')}</g>`;
+    }
+    const y=bottom+73;
     if(maxSize){
-      body+=text(3,y+4,'参数量','start',muted,11);
-      let x=52;
+      let x=3;
       for(const value of [maxSize/10,maxSize]){
         const r=radius(value);
         body+=`<circle cx="${x+r}" cy="${y}" r="${r}" stroke="${mint}" fill="#edf7f5"/>`;
         body+=text(x+2*r+5,y+4,sizeLabel(Number(value.toPrecision(2))),'start',muted,11);
-        x+=2*r+(small?40:58);
+        x+=2*r+(small?52:66);
       }
     }
-    if(valid.some(r=>!r.paramsB))body+=text(w-4,y+4,small?'虚线 · 未知':'虚线圈 · 参数量未知','end',muted,11);
-    return svg(w,h,setting.name+' · '+metric+' · 散点图',body);
+    if(dated.some(r=>!r.paramsB))body+=text(w-4,y+4,small?'虚线 · 未知':'虚线圈 · 参数量未知','end',muted,11);
+    return svg(w,y+29,setting.name+' · '+metric+' · '+label,body);
   }
   function pairPlot(w,model,a,b){
     const {setting,metric}=model;
@@ -237,13 +255,15 @@
     const ids=new Map(rows.map(r=>[r.id,r]));
     const label=r=>r.method+' · '+fmt(r.values[metric],unit);
     const more=host.querySelector('#sr-expand');
+    const spread=host.querySelector('#bf-spread');
+    spread.querySelector('input').onchange=e=>{ui.spread=e.target.checked;paint();};
     const desc=host.querySelector('#bf-desc');
     const pair=host.querySelector('#bf-pair');
     const download=host.querySelector('#bf-save');
     const reports=rows.map(r=>`<option value="${esc(r.id)}">${esc(label(r))}</option>`).join('');
     const choose=(val,except)=>ids.has(val)&&val!==except?val:(valid.find(r=>r.id!==except)||rows.find(r=>r.id!==except))?.id;
     ui.a=choose(ui.a);ui.b=choose(ui.b,ui.a);
-    const caption=()=>ui.mode==='pair'?'向左 B 较优，向右 A 较优 · pp 为百分点':ui.mode==='scatter'?'圆越大，参数越多 · 点选查看详情':'点选模型查看详情';
+    const caption=()=>ui.mode==='pair'?'向左 B 较优，向右 A 较优 · pp 为百分点':ui.mode==='scatter'?'圆越大，参数越多'+(ui.spread?' · 引线指向实际坐标':''):'点列名降序 · 点模型查看详情';
     function draw(){
       if(!host.isConnected)return;
       const w=Math.max(268,Math.floor(mount.getBoundingClientRect().width));
@@ -254,7 +274,7 @@
       }
       download.disabled=false;
       if(ui.mode==='pair')mount.innerHTML=pairPlot(w,data,ids.get(ui.a),ids.get(ui.b));
-      else if(ui.mode==='scatter')mount.innerHTML=scatter(w,data);
+      else if(ui.mode==='scatter')mount.innerHTML=scatter(w,{...data,spread:ui.spread});
       else mount.innerHTML=overview(w,{...data,expanded:ui.expanded});
     }
     function paint(){
@@ -265,6 +285,7 @@
       }
       model.onMode?.(ui.mode);
       if(info.open)info.close();
+      spread.hidden=ui.mode!=='scatter';
       pair.hidden=ui.mode!=='pair';
       more.hidden=ui.mode!=='overview'||rows.length<=10;
       more.textContent=ui.expanded?'收起排名 ↑':'查看全部 '+rows.length+' 个模型 ↓';
@@ -291,9 +312,10 @@
         <p>${esc(setting.name)}</p>
         <div class="bf-profile">${r.icon?`<img src="${esc(r.icon)}" alt="" width="24" height="24">`:''}
           <strong>${esc(teamName(r))}</strong><span>${esc(r.type)}</span>
-          ${r.paramsB?`<span>${esc(sizeLabel(r.paramsB))} 参数</span>`:''}
+          ${r.paramsB?`<span>${esc(parameters(r))} 参数</span>`:''}
           ${r.training?`<span>训练 · ${esc(r.training)}</span>`:''}
-          ${typeof r.depth==='boolean'?`<span>${r.depth?'有':'无'}深度</span>`:''}
+          ${modalities(r)?`<span>+ ${esc(modalities(r))}</span>`:''}
+          ${r.date?`<span>${esc(dateLabel(r))}</span>`:''}
         </div>
         ${r.profileNote?`<p>${esc(r.profileNote)}</p>`:''}
         ${r.pairs?'<h4>Score / SR</h4>':''}<div class="sr-numbers">${details.map(c=>`<span>${esc(c)} <b>${esc(r.pairs?fmt(r.pairs[c]?.score,'score')+' / '+fmt(r.pairs[c]?.sr,'percent'):fmt(r.values[c],unit))}</b></span>`).join('')}</div>
@@ -305,7 +327,9 @@
           ${r.paperId?`<button type="button" data-paper="${esc(r.paperId)}">${esc(paperName(r))} ${setting.official?'相关笔记':'笔记'}</button>`:''}
           <a href="${esc(source)}" target="_blank" rel="noopener noreferrer">${setting.official?'官网':'原文'} ↗</a>
           ${/^https:\/\//.test(r.entry?.resourceLink||r.entry?.report_url||'')?`<a href="${esc(r.entry.resourceLink||r.entry.report_url)}" target="_blank" rel="noopener noreferrer">提交资料 ↗</a>`:''}
-          ${r.teamSource&&r.teamSource!==r.source&&r.teamSource!==r.profileSource?`<a href="${esc(r.teamSource)}" target="_blank" rel="noopener noreferrer">团队来源 ↗</a>`:''}
+          ${r.dateSource&&r.dateSource!==r.source?`<a href="${esc(r.dateSource)}" target="_blank" rel="noopener noreferrer">日期来源 ↗</a>`:''}
+          ${r.inputSource&&r.inputSource!==r.source?`<a href="${esc(r.inputSource)}" target="_blank" rel="noopener noreferrer">输入来源 ↗</a>`:''}
+          ${r.teamSource&&r.teamSource!==r.source&&(!r.paramsB||r.teamSource!==r.profileSource)?`<a href="${esc(r.teamSource)}" target="_blank" rel="noopener noreferrer">团队来源 ↗</a>`:''}
           ${r.profileSource&&r.profileSource!==r.source&&r.paramsB?`<a href="${esc(r.profileSource)}" target="_blank" rel="noopener noreferrer">参数来源 ↗</a>`:''}
           <button type="button" data-pair-start ${model.total<2?"disabled":""}>加入对比</button>
         </div>`;
@@ -337,10 +361,19 @@
     mount.onpointerover=hint;
     mount.onpointerleave=hideHint;
     mount.onscroll=hideHint;
-    mount.onclick=e=>inspect(e.target.closest('[data-report]'));
-    mount.onkeydown=e=>{if(e.target.dataset.report&&['Enter',' '].includes(e.key)){e.preventDefault();inspect(e.target);}};
+    mount.onclick=e=>{
+      const col=e.target.closest('[data-sort]');
+      if(col)return model.onMetric(col.dataset.sort);
+      inspect(e.target.closest('[data-report]'));
+    };
+    mount.onkeydown=e=>{
+      if(e.target.matches('[data-sort],[data-report]')&&['Enter',' '].includes(e.key)){
+        e.preventDefault();mount.onclick(e);
+      }
+    };
     buttons.forEach(b=>b.onclick=()=>{
       if(b.dataset.figure==='pair'&&model.query)return model.compare(ui.a);
+      if(b.dataset.figure==='scatter'&&model.switchToSR())return;
       ui.mode=b.dataset.figure;paint();
     });
     download.onclick=()=>{

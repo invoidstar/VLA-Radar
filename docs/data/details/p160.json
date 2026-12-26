@@ -1,0 +1,385 @@
+{
+  "schemaVersion": 2,
+  "paper": {
+    "id": "p160",
+    "name": "WAMology",
+    "title": "WAMology: What Matters in World Action Modeling",
+    "team": "Aljalbout, Elie, Reuss, Moritz, Degirmenci, Alperen et al.",
+    "venue": "arXiv",
+    "publicationType": "preprint",
+    "publicationStatus": "arXiv v1 预印本",
+    "firstPublished": "2026-12-17",
+    "dateNote": "首次公开日期以 arXiv v1 为据。",
+    "collectionMonth": "2026-12",
+    "versionNote": "已核对 arXiv 2612.29375v1 方法、实验与附录。",
+    "topics": [
+      "world",
+      "pretraining",
+      "evaluation"
+    ],
+    "tags": [
+      "视频监督",
+      "动作条件",
+      "稀疏历史"
+    ],
+    "priority": "deep",
+    "contribution": "以两百多个策略和三百多万次闭环试验，分离视频初始化、联合训练损失和使用预测未来三种作用。",
+    "findings": "去掉视频损失后，标准 LIBERO 从 98.3% 降至 95.4%，DROID 训练的 RoboLab-120 从 38.4% 降至 2.6%。",
+    "limitations": "多组实验采用不同检查点选择和重规划间隔，真实任务每项仅 20 次。",
+    "insight": "近饱和任务会压缩设计差异。把外观、指令和时序扰动分开，才能解释视频目标在哪类任务上有效。",
+    "readingFocus": "S5.T2、S6.T4",
+    "evidence": "checked",
+    "evidenceNote": "作者报告及实验条件，未独立复现。",
+    "hasCautionaryResult": true,
+    "sources": [
+      {
+        "label": "arXiv v1",
+        "url": "https://arxiv.org/abs/2612.29375v1"
+      },
+      {
+        "label": "论文正文与实验",
+        "url": "https://arxiv.org/html/2612.29375v1"
+      }
+    ],
+    "paperUrl": "https://arxiv.org/abs/2612.29375v1",
+    "arxiv": "2612.29375",
+    "doi": ""
+  },
+  "publication": {
+    "firstArxivAt": "2026-12-17",
+    "firstArxivSource": "https://arxiv.org/abs/2612.29375v1",
+    "latestArxivVersion": "v1",
+    "latestArxivAt": "2026-12-17",
+    "status": "preprint",
+    "venue": "arXiv",
+    "doi": "",
+    "acceptedAt": null,
+    "publishedAt": null,
+    "lastCheckedAt": "2026-12-22",
+    "history": [
+      {
+        "kind": "arxiv_first",
+        "date": "2026-12-17",
+        "observedAt": "2026-12-22",
+        "venue": "arXiv",
+        "source": "https://arxiv.org/abs/2612.29375v1",
+        "note": "首版提交，未据此推断会议或期刊状态。"
+      }
+    ],
+    "alerts": []
+  },
+  "note": {
+    "status": "expanded",
+    "updatedAt": "2026-12-22",
+    "verifiedAt": "2026-12-22",
+    "version": "arXiv 2612.29375v1 · 正文与附录",
+    "sections": [
+      {
+        "id": "reading-1",
+        "title": "一条高分曲线回答不了三个问题",
+        "body": "从视频生成模型出发训练机器人，至少有三次可能获益的机会。第一次在读取机器人数据之前，视觉主干已学过大量自然视频。第二次在策略训练期间，预测未来画面会改变共享特征的梯度。第三次发生在产生动作时，动作分支有机会利用对未来的显式表征。把一个完整世界动作模型同纯动作模型作比较，会把三次变化揉在一个数字里。论文通过分项消融和跨数据源评测区分这些效应。",
+        "sources": [
+          {
+            "label": "arXiv 2612.29375v1 · S1",
+            "url": "https://arxiv.org/html/2612.29375v1#S1"
+          }
+        ]
+      },
+      {
+        "id": "reading-2",
+        "title": "一次控制请求里有哪些变量",
+        "body": "给定语言、相机观察和可选本体状态，模型同时处理未来视觉潜变量和未来动作块。训练中未来帧来自示范，部署时只能从已观测上下文和待去噪变量推断。判断策略是否利用未来信息，先看动作表征能看见哪些视觉位置，再看这些位置是否收到明确的预测监督。即使模型最后只把动作交给机器人，也可能已经在网络内部计算了一段视觉未来。",
+        "sources": [
+          {
+            "label": "arXiv 2612.29375v1 · S3",
+            "url": "https://arxiv.org/html/2612.29375v1#S3"
+          }
+        ]
+      },
+      {
+        "id": "reading-3",
+        "title": "给每个结果找回训练来源",
+        "body": "表 1 把评测按示范来源分成三块。LIBERO 四套件训练对应标准任务及 Plus、PRO、MAX 变体；双臂 RoboDojo 使用自己的示范；DROID 真实单臂轨迹对应 RoboLab 与 MolmoSpaces。读者据此可以避免把跨行平均误解成单个通用权重一次训练后迁移到所有环境。特别是从 DROID 学习再进仿真评测时，策略面对的外观、物体和语句分布都可能发生变化。",
+        "sources": [
+          {
+            "label": "arXiv 2612.29375v1 · S4",
+            "url": "https://arxiv.org/html/2612.29375v1#S4"
+          }
+        ]
+      },
+      {
+        "id": "reading-4",
+        "title": "移除预测损失为何在不同环境下差这么多",
+        "body": "标准 LIBERO 上，95.4 除以 98.3 仍有约 97%，但 RoboLab-120 的 2.6 除以 38.4 只剩约 7%。这两个比值是相对于完整模型的成绩保留比例。换成百分点，前者损失 2.9，后者损失 35.8。两种口径都表明选择测试环境会左右对训练目标的判断。若只比较同分布任务，实验很容易得出视频支路可以省略的结论。",
+        "sources": [
+          {
+            "label": "arXiv 2612.29375v1 · S5",
+            "url": "https://arxiv.org/html/2612.29375v1#S5"
+          }
+        ]
+      },
+      {
+        "id": "reading-5",
+        "title": "把预训练和表示能力分开看",
+        "body": "低数据、强视觉变化下，视频预训练对鲁棒性更重要。数据增加以后，初始化优势相对缩小，但联合视频监督仍可能决定策略是否学得会。评估从头训练的系统时还要追问编码器是否冻结、是否使用外部训练的视觉特征，以及预测目标究竟是像素潜变量还是语义特征。表 4 中 DINO 变体同时改变了目标和初始化，无法把差距单独解释为某一类视觉表示不适合控制。",
+        "sources": [
+          {
+            "label": "arXiv 2612.29375v1 · S5",
+            "url": "https://arxiv.org/html/2612.29375v1#S5"
+          }
+        ]
+      },
+      {
+        "id": "reading-6",
+        "title": "语言语义从哪一层进入策略",
+        "body": "作者把冻结的 RynnBrain 1.1 的四层中间特征送入可学习融合模块，再通过零初始化的交叉注意力分支接到间隔的 Video-DiT 块。这样可在保留视频动力学路径的同时加入指令和物体语义。表 3 中 Action Image 加上该条件后，RoboLab-120 从 30.7% 升到 38.4%，LIBERO-Plus 却从 85.0% 变为 83.9%。是否需要理解训练中没见过的目标，是比较这两组结果的重要线索。",
+        "sources": [
+          {
+            "label": "arXiv 2612.29375v1 · S5",
+            "url": "https://arxiv.org/html/2612.29375v1#S5"
+          }
+        ]
+      },
+      {
+        "id": "reading-7",
+        "title": "历史窗口和未来窗口各负责什么",
+        "body": "只提供当前帧时，遮挡前物体的位置、任务已经做到了哪一步，都可能不可见。作者在当前上下文前加入回合起始帧与间隔采样的历史，在 15 Hz 控制下每隔 15 步采一帧。图 9 区分了干净的历史潜变量和需要去噪的未来潜变量。增加历史改变的是可用观测，拉长预测跨度改变的是需要外推的时间；两者即使花费相近的令牌预算，也无法互相替代。",
+        "sources": [
+          {
+            "label": "arXiv 2612.29375v1 · S5",
+            "url": "https://arxiv.org/html/2612.29375v1#S5"
+          }
+        ]
+      },
+      {
+        "id": "reading-8",
+        "title": "从离线配方到真实机器人",
+        "body": "实机评测把每个动作块的生成与真正执行分开。作者在一张 GB300 上运行模型，自己的世界动作模型采用四步去噪。有历史的策略执行 15 个动作再规划，无历史的策略执行 24 个。因此两组在相同真实时间内收到新观测的次数不同。若要估算历史本身的贡献，应结合附录表 17 对执行长度固定为 15 的对照，而不能把表 4 的全部差值都归给记忆。",
+        "sources": [
+          {
+            "label": "arXiv 2612.29375v1 · S6",
+            "url": "https://arxiv.org/html/2612.29375v1#S6"
+          }
+        ]
+      },
+      {
+        "id": "reading-9",
+        "title": "怎样用这篇论文安排下一组实验",
+        "body": "先选一个能暴露错误的测试分布，再固定主干、数据和动作接口，分别改初始化、视频损失与动作读取未来的路径。第二步把高频重规划、历史窗口和额外语义条件逐一加入，报告成功率之外的延迟和显存。最后回到失败任务，区分是看错目标、忘记已完成的动作，还是接触控制误差。这样的证据可以说明模块在哪个环节帮忙，也能保留没有改善的条件。",
+        "sources": [
+          {
+            "label": "arXiv 2612.29375v1 · S7",
+            "url": "https://arxiv.org/html/2612.29375v1#S7"
+          }
+        ]
+      },
+      {
+        "id": "reading-10",
+        "title": "RoboLab · Table 2 成功率",
+        "body": "RoboLab-120 共 1200 回合，按三个训练种子各自最佳检查点的成功率取均值。\nDROID 单来源训练，使用 Wan 2.1 1.3B；本表比较视觉与动作耦合结构，不含额外 VLM。\n保留视频预测的五种结构之间最大跨度为 3.7 个百分点。这个跨度只针对 RoboLab-120 一列。论文所述 2.1 个百分点来自跨评测汇总，不能直接代入单个环境。SimpleWAM 的 1.3% 和另一组去视频损失消融的 2.6% 也有不同的对照条件。",
+        "sources": [
+          {
+            "label": "arXiv 2612.29375v1 · S5.T2",
+            "url": "https://arxiv.org/html/2612.29375v1#S5.T2"
+          }
+        ]
+      },
+      {
+        "id": "reading-11",
+        "title": "MolmoSpaces · Table 2 成功率",
+        "body": "MolmoSpaces 的 8915 次评测，报告三个种子的均值，和 CommonSense 子集分开。\n使用 DROID 训练。常规模型取 60k 步，SimpleWAM 取 10k 步。\n相同主干下，MoT 与两种 32.1% 的设计相差 1.5 个百分点。SimpleWAM 的训练步数更少，表中差异兼有优化预算和结构的影响。与上一组逐种子选最佳的做法不同，这里的多数模型按固定步数比较。",
+        "sources": [
+          {
+            "label": "arXiv 2612.29375v1 · S5.T2",
+            "url": "https://arxiv.org/html/2612.29375v1#S5.T2"
+          }
+        ]
+      },
+      {
+        "id": "reading-12",
+        "title": "WAMology real · Table 4 成功率",
+        "body": "八项真实操作，每项 20 个初始条件，共 160 次。倾倒任务以至少八成豆子进入碗中为成功。\nWAMology 系列使用 DROID。对照模型采用各自发布的推理配置，表格同时列出八项成功率及总体均值。\n加入历史时搅拌任务从 10% 增到 80%，毛巾任务反而从 100% 降至 75%。后者对应少成功五次。对需要判断持续进展的任务，历史可能有帮助；但少量初始条件、不同重规划周期和单次测量的不确定性都限制了归因。",
+        "sources": [
+          {
+            "label": "arXiv 2612.29375v1 · S6.T4",
+            "url": "https://arxiv.org/html/2612.29375v1#S6.T4"
+          }
+        ]
+      }
+    ],
+    "coverage": {
+      "level": "deep",
+      "scope": "primary-methods-experiments",
+      "source": "https://arxiv.org/html/2612.29375v1"
+    },
+    "figures": [],
+    "tables": [
+      {
+        "title": "RoboLab · Table 2（%）",
+        "columns": [
+          "方法或配置",
+          "Average"
+        ],
+        "rows": [
+          [
+            "Action Image",
+            "30.7"
+          ],
+          [
+            "Intermediate",
+            "28.3"
+          ],
+          [
+            "Mixture of Transformers",
+            "32.0"
+          ],
+          [
+            "Token Sequence",
+            "30.8"
+          ],
+          [
+            "Fused Token",
+            "29.4"
+          ],
+          [
+            "SimpleWAM",
+            "1.3"
+          ]
+        ],
+        "locator": "Table 2",
+        "caption": "RoboLab-120 共 1200 回合，按三个训练种子各自最佳检查点的成功率取均值。"
+      },
+      {
+        "title": "MolmoSpaces · Table 2（%）",
+        "columns": [
+          "方法或配置",
+          "Average"
+        ],
+        "rows": [
+          [
+            "Action Image",
+            "32.1"
+          ],
+          [
+            "Intermediate",
+            "32.1"
+          ],
+          [
+            "Mixture of Transformers",
+            "33.6"
+          ],
+          [
+            "Token Sequence",
+            "32.3"
+          ],
+          [
+            "Fused Token",
+            "30.8"
+          ],
+          [
+            "SimpleWAM",
+            "16.1"
+          ]
+        ],
+        "locator": "Table 2",
+        "caption": "MolmoSpaces 的 8915 次评测，报告三个种子的均值，和 CommonSense 子集分开。"
+      },
+      {
+        "title": "WAMology real · Table 4（%）",
+        "columns": [
+          "方法或配置",
+          "Fruit",
+          "Drill",
+          "Marker",
+          "Orange and lid",
+          "Stir",
+          "Pour",
+          "Towel",
+          "Pan lid",
+          "Average"
+        ],
+        "rows": [
+          [
+            "π0.5",
+            "50",
+            "70",
+            "65",
+            "15",
+            "5",
+            "20",
+            "65",
+            "80",
+            "46.3"
+          ],
+          [
+            "Cosmos 3-Nano",
+            "55",
+            "100",
+            "65",
+            "5",
+            "40",
+            "35",
+            "100",
+            "95",
+            "61.9"
+          ],
+          [
+            "DreamZero",
+            "60",
+            "95",
+            "80",
+            "35",
+            "60",
+            "55",
+            "100",
+            "85",
+            "71.3"
+          ],
+          [
+            "WAMology-1-DINO",
+            "40",
+            "50",
+            "70",
+            "40",
+            "20",
+            "15",
+            "70",
+            "55",
+            "45"
+          ],
+          [
+            "WAMology-1 (MoT, no history)",
+            "70",
+            "65",
+            "80",
+            "35",
+            "10",
+            "45",
+            "100",
+            "80",
+            "60.6"
+          ],
+          [
+            "WAMology-1 (MoT, history)",
+            "70",
+            "90",
+            "75",
+            "70",
+            "80",
+            "85",
+            "75",
+            "95",
+            "80"
+          ]
+        ],
+        "locator": "Table 4",
+        "caption": "八项真实操作，每项 20 个初始条件，共 160 次。倾倒任务以至少八成豆子进入碗中为成功。"
+      }
+    ],
+    "benchmarkReview": {
+      "status": "extracted",
+      "checkedAt": "2026-12-22",
+      "note": "已从 S5.T2、S6.T4 摘取与协议可对应的结果。内部对照、作者转引和官网提交分开展示。"
+    }
+  }
+}

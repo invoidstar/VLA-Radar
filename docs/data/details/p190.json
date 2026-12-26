@@ -1,0 +1,354 @@
+{
+  "schemaVersion": 2,
+  "paper": {
+    "id": "p190",
+    "name": "Democritus",
+    "title": "Democritus: Hierarchical Semantic Post-Training for World-Action Models",
+    "team": "Guoze Sun, Shilong Zou, Qinghua Xing et al.",
+    "venue": "arXiv",
+    "publicationType": "preprint",
+    "publicationStatus": "arXiv v1 预印本",
+    "firstPublished": "2026-12-20",
+    "dateNote": "首次公开日期以 arXiv v1 为据。",
+    "collectionMonth": "2026-12",
+    "versionNote": "已核对 arXiv 2612.33364v1 方法与原表，首发日保留 v1 日期。",
+    "topics": [
+      "world",
+      "action"
+    ],
+    "tags": [
+      "语义后训练",
+      "原子指令",
+      "组合泛化"
+    ],
+    "priority": "deep",
+    "contribution": "用同一批下游示范先学原子动作的语言边界，再学跨边界组合。",
+    "findings": "RoboTwin Clean2Random 随机场景由 48.7% 提至 71.0%，RMBench 从 19% 到 91%。",
+    "limitations": "示范和轮次匹配，切片后的有效更新次数仍有差异。",
+    "insight": "比较世界动作模型时，语言监督的粒度与先后顺序值得单独列出。",
+    "readingFocus": "LIBERO、RoboTwin、RMBench",
+    "evidence": "checked",
+    "evidenceNote": "作者报告及实验条件，未独立复现。",
+    "hasCautionaryResult": true,
+    "sources": [
+      {
+        "label": "首发版本",
+        "url": "https://arxiv.org/abs/2612.33364v1"
+      },
+      {
+        "label": "正文与实验 · v1",
+        "url": "https://arxiv.org/html/2612.33364v1"
+      }
+    ],
+    "paperUrl": "https://arxiv.org/abs/2612.33364v1",
+    "arxiv": "2612.33364",
+    "doi": ""
+  },
+  "publication": {
+    "firstArxivAt": "2026-12-20",
+    "firstArxivSource": "https://arxiv.org/abs/2612.33364v1",
+    "latestArxivVersion": "v1",
+    "latestArxivAt": "2026-12-20",
+    "status": "preprint",
+    "venue": "arXiv",
+    "doi": "",
+    "acceptedAt": null,
+    "publishedAt": null,
+    "lastCheckedAt": "2026-12-22",
+    "history": [
+      {
+        "kind": "arxiv_first",
+        "date": "2026-12-20",
+        "observedAt": "2026-12-22",
+        "venue": "arXiv",
+        "source": "https://arxiv.org/abs/2612.33364v1",
+        "note": "原始提交日期。"
+      }
+    ],
+    "alerts": []
+  },
+  "note": {
+    "status": "expanded",
+    "updatedAt": "2026-12-22",
+    "verifiedAt": "2026-12-22",
+    "version": "arXiv 2612.33364v1 · 方法与实验",
+    "sections": [
+      {
+        "id": "reading-1",
+        "title": "已有技能为什么叫不出来",
+        "body": "若整段轨迹只标一句任务名，伸手、夹取和释放阶段看到的词完全相同。模型可以依靠物体位置接着往下走，无需学会哪个词要求它在何时停下。随机背景和有重复动作的记忆任务能把两种策略分开，这也是这里比饱和的标准任务更有辨别力的对照。",
+        "sources": [
+          {
+            "label": "arXiv 2612.33364v1 · S1",
+            "url": "https://arxiv.org/html/2612.33364v1#S1"
+          }
+        ]
+      },
+      {
+        "id": "reading-2",
+        "title": "把语言边界变成采样边界",
+        "body": "第一阶段把示范切到单个原子指令的范围内，用可变长度的视频与动作片段配对训练。靠近动作末端的样本不能继续借用下一步来填满预测窗口。这个细节改变了模型学习终止的机会，也解释了为什么直接把更多短句混进任务级训练未必得到相同效果。",
+        "sources": [
+          {
+            "label": "arXiv 2612.33364v1 · S3",
+            "url": "https://arxiv.org/html/2612.33364v1#S3"
+          }
+        ]
+      },
+      {
+        "id": "reading-3",
+        "title": "重新允许动作跨界",
+        "body": "第二阶段恢复固定预测长度，片段可以越过相邻动作的分界，从而把已经能单独响应的动作接起来。执行时仍走原有世界动作模型的生成路径。收益来自后训练过程中输入配对和顺序的改变，无需凭结果推断模型内部新增了长程记忆模块。",
+        "sources": [
+          {
+            "label": "arXiv 2612.33364v1 · S3.SS2",
+            "url": "https://arxiv.org/html/2612.33364v1#S3.SS2"
+          }
+        ]
+      },
+      {
+        "id": "reading-4",
+        "title": "相同轮次包含多少次学习",
+        "body": "LIBERO 用十轮中的六轮建立原子对齐，另四轮重新学习组合。另三个设置各按三轮加两轮分配。第一阶段排除跨子任务的切片，所以名义上的等轮次并没有严格匹配优化步数。复核时应同时保存轨迹数、切片数和有效更新次数，也要计入构造细粒度语义的开销。",
+        "sources": [
+          {
+            "label": "arXiv 2612.33364v1 · A1",
+            "url": "https://arxiv.org/html/2612.33364v1#A1"
+          }
+        ]
+      },
+      {
+        "id": "reading-5",
+        "title": "LIBERO · Table 1 成功率",
+        "body": "标准四套共四十项，每项五十次，取表中总体完成率。\n使用 1,693 条示范，OpenWAM-α 为同起点对照。\n距满分本就只有很小空间。此处更适合检查新增阶段有没有损伤已有技能，很难据此估计在困难任务上的收益上限。\n按表内数值复算，Democritus 相比 OpenWAM-α，Average 高 0.3 个百分点。\n在所摘录的 5 个条件里，Average 的两端分别是 Democritus（99.6%）和 Fast-WAM（97.6%），跨度 2 个百分点。处于两端之间的读数包括ABot-M0.5 的 99.4%、OpenWAM-α 的 99.3%、Qwen-RM 的 99.2%。",
+        "sources": [
+          {
+            "label": "arXiv 2612.33364v1 · S4.T1",
+            "url": "https://arxiv.org/html/2612.33364v1#S4.T1"
+          }
+        ]
+      },
+      {
+        "id": "reading-6",
+        "title": "RoboTwin · Table 1 成功率",
+        "body": "RoboTwin 2.0 Full 在干净和随机场景各评五千次，取两种条件的汇总值。\n每任务含五百条随机化示范，训练总量 27,500。\n训练已经包含随机化数据，平均值反映分布覆盖充足时的表现。不能拿它与下一个表只用干净演示的随机列相减来估计语义监督效果。\n按表内数值复算，Democritus 相比 OpenWAM-α，Average 高 4.2 个百分点。\n在所摘录的 6 个条件里，Average 的两端分别是 Democritus（97.8%）和 Fast-WAM（91.85%），跨度 5.95 个百分点。处于两端之间的读数包括ABot-M0.5 的 94.1%、Qwen-RM 的 93.85%、OpenWAM-α 的 93.6%。",
+        "sources": [
+          {
+            "label": "arXiv 2612.33364v1 · S4.T1",
+            "url": "https://arxiv.org/html/2612.33364v1#S4.T1"
+          }
+        ]
+      },
+      {
+        "id": "reading-7",
+        "title": "RoboTwin · Table 2 成功率",
+        "body": "五十项任务，干净与随机两种条件每项各一百次。此表按训练策略分行。\n统一初始化和 2,500 条干净示范，改变语义粒度和训练顺序。\n只教子任务在随机场景优于同时混合两种粒度，顺序训练又超过这两行。说明原子监督本身有信息，简单混合可能稀释该信号。\n按表内数值复算，Democritus 相比 仅子任务，Clean 高 1.7 个百分点，Random 高 8.7 个百分点，Average 高 5.2 个百分点。\n换一个问题看，若每个分项都允许其余 3 行中表现最好的一行出场，Democritus 在 2 项中有 2 项单独领先、0 项持平。Clean 上，仅子任务 给出的参照是 91.8%，Democritus 为 93.5%，两者相差 1.7 个百分点。Random 上，仅子任务 给出的参照是 62.3%，Democritus 为 71%，两者相差 8.7 个百分点。\n原表平均列中，Democritus 为 82.3%，较 仅子任务 的 77.1%高 5.2 个百分点。",
+        "sources": [
+          {
+            "label": "arXiv 2612.33364v1 · S4.T2",
+            "url": "https://arxiv.org/html/2612.33364v1#S4.T2"
+          }
+        ]
+      },
+      {
+        "id": "reading-8",
+        "title": "RMBench · Table 1 成功率",
+        "body": "十项记忆任务，每项二十次试验，记录整个任务是否完成。\n沿用 OpenWAM-α 的示范配置，其他模型为原表引述。\n与同起点差距很大，但与 BridgeVLA++ 的相对位置截然不同。这里直接验证的是语言驱动的行为组织，仅靠总体成功率还不能定位记忆写入、保持或读取。\n按表内数值复算，Democritus 相比 OpenWAM-α，Average 高 72 个百分点。\n在所摘录的 7 个条件里，Average 的两端分别是 BridgeVLA++（96%）和 π0.5（10.4%），跨度 85.6 个百分点。处于两端之间的读数包括Embodied-Harness 的 94.4%、Democritus 的 91%、MemoryWAM 的 83%。",
+        "sources": [
+          {
+            "label": "arXiv 2612.33364v1 · S4.T1",
+            "url": "https://arxiv.org/html/2612.33364v1#S4.T1"
+          }
+        ]
+      },
+      {
+        "id": "reading-9",
+        "title": "RoboTwin · Table 4 成功率",
+        "body": "换成 LingBot-VA，取 Clean2Random 的两个条件，排除表中另一个训练集的 Full 均值。\n比较标准监督微调与两阶段语义训练。\n另一底座也在随机条件得到更大改善，但随机场景仍显著落后干净场景。换底座检验了方向是否复现，没有完全消除视觉域偏移。\n按表内数值复算，Democritus · LingBot-VA 相比 LingBot-VA SFT，Clean 高 15.4 个百分点，Random 高 27.2 个百分点。\nLingBot-VA SFT 的分项从 Random 的 31.4% 到 Clean 的 70.4%，极差为 39 个百分点。\nDemocritus · LingBot-VA 的分项从 Random 的 58.6% 到 Clean 的 85.8%，极差为 27.2 个百分点。",
+        "sources": [
+          {
+            "label": "arXiv 2612.33364v1 · A2.T4",
+            "url": "https://arxiv.org/html/2612.33364v1#A2.T4"
+          }
+        ]
+      }
+    ],
+    "coverage": {
+      "level": "deep",
+      "scope": "primary-methods-experiments",
+      "source": "https://arxiv.org/html/2612.33364v1"
+    },
+    "figures": [],
+    "tables": [
+      {
+        "title": "LIBERO · Table 1（%）",
+        "columns": [
+          "方法或配置",
+          "Average"
+        ],
+        "rows": [
+          [
+            "Fast-WAM",
+            "97.6"
+          ],
+          [
+            "Qwen-RM",
+            "99.2"
+          ],
+          [
+            "ABot-M0.5",
+            "99.4"
+          ],
+          [
+            "OpenWAM-α",
+            "99.3"
+          ],
+          [
+            "Democritus",
+            "99.6"
+          ]
+        ],
+        "locator": "Table 1",
+        "caption": "标准四套共四十项，每项五十次，取表中总体完成率。"
+      },
+      {
+        "title": "RoboTwin · Table 1（%）",
+        "columns": [
+          "方法或配置",
+          "Average"
+        ],
+        "rows": [
+          [
+            "Fast-WAM",
+            "91.85"
+          ],
+          [
+            "LingBot-VA",
+            "92.24"
+          ],
+          [
+            "Qwen-RM",
+            "93.85"
+          ],
+          [
+            "ABot-M0.5",
+            "94.1"
+          ],
+          [
+            "OpenWAM-α",
+            "93.6"
+          ],
+          [
+            "Democritus",
+            "97.8"
+          ]
+        ],
+        "locator": "Table 1",
+        "caption": "RoboTwin 2.0 Full 在干净和随机场景各评五千次，取两种条件的汇总值。"
+      },
+      {
+        "title": "RoboTwin · Table 2（%）",
+        "columns": [
+          "方法或配置",
+          "Clean",
+          "Random",
+          "Average"
+        ],
+        "rows": [
+          [
+            "OpenWAM 任务级",
+            "89.4",
+            "48.7",
+            "69.0"
+          ],
+          [
+            "混合粒度",
+            "90.2",
+            "57.0",
+            "73.6"
+          ],
+          [
+            "仅子任务",
+            "91.8",
+            "62.3",
+            "77.1"
+          ],
+          [
+            "Democritus",
+            "93.5",
+            "71.0",
+            "82.3"
+          ]
+        ],
+        "locator": "Table 2",
+        "caption": "五十项任务，干净与随机两种条件每项各一百次。此表按训练策略分行。"
+      },
+      {
+        "title": "RMBench · Table 1（%）",
+        "columns": [
+          "方法或配置",
+          "Average"
+        ],
+        "rows": [
+          [
+            "π0.5",
+            "10.4"
+          ],
+          [
+            "Mem-0",
+            "42.0"
+          ],
+          [
+            "MemoryWAM",
+            "83.0"
+          ],
+          [
+            "Embodied-Harness",
+            "94.4"
+          ],
+          [
+            "BridgeVLA++",
+            "96.0"
+          ],
+          [
+            "OpenWAM-α",
+            "19.0"
+          ],
+          [
+            "Democritus",
+            "91.0"
+          ]
+        ],
+        "locator": "Table 1",
+        "caption": "十项记忆任务，每项二十次试验，记录整个任务是否完成。"
+      },
+      {
+        "title": "RoboTwin · Table 4（%）",
+        "columns": [
+          "方法或配置",
+          "Clean",
+          "Random"
+        ],
+        "rows": [
+          [
+            "LingBot-VA SFT",
+            "70.4",
+            "31.4"
+          ],
+          [
+            "Democritus · LingBot-VA",
+            "85.8",
+            "58.6"
+          ]
+        ],
+        "locator": "Table 4",
+        "caption": "换成 LingBot-VA，取 Clean2Random 的两个条件，排除表中另一个训练集的 Full 均值。"
+      }
+    ],
+    "benchmarkReview": {
+      "status": "extracted",
+      "checkedAt": "2026-12-22",
+      "note": "已核对 LIBERO、RoboTwin、RMBench 相关的原表与评测条件。示范和轮次匹配，切片后的有效更新次数仍有差异。"
+    }
+  }
+}
