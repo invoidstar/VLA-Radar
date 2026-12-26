@@ -50,6 +50,11 @@ def model_index(root, config, official):
                 if not isinstance(refs, list) or not refs or not item.get('note') or any(
                         not isinstance(url, str) or not re.fullmatch(r'https://[^\s<>"\x27]+', url) for url in refs):
                     raise ValueError('Document parameter audit for ' + report_id)
+            if 'paramsDetail' in item or 'paramsScope' in item:
+                if not item.get('paramsReferences') or not item.get('paramsScope', '').strip():
+                    raise ValueError('Missing scope or sources for ' + report_id)
+            if item.get('teamNote') and not item.get('iconSource'):
+                raise ValueError('Missing team icon source for ' + report_id)
             inputs = item.get('inputs', [])
             if not isinstance(inputs, list) or len(set(inputs)) != len(inputs) or any(
                     v not in {'深度','点云','触觉','目标图像','力觉','音频','力矩','腕力','双目'} for v in inputs):
@@ -59,7 +64,7 @@ def model_index(root, config, official):
             if item.get('training') not in (('C', 'C+R', None) if dataset == 'RoboTwin' else (None,)):
                 raise ValueError('Invalid demonstration split for ' + report_id)
             if not item.get('source') or any(not item[k].startswith('https://') for k in
-                                              ('source','teamSource','paramsSource','inputSource','dateSource') if k in item):
+                                              ('source','teamSource','paramsSource','inputSource','dateSource','iconSource') if k in item):
                 raise ValueError('Missing model source for ' + report_id)
 
     directory = catalog / 'team-icons'
@@ -80,4 +85,8 @@ def model_index(root, config, official):
             if name in aliases:
                 raise ValueError('Ambiguous institution label ' + name)
             aliases[name] = filename
+    for entries in profiles.values():
+        for key, item in entries.items():
+            if item.get('teamNote') and item.get('team') not in aliases:
+                raise ValueError('Missing institution icon for ' + key)
     return {'models': profiles, 'icons': icons, 'aliases': aliases}

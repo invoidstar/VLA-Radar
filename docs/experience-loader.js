@@ -3,7 +3,7 @@
 (function(g){
  let config,api,pending;
  function script(path){return new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=path;s.onload=resolve;s.onerror=()=>{s.remove();reject(new Error('功能模块加载失败，请重试'));};document.head.append(s);});}
- function ensure(){if(!pending)pending=(g.RadarExperienceCore?Promise.resolve():script('experience-core.js?v=d9cc94f0f690')).then(()=>g.RadarExperience?null:script('experience.js?v=6bcd19fdc437')).then(()=>{g.RadarExperience.configure(config,api);return g.RadarExperience;}).catch(e=>{pending=null;throw e;});return pending;}
+ function ensure(){if(!pending)pending=(g.RadarExperienceCore?Promise.resolve():script('experience-core.js?v=abc4a58a52e3')).then(()=>g.RadarExperience?null:script('experience.js?v=6bcd19fdc437')).then(()=>{g.RadarExperience.configure(config,api);return g.RadarExperience;}).catch(e=>{pending=null;throw e;});return pending;}
  let generation=0;
  function leave(){generation++;g.RadarExperience?.leave();}
  async function show(view){leave();const token=generation,host=document.getElementById(view+'-content');host.innerHTML='<p class="workspace-loading" role="status">正在打开研究工作台…</p>';try{const x=await ensure();if(token===generation)await x.render(view,host);}catch(e){if(token!==generation)return;host.innerHTML='<p role="alert">功能暂未载入。</p><button class="btn" data-view="'+view+'">重试</button>';}}

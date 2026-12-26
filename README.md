@@ -35,7 +35,7 @@
 [LIBERO](https://invoidstar.github.io/VLA-Radar/?view=leaderboards&dataset=LIBERO)、[RoboTwin](https://invoidstar.github.io/VLA-Radar/?view=leaderboards&dataset=RoboTwin)、[RoboDojo](https://invoidstar.github.io/VLA-Radar/?view=leaderboards&dataset=RoboDojo)、RoboCasa、SimplerEnv、RLBench、LIBERO-Plus 和 LIBERO-PRO 各保留一个论文成功率主榜。官网提交与论文报告分开查看。消融实验和配置对照留在笔记及精读中。
 
 - **看分项**　例如切到 [LIBERO Long](https://invoidstar.github.io/VLA-Radar/?view=leaderboards&dataset=LIBERO&lbDim=Long)，按长程任务成功率排序。RoboTwin 可区分 C 与 C+R 训练示范，RoboDojo 可切换仿真、真机、Agent 和泛化评测。
-- **看趋势**　[散点图](https://invoidstar.github.io/VLA-Radar/?view=leaderboards&dataset=LIBERO&lbChart=scatter)横轴为论文首发或官网上榜日期，纵轴为所选任务的成功率。圆越大，模型参数越多。虚线圈表示暂无可靠数值，≈ 表示估算。可选择起止日期，在图中拖出矩形放大局部。手机先点「框选放大」。时间轴默认放大近期，也可切换到等距。模型详情提供[参数依据和复核记录](maintenance/audits/2026-12-26-models.md)。
+- **看趋势**　[散点图](https://invoidstar.github.io/VLA-Radar/?view=leaderboards&dataset=LIBERO&lbChart=scatter)横轴为论文首发或官网上榜日期，纵轴为所选任务的成功率。圆越大，模型参数越多。虚线圈表示暂无可靠数值，≈ 表示估算。可选择起止日期，在图中拖出矩形放大局部。手机先点「框选放大」。时间轴默认放大近期，也可切换到等距。模型详情给出参数量的统计范围和原始来源。仅能核实组件或可选规格时，在详情单列，导出表也保留这些信息。可查阅[参数复核记录](maintenance/audits/2026-12-26-models.md)和[补充核查表](maintenance/audits/2026-12-26-model-closeout.md)。
 - **查依据**　模型详情保留原表、版本和来源。榜单可导出 SVG 和 CSV，便于继续分析。
 
 阅读进度、收藏和个人关注保存在当前浏览器。收录范围与核验方法见[维护标准](MAINTENANCE.md)。

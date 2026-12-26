@@ -43,9 +43,9 @@
     specs.map(s=>s.metric+'='+s[key]).join(' | ');
   const unit=describe('unit'),direction=describe('direction');
   const profiles=rows.some(r=>r.type||r.team);
-  const header=['Method',...track.columns,...(profiles?['Team','Type','Params (B)','Demos','Additional inputs','Estimated','Date','Date kind','Date source','Profile source','Parameter source']:[]),'Unit','Protocol','Source','Version','Locator','Training data','Evaluation notes','Direction'];
+  const header=['Method',...track.columns,...(profiles?['Team','Type','Params (B)','Demos','Additional inputs','Estimated','Date','Date kind','Date source','Profile source','Parameter source','Parameter scope','Components or variants','Parameter notes','Parameter references','Team attribution','Icon source']:[]),'Unit','Protocol','Source','Version','Locator','Training data','Evaluation notes','Direction'];
   const body=rows.map(r=>[r.method,...track.columns.map(k=>r.values[k]??''),
-    ...(profiles?[r.team,r.type,r.paramsB,r.training,(r.inputs||[]).join(' / '),r.paramsEstimated?'yes':'',r.date,r.dateKind,r.dateSource,r.teamSource,r.paramsB?r.profileSource:'']:[]),unit,track.id,
+    ...(profiles?[r.team,r.type,r.paramsB,r.training,(r.inputs||[]).join(' / '),r.paramsEstimated?'yes':'',r.date,r.dateKind,r.dateSource,r.teamSource,r.paramsB?r.profileSource:'',r.paramsScope,r.paramsDetail,r.profileNote,(r.paramsReferences||[]).join(' | '),r.teamNote,r.iconSource]:[]),unit,track.id,
     url(r.source),r.sourceVersion,r.locator,r.trainingData,r.evaluationNotes,direction]);
   return '\uFEFF'+[header,...body].map(row=>row.map(csvCell).join(',')).join('\r\n');
  }
