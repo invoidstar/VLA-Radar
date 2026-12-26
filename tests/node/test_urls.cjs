@@ -6,10 +6,14 @@ const a=source.indexOf('  function parseUrl()'), b=source.indexOf('  function sy
 assert(a>=0&&b>a,'URL function extraction must match app.js');
 function fixture(url){
  const u=new URL(url), state={};
- const c={URL,URLSearchParams,Dates:require('../../site/js/core/dates.js'),TIME_UNKNOWN:'undated',views:{papers:'Papers',reading:'Reading',topics:'Topics',about:'About',leaderboards:'Leaderboards'},state,location:{href:u.href,search:u.search,hash:u.hash}};
+ const c={URL,URLSearchParams,Dates:require('../../site/js/core/dates.js'),TIME_UNKNOWN:'undated',views:{papers:'Papers',reading:'Reading',coverage:'Map',about:'About',leaderboards:'Leaderboards'},state,location:{href:u.href,search:u.search,hash:u.hash}};
  vm.createContext(c);vm.runInContext(source.slice(a,b),c);c.parseUrl();return c;
 }
-let c=fixture('https://example.test/VLA-Radar/?year=2025&week=2026-W35');
+let c=fixture('https://example.test/VLA-Radar/?view=topics');
+assert.equal(c.state.view,'coverage');assert.equal(c.makeUrl().searchParams.get('view'),'coverage');
+c=fixture('https://example.test/VLA-Radar/?resource=code');
+assert.equal(c.state.resource,'code');assert.equal(c.makeUrl().searchParams.get('resource'),'code');
+c=fixture('https://example.test/VLA-Radar/?year=2025&week=2026-W35');
 assert.equal(c.state.year,'2026');assert.equal(c.state.week,'2026-W35');
 assert.equal(c.makeUrl().searchParams.get('week'),'2026-W35');
 c=fixture('https://example.test/VLA-Radar/?week=2025-W53');assert.equal(c.state.week,'');

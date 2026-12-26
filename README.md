@@ -16,11 +16,11 @@
 
 **Physical Intelligence 系列精读**　[π0](https://invoidstar.github.io/VLA-Radar/close-reading/p066/) · [FAST](https://invoidstar.github.io/VLA-Radar/close-reading/p067/) · [π0.5](https://invoidstar.github.io/VLA-Radar/close-reading/p072/) · [π*0.6](https://invoidstar.github.io/VLA-Radar/close-reading/p075/) · [π0.7](https://invoidstar.github.io/VLA-Radar/close-reading/p219/) · [π1](https://invoidstar.github.io/VLA-Radar/close-reading/p220/)。π1 采用官方报告的逐页索引。π0.5 的图 1 也按 PDF 页码定位。
 
-[RoboTwin](https://invoidstar.github.io/VLA-Radar/?view=leaderboards&dataset=RoboTwin) 可查看联合训练、单独微调、深度输入与 50 个任务的原始成功率。[RoboDojo](https://invoidstar.github.io/VLA-Radar/?view=leaderboards&dataset=RoboDojo) 分仿真、真机、Agent、泛化和逐任务。官网 Score 与 SR 分开排序，未排位提交单列。切到「论文 SR」可回查原文对照。
+[RoboTwin](https://invoidstar.github.io/VLA-Radar/?view=leaderboards&dataset=RoboTwin) 按训练示范 C（Clean）与 C+R（Clean 加 Random）筛选，在模型旁标注深度输入。可另选测试环境和 50 个任务。[RoboDojo](https://invoidstar.github.io/VLA-Radar/?view=leaderboards&dataset=RoboDojo) 分仿真、真机、Agent、泛化和逐任务。官网 Score 与 SR 分开排序，未排位提交单列。切到「论文 SR」可回查原文对照。
 
 [LeanWAM](https://invoidstar.github.io/VLA-Radar/close-reading/p155/) 与 [TurboVLA](https://invoidstar.github.io/VLA-Radar/close-reading/p027/) 已补齐逐段精读，含附录、16 个编号公式、1 个算法、15 幅图与 26 张表。试读 [LeanWAM 表 7](https://invoidstar.github.io/VLA-Radar/close-reading/p155/#TAB7) 或 [TurboVLA 算法 1](https://invoidstar.github.io/VLA-Radar/close-reading/p027/#P069)。
 
-成功率主榜覆盖 LIBERO、RoboTwin、RoboDojo、RoboCasa、SimplerEnv、RLBench、LIBERO-Plus 和 LIBERO-PRO。[主榜名单](catalog/sr-leaderboards.json)按库内采用情况和同口径完整成绩的可用性筛选。默认展示前 10 条，可展开、搜索、查看分布、对比两个模型或导出 SVG 与 CSV。点击模型可查看训练条件和论文原表。
+成功率主榜覆盖 LIBERO、RoboTwin、RoboDojo、RoboCasa、SimplerEnv、RLBench、LIBERO-Plus 和 LIBERO-PRO。[主榜名单](catalog/sr-leaderboards.json)按库内采用情况和同口径完整成绩的可用性筛选。默认展示前 10 条。支持团队检索、方法类型筛选、参数量散点图、双模型比较和 SVG、CSV 导出。点选模型可查看训练条件和原始来源。
 
 新增 [La-JEPA](https://invoidstar.github.io/VLA-Radar/close-reading/p218/) 和 [Fast-VLA](https://invoidstar.github.io/VLA-Radar/close-reading/p136/) 精读。选中中文批注即可高亮英文原段，点击原文编号可反查批注。
 
@@ -29,6 +29,8 @@
 此前在 [917 条候选复筛](maintenance/audits/discovery/candidate-review-20261222.md) 中补录 21 篇论文、104 条评测赛道与 333 行结果。另附逐条筛选依据与原文定位。
 
 同日第一批新增 WAMology、SwiftWAM、DirectAct、GoWAM、Web-VLA、LIBERO-Belt、AlignVLA、MiDiVLA 和 Gaia-VLA。详见[变更记录](CHANGELOG.md)和[检索审计](maintenance/audits/discovery/discovery-2026-11-18-2026-12-22-final.json)。候选论文不计入收录量。
+
+[研究地图](https://invoidstar.github.io/VLA-Radar/?view=coverage)将研究方向与评测来源合并。默认展示 8 个研究方向和 8 个常用基准。点行名浏览方向文献，点交叉格查看对应评测的论文。
 
 ## 阅读和核验
 

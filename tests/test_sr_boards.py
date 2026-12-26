@@ -64,6 +64,20 @@ class SRBoardTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 project(self.config,[{**self.tracks[0],**patch}],self.rows)
 
+    def test_model_profiles_keep_sources_and_input_roles_separate(self):
+        library = json.loads((ROOT/'data/library.json').read_text(encoding='utf8'))
+        index = json.loads((ROOT/library['boardIndexUrl']).read_text(encoding='utf8'))
+        meta = json.loads((ROOT/index['modelIndexUrl']).read_text(encoding='utf8'))
+        twin = meta['models']['robotwin2']
+        self.assertEqual({p['training'] for p in twin.values()}, {'C'})
+        self.assertEqual(twin['π0']['team'], 'Physical Intelligence')
+        self.assertIn(meta['aliases'][twin['π0']['team']], meta['icons'])
+        rows = meta['models']['paper']
+        self.assertEqual(rows['r-lajepa-twin-full-8']['training'], 'C+R')
+        self.assertTrue(all(r['team'] and r['source'] for r in rows.values()))
+        self.assertTrue(all('paramsSource' in r for r in rows.values() if r.get('paramsB')))
+        self.assertTrue(all(icon.startswith('data:image/') for icon in meta['icons'].values()))
+
     def test_public_reading_links_resolve_only_to_retained_evidence(self):
         boards=json.loads((ROOT/"data/leaderboards.json").read_text(encoding="utf8"))
         selected={(r["paperId"],r["trackId"]) for r in boards["results"]}

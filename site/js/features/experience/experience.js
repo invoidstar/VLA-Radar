@@ -75,10 +75,123 @@
   host.querySelector('#updates-mark').onclick=()=>{const ok=C.store(keys.seen,new Date().toISOString());api.notify(ok?'已记录查看时间，仅存本机。重新打开更新中心使用新基线。':'当前浏览器无法保存查看时间。');};await more();
  }
  async function coverage(host,t){
-  const m=await manifest(),d=await g.RadarRuntime.loadJson(m.coverageUrl);if(t!==token)return;let measure='papers';const cells=new Map(d.cells.map(c=>[c.topic+'|'+c.dataset,c]));
-  host.innerHTML=heading('EVIDENCE COVERAGE','研究方向 × 评测证据。','这是本站已核验结果的覆盖地图，不是全领域热度榜。点击格子，查看支撑它的来源论文。')+`<div class="coverage-summary"><article><strong>${d.paperCount}</strong><span>收录论文</span></article><article><strong>${d.datasets.length}</strong><span>数据集系列</span></article><article><strong>${d.activeResultCount}</strong><span>当前有效结果</span></article><article><strong>${d.dispositions.deferred}</strong><span>待映射论文</span></article></div><div class="coverage-tools"><label>格子显示<select id="coverage-measure"><option value="papers">不同来源论文数</option><option value="results">有效结果记录数</option></select></label><span class="heat-legend">低 <i class="heat-1"></i><i class="heat-2"></i><i class="heat-3"></i><i class="heat-4"></i> 高</span></div><div id="coverage-matrix"></div><p class="workspace-hint">按“报告这条结果的论文”的研究方向归属，引用基线不重复算成来源论文。跨方向标签有重叠；0 表示本站尚无映射证据，不代表没有研究。待提取论文不凭关键词猜测数据集归属。</p><div id="coverage-papers" aria-live="polite"></div>`;
-  function draw(){const value=c=>!c?0:measure==='papers'?c.paperIds.length:c.resultCount;const max=Math.max(1,...d.cells.map(value));host.querySelector('#coverage-matrix').innerHTML=`<div class="heat-scroll" role="region" tabindex="0" aria-label="可滚动的证据覆盖表"><table class="heatmap"><thead><tr><th>研究方向 / 数据集</th>${d.datasets.map(name=>`<th scope="col">${esc(name)}</th>`).join('')}</tr></thead><tbody>${lib.topics.map(topic=>`<tr><th scope="row">${esc(topic.name)}</th>${d.datasets.map(dataset=>{const c=cells.get(topic.id+'|'+dataset),n=value(c),level=n?Math.max(1,Math.ceil(4*n/max)):0;return `<td><button class="heat-cell heat-${level}" data-cell="${esc(topic.id+'|'+dataset)}" aria-label="${esc(topic.name)}，${esc(dataset)}，${n}${measure==='papers'?'篇来源论文':'条结果'}">${n||'—'}</button></td>`;}).join('')}</tr>`).join('')}</tbody></table></div>`;host.querySelectorAll('[data-cell]').forEach(b=>b.onclick=()=>{const c=cells.get(b.dataset.cell),[topic,dataset]=b.dataset.cell.split('|'),name=lib.topics.find(x=>x.id===topic).name;const target=host.querySelector('#coverage-papers');target.innerHTML=`<div class="coverage-selection"><h2>${esc(name)} · ${esc(dataset)} <small>${c?c.paperIds.length:0} 篇（首30篇）</small></h2>${d.srDatasets?.includes(dataset)?'<button class="btn" id="coverage-board">查看成功率主榜 ↗</button>':''}</div>`+(c?c.paperIds.slice(0,30).map(id=>`<article class="coverage-paper"><div><h3>${esc(lookup(id).name)}</h3><p>${esc(lookup(id).title)}</p></div>${buttons(id)}</article>`).join(''):'<p class="workspace-empty">本站尚无已核验的对应结果映射。</p>');target.querySelector('#coverage-board')?.addEventListener('click',()=>api.navigate('leaderboards',{dataset}));target.scrollIntoView({block:'nearest',behavior:'smooth'});});}
-  host.querySelector('#coverage-measure').onchange=e=>{measure=e.target.value;draw();};draw();
+  const topics=lib.topics;
+  const papers=new Map(topics.map(topic=>[topic.id,lib.papers.filter(p=>p.topics.includes(topic.id))]));
+  const readings=new Map((lib.closeReadings||[]).map(r=>[r.paperId,r.href]));
+  const query=new URLSearchParams(location.search);
+  const current=topics.find(item=>item.id===query.get('topic'))||topics[0];
+  host.innerHTML=`<header class="map-head">
+    <h1>研究地图</h1>
+    <p>选择研究方向浏览论文，点击色块查看该方向下的评测来源。</p>
+   </header>
+   <section class="map-panel" aria-label="方向与评测">
+    <div class="map-controls">
+     <div class="map-toggle" role="group" aria-label="评测范围">
+      <button data-range="main" aria-pressed="true">常用基准</button>
+      <button data-range="all" aria-pressed="false">全部数据集</button>
+     </div>
+     <input id="map-find" hidden type="search" autocomplete="off" aria-label="搜索数据集" placeholder="搜索数据集">
+     <select id="coverage-measure" aria-label="色块显示">
+      <option value="papers">来源论文数</option><option value="results">评测记录数</option>
+     </select>
+    </div>
+    <div id="coverage-matrix"></div>
+    <div class="map-legend">
+     <span>论文可属于多个方向</span>
+     <div class="heat-legend">少 <i class="heat-1"></i><i class="heat-2"></i><i class="heat-3"></i><i class="heat-4"></i> 多</div>
+    </div>
+   </section>
+   <section id="coverage-papers" aria-live="polite"></section>`;
+  const matrix=host.querySelector('#coverage-matrix'),detail=host.querySelector('#coverage-papers');
+  const find=host.querySelector('#map-find'),measure=host.querySelector('#coverage-measure');
+  let all=false,selected=current,dataset='',limit=6;
+  let data;
+  try{
+   const m=await manifest();
+   data=await g.RadarRuntime.loadJson(m.coverageUrl);
+  }catch(error){
+   if(t!==token)return;
+   host.querySelector('.map-panel').innerHTML='<p>评测数据暂时无法加载。</p>'+topics.map(topic=>`<button class="btn" data-topic="${esc(topic.id)}">${esc(topic.name)} · ${papers.get(topic.id).length}</button>`).join(' ');
+   return;
+  }
+  if(t!==token)return;
+  const cells=new Map(data.cells.map(c=>[c.topic+'|'+c.dataset,c]));
+  const primary=data.srDatasets||[];
+  const activeCell=()=>cells.get(selected.id+'|'+dataset);
+  const value=cell=>!cell?0:measure.value==='papers'?cell.paperIds.length:cell.resultCount;
+  const datasets=()=>all?data.datasets.filter(s=>s.toLowerCase().includes(find.value.trim().toLowerCase())):primary;
+  function showPapers(){
+   const source=dataset?activeCell().paperIds.map(lookup):papers.get(selected.id);
+   const rows=[...source].sort((a,b)=>(b.firstPublished||'').localeCompare(a.firstPublished||''));
+   const count=rows.length;
+   detail.innerHTML=`<div class="coverage-selection">
+     <div><h2><i class="topic-dot ${esc(selected.color)}"></i>${esc(selected.name)}${dataset?' · '+esc(dataset):''} <small>${count} 篇</small></h2>
+     <p>${esc(selected.description)}</p></div>
+     <div class="map-links">
+     ${primary.includes(dataset)?'<button class="btn" id="coverage-board">查看榜单 ↗</button>':''}
+     <button class="btn" data-topic="${esc(selected.id)}">方向文献 ↗</button>
+     </div>
+    </div>
+    <div class="map-results">${rows.slice(0,limit).map(p=>`<article class="coverage-paper">
+     <div><button data-paper="${esc(p.id)}" class="map-paper">${esc(p.name)}</button>
+      <time>${esc(p.firstPublished||'')}</time><p>${esc(p.title)}</p></div>
+     <div class="map-links">
+      ${readings.has(p.id)?`<a class="btn" href="${esc(readings.get(p.id))}">精读 ↗</a>`:''}
+      ${buttons(p.id)}
+     </div>
+    </article>`).join('')}</div>
+    ${count>limit?`<button class="btn" id="map-more">再看 ${Math.min(12,count-limit)} 篇 ↓</button>`:''}`;
+   detail.querySelector('#coverage-board')?.addEventListener('click',()=>api.navigate('leaderboards',{dataset}));
+   detail.querySelector('#map-more')?.addEventListener('click',()=>{
+    const previous=limit;limit+=12;showPapers();
+    detail.querySelectorAll('.map-paper')[previous].focus({preventScroll:true});
+   });
+   updatePicks();
+  }
+  function choose(topic,key=''){
+   selected=topic;dataset=key;limit=6;
+   for(const b of matrix.querySelectorAll('[aria-pressed]')){
+    const active=b.dataset.cell===selected.id+'|'+dataset||(!dataset&&b.dataset.direction===selected.id);
+    b.setAttribute('aria-pressed',String(active));
+   }
+   showPapers();
+  }
+  function draw(){
+   const names=datasets();
+   const max=Math.max(1,...data.cells.filter(c=>names.includes(c.dataset)).map(value));
+   const unit=measure.value==='papers'?'篇来源论文':'条评测记录';
+   matrix.innerHTML=`<div class="heat-scroll" role="region" tabindex="0" aria-label="研究方向与评测来源表">
+    <table class="heatmap"><thead><tr><th scope="col">研究方向 <span>论文数</span></th>
+    ${names.map(name=>`<th scope="col">${esc(name)}</th>`).join('')}</tr></thead>
+    <tbody>${topics.map(topic=>`<tr>
+     <th scope="row"><button class="map-topic ${esc(topic.color)}" data-direction="${esc(topic.id)}" aria-pressed="${selected===topic&&!dataset}">
+      <i class="topic-dot"></i><span>${esc(topic.name)}</span><b>${papers.get(topic.id).length}</b></button></th>
+     ${names.map(name=>{
+      const key=topic.id+'|'+name,n=value(cells.get(key));
+      const level=n?Math.max(1,Math.ceil(4*Math.sqrt(n/max))):0;
+      const label=esc(topic.name+' · '+name+' · '+n+unit);
+      return `<td><button class="heat-cell heat-${level}" data-cell="${esc(key)}" title="${label}" aria-label="${label}" aria-pressed="${selected===topic&&dataset===name}" ${n?'':'disabled'}>${n||'—'}</button></td>`;
+     }).join('')}</tr>`).join('')}</tbody></table></div>`;
+   if(!names.length)matrix.innerHTML='<p class="map-empty">没有匹配的数据集，请更换关键词。</p>';
+  }
+  matrix.onclick=e=>{
+   const b=e.target.closest('[data-cell],[data-direction]');
+   if(!b||b.disabled)return;
+   const [id,name]=(b.dataset.cell||b.dataset.direction).split('|');
+   choose(topics.find(topic=>topic.id===id),name);
+   detail.scrollIntoView({block:'start',behavior:'smooth'});
+  };
+  for(const b of host.querySelectorAll('[data-range]'))b.onclick=()=>{
+   all=b.dataset.range==='all';
+   for(const item of host.querySelectorAll('[data-range]'))item.setAttribute('aria-pressed',String(item===b));
+   find.hidden=!all;find.value='';
+   if(dataset&&!datasets().includes(dataset))choose(selected);
+   draw();
+   if(all)find.focus();
+  };
+  find.oninput=()=>{if(dataset&&!datasets().includes(dataset))choose(selected);draw();};
+  measure.onchange=draw;
+  draw();showPapers();
  }
  function chart({track,rows,host,metric,chartType='bar',dateBasis='firstPublished',toggle=true,onChange}){
   if(!host?.isConnected)return;
@@ -156,6 +269,6 @@
  }
  function exportDialog(selected){return g.RadarTools.export(selected);}
  async function action(type,arg){if(type==='focus'){api.navigate('reader',{paper:arg});return;}if(type==='compare'){addCompare(arg);return;}if(type==='export')return exportDialog();if(type==='cite')return exportDialog([arg]);if(type==='chart')return chart(arg);if(type==='csv')return api.download(arg.track.id+'.csv',C.csv(arg.track,arg.rows),'text/csv;charset=utf-8');}
- async function render(view,host){const t=token;try{await ({reader,compare:compareView,updates,coverage})[view](host,t);}catch(e){if(t!==token)return;host.innerHTML=heading('RETRY','内容暂时没有载入。','请检查网络后重试；加载失败不表示论文或数据不存在。')+`<button class="btn" data-view="${esc(view)}">重试</button>`;console.warn('Workspace:',e.message);}}
+ async function render(view,host){const t=token;try{await ({reader,compare:compareView,updates,coverage})[view](host,t);}catch(e){if(t!==token)return;host.innerHTML=heading('RETRY','内容暂时没有载入。','请检查网络后重试。')+`<button class="btn" data-view="${esc(view)}">重试</button>`;console.warn('Workspace:',e.message);}}
  g.RadarExperience={configure,leave,render,action,refreshPicks:updatePicks};
 })(window);
