@@ -19,6 +19,7 @@
 | 研究问题 | 在站内怎样查看 |
 | --- | --- |
 | 哪些方法可以动手试？ | 在[文献库](https://invoidstar.github.io/VLA-Radar/?view=papers&resource=code)选「只看开源代码」。深绿色边框标出有公开实现的论文，复现卡分别给出代码、权重、训练与评测入口。 |
+| 哪些方向最近发文多？ | 在[文献统计](https://invoidstar.github.io/VLA-Radar/?analysis=1)中选择年份。月柱表示库内论文的首次公开月份，深色部分为已开源代码。点月份或方向可查看对应论文。 |
 | 论文最关键的证据在哪里？ | 打开[精读](https://invoidstar.github.io/VLA-Radar/?view=close-reading)，对照原文和中文批注，逐段查看公式、图表、算法及对照实验。 |
 | 方法的优势集中在哪些任务？ | 在[排行榜](https://invoidstar.github.io/VLA-Radar/?view=leaderboards)按分项降序，选两个模型看差值。点击模型可查单位、参数量、额外输入和结果来源。 |
 | 一个方向常用哪些评测？ | 在[研究地图](https://invoidstar.github.io/VLA-Radar/?view=coverage)选择方向和数据集，查看相关论文，再加入[论文对比](https://invoidstar.github.io/VLA-Radar/?view=compare)。 |
@@ -34,7 +35,7 @@
 [LIBERO](https://invoidstar.github.io/VLA-Radar/?view=leaderboards&dataset=LIBERO)、[RoboTwin](https://invoidstar.github.io/VLA-Radar/?view=leaderboards&dataset=RoboTwin)、[RoboDojo](https://invoidstar.github.io/VLA-Radar/?view=leaderboards&dataset=RoboDojo)、RoboCasa、SimplerEnv、RLBench、LIBERO-Plus 和 LIBERO-PRO 各保留一个论文成功率主榜。官网提交与论文报告分开查看。消融实验和配置对照留在笔记及精读中。
 
 - **看分项**　例如切到 [LIBERO Long](https://invoidstar.github.io/VLA-Radar/?view=leaderboards&dataset=LIBERO&lbDim=Long)，按长程任务成功率排序。RoboTwin 可区分 C 与 C+R 训练示范，RoboDojo 可切换仿真、真机、Agent 和泛化评测。
-- **看趋势**　[散点图](https://invoidstar.github.io/VLA-Radar/?view=leaderboards&dataset=LIBERO&lbChart=scatter)横轴为论文首发或官网上榜日期，纵轴为所选任务的成功率。圆越大，模型参数越多。虚线圈表示暂无可靠数值，≈ 表示估算。
+- **看趋势**　[散点图](https://invoidstar.github.io/VLA-Radar/?view=leaderboards&dataset=LIBERO&lbChart=scatter)横轴为论文首发或官网上榜日期，纵轴为所选任务的成功率。圆越大，模型参数越多。虚线圈表示暂无可靠数值，≈ 表示估算。可选择起止日期，在图中拖出矩形放大局部。手机先点「框选放大」。时间轴默认放大近期，也可切换到等距。模型详情提供[参数依据和复核记录](maintenance/audits/2026-12-26-models.md)。
 - **查依据**　模型详情保留原表、版本和来源。榜单可导出 SVG 和 CSV，便于继续分析。
 
 阅读进度、收藏和个人关注保存在当前浏览器。收录范围与核验方法见[维护标准](MAINTENANCE.md)。

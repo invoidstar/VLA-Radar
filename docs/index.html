@@ -8,7 +8,7 @@
   <meta name="referrer" content="no-referrer">
   <title>VLA Research Radar · 机器人学习文献库</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="styles.css?v=95e2216f1dc2">
+  <link rel="stylesheet" href="styles.css?v=65594e090188">
   <link rel="stylesheet" href="sidebar.css?v=dc900ae36940">
   <script src="sidebar.js?v=d0d4e9c7689e" defer></script>
   <script src="tools-loader.js?v=4f6c00716703" defer></script>
@@ -17,14 +17,14 @@
   <script src="search-core.js?v=5e9471aba053" defer></script>
   <script src="search-client.js?v=29760a9841e6" defer></script>
   <script src="dates.js?v=63edc52f7c89" defer></script>
-  <link rel="stylesheet" href="research.css?v=f4f2763e977b">
+  <link rel="stylesheet" href="research.css?v=1b2051fa6561">
   <link rel="stylesheet" href="close-reading-list.css?v=34b122b93507">
   <script src="close-reading-list.js?v=78e593c68df8" defer></script>
   <link rel="stylesheet" href="experience.css?v=c86441257a1c">
-  <script src="experience-loader.js?v=c7c1299562d8" defer></script>
-  <script src="benchmark-settings.js?v=4eaf34c3aa2f" defer></script>
+  <script src="experience-loader.js?v=164732d86b94" defer></script>
+  <script src="benchmark-settings.js?v=00c4ac913096" defer></script>
   <script src="research.js?v=f7971d13cd6f" defer></script>
-  <script src="app.js?v=f38c17bf536b" defer></script>
+  <script src="app.js?v=1af0eb802712" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">跳到主要内容</a>
@@ -91,6 +91,7 @@
     <section id="radar-section" class="page-section hidden"><div id="radar-content"></div></section>
     <section class="hero" id="hero">
       <div class="hero-copy"><h1>机器人学习文献库</h1><p>视觉语言动作模型 · 视觉动作模型 · 世界动作模型</p></div>
+      <button id="analysis-toggle" aria-expanded="false" aria-controls="library-analysis"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 15V9 M8 15V2 M13 15V6"/></svg>文献统计</button>
       <svg class="signal" viewBox="0 0 330 118" aria-hidden="true" fill="none">
         <g stroke="currentColor" stroke-width=".8" opacity=".4">
           <circle cx="200" cy="68" r="30"/><circle cx="200" cy="68" r="60"/><circle cx="200" cy="68" r="90"/><circle cx="200" cy="68" r="120"/>
@@ -102,6 +103,10 @@
       </svg>
     </section>
     <section class="stats" id="stats" aria-label="文献库概况"></section>
+    <section id="library-analysis" aria-label="文献统计" hidden>
+      <div class="la-title"><h2>首发趋势</h2><select id="analysis-year" aria-label="统计年份"></select></div>
+      <div id="analysis-body"></div>
+    </section>
     <section class="library" id="library-section">
       <div class="section-heading"><div><div class="eyebrow section-eyebrow">检索</div><h2 id="section-title">检索与筛选</h2></div><div class="section-tools"><button class="btn subtle" id="share-search"><span data-icon="link"></span>分享筛选</button><button class="btn subtle" data-workspace-export="true">引用与笔记</button><button class="btn subtle" id="export-csv"><span data-icon="download"></span>导出结果</button></div></div>
       <div class="reading-notice hidden" id="reading-notice"><span data-icon="shield"></span><div><strong>这是这台浏览器的私人阅读清单</strong><span>清空浏览器数据会丢失记录。备份文件只包含论文 ID、收藏和阅读状态。</span></div><button class="btn subtle" id="export-reading">导出备份</button><button class="btn subtle" id="import-reading">恢复备份</button></div>
@@ -113,10 +118,10 @@
           <label>首发年份<select id="filter-year" aria-describedby="time-context"><option value="">全部年份</option></select></label>
           <label class="week-field">首发周次<select id="filter-week" aria-describedby="time-context"><option value="">全部周次</option></select></label>
         </div>
-        <p id="time-context" class="time-context">按论文首发日期筛选；周一至周日，采用 ISO 周历年。收录批次仅表示何时加入文献库。</p>
+        <p id="time-context" class="time-context">按论文首发日期筛选；周一至周日，采用 ISO 周历年。</p>
         <div id="paper-fields" class="filters">
           <label>研究方向<select id="filter-topic"><option value="">全部方向</option></select></label>
-          <label>收录批次<select id="filter-month"><option value="">全部批次</option></select></label>
+          <label>首发月份<select id="filter-month"><option value="">全部月份</option></select></label>
           <label>出处<select id="filter-venue"><option value="">全部出处</option></select></label>
           <label>阅读建议<select id="filter-priority"><option value="">不限建议</option><option value="deep">精读</option><option value="selective">选读</option><option value="overview">了解</option></select></label>
           <label>阅读状态<select id="filter-status"><option value="">不限状态</option><option value="unread">未读</option><option value="reading">阅读中</option><option value="read">已读</option><option value="saved">已收藏</option></select></label>

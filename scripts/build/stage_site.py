@@ -73,6 +73,14 @@ def stage(output:Path)->Path:
         if not source_file.is_file():raise FileNotFoundError(source_file)
         (output/dst).parent.mkdir(parents=True,exist_ok=True)
         (output/dst).write_text(source_file.read_text(encoding='utf-8'), encoding='utf-8', newline='\n')
+    reader=output/'close-reading'
+    for filename in ('pdf.min.js','pdf.worker.min.js','LICENSE.txt','NOTICE.txt'):
+        (reader/'pdfjs').mkdir(exist_ok=True)
+        shutil.copyfile(ROOT/'site/js/vendor/pdfjs'/filename,reader/'pdfjs'/filename)
+    module=ROOT/'site/js/features/close-reading/report.js'
+    (reader/'report.js').write_text(module.read_text(encoding='utf-8'),encoding='utf-8',newline='\n')
+    entry=reader/'reader.js'
+    entry.write_text(_stamp(entry.read_text(encoding='utf-8'),'../report.js',_digest(reader/'report.js')),encoding='utf-8',newline='\n')
     for record in (ROOT/'data').rglob('*.json'):
         dest=output/record.relative_to(ROOT)
         dest.parent.mkdir(parents=True,exist_ok=True)

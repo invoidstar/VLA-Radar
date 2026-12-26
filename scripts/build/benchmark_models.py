@@ -45,6 +45,11 @@ def model_index(root, config, official):
                 raise ValueError('Document the parameter estimate for ' + report_id)
             if not item.get('dateSource') or item.get('dateKind') not in ('listed','published') or date.fromisoformat(item['date']).isoformat()!=item['date']:
                 raise ValueError('Missing timeline date or source for ' + report_id)
+            if 'paramsReferences' in item:
+                refs = item['paramsReferences']
+                if not isinstance(refs, list) or not refs or not item.get('note') or any(
+                        not isinstance(url, str) or not re.fullmatch(r'https://[^\s<>"\x27]+', url) for url in refs):
+                    raise ValueError('Document parameter audit for ' + report_id)
             inputs = item.get('inputs', [])
             if not isinstance(inputs, list) or len(set(inputs)) != len(inputs) or any(
                     v not in {'深度','点云','触觉','目标图像','力觉','音频','力矩','腕力','双目'} for v in inputs):

@@ -6,7 +6,11 @@
       "team": "Nankai",
       "date": "2026-08-06",
       "dateSource": "https://arxiv.org/abs/2608.05738",
-      "dateKind": "published"
+      "dateKind": "published",
+      "note": "论文以 OpenVLA-OFT 为动作策略，执行时还可能调用定位器和 Qwen2.5-VL-7B 备用定位分支。未给出工具链的固定组合及完整参数，不能只计动作策略。",
+      "paramsReferences": [
+        "https://arxiv.org/html/2608.05738v1"
+      ]
     },
     "r-gwm-v1-libero-gwm": {
       "source": "https://arxiv.org/pdf/2608.07619v1",
@@ -14,7 +18,11 @@
       "team": "Tongji",
       "date": "2026-08-07",
       "dateSource": "https://arxiv.org/abs/2608.07619",
-      "dateKind": "published"
+      "dateKind": "published",
+      "note": "Qwen3-VL-2B 之外还有冻结的 VGGT-Ω 聚合器、隐空间世界模型和动作头。第 4 节未逐项给出大小。",
+      "paramsReferences": [
+        "https://arxiv.org/html/2608.07619v1"
+      ]
     },
     "r-w2vla-v1-libero-w2": {
       "source": "https://arxiv.org/abs/2608.05369",
@@ -33,7 +41,17 @@
       "team": "HKUST(GZ)",
       "date": "2026-08-27",
       "dateSource": "https://arxiv.org/abs/2608.26821",
-      "dateKind": "published"
+      "dateKind": "published",
+      "paramsB": 3.35,
+      "note": "第 III-C 节将两个时序查询及帧标识接入原 π0.5，沿用视觉和动作专家。第 IV-A 节确认控制时不运行训练用光流解码器，新增查询和嵌入在 0.01B 精度下不改变总量。",
+      "paramsSource": "https://arxiv.org/html/2611.08156v2#A3.T17",
+      "paramsEstimated": true,
+      "paramsReferences": [
+        "https://arxiv.org/html/2608.26821",
+        "https://arxiv.org/html/2611.08156v2#A3.T17",
+        "https://arxiv.org/html/2608.26821#S3.SS3",
+        "https://arxiv.org/html/2608.26821#S4.SS1"
+      ]
     },
     "r-turbovla-v3-libero-ours": {
       "source": "https://arxiv.org/html/2607.27205v3",
@@ -53,10 +71,15 @@
       "date": "2026-04-07",
       "dateSource": "https://arxiv.org/abs/2604.05323",
       "dateKind": "published",
-      "paramsB": 7,
-      "paramsSource": "https://arxiv.org/abs/2406.09246",
-      "note": "在 OpenVLA 上复用视觉缓存，沿用原模型的标称规模。",
-      "paramsEstimated": true
+      "paramsB": 7.541,
+      "paramsSource": "https://huggingface.co/openvla/openvla-7b",
+      "note": "VLA-InfoEntropy 在原 OpenVLA 上进行无训练推理缓存。原作者 openvla-7b 权重索引合计 7,541,237,184 个参数。",
+      "paramsEstimated": true,
+      "paramsReferences": [
+        "https://arxiv.org/html/2604.05323v1",
+        "https://huggingface.co/openvla/openvla-7b",
+        "https://arxiv.org/abs/2406.09246"
+      ]
     },
     "r-dms-ieee-libero-octo-dms": {
       "source": "https://ieeexplore.ieee.org/document/11479850",
@@ -64,7 +87,15 @@
       "team": "Fudan",
       "date": "2026-04-13",
       "dateSource": "https://doi.org/10.1109/LRA.2026.3683324",
-      "dateKind": "published"
+      "dateKind": "published",
+      "note": "DMS 以共享模板和系数替换独立权重。公开 Octo 小版与基础版均有 12 层，但宽度不同。当前证据未锁定 DMS 所用变体或模板分组，也未说明语言编码器、策略块和动作头各自的替换范围。不能把 OpenVLA 消融中的 12 个模板套用给 Octo。",
+      "paramsReferences": [
+        "https://ieeexplore.ieee.org/document/11479850",
+        "https://doi.org/10.1109/LRA.2026.3683324",
+        "https://github.com/invoidstar/VLA-Radar/blob/main/catalog/papers/p043.json",
+        "https://huggingface.co/rail-berkeley/octo-small-1.5/blob/dc9aa3019f764726c770814b27e4ab0fc6e32a58/config.json",
+        "https://huggingface.co/rail-berkeley/octo-base-1.5/blob/ee3c10e8edd6ce2e8b1e8744d3c6fba4097bed48/config.json"
+      ]
     },
     "r-dms-ieee-libero-oft-dms": {
       "source": "https://ieeexplore.ieee.org/document/11479850",
@@ -72,7 +103,16 @@
       "team": "Fudan",
       "date": "2026-04-13",
       "dateSource": "https://doi.org/10.1109/LRA.2026.3683324",
-      "dateKind": "published"
+      "dateKind": "published",
+      "note": "DMS 以共享模板和系数替换独立权重。原版 OFT 的 LIBERO-Spatial 文件除了主干张量，还有单独的动作头检查点。缺少 OFT-DMS 的主干模板分配、动作头处理方式和替换后张量清单。原版主干存储量不能代表 OFT-DMS 推理总量。",
+      "paramsReferences": [
+        "https://ieeexplore.ieee.org/document/11479850",
+        "https://doi.org/10.1109/LRA.2026.3683324",
+        "https://github.com/invoidstar/VLA-Radar/blob/main/catalog/papers/p043.json",
+        "https://huggingface.co/moojink/openvla-7b-oft-finetuned-libero-spatial/tree/6d0231af0e48c5985f1ff86908f4674b84bc049b",
+        "https://huggingface.co/moojink/openvla-7b-oft-finetuned-libero-spatial/blob/6d0231af0e48c5985f1ff86908f4674b84bc049b/model-00001-of-00004.safetensors",
+        "https://github.com/moojink/openvla-oft"
+      ]
     },
     "r-dms-ieee-libero-openvla-dms": {
       "source": "https://ieeexplore.ieee.org/document/11479850",
@@ -80,7 +120,16 @@
       "team": "Fudan",
       "date": "2026-04-13",
       "dateSource": "https://doi.org/10.1109/LRA.2026.3683324",
-      "dateKind": "published"
+      "dateKind": "published",
+      "note": "DMS 以共享模板和系数替换独立权重。原版语言层每层含 4 个注意力矩阵和 3 个门控前馈矩阵。表 VII 的 12 个模板及 41% 和 53% 运行显存比例，不能确定各组共享矩阵的数量和形状，也不能推回常驻参数。缺少可核验的压缩配置或去重权重表。",
+      "paramsReferences": [
+        "https://ieeexplore.ieee.org/document/11479850",
+        "https://doi.org/10.1109/LRA.2026.3683324",
+        "https://github.com/invoidstar/VLA-Radar/blob/main/catalog/papers/p043.json",
+        "https://huggingface.co/openvla/openvla-7b/tree/47a0ec7fc4ec123775a391911046cf33cf9ed83f",
+        "https://huggingface.co/openvla/openvla-7b/blob/47a0ec7fc4ec123775a391911046cf33cf9ed83f/model-00001-of-00003.safetensors",
+        "https://huggingface.co/openvla/openvla-7b/blob/47a0ec7fc4ec123775a391911046cf33cf9ed83f/model.safetensors.index.json"
+      ]
     },
     "r-dms-ieee-libero-pi0-dms": {
       "source": "https://ieeexplore.ieee.org/document/11479850",
@@ -88,7 +137,16 @@
       "team": "Fudan",
       "date": "2026-04-13",
       "dateSource": "https://doi.org/10.1109/LRA.2026.3683324",
-      "dateKind": "published"
+      "dateKind": "published",
+      "note": "DMS 以共享模板和系数替换独立权重。原版 π0 有两条宽度不同的 Gemma 路径，Q 与 KV 的头数也不同。缺少分路径、分形状的模板表，无法确认动作专家和视觉编码器的处理范围。直接将单一模板数乘以整个基座的层均值会误计。",
+      "paramsReferences": [
+        "https://ieeexplore.ieee.org/document/11479850",
+        "https://doi.org/10.1109/LRA.2026.3683324",
+        "https://github.com/invoidstar/VLA-Radar/blob/main/catalog/papers/p043.json",
+        "https://github.com/Physical-Intelligence/openpi/blob/main/src/openpi/models/pi0_config.py",
+        "https://github.com/Physical-Intelligence/openpi/blob/main/src/openpi/models/gemma.py",
+        "https://arxiv.org/abs/2410.24164"
+      ]
     },
     "r-dms-ieee-libero-univla-dms": {
       "source": "https://ieeexplore.ieee.org/document/11479850",
@@ -96,7 +154,17 @@
       "team": "Fudan",
       "date": "2026-04-13",
       "dateSource": "https://doi.org/10.1109/LRA.2026.3683324",
-      "dateKind": "published"
+      "dateKind": "published",
+      "note": "DMS 以共享模板和系数替换独立权重。原始对照的四项分数与 Unified Vision-Language-Action Model 一致。该文给出的 8.5B 对应原始 Emu3 式 Transformer，不能代替压缩后的推理总量。同名的潜动作 UniVLA 属于另一架构，不能借用其 7B 权重。缺少 DMS 模板配置和视觉分词器计数。",
+      "paramsReferences": [
+        "https://ieeexplore.ieee.org/document/11479850",
+        "https://doi.org/10.1109/LRA.2026.3683324",
+        "https://github.com/invoidstar/VLA-Radar/blob/main/catalog/papers/p043.json",
+        "https://github.com/invoidstar/VLA-Radar/blob/main/catalog/results/r-dms-ieee-libero-univla.json",
+        "https://arxiv.org/html/2506.19850v1#S4.SS2.p1.1",
+        "https://arxiv.org/abs/2506.19850",
+        "https://arxiv.org/abs/2505.06111"
+      ]
     },
     "r-libero-openvla-v3-singleview-cleaned-openvla": {
       "source": "https://arxiv.org/html/2406.09246v3",
@@ -182,10 +250,15 @@
       "date": "2026-05-28",
       "dateSource": "https://arxiv.org/abs/2605.30280",
       "dateKind": "published",
-      "paramsB": 5.15,
-      "paramsSource": "https://arxiv.org/html/2605.30280#S2.SS2",
-      "note": "按论文第 2 节的 Qwen3.5-4B 和 1.15B 动作专家估算。",
-      "paramsEstimated": true
+      "paramsB": 5.81,
+      "paramsSource": "https://github.com/QwenLM/Qwen-VLA",
+      "note": "Qwen-VLA 官方代码说明和论文均给出 Qwen3.5-4B 加 1.15B 动作专家。公开 Qwen3.5-4B 基础权重合计 4,659,865,088 项，按完整保留基础模型估算约 5.81B。",
+      "paramsEstimated": true,
+      "paramsReferences": [
+        "https://arxiv.org/html/2605.30280",
+        "https://github.com/QwenLM/Qwen-VLA",
+        "https://huggingface.co/Qwen/Qwen3.5-4B"
+      ]
     },
     "r-qwen-robotmanip-v2-libero-base": {
       "source": "https://github.com/QwenLM/Qwen-RobotManip",
@@ -196,8 +269,13 @@
       "dateKind": "published",
       "paramsB": 4.7,
       "paramsSource": "https://arxiv.org/html/2611.08156v2#A3.T17",
-      "note": "La-JEPA 附录 C.2 表 17 估计同结构的 Qwen-RobotManip 从头训练版为 4.7B。",
-      "paramsEstimated": true
+      "note": "报告采用 Qwen3.5-4B 和 10 层、宽度 768 的动作专家。La-JEPA 表 17 给出的 4.7B 是相同结构从头训练版本的估计，沿用该估计。",
+      "paramsEstimated": true,
+      "paramsReferences": [
+        "https://arxiv.org/html/2606.17846",
+        "https://github.com/QwenLM/Qwen-RobotManip",
+        "https://arxiv.org/html/2611.08156v2#A3.T17"
+      ]
     },
     "r-savla-v1-libero-savla": {
       "source": "https://arxiv.org/html/2609.16641v1",
@@ -205,7 +283,16 @@
       "team": "Edinburgh",
       "date": "2026-09-15",
       "dateSource": "https://arxiv.org/abs/2609.16641",
-      "dateKind": "published"
+      "dateKind": "published",
+      "paramsB": 1.759,
+      "note": "论文第 5 节明确沿用 GR00T N1.5 的冻结主干并报告 103.3M 可训练量。对官方 GR00T 三个分片只计 backbone，包含 12 层语言网络、SigLIP2 和投影共 1,655,357,376 项，排除旧动作头后再加 SAVLA。",
+      "paramsSource": "https://huggingface.co/nvidia/GR00T-N1.5-3B",
+      "paramsEstimated": true,
+      "paramsReferences": [
+        "https://arxiv.org/html/2609.16641v1",
+        "https://huggingface.co/nvidia/GR00T-N1.5-3B",
+        "https://arxiv.org/html/2609.16641v1#S5"
+      ]
     },
     "r-proact-v1-libero-proact": {
       "source": "https://arxiv.org/html/2610.02323v1",
@@ -213,7 +300,18 @@
       "team": "HIT Shenzhen",
       "date": "2026-10-01",
       "dateSource": "https://arxiv.org/abs/2610.02323",
-      "dateKind": "published"
+      "dateKind": "published",
+      "paramsB": 3.82,
+      "note": "官方 proact_libero 配置保留 π0.5，新增 6 层带条件归一化的提议专家与 18 层普通世界专家，宽度 1024、MLP 4096。结合多层键值投影和动作投影估算新增约 0.47B，训练期 V-JEPA 教师不计。",
+      "paramsSource": "https://github.com/JiuTian-VL/ProAct/blob/21d934ef3373e64927e6dad9a9517d1d2db97552/src/openpi/models_pytorch/proact_pytorch.py",
+      "paramsEstimated": true,
+      "paramsReferences": [
+        "https://arxiv.org/html/2610.02323v1",
+        "https://github.com/JiuTian-VL/ProAct/blob/21d934ef3373e64927e6dad9a9517d1d2db97552/src/openpi/models_pytorch/proact_pytorch.py",
+        "https://github.com/JiuTian-VL/ProAct/blob/21d934ef3373e64927e6dad9a9517d1d2db97552/src/openpi/models/proact_config.py",
+        "https://github.com/JiuTian-VL/ProAct/blob/21d934ef3373e64927e6dad9a9517d1d2db97552/src/openpi/models/gemma.py",
+        "https://arxiv.org/html/2611.08156v2#A3.T17"
+      ]
     },
     "r-foreact3d-v1-libero-ours": {
       "source": "https://arxiv.org/html/2610.04607v1",
@@ -221,7 +319,13 @@
       "team": "UIUC",
       "date": "2026-10-03",
       "dateSource": "https://arxiv.org/abs/2610.04607",
-      "dateKind": "published"
+      "dateKind": "published",
+      "note": "原文以 StarVLA-OFT 为基线，训练时加入未来状态监督。作者未指定可逐项核对的 StarVLA-OFT 底座版本，也未公开完整控制器权重。",
+      "paramsReferences": [
+        "https://arxiv.org/html/2610.04607v1",
+        "https://github.com/anthonytao80-crypto/ForeAct3D",
+        "https://github.com/starVLA/starVLA/blob/starVLA_dev/docs/model_zoo.md"
+      ]
     },
     "r-patchwam-v1-libero": {
       "source": "https://arxiv.org/html/2609.25961v1",
@@ -230,10 +334,17 @@
       "date": "2026-09-22",
       "dateSource": "https://arxiv.org/abs/2609.25961",
       "dateKind": "published",
-      "paramsB": 7.96,
-      "paramsSource": "https://arxiv.org/html/2611.08156v2#A3.T17",
-      "note": "按第 3.1 节与 La-JEPA 表 17 估算。FLUX.2、Qwen3 和自编码器分别约 3.86B、4.02B 和 0.08B。",
-      "paramsEstimated": true
+      "paramsB": 7.982,
+      "paramsSource": "https://arxiv.org/html/2609.25961v1#S3.SS1",
+      "note": "第 3.1 节确认两榜均用 FLUX.2-Klein-Base-4B、Qwen3-4B 和图像自编码器，无独立动作专家。按三者公开权重 3.876B、4.022B、0.084B 及状态映射估算。",
+      "paramsEstimated": true,
+      "paramsReferences": [
+        "https://arxiv.org/html/2609.25961v1",
+        "https://arxiv.org/html/2609.25961v1#S3.SS1",
+        "https://huggingface.co/black-forest-labs/FLUX.2-klein-base-4B",
+        "https://huggingface.co/Qwen/Qwen3-4B",
+        "https://huggingface.co/black-forest-labs/FLUX.2-klein-base-4B/blob/main/vae/diffusion_pytorch_model.safetensors"
+      ]
     },
     "r-fastvla-v1-libero": {
       "source": "https://arxiv.org/html/2610.21389",
@@ -242,10 +353,17 @@
       "date": "2026-10-15",
       "dateSource": "https://arxiv.org/abs/2610.21389",
       "dateKind": "published",
-      "paramsB": 4.185,
-      "paramsSource": "https://arxiv.org/html/2610.21389v1#A1.T10",
-      "note": "按冻结的 4B VLM 和表 10 的 184.7M 双视角在线策略估算。",
-      "paramsEstimated": true
+      "paramsB": 4.4812,
+      "paramsSource": "https://huggingface.co/kehong/FastVLA-weights/blob/main/fastvla-libero/model.safetensors",
+      "note": "官方配置固定 Dexmal/DM05-libero。读取权重索引，model.vlm 合计 4,967,793,008 项，前缀缓存不使用 671,252,480 项词表输出头和原动作专家。在线策略另有 184,700,984 项。",
+      "paramsEstimated": true,
+      "paramsReferences": [
+        "https://arxiv.org/html/2610.21389v1",
+        "https://huggingface.co/kehong/FastVLA-weights/blob/main/fastvla-libero/model.safetensors",
+        "https://huggingface.co/Dexmal/DM05-libero",
+        "https://github.com/Garfield-kh/FastVLA/blob/ad69ea0f32595801a015dfbd70fb77876d694752/fastvla/vlm.py",
+        "https://huggingface.co/kehong/FastVLA-weights/blob/main/fastvla-libero/config.json"
+      ]
     },
     "r-vladelta-v1-libero-full": {
       "source": "https://arxiv.org/html/2610.21306v1",
@@ -253,7 +371,19 @@
       "team": "ZJU",
       "date": "2026-10-15",
       "dateSource": "https://arxiv.org/abs/2610.21306",
-      "dateKind": "published"
+      "dateKind": "published",
+      "paramsB": 2.690581,
+      "note": "官方下游权重包含三个独立部分。Qwen3-VL 主干分片 2,131,730,432 项，动作专家 558,784,576 项，状态差异查询 65,536 项。按张量维度合计 2,690,580,544 项。",
+      "paramsSource": "https://huggingface.co/t0rn0d0/VLA-Delta-libero",
+      "paramsReferences": [
+        "https://arxiv.org/html/2610.21306v1",
+        "https://huggingface.co/t0rn0d0/VLA-Delta-libero",
+        "https://huggingface.co/t0rn0d0/VLA-Delta-libero/blob/main/action_expert.safetensors",
+        "https://huggingface.co/t0rn0d0/VLA-Delta-libero/blob/main/difference_query.safetensors",
+        "https://github.com/ZJU-OmniAI/VLA-Delta",
+        "https://huggingface.co/t0rn0d0/VLA-Delta-libero/blob/main/model.safetensors.index.json",
+        "https://github.com/ZJU-OmniAI/VLA-Delta/blob/123514b1404b701168d97fee80b08161c7ad6882/utils/checkpoint_contract.py"
+      ]
     },
     "r-leanwam-libero": {
       "source": "https://arxiv.org/html/2611.31740v1",
@@ -275,8 +405,12 @@
       "dateKind": "published",
       "paramsB": 3.3,
       "paramsSource": "https://arxiv.org/html/2612.29037v1#A1.SS3",
-      "note": "表 2 为 π 风格 VLA。按附录 A.3 的 PaliGemma 3B 与 Gemma-300M 动作专家估算。",
-      "paramsEstimated": true
+      "note": "DirectAct 表 2 是 π 风格 VLA，附录 A.3 采用 PaliGemma 与 Gemma-300M 动作专家，约数来自组件的标称量。",
+      "paramsEstimated": true,
+      "paramsReferences": [
+        "https://arxiv.org/html/2612.29037v1",
+        "https://arxiv.org/html/2612.29037v1#A1.SS3"
+      ]
     },
     "r-alignvla-libero-1": {
       "source": "https://arxiv.org/html/2612.01027v1",
@@ -287,8 +421,12 @@
       "dateKind": "published",
       "paramsB": 7.68,
       "paramsSource": "https://arxiv.org/html/2612.01027v1#S2.T11",
-      "note": "按表 11 的视觉编码器、投影层、语言模型与动作专家合计约 7.68B。",
-      "paramsEstimated": true
+      "note": "表 11 给出视觉编码器 730.912M、视觉投影 71.386M、状态投影 0.033M、LLM 6,738.940M 和 DiT 135M。合计约 7.676B，训练期进度头不影响两位小数。",
+      "paramsEstimated": true,
+      "paramsReferences": [
+        "https://arxiv.org/html/2612.01027v1",
+        "https://arxiv.org/html/2612.01027v1#S2.T11"
+      ]
     },
     "r-drift-wam-libero-2": {
       "source": "https://arxiv.org/html/2612.29867v1",
@@ -297,10 +435,18 @@
       "date": "2026-12-18",
       "dateSource": "https://arxiv.org/abs/2612.29867v1",
       "dateKind": "published",
-      "paramsB": 11.4,
-      "paramsSource": "https://arxiv.org/html/2611.08156v2#A3.T17",
-      "note": "Drift-WAM 第 5.1 节明确沿用 Faster-WAM 架构，按 La-JEPA 表 17 估算部署规模，含文本编码器与 VAE。",
-      "paramsEstimated": true
+      "paramsB": 11.944,
+      "paramsSource": "https://huggingface.co/hustvl/FasterWAM/blob/main/libero/step_021700.pt",
+      "note": "Drift-WAM 第 5.1 节明确沿用 Faster-WAM。原始 Faster-WAM 权重中的视频与动作部分共约 5.559B，Wan2.2 的 UMT5-XXL 和 VAE 分别约 5.681B 和 0.705B。",
+      "paramsEstimated": true,
+      "paramsReferences": [
+        "https://arxiv.org/html/2612.29867v1",
+        "https://huggingface.co/hustvl/FasterWAM/blob/main/libero/step_021700.pt",
+        "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B",
+        "https://github.com/hustvl/FasterWAM",
+        "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B/blob/main/Wan2.2_VAE.pth",
+        "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B/blob/main/models_t5_umt5-xxl-enc-bf16.pth"
+      ]
     },
     "r-cot-wam-libero-2": {
       "source": "https://arxiv.org/html/2611.23803v2",
@@ -308,7 +454,18 @@
       "team": "HIT Shenzhen",
       "date": "2026-11-18",
       "dateSource": "https://arxiv.org/abs/2611.23803v2",
-      "dateKind": "published"
+      "dateKind": "published",
+      "paramsB": 11.19,
+      "note": "CoT-WAM 训练配置与代码使用 Qwen3-VL、视频专家和动作专家。作者 LIBERO 权重头内去重张量合计约 10.485B，另载入 Wan2.2 VAE 约 0.705B。",
+      "paramsSource": "https://huggingface.co/LosMous/CoT-WAM/blob/main/model.pt",
+      "paramsEstimated": true,
+      "paramsReferences": [
+        "https://arxiv.org/html/2611.23803v2",
+        "https://huggingface.co/LosMous/CoT-WAM/blob/main/model.pt",
+        "https://github.com/jhz1192/CoT-WAM",
+        "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B",
+        "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B/blob/main/Wan2.2_VAE.pth"
+      ]
     },
     "r-cosmos-latent-libero-2": {
       "source": "https://arxiv.org/pdf/2612.23913v1",
@@ -349,7 +506,17 @@
       "team": "NUDT",
       "date": "2026-12-16",
       "dateSource": "https://arxiv.org/abs/2612.26898v1",
-      "dateKind": "published"
+      "dateKind": "published",
+      "note": "WAIM 由 PAIWorld 初始化共享视频分支。原论文的约 14B 指 PAIWorld 整体。WAIM 的专属动作解码器、状态 MLP 和 VLM 条件均参与推理，存在额外权重。没有锁定 Gemma 3 规格、各解码器投影与 MLP 宽度、视频分支实际保留权重及统计重合范围，无法可信估算完整规模。训练时丢弃部分条件不等于部署时删除参数。",
+      "paramsReferences": [
+        "https://arxiv.org/html/2612.26898v1#S3.T1",
+        "https://arxiv.org/html/2612.26898v1#S3.SS3",
+        "https://arxiv.org/html/2612.26898v1#A1.SS1",
+        "https://arxiv.org/html/2612.26898v1#A2.SS1",
+        "https://arxiv.org/html/2612.26898v1#A2.SS2.p1.1",
+        "https://arxiv.org/html/2606.18375v1#S4.SS1.SSS0.Px1.p1.1",
+        "https://guhuangai.github.io/PAIWorld-Proj/"
+      ]
     },
     "r-effectvla-libero-3": {
       "source": "https://arxiv.org/html/2612.25986v1",
@@ -360,20 +527,32 @@
       "dateKind": "published",
       "paramsB": 3.35,
       "paramsSource": "https://arxiv.org/html/2611.08156v2#A3.T17",
-      "note": "论文附录 A.1 采用 π0.5，单臂部署时移除效果预测与教师分支。按 La-JEPA 表 17 的部署参数量估算。",
-      "paramsEstimated": true
+      "note": "附录 A.1 使用 π0.5，单臂测试不启用双手细化模块。效果预测分支、教师网络在部署时移除。引用 La-JEPA 表 17 的 π0.5 测量值。",
+      "paramsEstimated": true,
+      "paramsReferences": [
+        "https://arxiv.org/html/2612.25986v1",
+        "https://arxiv.org/html/2611.08156v2#A3.T17"
+      ]
     },
     "r-l1ft-libero-2": {
       "source": "https://arxiv.org/html/2612.27170v1",
       "type": "WAM",
       "team": "UCSD",
-      "paramsB": 12.4,
-      "note": "L1FT 保留原模型结构，按 La-JEPA 表 17 实测的 Fast-WAM 部署参数标注，含文本编码器与 VAE。",
-      "paramsSource": "https://arxiv.org/html/2611.08156v2#A3.T17",
+      "paramsB": 12.406,
+      "note": "读取 L1FT 发布的 LIBERO FastWAM 模型头。视频和动作模块合计约 6.021B，另按 Wan2.2 配套 UMT5-XXL 与 VAE 的 5.681B 和 0.705B 统计。",
+      "paramsSource": "https://huggingface.co/haodongli/L1FT/blob/main/LIBERO/FastWAM/model.pt",
       "date": "2026-12-16",
       "dateSource": "https://arxiv.org/abs/2612.27170v1",
       "dateKind": "published",
-      "paramsEstimated": true
+      "paramsEstimated": true,
+      "paramsReferences": [
+        "https://arxiv.org/html/2612.27170v1",
+        "https://huggingface.co/haodongli/L1FT/blob/main/LIBERO/FastWAM/model.pt",
+        "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B",
+        "https://haodong2000.github.io/L1FT/",
+        "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B/blob/main/Wan2.2_VAE.pth",
+        "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B/blob/main/models_t5_umt5-xxl-enc-bf16.pth"
+      ]
     },
     "r-l1ft-libero-4": {
       "source": "https://arxiv.org/html/2612.27170v1",
@@ -382,10 +561,16 @@
       "date": "2026-12-16",
       "dateSource": "https://arxiv.org/abs/2612.27170v1",
       "dateKind": "published",
-      "paramsB": 8.62,
-      "paramsSource": "https://arxiv.org/html/2611.08156v2#A3.T17",
-      "note": "L1FT 不改变架构。按 La-JEPA 表 17 的 ImageWAM 4B 版完整部署规模估算，含文本编码器与 VAE。",
-      "paramsEstimated": true
+      "paramsB": 12.304,
+      "paramsSource": "https://huggingface.co/haodongli/L1FT/blob/main/LIBERO/ImageWAM/model.pt",
+      "note": "L1FT 发布权重中，视频模块、动作专家和 VAE 合计约 8.282B。RoboTwin 还存有约 4.022B 的 Qwen3-4B 文本主干。按相同文本编码器估算，两榜均不计词表输出头。",
+      "paramsEstimated": true,
+      "paramsReferences": [
+        "https://arxiv.org/html/2612.27170v1",
+        "https://huggingface.co/haodongli/L1FT/blob/main/LIBERO/ImageWAM/model.pt",
+        "https://huggingface.co/haodongli/L1FT/blob/main/RoboTwin2.0/ImageWAM/model.pt",
+        "https://haodong2000.github.io/L1FT/"
+      ]
     },
     "r-l1ft-libero-6": {
       "source": "https://arxiv.org/html/2612.27170v1",
@@ -394,10 +579,18 @@
       "date": "2026-12-16",
       "dateSource": "https://arxiv.org/abs/2612.27170v1",
       "dateKind": "published",
-      "paramsB": 11.4,
-      "paramsSource": "https://arxiv.org/html/2611.08156v2#A3.T17",
-      "note": "L1FT 不改变架构。La-JEPA 表 17 估计 Faster-WAM 完整部署规模为 11.4B，含文本编码器与 VAE。",
-      "paramsEstimated": true
+      "paramsB": 11.944,
+      "paramsSource": "https://huggingface.co/haodongli/L1FT/blob/main/LIBERO/FasterWAM/model.pt",
+      "note": "读取 L1FT 发布的 LIBERO FasterWAM 模型头。视频和动作模块合计约 5.559B，另按 Wan2.2 配套 UMT5-XXL 与 VAE 的 5.681B 和 0.705B 统计。",
+      "paramsEstimated": true,
+      "paramsReferences": [
+        "https://arxiv.org/html/2612.27170v1",
+        "https://huggingface.co/haodongli/L1FT/blob/main/LIBERO/FasterWAM/model.pt",
+        "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B",
+        "https://haodong2000.github.io/L1FT/",
+        "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B/blob/main/Wan2.2_VAE.pth",
+        "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B/blob/main/models_t5_umt5-xxl-enc-bf16.pth"
+      ]
     },
     "r-geo-first-origin-7": {
       "source": "https://arxiv.org/html/2612.29886v1",
@@ -408,8 +601,12 @@
       "dateKind": "published",
       "paramsB": 12.4,
       "paramsSource": "https://arxiv.org/html/2611.08156v2#A3.T17",
-      "note": "表中有具身预训练的 GC-WAM 沿用 Fast-WAM 的视频和动作专家，几何投影仅参与训练。按 La-JEPA 表 17 估算。",
-      "paramsEstimated": true
+      "note": "论文第 3.3 节沿用 Fast-WAM 视频专家和插值动作权重。几何训练投影不参与控制，按 La-JEPA 表 17 的 Fast-WAM 部署测量值估算。",
+      "paramsEstimated": true,
+      "paramsReferences": [
+        "https://arxiv.org/html/2612.29886v1",
+        "https://arxiv.org/html/2611.08156v2#A3.T17"
+      ]
     },
     "r-reopd-libero-8": {
       "source": "https://arxiv.org/html/2612.26675v1",
@@ -462,10 +659,15 @@
       "date": "2026-08-27",
       "dateSource": "https://arxiv.org/abs/2608.27384",
       "dateKind": "published",
-      "paramsB": 3.35,
-      "paramsSource": "https://arxiv.org/html/2611.08156v2#A3.T17",
-      "note": "FlashVLA 在 π0.5 上调整分块解码，按 La-JEPA 表 17 实测的 π0.5 参数量估算。",
-      "paramsEstimated": true
+      "paramsB": 3.353,
+      "paramsSource": "https://huggingface.co/z-lab/flashvla-pi05-libero/blob/main/model.safetensors",
+      "note": "官方 FlashVLA 权重文件含 4,143,404,816 个张量元素。前缀与动作专家的 lm_head 分别为 526,647,296 和 263,323,648，在连续动作路径不用，扣除后约 3.353B。",
+      "paramsEstimated": true,
+      "paramsReferences": [
+        "https://arxiv.org/html/2608.27384v1",
+        "https://huggingface.co/z-lab/flashvla-pi05-libero/blob/main/model.safetensors",
+        "https://github.com/z-lab/flashvla"
+      ]
     },
     "r-democritus-libero-5": {
       "source": "https://arxiv.org/html/2612.33364v1",
@@ -476,8 +678,12 @@
       "dateKind": "published",
       "paramsB": 6,
       "paramsSource": "https://arxiv.org/html/2611.31740v1#S5.T2",
-      "note": "Democritus 第 4.1 节和表 1 沿用 OpenWAM-α 架构。按 LeanWAM 表 2 所列模型规模估算。",
-      "paramsEstimated": true
+      "note": "第 4.1 节及表 1 明确使用 OpenWAM-α 的结构与初始化。取 LeanWAM 表 2 所列 6B 模型规模，原表未逐项拆分冻结编码器。",
+      "paramsEstimated": true,
+      "paramsReferences": [
+        "https://arxiv.org/html/2612.33364v1",
+        "https://arxiv.org/html/2611.31740v1#S5.T2"
+      ]
     },
     "r-adapt-m-rft-6": {
       "source": "https://arxiv.org/html/2612.25728v1",
@@ -485,7 +691,13 @@
       "team": "Rutgers",
       "date": "2026-12-16",
       "dateSource": "https://arxiv.org/abs/2612.25728v1",
-      "dateKind": "published"
+      "dateKind": "published",
+      "note": "论文主实验使用 InternVL2-8B、CVAE 动作头及残差策略。表 A2 的 104.4M 与公开 RFT 示例均指 Qwen3-VL-2B 的 Spatial 对照，不能替代主表配置。",
+      "paramsReferences": [
+        "https://arxiv.org/html/2612.25728v1",
+        "https://github.com/ru-arcl/ADAPT-M",
+        "https://github.com/ru-arcl/ADAPT-M/blob/e14877e1e8b3148148f2ff9d2d354507113cb2d7/release/adaptm_libero_repro/rft/README.md"
+      ]
     },
     "r-robotwin2-selfwam-27500-selfwam": {
       "source": "https://arxiv.org/html/2608.00725v1",
@@ -494,7 +706,11 @@
       "training": "C+R",
       "date": "2026-08-01",
       "dateSource": "https://arxiv.org/abs/2608.00725",
-      "dateKind": "published"
+      "dateKind": "published",
+      "note": "附录 A 采用 WAN2.2-5B、插值动作专家与自监督分支。未见部署版动作专家及冻结编码器的完整权重，无法仅按视频模型定量。",
+      "paramsReferences": [
+        "https://arxiv.org/html/2608.00725v1"
+      ]
     },
     "r-robotwin2-flashvla-v1-pi05-all-flash": {
       "source": "https://arxiv.org/pdf/2608.27384v1",
@@ -504,10 +720,15 @@
       "date": "2026-08-27",
       "dateSource": "https://arxiv.org/abs/2608.27384",
       "dateKind": "published",
-      "paramsB": 3.35,
-      "paramsSource": "https://arxiv.org/html/2611.08156v2#A3.T17",
-      "note": "FlashVLA 在 π0.5 上调整分块解码，按 La-JEPA 表 17 实测的 π0.5 参数量估算。",
-      "paramsEstimated": true
+      "paramsB": 3.353,
+      "paramsSource": "https://huggingface.co/z-lab/flashvla-pi05-robotwin/blob/main/model.safetensors",
+      "note": "官方 FlashVLA 权重文件含 4,143,404,816 个张量元素。前缀与动作专家的 lm_head 分别为 526,647,296 和 263,323,648，在连续动作路径不用，扣除后约 3.353B。",
+      "paramsEstimated": true,
+      "paramsReferences": [
+        "https://arxiv.org/pdf/2608.27384v1",
+        "https://huggingface.co/z-lab/flashvla-pi05-robotwin/blob/main/model.safetensors",
+        "https://github.com/z-lab/flashvla"
+      ]
     },
     "r-lawam-v1-robotwin-lawam": {
       "source": "https://arxiv.org/html/2606.15768v1",
@@ -528,7 +749,16 @@
       "training": "C",
       "date": "2026-10-01",
       "dateSource": "https://arxiv.org/abs/2610.02368",
-      "dateKind": "published"
+      "dateKind": "published",
+      "paramsB": 30.346,
+      "paramsSource": "https://huggingface.co/DAGroup-PKU/ViGAR",
+      "note": "论文表 1a 与 RoboTwin 官网提交的 Clean 82%、Random 67.02%、平均 74.51% 和训练协议一致。两份 DCP 张量形状表分别给出 15.173B 策略与 15.173B 子目标规划器。权重合计 30,346,277,248 个参数。",
+      "paramsReferences": [
+        "https://huggingface.co/DAGroup-PKU/ViGAR",
+        "https://huggingface.co/DAGroup-PKU/ViGAR/tree/a2cfab3df41f158ff135fd9544f369f29fdaadd3",
+        "https://github.com/XPolicyLab/XPolicyLab/blob/main/policy/ViGAR/README.md",
+        "https://arxiv.org/html/2610.02368v1"
+      ]
     },
     "r-patchwam-v1-robotwin-full": {
       "source": "https://arxiv.org/html/2609.25961v1",
@@ -538,10 +768,17 @@
       "date": "2026-09-22",
       "dateSource": "https://arxiv.org/abs/2609.25961",
       "dateKind": "published",
-      "paramsB": 7.96,
-      "paramsSource": "https://arxiv.org/html/2611.08156v2#A3.T17",
-      "note": "按第 3.1 节与 La-JEPA 表 17 估算。FLUX.2、Qwen3 和自编码器分别约 3.86B、4.02B 和 0.08B。",
-      "paramsEstimated": true
+      "paramsB": 7.982,
+      "paramsSource": "https://arxiv.org/html/2609.25961v1#S3.SS1",
+      "note": "第 3.1 节确认两榜均用 FLUX.2-Klein-Base-4B、Qwen3-4B 和图像自编码器，无独立动作专家。按三者公开权重 3.876B、4.022B、0.084B 及状态映射估算。",
+      "paramsEstimated": true,
+      "paramsReferences": [
+        "https://arxiv.org/html/2609.25961v1",
+        "https://arxiv.org/html/2609.25961v1#S3.SS1",
+        "https://huggingface.co/black-forest-labs/FLUX.2-klein-base-4B",
+        "https://huggingface.co/Qwen/Qwen3-4B",
+        "https://huggingface.co/black-forest-labs/FLUX.2-klein-base-4B/blob/main/vae/diffusion_pytorch_model.safetensors"
+      ]
     },
     "r-directact-twin-3": {
       "source": "https://arxiv.org/html/2612.29037v1",
@@ -553,8 +790,12 @@
       "dateKind": "published",
       "paramsB": 12.4,
       "paramsSource": "https://arxiv.org/html/2611.08156v2#A3.T17",
-      "note": "DirectAct 表 1 使用 Fast-WAM 架构。按 La-JEPA 表 17 的完整部署规模估算。",
-      "paramsEstimated": true
+      "note": "DirectAct 表 1 的 RoboTwin 版沿用 Fast-WAM，附录 A.3 说明 Wan2.2、动作专家、冻结 UMT5 与 VAE。按 La-JEPA 表 17 估算。",
+      "paramsEstimated": true,
+      "paramsReferences": [
+        "https://arxiv.org/html/2612.29037v1",
+        "https://arxiv.org/html/2611.08156v2#A3.T17"
+      ]
     },
     "r-sana-robot-twin-3": {
       "source": "https://arxiv.org/html/2611.28943v1",
@@ -576,10 +817,18 @@
       "date": "2026-12-18",
       "dateSource": "https://arxiv.org/abs/2612.29867v1",
       "dateKind": "published",
-      "paramsB": 11.4,
-      "paramsSource": "https://arxiv.org/html/2611.08156v2#A3.T17",
-      "note": "Drift-WAM 第 5.1 节明确沿用 Faster-WAM 架构，按 La-JEPA 表 17 估算部署规模，含文本编码器与 VAE。",
-      "paramsEstimated": true
+      "paramsB": 11.944,
+      "paramsSource": "https://huggingface.co/hustvl/FasterWAM/blob/main/robotwin/step_029355.pt",
+      "note": "Drift-WAM 第 5.1 节明确沿用 Faster-WAM。原始 Faster-WAM 权重中的视频与动作部分共约 5.559B，Wan2.2 的 UMT5-XXL 和 VAE 分别约 5.681B 和 0.705B。",
+      "paramsEstimated": true,
+      "paramsReferences": [
+        "https://arxiv.org/html/2612.29867v1",
+        "https://huggingface.co/hustvl/FasterWAM/blob/main/robotwin/step_029355.pt",
+        "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B",
+        "https://github.com/hustvl/FasterWAM",
+        "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B/blob/main/Wan2.2_VAE.pth",
+        "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B/blob/main/models_t5_umt5-xxl-enc-bf16.pth"
+      ]
     },
     "r-native-rua-twin-3": {
       "source": "https://arxiv.org/html/2612.28879v1",
@@ -598,13 +847,21 @@
       "type": "WAM",
       "team": "UCSD",
       "training": "C+R",
-      "paramsB": 12.4,
-      "note": "L1FT 保留原模型结构，按 La-JEPA 表 17 实测的 Fast-WAM 部署参数标注，含文本编码器与 VAE。",
-      "paramsSource": "https://arxiv.org/html/2611.08156v2#A3.T17",
+      "paramsB": 12.406,
+      "note": "读取 L1FT 发布的 RoboTwin2.0 FastWAM 模型头。视频和动作模块合计约 6.021B，另按 Wan2.2 配套 UMT5-XXL 与 VAE 的 5.681B 和 0.705B 统计。",
+      "paramsSource": "https://huggingface.co/haodongli/L1FT/blob/main/RoboTwin2.0/FastWAM/model.pt",
       "date": "2026-12-16",
       "dateSource": "https://arxiv.org/abs/2612.27170v1",
       "dateKind": "published",
-      "paramsEstimated": true
+      "paramsEstimated": true,
+      "paramsReferences": [
+        "https://arxiv.org/html/2612.27170v1",
+        "https://huggingface.co/haodongli/L1FT/blob/main/RoboTwin2.0/FastWAM/model.pt",
+        "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B",
+        "https://haodong2000.github.io/L1FT/",
+        "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B/blob/main/Wan2.2_VAE.pth",
+        "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B/blob/main/models_t5_umt5-xxl-enc-bf16.pth"
+      ]
     },
     "r-l1ft-twin-4": {
       "source": "https://arxiv.org/html/2612.27170v1",
@@ -614,10 +871,15 @@
       "date": "2026-12-16",
       "dateSource": "https://arxiv.org/abs/2612.27170v1",
       "dateKind": "published",
-      "paramsB": 8.62,
-      "paramsSource": "https://arxiv.org/html/2611.08156v2#A3.T17",
-      "note": "L1FT 不改变架构。按 La-JEPA 表 17 的 ImageWAM 4B 版完整部署规模估算，含文本编码器与 VAE。",
-      "paramsEstimated": true
+      "paramsB": 12.304,
+      "paramsSource": "https://huggingface.co/haodongli/L1FT/blob/main/RoboTwin2.0/ImageWAM/model.pt",
+      "note": "L1FT 发布权重中，视频模块、动作专家和 VAE 合计约 8.282B。RoboTwin 还存有约 4.022B 的 Qwen3-4B 文本主干。按相同文本编码器估算，两榜均不计词表输出头。",
+      "paramsEstimated": true,
+      "paramsReferences": [
+        "https://arxiv.org/html/2612.27170v1",
+        "https://huggingface.co/haodongli/L1FT/blob/main/RoboTwin2.0/ImageWAM/model.pt",
+        "https://haodong2000.github.io/L1FT/"
+      ]
     },
     "r-l1ft-twin-6": {
       "source": "https://arxiv.org/html/2612.27170v1",
@@ -627,10 +889,18 @@
       "date": "2026-12-16",
       "dateSource": "https://arxiv.org/abs/2612.27170v1",
       "dateKind": "published",
-      "paramsB": 11.4,
-      "paramsSource": "https://arxiv.org/html/2611.08156v2#A3.T17",
-      "note": "L1FT 不改变架构。La-JEPA 表 17 估计 Faster-WAM 完整部署规模为 11.4B，含文本编码器与 VAE。",
-      "paramsEstimated": true
+      "paramsB": 11.944,
+      "paramsSource": "https://huggingface.co/haodongli/L1FT/blob/main/RoboTwin2.0/FasterWAM/model.pt",
+      "note": "读取 L1FT 发布的 RoboTwin2.0 FasterWAM 模型头。视频和动作模块合计约 5.559B，另按 Wan2.2 配套 UMT5-XXL 与 VAE 的 5.681B 和 0.705B 统计。",
+      "paramsEstimated": true,
+      "paramsReferences": [
+        "https://arxiv.org/html/2612.27170v1",
+        "https://huggingface.co/haodongli/L1FT/blob/main/RoboTwin2.0/FasterWAM/model.pt",
+        "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B",
+        "https://haodong2000.github.io/L1FT/",
+        "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B/blob/main/Wan2.2_VAE.pth",
+        "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B/blob/main/models_t5_umt5-xxl-enc-bf16.pth"
+      ]
     },
     "r-lajepa-twin-full-8": {
       "source": "https://arxiv.org/html/2611.08156v2",
@@ -678,8 +948,13 @@
       "dateKind": "published",
       "paramsB": 3.35,
       "paramsSource": "https://arxiv.org/html/2611.08156v2#A3.T17",
-      "note": "SLA 在推理时移除空间教师及辅助模块，按 La-JEPA 表 17 实测的 π0.5 参数量估算。",
-      "paramsEstimated": true
+      "note": "SLA 微调 π0.5，推理移除空间教师与自适应门控。按 La-JEPA 表 17 的 2.92B PaliGemma 与 0.43B 动作专家估算。",
+      "paramsEstimated": true,
+      "paramsReferences": [
+        "https://arxiv.org/html/2611.08373v1",
+        "https://arxiv.org/html/2611.08156v2#A3.T17",
+        "https://github.com/OpenHelix-Team/Spatial-Forcing/tree/master/SLA"
+      ]
     },
     "r-democritus-full-6": {
       "source": "https://arxiv.org/html/2612.33364v1",
@@ -691,8 +966,12 @@
       "dateKind": "published",
       "paramsB": 6,
       "paramsSource": "https://arxiv.org/html/2611.31740v1#S5.T2",
-      "note": "Democritus 第 4.1 节和表 1 沿用 OpenWAM-α 架构。按 LeanWAM 表 2 所列模型规模估算。",
-      "paramsEstimated": true
+      "note": "第 4.1 节及表 1 明确使用 OpenWAM-α 的结构与初始化。取 LeanWAM 表 2 所列 6B 模型规模，原表未逐项拆分冻结编码器。",
+      "paramsEstimated": true,
+      "paramsReferences": [
+        "https://arxiv.org/html/2612.33364v1",
+        "https://arxiv.org/html/2611.31740v1#S5.T2"
+      ]
     },
     "r-waim-twin-3": {
       "source": "https://arxiv.org/html/2612.26898v1",
@@ -701,7 +980,17 @@
       "training": "C",
       "date": "2026-12-16",
       "dateSource": "https://arxiv.org/abs/2612.26898v1",
-      "dateKind": "published"
+      "dateKind": "published",
+      "note": "WAIM 由 PAIWorld 初始化共享视频分支。原论文的约 14B 指 PAIWorld 整体。WAIM 的专属动作解码器、状态 MLP 和 VLM 条件均参与推理，存在额外权重。没有锁定 Gemma 3 规格、各解码器投影与 MLP 宽度、视频分支实际保留权重及统计重合范围，无法可信估算完整规模。训练时丢弃部分条件不等于部署时删除参数。",
+      "paramsReferences": [
+        "https://arxiv.org/html/2612.26898v1#S4.T2",
+        "https://arxiv.org/html/2612.26898v1#S3.SS3",
+        "https://arxiv.org/html/2612.26898v1#A1.SS1",
+        "https://arxiv.org/html/2612.26898v1#A2.SS1",
+        "https://arxiv.org/html/2612.26898v1#A2.SS2.p1.1",
+        "https://arxiv.org/html/2606.18375v1#S4.SS1.SSS0.Px1.p1.1",
+        "https://guhuangai.github.io/PAIWorld-Proj/"
+      ]
     },
     "r-simvla-2-twin-6": {
       "source": "https://arxiv.org/html/2611.39682v2",
@@ -721,7 +1010,13 @@
       "training": "C+R",
       "date": "2026-11-24",
       "dateSource": "https://arxiv.org/abs/2611.32654v2",
-      "dateKind": "published"
+      "dateKind": "published",
+      "note": "RoboTwin BoN 使用冻结策略、适配后的世界模型和状态价值评价器。表 9 的 644M 是评论器配置，4B 是 FLUX.2 初始化主干。未给出该组合的完整规模。",
+      "paramsReferences": [
+        "https://arxiv.org/html/2611.32654v2",
+        "https://arxiv.org/html/2611.32654v2#S4.SS3",
+        "https://arxiv.org/html/2611.32654v2#A1.T9"
+      ]
     },
     "r-gam-v1-robotwin-ours": {
       "source": "https://arxiv.org/html/2609.23863v1",
@@ -730,7 +1025,17 @@
       "training": "C",
       "date": "2026-09-20",
       "dateSource": "https://arxiv.org/abs/2609.23863",
-      "dateKind": "published"
+      "dateKind": "published",
+      "paramsB": 1.485,
+      "note": "作者发布的 RoboTwin 版每任务独立训练。抽查 adjust_bottle、beat_block_hammer、blocks_ranking_rgb 的策略权重均约 0.303B，共用 WildDet3D 权重约 1.182B。按单任务常驻策略估算，默认配置 detector_depth 为 zero。",
+      "paramsSource": "https://huggingface.co/gehaozhang/gam-robotwin",
+      "paramsEstimated": true,
+      "paramsReferences": [
+        "https://arxiv.org/html/2609.23863v1",
+        "https://huggingface.co/gehaozhang/gam-robotwin",
+        "https://github.com/GehaoZhang6/Grounded-Action-Model/blob/7c061b90fd7dcf9a85cba000969f3907f47cdbc1/configs/robotwin/adjust_bottle.yaml",
+        "https://huggingface.co/gehaozhang/gam-robotwin/blob/main/checkpoints/wilddet3d_robotwin.pt"
+      ]
     },
     "r-swiftwam-c2r-5": {
       "source": "https://arxiv.org/html/2612.29342v1",
@@ -763,7 +1068,11 @@
       "training": "C",
       "date": "2026-12-01",
       "dateSource": "https://arxiv.org/abs/2612.00978v1",
-      "dateKind": "published"
+      "dateKind": "published",
+      "note": "15.41B 为 Kairos 3.2 基础执行模型。RoboTwin 榜行额外调用代理和世界模型筛选候选，论文没有给出该组合的去重总量。",
+      "paramsReferences": [
+        "https://arxiv.org/html/2612.00978v1"
+      ]
     },
     "r-lapt-scale-robotwin-lapt": {
       "source": "https://arxiv.org/html/2610.13732v1",
@@ -772,7 +1081,11 @@
       "training": "C+R",
       "date": "2026-10-09",
       "dateSource": "https://arxiv.org/abs/2610.13732",
-      "dateKind": "published"
+      "dateKind": "published",
+      "note": "第 3.3 节说明使用 JoyAI-RA 架构和 Perceiver 动作专家。未指定可对应的完整检查点参数量。",
+      "paramsReferences": [
+        "https://arxiv.org/html/2610.13732v1"
+      ]
     },
     "r-lingbot-v2-rt-ling": {
       "source": "https://arxiv.org/html/2601.21998v2",
@@ -795,8 +1108,12 @@
       "dateKind": "published",
       "paramsB": 12.4,
       "paramsSource": "https://arxiv.org/html/2611.08156v2#A3.T17",
-      "note": "MECo-WAM 第 4 节说明推理与 Fast-WAM 结构一致。按 La-JEPA 表 17 估算，排除训练期的 4D 专家和几何教师。",
-      "paramsEstimated": true
+      "note": "作者说明 MECo-WAM 去除训练时的 4D 专家与 VGGT 后，与 Fast-WAM 共用推理结构。按 La-JEPA 表 17 标注完整部署规模。",
+      "paramsEstimated": true,
+      "paramsReferences": [
+        "https://arxiv.org/html/2607.05468",
+        "https://arxiv.org/html/2611.08156v2#A3.T17"
+      ]
     },
     "r-lend-hands-twin-7": {
       "source": "https://arxiv.org/html/2612.15069v2",
@@ -805,7 +1122,20 @@
       "training": "C",
       "date": "2026-12-09",
       "dateSource": "https://arxiv.org/abs/2612.15069v2",
-      "dateKind": "published"
+      "dateKind": "published",
+      "paramsB": 9.128,
+      "note": "按正式下游配置，视频及动作专家权重约 6.21B，冻结 RynnBrain1.1 约 2.213B，Wan2.2 VAE 约 0.705B。按作者配置使用预计算的文本缓存，不计未加载的 UMT5 文本编码器。",
+      "paramsSource": "https://huggingface.co/kevin0002/LendMeYourHands-robotwin",
+      "paramsEstimated": true,
+      "paramsReferences": [
+        "https://arxiv.org/html/2612.15069v2",
+        "https://huggingface.co/kevin0002/LendMeYourHands-robotwin",
+        "https://github.com/kevin2000A/LendMeYourHands/blob/50d32a82f4383ba077eeb6bdff31a84ffd605480/configs/posttrain/robotwin.yaml",
+        "https://github.com/kevin2000A/LendMeYourHands/blob/50d32a82f4383ba077eeb6bdff31a84ffd605480/docs/checkpoints.md",
+        "https://huggingface.co/Alibaba-DAMO-Academy/RynnBrain1.1-2B",
+        "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B",
+        "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B/blob/main/Wan2.2_VAE.pth"
+      ]
     },
     "r-qwen-robotmanip-v2-robotwin-base": {
       "source": "https://github.com/QwenLM/Qwen-RobotManip",
@@ -816,8 +1146,12 @@
       "dateKind": "published",
       "paramsB": 4.7,
       "paramsSource": "https://arxiv.org/html/2611.08156v2#A3.T17",
-      "note": "La-JEPA 附录 C.2 表 17 估计同结构的 Qwen-RobotManip 从头训练版为 4.7B。",
-      "paramsEstimated": true
+      "note": "报告采用 Qwen3.5-4B 和 10 层、宽度 768 的动作专家。La-JEPA 表 17 给出的 4.7B 是相同结构从头训练版本的估计，沿用该估计。",
+      "paramsEstimated": true,
+      "paramsReferences": [
+        "https://github.com/QwenLM/Qwen-RobotManip",
+        "https://arxiv.org/html/2611.08156v2#A3.T17"
+      ]
     },
     "r-qwen-vla-v2-robotwin-instruct": {
       "source": "https://github.com/QwenLM/Qwen-VLA",
@@ -826,10 +1160,14 @@
       "date": "2026-05-28",
       "dateSource": "https://arxiv.org/abs/2605.30280",
       "dateKind": "published",
-      "paramsB": 5.15,
-      "paramsSource": "https://arxiv.org/html/2605.30280#S2.SS2",
-      "note": "按论文第 2 节的 Qwen3.5-4B 和 1.15B 动作专家估算。",
-      "paramsEstimated": true
+      "paramsB": 5.81,
+      "paramsSource": "https://github.com/QwenLM/Qwen-VLA",
+      "note": "Qwen-VLA 官方代码说明和论文均给出 Qwen3.5-4B 加 1.15B 动作专家。公开 Qwen3.5-4B 基础权重合计 4,659,865,088 项，按完整保留基础模型估算约 5.81B。",
+      "paramsEstimated": true,
+      "paramsReferences": [
+        "https://github.com/QwenLM/Qwen-VLA",
+        "https://huggingface.co/Qwen/Qwen3.5-4B"
+      ]
     },
     "r-webvla-c2r-5": {
       "source": "https://arxiv.org/html/2612.25745v1",
@@ -850,7 +1188,19 @@
       "training": "C+R",
       "date": "2026-10-15",
       "dateSource": "https://arxiv.org/abs/2610.21306",
-      "dateKind": "published"
+      "dateKind": "published",
+      "paramsB": 2.690581,
+      "note": "官方下游权重包含三个独立部分。Qwen3-VL 主干分片 2,131,730,432 项，动作专家 558,784,576 项，状态差异查询 65,536 项。按张量维度合计 2,690,580,544 项。",
+      "paramsSource": "https://huggingface.co/t0rn0d0/VLA-Delta-robotwin",
+      "paramsReferences": [
+        "https://arxiv.org/html/2610.21306v1",
+        "https://huggingface.co/t0rn0d0/VLA-Delta-robotwin",
+        "https://huggingface.co/t0rn0d0/VLA-Delta-robotwin/blob/main/action_expert.safetensors",
+        "https://huggingface.co/t0rn0d0/VLA-Delta-robotwin/blob/main/difference_query.safetensors",
+        "https://github.com/ZJU-OmniAI/VLA-Delta",
+        "https://huggingface.co/t0rn0d0/VLA-Delta-robotwin/blob/main/model.safetensors.index.json",
+        "https://github.com/ZJU-OmniAI/VLA-Delta/blob/123514b1404b701168d97fee80b08161c7ad6882/utils/checkpoint_contract.py"
+      ]
     },
     "r-fastvla-v1-robotwin2": {
       "source": "https://arxiv.org/html/2610.21389",
@@ -860,10 +1210,17 @@
       "date": "2026-10-15",
       "dateSource": "https://arxiv.org/abs/2610.21389",
       "dateKind": "published",
-      "paramsB": 4.272,
-      "paramsSource": "https://arxiv.org/html/2610.21389v1#A1.T10",
-      "note": "按冻结的 4B VLM 和表 10 的 272M 三视角在线策略估算。",
-      "paramsEstimated": true
+      "paramsB": 4.5685,
+      "paramsSource": "https://huggingface.co/kehong/FastVLA-weights/blob/main/fastvla-robotwin/model.safetensors",
+      "note": "官方配置固定 Dexmal/DM05-robotwin2。读取权重索引，model.vlm 合计 4,967,793,008 项，前缀缓存不使用 671,252,480 项词表输出头和原动作专家。在线策略另有 271,962,424 项。",
+      "paramsEstimated": true,
+      "paramsReferences": [
+        "https://arxiv.org/html/2610.21389",
+        "https://huggingface.co/kehong/FastVLA-weights/blob/main/fastvla-robotwin/model.safetensors",
+        "https://huggingface.co/Dexmal/DM05-robotwin2",
+        "https://github.com/Garfield-kh/FastVLA/blob/ad69ea0f32595801a015dfbd70fb77876d694752/fastvla/vlm.py",
+        "https://huggingface.co/kehong/FastVLA-weights/blob/main/fastvla-robotwin/config.json"
+      ]
     },
     "r-robotwin2-dswam-v1-dswam": {
       "source": "https://arxiv.org/pdf/2607.04927v1",
@@ -871,7 +1228,12 @@
       "team": "Midea AI",
       "date": "2026-07-06",
       "dateSource": "https://arxiv.org/abs/2607.04927",
-      "dateKind": "published"
+      "dateKind": "published",
+      "note": "论文区分快速执行策略与真实场景可选的高层规划器。RoboTwin 只用前者，未见独立策略的完整参数量。",
+      "paramsReferences": [
+        "https://arxiv.org/html/2607.04927v1",
+        "https://ds-wam.github.io/"
+      ]
     },
     "r-steer-s1-twin-3": {
       "source": "https://arxiv.org/html/2612.15277v2",
@@ -880,7 +1242,13 @@
       "training": "C",
       "date": "2026-12-09",
       "dateSource": "https://arxiv.org/abs/2612.15277v2",
-      "dateKind": "published"
+      "dateKind": "published",
+      "note": "S2+S1 需要 Gemini 4 Argon 提供在线引导。公开权重只对应 S1，缺少上层规划器的完整参数。",
+      "paramsReferences": [
+        "https://arxiv.org/html/2612.15277v2",
+        "https://github.com/hanyangyu1021/Steer-S1",
+        "https://huggingface.co/Hanyangyu/Steer-S1-ckpt"
+      ]
     },
     "r-track4-v1-robotwin": {
       "source": "https://arxiv.org/abs/2608.03727",
@@ -900,7 +1268,16 @@
       "training": "C+R",
       "date": "2026-03-18",
       "dateSource": "https://arxiv.org/abs/2603.17240",
-      "dateKind": "published"
+      "dateKind": "published",
+      "paramsB": 5.09,
+      "paramsSource": "https://arxiv.org/html/2603.17240v2",
+      "paramsEstimated": true,
+      "note": "原论文说明视频与动作共享单一 Transformer。按对应的共享实现，约 5B 视频动作网络、0.089B 独立动作条件投影和约 0.0025B 状态动作编解码器合计约 5.09B，外置冻结编码器另载。",
+      "paramsReferences": [
+        "https://arxiv.org/html/2603.17240v2",
+        "https://github.com/XPolicyLab/XPolicyLab/blob/3e6cd252fd1e8eace576d39e17969a82d019a823/policy/GigaWorldPolicy/giga_world_policy/src/world_action_model/models/transformer_wa_casual.py",
+        "https://github.com/XPolicyLab/XPolicyLab/blob/3e6cd252fd1e8eace576d39e17969a82d019a823/policy/GigaWorldPolicy/giga_world_policy/experiment/xpolicylab/inference_server.py"
+      ]
     },
     "r-cosmos-latent-twin-2": {
       "source": "https://arxiv.org/pdf/2612.23913v1",
@@ -925,7 +1302,13 @@
       "inputs": [
         "触觉"
       ],
-      "inputSource": "https://arxiv.org/html/2609.21449v2#S4.T1"
+      "inputSource": "https://arxiv.org/html/2609.21449v2#S4.T1",
+      "note": "原榜为 Clean+Random 训练、实测当前触觉的模型。开源权重标为 Clean2Random、Clean50 训练，未能确认与该配置相同。",
+      "paramsReferences": [
+        "https://arxiv.org/html/2609.21449v2",
+        "https://github.com/MachEmbodied/ME-Dex-1.0",
+        "https://huggingface.co/liuxuetao/ME-Dex-1.0-RoboTwin-Clean2Random-Leaderboard"
+      ]
     },
     "r-coap-v1-robodojo-sim-sr": {
       "source": "https://arxiv.org/html/2610.12369v1",
@@ -933,7 +1316,11 @@
       "team": "NTU",
       "date": "2026-10-08",
       "dateSource": "https://arxiv.org/abs/2610.12369",
-      "dateKind": "published"
+      "dateKind": "published",
+      "note": "COAP 在评测时执行离线合成的控制程序，无神经模型服务。神经网络参数量不适用。",
+      "paramsReferences": [
+        "https://arxiv.org/html/2610.12369v1"
+      ]
     },
     "r-physevo-v1-robodojo-sim-sr": {
       "source": "https://arxiv.org/html/2610.08995v1",
@@ -941,7 +1328,11 @@
       "team": "UCAS",
       "date": "2026-10-06",
       "dateSource": "https://arxiv.org/abs/2610.08995",
-      "dateKind": "published"
+      "dateKind": "published",
+      "note": "PhysEvo 使用冻结的 Astra 运行任务代理和元代理。缺少基础模型参数总量，不能仅统计工具代码。",
+      "paramsReferences": [
+        "https://arxiv.org/html/2610.08995v1"
+      ]
     },
     "r-cosmos-latent-dojo-sr-2": {
       "source": "https://arxiv.org/pdf/2612.23913v1",
@@ -960,7 +1351,11 @@
       "team": "Sichuan University",
       "date": "2026-12-17",
       "dateSource": "https://arxiv.org/abs/2612.28160v1",
-      "dateKind": "published"
+      "dateKind": "published",
+      "note": "第 7 节给出 Wan2.2-TI2V-5B 视频专家及独立 ActionDiT。未列动作专家和各条件编码器的完整规模。",
+      "paramsReferences": [
+        "https://arxiv.org/html/2612.28160v1"
+      ]
     },
     "r-native-rua-dojo-sr-1": {
       "source": "https://arxiv.org/html/2612.28879v1",
@@ -979,7 +1374,12 @@
       "team": "PKU",
       "date": "2026-10-01",
       "dateSource": "https://arxiv.org/abs/2610.01939",
-      "dateKind": "published"
+      "dateKind": "published",
+      "note": "作者本地榜采用 GPT-6 Astra、SAM3 和几何原语。公开的 4B Python 规划器是另一配置，不能沿用。",
+      "paramsReferences": [
+        "https://arxiv.org/html/2610.01939v2",
+        "https://github.com/DAGroup-PKU/PyRUA-Lean"
+      ]
     },
     "r-sagevla-a2-dojo-sr-3": {
       "source": "https://arxiv.org/html/2612.06090v1",
@@ -1012,8 +1412,13 @@
       "dateKind": "published",
       "paramsB": 3.35,
       "paramsSource": "https://arxiv.org/html/2611.08156v2#A3.T17",
-      "note": "SLA 在推理时移除空间教师及辅助模块，按 La-JEPA 表 17 实测的 π0.5 参数量估算。",
-      "paramsEstimated": true
+      "note": "SLA 微调 π0.5，推理移除空间教师与自适应门控。按 La-JEPA 表 17 的 2.92B PaliGemma 与 0.43B 动作专家估算。",
+      "paramsEstimated": true,
+      "paramsReferences": [
+        "https://arxiv.org/html/2611.08373v1",
+        "https://arxiv.org/html/2611.08156v2#A3.T17",
+        "https://github.com/OpenHelix-Team/Spatial-Forcing/tree/master/SLA"
+      ]
     },
     "r-steer-s1-dojo-sr-3": {
       "source": "https://arxiv.org/html/2612.15277v2",
@@ -1021,7 +1426,14 @@
       "team": "HKUST",
       "date": "2026-12-09",
       "dateSource": "https://arxiv.org/abs/2612.15277v2",
-      "dateKind": "published"
+      "dateKind": "published",
+      "note": "论文附录 A.1 指明完整 RoboDojo 评测使用 GPT-6.1 Terra 作为 S2。作者发布的 S1 权重不包含该代理，整套规模未公开。",
+      "paramsReferences": [
+        "https://arxiv.org/html/2612.15277v2",
+        "https://github.com/hanyangyu1021/Steer-S1",
+        "https://huggingface.co/Hanyangyu/Steer-S1-ckpt",
+        "https://arxiv.org/html/2612.15277v2#A1.SS1"
+      ]
     },
     "r-agent-on-guard-main-9": {
       "source": "https://arxiv.org/html/2611.30101v1",
@@ -1029,7 +1441,11 @@
       "team": "USTC",
       "date": "2026-11-23",
       "dateSource": "https://arxiv.org/abs/2611.30101v1",
-      "dateKind": "published"
+      "dateKind": "published",
+      "note": "AoG 主表将 VPP2 与 GPT-6 Astra 连接，未提供后者的完整参数。",
+      "paramsReferences": [
+        "https://arxiv.org/html/2611.30101v1"
+      ]
     },
     "r-atom05-wam-dojo-8": {
       "source": "https://arxiv.org/html/2612.15177v1",
@@ -1037,7 +1453,11 @@
       "team": "HKU",
       "date": "2026-12-09",
       "dateSource": "https://arxiv.org/abs/2612.15177v1",
-      "dateKind": "published"
+      "dateKind": "published",
+      "note": "Atom-0.5 II 使用 Wan2.2 视频主干、独立动作专家，另有面向长任务的规划器。缺少该行部署组合的完整规模。",
+      "paramsReferences": [
+        "https://arxiv.org/html/2612.15177v1"
+      ]
     },
     "r-lend-hands-dojo-7": {
       "source": "https://arxiv.org/html/2612.15069v2",
@@ -1045,7 +1465,20 @@
       "team": "Shanghai AI Lab",
       "date": "2026-12-09",
       "dateSource": "https://arxiv.org/abs/2612.15069v2",
-      "dateKind": "published"
+      "dateKind": "published",
+      "paramsB": 9.128,
+      "note": "RoboDojo 套用论文附录 B 的相同结构，未提供该榜专用权重。按正式下游配置，视频及动作专家权重约 6.21B，冻结 RynnBrain1.1 约 2.213B，Wan2.2 VAE 约 0.705B。按作者配置使用预计算的文本缓存，不计未加载的 UMT5 文本编码器。",
+      "paramsSource": "https://huggingface.co/kevin0002/LendMeYourHands-robotwin",
+      "paramsEstimated": true,
+      "paramsReferences": [
+        "https://arxiv.org/html/2612.15069v2",
+        "https://huggingface.co/kevin0002/LendMeYourHands-robotwin",
+        "https://github.com/kevin2000A/LendMeYourHands/blob/50d32a82f4383ba077eeb6bdff31a84ffd605480/configs/posttrain/robotwin.yaml",
+        "https://github.com/kevin2000A/LendMeYourHands/blob/50d32a82f4383ba077eeb6bdff31a84ffd605480/docs/checkpoints.md",
+        "https://huggingface.co/Alibaba-DAMO-Academy/RynnBrain1.1-2B",
+        "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B",
+        "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B/blob/main/Wan2.2_VAE.pth"
+      ]
     },
     "r-kairos32-casa-1": {
       "source": "https://arxiv.org/html/2612.00978v1",
@@ -1067,8 +1500,12 @@
       "dateKind": "published",
       "paramsB": 6.95,
       "paramsSource": "https://arxiv.org/html/2611.08156v2#A3.T17",
-      "note": "沿用 La-JEPA 表 17 中 Cosmos Policy 的完整部署规模，含冻结文本编码器与 VAE。",
-      "paramsEstimated": true
+      "note": "Cosmos Policy 的 RoboCasa 版按照 La-JEPA 表 17 实测 LIBERO 同架构模型估算，计入文本编码器和视频 VAE。",
+      "paramsEstimated": true,
+      "paramsReferences": [
+        "https://arxiv.org/html/2601.16163v1",
+        "https://arxiv.org/html/2611.08156v2#A3.T17"
+      ]
     },
     "r-robocasa24-rldx-v2-rldx-1": {
       "source": "https://arxiv.org/html/2605.03269v2",
@@ -1105,8 +1542,13 @@
       "inputSource": "https://arxiv.org/html/2607.11498v2",
       "paramsB": 3.75,
       "paramsSource": "https://arxiv.org/html/2607.11498v2#S3.SS4",
-      "note": "按 La-JEPA 表 17 的 π0.5 部署规模 3.35B 和 SeeR-VLA 第 III-D 节增加的一套约 0.4B 视觉编码器估算。",
-      "paramsEstimated": true
+      "note": "原论文第 III-D 节给出独立点图编码器，与 π0.5 的 RGB 编码器同构。按 π0.5 3.35B 加约 0.4B 图像编码器估算。",
+      "paramsEstimated": true,
+      "paramsReferences": [
+        "https://arxiv.org/html/2607.11498v2",
+        "https://arxiv.org/html/2611.08156v2#A3.T17",
+        "https://arxiv.org/html/2607.11498v2#S3.SS4"
+      ]
     },
     "r-sla-v1-robocasa-panda-ours": {
       "source": "https://arxiv.org/html/2611.08373v1",
@@ -1117,8 +1559,13 @@
       "dateKind": "published",
       "paramsB": 3.35,
       "paramsSource": "https://arxiv.org/html/2611.08156v2#A3.T17",
-      "note": "SLA 在推理时移除空间教师及辅助模块，按 La-JEPA 表 17 实测的 π0.5 参数量估算。",
-      "paramsEstimated": true
+      "note": "SLA 微调 π0.5，推理移除空间教师与自适应门控。按 La-JEPA 表 17 的 2.92B PaliGemma 与 0.43B 动作专家估算。",
+      "paramsEstimated": true,
+      "paramsReferences": [
+        "https://arxiv.org/html/2611.08373v1",
+        "https://arxiv.org/html/2611.08156v2#A3.T17",
+        "https://github.com/OpenHelix-Team/Spatial-Forcing/tree/master/SLA"
+      ]
     },
     "r-alignvla-widowx-1": {
       "source": "https://arxiv.org/html/2612.01027v1",
@@ -1129,8 +1576,12 @@
       "dateKind": "published",
       "paramsB": 7.68,
       "paramsSource": "https://arxiv.org/html/2612.01027v1#S2.T11",
-      "note": "按表 11 的视觉编码器、投影层、语言模型与动作专家合计约 7.68B。",
-      "paramsEstimated": true
+      "note": "表 11 给出视觉编码器 730.912M、视觉投影 71.386M、状态投影 0.033M、LLM 6,738.940M 和 DiT 135M。合计约 7.676B，训练期进度头不影响两位小数。",
+      "paramsEstimated": true,
+      "paramsReferences": [
+        "https://arxiv.org/html/2612.01027v1",
+        "https://arxiv.org/html/2612.01027v1#S2.T11"
+      ]
     },
     "r-simpler-widowx-rldx-v2-rldx-1": {
       "source": "https://arxiv.org/html/2605.03269v2",
@@ -1163,8 +1614,14 @@
       "dateKind": "published",
       "paramsB": 5.11,
       "paramsSource": "https://arxiv.org/html/2604.27472v1#S6.SS1",
-      "note": "按 Qwen3-VL-4B-Instruct 公开权重的 4.44B 和论文第 6.1 节的 675M 动作专家估算。",
-      "paramsEstimated": true
+      "note": "PRTS 第 6.1 节使用 Qwen3-VL-4B-Instruct 基础权重和 675M 动作专家。4.438B 加 0.675B 约 5.11B，未直接套用 LIBERO 微调权重。",
+      "paramsEstimated": true,
+      "paramsReferences": [
+        "https://arxiv.org/html/2604.27472v1",
+        "https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct",
+        "https://github.com/TeleHuman/PRTS",
+        "https://arxiv.org/html/2604.27472v1#S6.SS1"
+      ]
     },
     "r-mimic-v2-simpler-default": {
       "source": "https://arxiv.org/html/2512.15692v2",
@@ -1172,7 +1629,11 @@
       "team": "mimic robotics",
       "date": "2025-12-17",
       "dateSource": "https://arxiv.org/abs/2512.15692",
-      "dateKind": "published"
+      "dateKind": "published",
+      "note": "Cosmos-Predict2 的 2B 只指视频生成主干。论文的 155M 对应独立扩散策略基线，无法用作 mimic-video 动作头。",
+      "paramsReferences": [
+        "https://arxiv.org/html/2512.15692v2"
+      ]
     },
     "r-cosmos-latent-simpler-2": {
       "source": "https://arxiv.org/pdf/2612.23913v1",
@@ -1195,7 +1656,15 @@
       "inputs": [
         "深度"
       ],
-      "inputSource": "https://arxiv.org/html/2608.05042v1"
+      "inputSource": "https://arxiv.org/html/2608.05042v1",
+      "paramsB": 3.561253,
+      "note": "作者 RLBench 版 BridgeVLA++ 权重头按共享位置去重，PaliGemma 约 2.923B、热图上采样约 309.27M、记忆和门控约 269.77M、动作特征预测约 58.75M，共 3,561,253,088 项。",
+      "paramsSource": "https://huggingface.co/datasets/LPY/BridgeVLA/blob/main/checkpoints/bridgevla_plus/rlbench/model_rlbench.pth",
+      "paramsReferences": [
+        "https://arxiv.org/html/2608.05042v1",
+        "https://huggingface.co/datasets/LPY/BridgeVLA/blob/main/checkpoints/bridgevla_plus/rlbench/model_rlbench.pth",
+        "https://github.com/BridgeVLA/BridgeVLA"
+      ]
     },
     "r-rlbench-3dda-v3-multiview-3dda": {
       "source": "https://arxiv.org/html/2402.10885v3",
@@ -1207,7 +1676,15 @@
       "inputs": [
         "深度"
       ],
-      "inputSource": "https://arxiv.org/html/2402.10885v3"
+      "inputSource": "https://arxiv.org/html/2402.10885v3",
+      "paramsB": 0.0419012,
+      "note": "以作者仓库指定的 RLBench PerAct 版 diffuser_actor_peract.pth 为准。按存储位置去重并剔除优化器、运行均值和方差等缓冲项，策略权重 41,901,186 项。评测指令采用作者预编码文件。",
+      "paramsSource": "https://huggingface.co/katefgroup/3d_diffuser_actor/blob/main/diffuser_actor_peract.pth",
+      "paramsReferences": [
+        "https://arxiv.org/html/2402.10885v3",
+        "https://huggingface.co/katefgroup/3d_diffuser_actor/blob/main/diffuser_actor_peract.pth",
+        "https://github.com/nickgkan/3d_diffuser_actor"
+      ]
     },
     "r-rlbench-act3d-corl2023-18multi-act3d-100": {
       "source": "https://proceedings.mlr.press/v229/gervet23a/gervet23a.pdf",
@@ -1219,7 +1696,16 @@
       "inputs": [
         "深度"
       ],
-      "inputSource": "https://arxiv.org/html/2306.17817"
+      "inputSource": "https://arxiv.org/html/2306.17817",
+      "paramsB": 0.0400372,
+      "note": "以作者仓库指定的 RLBench PerAct 版 act3d_peract.pth 为准。按存储位置去重并剔除优化器、运行均值和方差等缓冲项，策略权重 40,037,221 项。评测指令采用作者预编码文件。",
+      "paramsSource": "https://huggingface.co/katefgroup/3d_diffuser_actor/blob/main/act3d_peract.pth",
+      "paramsEstimated": true,
+      "paramsReferences": [
+        "https://arxiv.org/html/2306.17817",
+        "https://huggingface.co/katefgroup/3d_diffuser_actor/blob/main/act3d_peract.pth",
+        "https://github.com/nickgkan/3d_diffuser_actor"
+      ]
     },
     "r-rlbench-rvt-corl2023-table1-rvt": {
       "source": "https://proceedings.mlr.press/v229/goyal23a/goyal23a.pdf",
@@ -1231,7 +1717,19 @@
       "inputs": [
         "深度"
       ],
-      "inputSource": "https://arxiv.org/html/2306.14896"
+      "inputSource": "https://arxiv.org/html/2306.14896",
+      "paramsB": 0.100038,
+      "note": "按作者的 RLBench 检查点去除优化器及固定缓冲，策略约 36,348,093 项。官方评测另用 CLIP RN50 文本分支编码指令，按 12 层、宽 512、词表 49,408 与输出投影计约 63.69M。未调用的 CLIP 图像分支不计。",
+      "paramsSource": "https://huggingface.co/ankgoyal/rvt/blob/main/rvt/model_14.pth",
+      "paramsEstimated": true,
+      "paramsReferences": [
+        "https://arxiv.org/html/2306.14896",
+        "https://huggingface.co/ankgoyal/rvt/blob/main/rvt/model_14.pth",
+        "https://github.com/NVlabs/RVT/blob/367995a1a2169b6352bf4e8b0ed405890462a3a0/rvt/models/rvt_agent.py",
+        "https://github.com/NVlabs/RVT/blob/367995a1a2169b6352bf4e8b0ed405890462a3a0/rvt/utils/dataset.py",
+        "https://github.com/mlfoundations/open_clip/blob/main/src/open_clip/model_configs/RN50.json",
+        "https://github.com/openai/CLIP/blob/main/clip/model.py"
+      ]
     },
     "r-rlbench-rvt2-v1-table1-rvt2": {
       "source": "https://arxiv.org/html/2406.08545v1",
@@ -1243,7 +1741,19 @@
       "inputs": [
         "深度"
       ],
-      "inputSource": "https://arxiv.org/html/2406.08545v1"
+      "inputSource": "https://arxiv.org/html/2406.08545v1",
+      "paramsB": 0.135979,
+      "note": "按作者的 RLBench 检查点去除优化器及固定缓冲，策略约 72,288,678 项。官方评测另用 CLIP RN50 文本分支编码指令，按 12 层、宽 512、词表 49,408 与输出投影计约 63.69M。未调用的 CLIP 图像分支不计。",
+      "paramsSource": "https://huggingface.co/ankgoyal/rvt/blob/main/rvt2/model_99.pth",
+      "paramsEstimated": true,
+      "paramsReferences": [
+        "https://arxiv.org/html/2406.08545v1",
+        "https://huggingface.co/ankgoyal/rvt/blob/main/rvt2/model_99.pth",
+        "https://github.com/NVlabs/RVT/blob/367995a1a2169b6352bf4e8b0ed405890462a3a0/rvt/models/rvt_agent.py",
+        "https://github.com/NVlabs/RVT/blob/367995a1a2169b6352bf4e8b0ed405890462a3a0/rvt/utils/dataset.py",
+        "https://github.com/mlfoundations/open_clip/blob/main/src/open_clip/model_configs/RN50.json",
+        "https://github.com/openai/CLIP/blob/main/clip/model.py"
+      ]
     },
     "r-geact-v1-libero-plus-ours": {
       "source": "https://arxiv.org/html/2609.05588v1",
@@ -1251,7 +1761,18 @@
       "team": "AgiBot",
       "date": "2026-09-04",
       "dateSource": "https://arxiv.org/abs/2609.05588",
-      "dateKind": "published"
+      "dateKind": "published",
+      "paramsB": 6.48,
+      "paramsSource": "https://arxiv.org/html/2609.05588v1",
+      "paramsEstimated": true,
+      "note": "表 6 的视频、逆动力学及视觉语言模块合计 5.79B。按第 3 节将 DC-AE 的潜通道由 128 扩到 512，假设其余结构不变，含完整编解码器约 6.48B。两份官方 DC-AE F64C128 权重均为 676,908,940 个参数。编码输出与解码输入两个 3×3 卷积增加 2×2048×384×9+384 个参数，CoAE 约 0.691B。若仅保留编码器约 6.06B。",
+      "paramsReferences": [
+        "https://arxiv.org/html/2609.05588v1",
+        "https://ge-act-v2.github.io/",
+        "https://huggingface.co/mit-han-lab/dc-ae-f64c128-in-1.0-diffusers",
+        "https://huggingface.co/mit-han-lab/dc-ae-f64c128-mix-1.0-diffusers",
+        "https://huggingface.co/mit-han-lab/dc-ae-f64c128-in-1.0-diffusers/blob/main/config.json"
+      ]
     },
     "r-sla-v1-libero-plus-ours": {
       "source": "https://arxiv.org/html/2611.08373v1",
@@ -1262,8 +1783,13 @@
       "dateKind": "published",
       "paramsB": 3.35,
       "paramsSource": "https://arxiv.org/html/2611.08156v2#A3.T17",
-      "note": "SLA 在推理时移除空间教师及辅助模块，按 La-JEPA 表 17 实测的 π0.5 参数量估算。",
-      "paramsEstimated": true
+      "note": "SLA 微调 π0.5，推理移除空间教师与自适应门控。按 La-JEPA 表 17 的 2.92B PaliGemma 与 0.43B 动作专家估算。",
+      "paramsEstimated": true,
+      "paramsReferences": [
+        "https://arxiv.org/html/2611.08373v1",
+        "https://arxiv.org/html/2611.08156v2#A3.T17",
+        "https://github.com/OpenHelix-Team/Spatial-Forcing/tree/master/SLA"
+      ]
     },
     "r-leanwam-libero-plus": {
       "source": "https://arxiv.org/html/2611.31740v1",
@@ -1294,10 +1820,17 @@
       "date": "2026-10-15",
       "dateSource": "https://arxiv.org/abs/2610.21389",
       "dateKind": "published",
-      "paramsB": 4.185,
-      "paramsSource": "https://arxiv.org/html/2610.21389v1#A1.T10",
-      "note": "按冻结的 4B VLM 和表 10 的 184.7M 双视角在线策略估算。",
-      "paramsEstimated": true
+      "paramsB": 4.4812,
+      "paramsSource": "https://huggingface.co/kehong/FastVLA-weights/blob/main/fastvla-libero/model.safetensors",
+      "note": "官方配置固定 Dexmal/DM05-libero。读取权重索引，model.vlm 合计 4,967,793,008 项，前缀缓存不使用 671,252,480 项词表输出头和原动作专家。在线策略另有 184,700,984 项。",
+      "paramsEstimated": true,
+      "paramsReferences": [
+        "https://arxiv.org/html/2610.21389",
+        "https://huggingface.co/kehong/FastVLA-weights/blob/main/fastvla-libero/model.safetensors",
+        "https://huggingface.co/Dexmal/DM05-libero",
+        "https://github.com/Garfield-kh/FastVLA/blob/ad69ea0f32595801a015dfbd70fb77876d694752/fastvla/vlm.py",
+        "https://huggingface.co/kehong/FastVLA-weights/blob/main/fastvla-libero/config.json"
+      ]
     },
     "r-waim-plus-3": {
       "source": "https://arxiv.org/html/2612.26898v1",
@@ -1305,7 +1838,17 @@
       "team": "NUDT",
       "date": "2026-12-16",
       "dateSource": "https://arxiv.org/abs/2612.26898v1",
-      "dateKind": "published"
+      "dateKind": "published",
+      "note": "WAIM 由 PAIWorld 初始化共享视频分支。原论文的约 14B 指 PAIWorld 整体。WAIM 的专属动作解码器、状态 MLP 和 VLM 条件均参与推理，存在额外权重。没有锁定 Gemma 3 规格、各解码器投影与 MLP 宽度、视频分支实际保留权重及统计重合范围，无法可信估算完整规模。训练时丢弃部分条件不等于部署时删除参数。",
+      "paramsReferences": [
+        "https://arxiv.org/html/2612.26898v1#S3.T1",
+        "https://arxiv.org/html/2612.26898v1#S3.SS3",
+        "https://arxiv.org/html/2612.26898v1#A1.SS1",
+        "https://arxiv.org/html/2612.26898v1#A2.SS1",
+        "https://arxiv.org/html/2612.26898v1#A2.SS2.p1.1",
+        "https://arxiv.org/html/2606.18375v1#S4.SS1.SSS0.Px1.p1.1",
+        "https://guhuangai.github.io/PAIWorld-Proj/"
+      ]
     },
     "r-lend-hands-pro-7": {
       "source": "https://arxiv.org/html/2612.15069v2",
@@ -1313,7 +1856,20 @@
       "team": "Shanghai AI Lab",
       "date": "2026-12-09",
       "dateSource": "https://arxiv.org/abs/2612.15069v2",
-      "dateKind": "published"
+      "dateKind": "published",
+      "paramsB": 9.128,
+      "note": "按正式下游配置，视频及动作专家权重约 6.21B，冻结 RynnBrain1.1 约 2.213B，Wan2.2 VAE 约 0.705B。按作者配置使用预计算的文本缓存，不计未加载的 UMT5 文本编码器。",
+      "paramsSource": "https://huggingface.co/kevin0002/LendMeYourHands-libero",
+      "paramsEstimated": true,
+      "paramsReferences": [
+        "https://arxiv.org/html/2612.15069v2",
+        "https://huggingface.co/kevin0002/LendMeYourHands-libero",
+        "https://github.com/kevin2000A/LendMeYourHands/blob/50d32a82f4383ba077eeb6bdff31a84ffd605480/configs/posttrain/libero.yaml",
+        "https://github.com/kevin2000A/LendMeYourHands/blob/50d32a82f4383ba077eeb6bdff31a84ffd605480/docs/checkpoints.md",
+        "https://huggingface.co/Alibaba-DAMO-Academy/RynnBrain1.1-2B",
+        "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B",
+        "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B/blob/main/Wan2.2_VAE.pth"
+      ]
     },
     "r-sana-robot-pro-1": {
       "source": "https://arxiv.org/html/2611.28943v1",
@@ -1332,7 +1888,18 @@
       "team": "HIT Shenzhen",
       "date": "2026-11-18",
       "dateSource": "https://arxiv.org/abs/2611.23803v2",
-      "dateKind": "published"
+      "dateKind": "published",
+      "paramsB": 11.19,
+      "note": "CoT-WAM 训练配置与代码使用 Qwen3-VL、视频专家和动作专家。作者 LIBERO 权重头内去重张量合计约 10.485B，另载入 Wan2.2 VAE 约 0.705B。",
+      "paramsSource": "https://huggingface.co/LosMous/CoT-WAM/blob/main/model.pt",
+      "paramsEstimated": true,
+      "paramsReferences": [
+        "https://arxiv.org/html/2611.23803v2",
+        "https://huggingface.co/LosMous/CoT-WAM/blob/main/model.pt",
+        "https://github.com/jhz1192/CoT-WAM",
+        "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B",
+        "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B/blob/main/Wan2.2_VAE.pth"
+      ]
     },
     "r-gam-v1-libero-pro-ours": {
       "source": "https://arxiv.org/html/2609.23863v1",
@@ -1340,7 +1907,21 @@
       "team": "Northwestern",
       "date": "2026-09-20",
       "dateSource": "https://arxiv.org/abs/2609.23863",
-      "dateKind": "published"
+      "dateKind": "published",
+      "paramsB": 1.484,
+      "note": "作者 LIBERO-PRO 版本评测默认 text_slots=table、lang_mode=none。WildDet3D 与单个多任务策略公开权重分别约 1.182B 与 0.302B，按两者之和估算。官方配置使用模拟器深度作为检测器输入。",
+      "paramsSource": "https://huggingface.co/gehaozhang/gam-libero-pro",
+      "paramsEstimated": true,
+      "inputs": [
+        "深度"
+      ],
+      "inputSource": "https://github.com/GehaoZhang6/Grounded-Action-Model/blob/7c061b90fd7dcf9a85cba000969f3907f47cdbc1/configs/libero_pro.yaml",
+      "paramsReferences": [
+        "https://arxiv.org/html/2609.23863v1",
+        "https://huggingface.co/gehaozhang/gam-libero-pro",
+        "https://github.com/GehaoZhang6/Grounded-Action-Model/blob/7c061b90fd7dcf9a85cba000969f3907f47cdbc1/configs/libero_pro.yaml",
+        "https://github.com/GehaoZhang6/Grounded-Action-Model/blob/7c061b90fd7dcf9a85cba000969f3907f47cdbc1/benchmarks/libero_pro/eval.py"
+      ]
     }
   },
   "robotwin2": {
@@ -1350,7 +1931,15 @@
       "source": "https://huggingface.co/NoematrixTeam/Noe-0-Preview-RoboTwin2.0#training",
       "date": "2026-12-02",
       "dateSource": "https://robotwin-platform.github.io/data/robotwin_leaderboard.json",
-      "dateKind": "listed"
+      "dateKind": "listed",
+      "paramsB": 18.424,
+      "paramsSource": "https://huggingface.co/NoematrixTeam/Noe-0-Preview-RoboTwin2.0",
+      "note": "按作者指定的 posttrained.pt 去除分片填充后统计视频、动作及本体感知模块。权重合计 18,424,103,920 个参数。",
+      "paramsReferences": [
+        "https://huggingface.co/NoematrixTeam/Noe-0-Preview-RoboTwin2.0",
+        "https://huggingface.co/NoematrixTeam/Noe-0-Preview-RoboTwin2.0/tree/ab85ad43fa28a189445c96a11eef6147c6223838",
+        "https://huggingface.co/NoematrixTeam/Noe-0-Preview-RoboTwin2.0#training"
+      ]
     },
     "HumanWAM-Goal": {
       "type": "WAM",
@@ -1364,7 +1953,15 @@
       "inputs": [
         "目标图像"
       ],
-      "inputSource": "https://robotwin-platform.github.io/data/robotwin_leaderboard.json"
+      "inputSource": "https://robotwin-platform.github.io/data/robotwin_leaderboard.json",
+      "paramsB": 14.69,
+      "paramsSource": "https://huggingface.co/DAGroup-PKU/HumanWAM-Goal-RoboTwin",
+      "note": "RoboTwin Goal 版的六个 Transformer 分片与 VAE 编码器合计，未计外部目标图生成服务。权重合计 14,689,858,451 个参数。",
+      "paramsReferences": [
+        "https://huggingface.co/DAGroup-PKU/HumanWAM-Goal-RoboTwin",
+        "https://huggingface.co/DAGroup-PKU/HumanWAM-Goal-RoboTwin/tree/aba630f926a8aaab994ac7a7b232b54036b7a3c0",
+        "https://arxiv.org/html/2611.06817v2"
+      ]
     },
     "CloudRobo-WM": {
       "type": "WAM",
@@ -1372,7 +1969,18 @@
       "source": "https://github.com/Barry-Liang/CloudRobo-WM",
       "date": "2026-11-15",
       "dateSource": "https://robotwin-platform.github.io/data/robotwin_leaderboard.json",
-      "dateKind": "listed"
+      "dateKind": "listed",
+      "paramsB": 7.07,
+      "paramsSource": "https://github.com/XPolicyLab/XPolicyLab/blob/main/policy/CloudRobo_WM/weights_manifest.json",
+      "paramsEstimated": true,
+      "note": "XPolicyLab 的实测 BF16 主策略文件共 14,133,497,088 字节，按每参数 2 字节估算约 7.07B，含微量文件头。外置 VAE、文本与 DINO 编码器另载。",
+      "team": "华为云 CloudRobo",
+      "teamSource": "https://github.com/Barry-Liang/CloudRobo-WM/blob/main/Cloudrobo_WM_20261113.pdf",
+      "paramsReferences": [
+        "https://github.com/XPolicyLab/XPolicyLab/blob/main/policy/CloudRobo_WM/weights_manifest.json",
+        "https://github.com/XPolicyLab/XPolicyLab/blob/main/policy/CloudRobo_WM/README.md",
+        "https://github.com/Barry-Liang/CloudRobo-WM/blob/main/Cloudrobo_WM_20261113.pdf#page=15"
+      ]
     },
     "Motubrain 2.0": {
       "type": "WAM",
@@ -1393,10 +2001,19 @@
       "type": "WAM",
       "training": "C",
       "source": "https://robofyi.com/models/awomo-0-6",
-      "note": "类型根据 RoboFYI 对 0.6 版的公开描述整理。",
+      "note": "AP338 的 EMA 变换器、本体感知编码器与 LoRA 权重合计 4,008,287,232 个参数。另载外部冻结编码器，不计入策略权重。",
       "date": "2026-11-14",
       "dateSource": "https://robotwin-platform.github.io/data/robotwin_leaderboard.json",
-      "dateKind": "listed"
+      "dateKind": "listed",
+      "paramsB": 4.008,
+      "paramsSource": "https://huggingface.co/QZWang/Awomo-0.6-RoboTwin-AP338",
+      "paramsEstimated": true,
+      "paramsReferences": [
+        "https://huggingface.co/QZWang/Awomo-0.6-RoboTwin-AP338",
+        "https://huggingface.co/QZWang/Awomo-0.6-RoboTwin-AP338/tree/9b1ff0d9788767388e54e0deefd80ae6395cb505",
+        "https://huggingface.co/QZWang/Awomo-0.6-RoboTwin-AP338/blob/main/config.yaml",
+        "https://robofyi.com/models/awomo-0-6"
+      ]
     },
     "GO-3 Nano Preview": {
       "type": "WAM",
@@ -1404,7 +2021,21 @@
       "source": "https://github.com/XPolicyLab/XPolicyLab/blob/main/policy/GO_3_Nano_preview/model.py",
       "date": "2026-10-25",
       "dateSource": "https://robotwin-platform.github.io/data/robotwin_leaderboard.json",
-      "dateKind": "listed"
+      "dateKind": "listed",
+      "paramsB": 6.48,
+      "paramsSource": "https://arxiv.org/html/2609.05588v1",
+      "paramsEstimated": true,
+      "note": "按与 GO-3 配置吻合的 GE-Act 2.0 架构估算。表 6 的视频、逆动力学及视觉语言模块合计 5.79B。按第 3 节将 DC-AE 的潜通道由 128 扩到 512，假设其余结构不变，含完整编解码器约 6.48B。两份官方 DC-AE F64C128 权重均为 676,908,940 个参数。编码输出与解码输入两个 3×3 卷积增加 2×2048×384×9+384 个参数，CoAE 约 0.691B。若仅保留编码器约 6.06B。",
+      "paramsReferences": [
+        "https://github.com/XPolicyLab/XPolicyLab/blob/main/policy/GO_3_Nano_preview/README.md",
+        "https://arxiv.org/html/2609.05588v1",
+        "https://github.com/XPolicyLab/XPolicyLab/blob/main/policy/GO_3_Nano_preview/configs/checkpoint/action_config.json",
+        "https://github.com/XPolicyLab/XPolicyLab/blob/main/policy/GO_3_Nano_preview/configs/checkpoint/video_config.json",
+        "https://huggingface.co/mit-han-lab/dc-ae-f64c128-in-1.0-diffusers",
+        "https://huggingface.co/mit-han-lab/dc-ae-f64c128-mix-1.0-diffusers",
+        "https://huggingface.co/mit-han-lab/dc-ae-f64c128-in-1.0-diffusers/blob/main/config.json",
+        "https://github.com/XPolicyLab/XPolicyLab/blob/main/policy/GO_3_Nano_preview/go3_nano_preview/policy_core/model/WAM_policy/ltx_models/transformer_ltx_multiview_vlm_imf_v2.py"
+      ]
     },
     "PrismWAM*": {
       "type": "WAM",
@@ -1434,8 +2065,16 @@
       "teamSource": "https://arxiv.org/html/2610.26813v1",
       "paramsB": 8.4,
       "paramsSource": "https://arxiv.org/html/2611.41351v1",
-      "note": "PICA-WAM 论文表 2 中 82.7% 对应 InternW0-Δ 版。推理移除教师和投影头，参数量沿用 InternW0-Δ。",
-      "paramsEstimated": true
+      "note": "与 InternW0-Δ 的两份上榜权重逐项对齐，1,660 个张量同名同形，均含 6,211,551,888 个策略参数。含外接视觉语言模块的整体规模沿用论文对 InternW0-Δ 的 8.4B 估算。",
+      "paramsEstimated": true,
+      "paramsReferences": [
+        "https://arxiv.org/html/2611.41351v1",
+        "https://huggingface.co/xdzouyd/PICA-WAM/tree/92132e06027f422c13f9eec8fe2795aa30f25ea8",
+        "https://huggingface.co/xdzouyd/PICA-WAM",
+        "https://huggingface.co/InternRobotics/InternW0-Delta-RoboDojo",
+        "https://arxiv.org/html/2610.26813v1",
+        "https://github.com/XPolicyLab/XPolicyLab/blob/main/policy/PICA_WAM/README.md"
+      ]
     },
     "CloudRobo-WM-Preview": {
       "type": "WAM",
@@ -1443,7 +2082,14 @@
       "source": "https://support.huaweicloud.com/cloudrobo_faq/cloudrobo_06_0005.html",
       "date": "2026-10-19",
       "dateSource": "https://robotwin-platform.github.io/data/robotwin_leaderboard.json",
-      "dateKind": "listed"
+      "dateKind": "listed",
+      "note": "10 月预览版的 81.95% 与 11 月正式版的 88.98% 对应不同提交。公开 BF16 清单只锁定正式版，预览版参数尚未核实。",
+      "team": "华为云 CloudRobo",
+      "teamSource": "https://github.com/Barry-Liang/CloudRobo-WM/blob/main/Cloudrobo_WM_20261113.pdf",
+      "paramsReferences": [
+        "https://robotwin-platform.github.io/leaderboard",
+        "https://github.com/XPolicyLab/XPolicyLab/blob/main/policy/CloudRobo_WM/README.md"
+      ]
     },
     "MWA-Phoenix": {
       "type": "WAM",
@@ -1468,7 +2114,11 @@
       "paramsB": 3.35,
       "paramsSource": "https://arxiv.org/html/2611.08156v2#A3.T17",
       "note": "SLA 的空间教师和投影只用于训练。按 La-JEPA 表 17 的 π0.5 实测部署规模估算。",
-      "paramsEstimated": true
+      "paramsEstimated": true,
+      "paramsReferences": [
+        "https://arxiv.org/html/2611.08373v1",
+        "https://arxiv.org/html/2611.08156v2#A3.T17"
+      ]
     },
     "PatchWAM": {
       "type": "WAM",
@@ -1479,10 +2129,20 @@
       "dateKind": "listed",
       "team": "Westlake",
       "teamSource": "https://arxiv.org/html/2609.25961v1",
-      "paramsB": 7.96,
-      "paramsSource": "https://arxiv.org/html/2611.08156v2#A3.T17",
-      "note": "按 PatchWAM 第 3 节及 La-JEPA 表 17 同款组件估算，3.86B FLUX.2、4.02B Qwen3 与 0.08B 自编码器，动作采用无参数编码。",
-      "paramsEstimated": true
+      "paramsB": 7.982,
+      "paramsSource": "https://huggingface.co/QZWang/patchwam-robotwin-c2r-step140000",
+      "note": "79.14% 对应 step_140000.pt，包含 3,875,659,776 个共享视觉动作及本体感知模块参数。按论文配置另载冻结文本编码器和自编码器，约 4.022B 和 0.084B。含三个模块的估计值约 7.982B。",
+      "paramsEstimated": true,
+      "paramsReferences": [
+        "https://huggingface.co/QZWang/patchwam-robotwin-c2r-step140000",
+        "https://huggingface.co/QZWang/patchwam-robotwin-c2r-step140000/tree/9b4029989f527ade1d6a1c7dea3e2283e51f48b6",
+        "https://arxiv.org/html/2609.25961v1",
+        "https://arxiv.org/html/2611.08156v2#A3.T17",
+        "https://arxiv.org/html/2609.25961v1#S3.SS1",
+        "https://huggingface.co/black-forest-labs/FLUX.2-klein-base-4B",
+        "https://huggingface.co/Qwen/Qwen3-4B",
+        "https://huggingface.co/black-forest-labs/FLUX.2-klein-base-4B/blob/main/vae/diffusion_pytorch_model.safetensors"
+      ]
     },
     "ME-Dex-1.0": {
       "type": "WAM",
@@ -1490,7 +2150,17 @@
       "source": "https://arxiv.org/html/2609.21449v2",
       "date": "2026-09-24",
       "dateSource": "https://robotwin-platform.github.io/data/robotwin_leaderboard.json",
-      "dateKind": "listed"
+      "dateKind": "listed",
+      "paramsB": 6.279,
+      "paramsSource": "https://huggingface.co/liuxuetao/ME-Dex-1.0-RoboTwin-Clean2Random-Leaderboard",
+      "note": "同系列 80.4% 与 82.5% 的两份策略权重均约 6.28B，按前者估计 78.85% 所用的三专家模型，外部触觉编解码器另计。权重合计 6,279,430,734 个参数。",
+      "paramsEstimated": true,
+      "paramsReferences": [
+        "https://huggingface.co/liuxuetao/ME-Dex-1.0-RoboTwin-Clean2Random-Leaderboard",
+        "https://huggingface.co/liuxuetao/ME-Dex-1.0-RoboTwin-Clean2Random-Leaderboard/tree/816335b5ba24b1838161a952caf7effb10e031ac",
+        "https://github.com/XPolicyLab/XPolicyLab/blob/main/policy/ME_Dex_1_0/README.md",
+        "https://arxiv.org/html/2609.21449v2"
+      ]
     },
     "EWAM": {
       "type": "WAM",
@@ -1500,7 +2170,15 @@
       "dateSource": "https://robotwin-platform.github.io/data/robotwin_leaderboard.json",
       "dateKind": "listed",
       "team": "中山大学",
-      "teamSource": "https://arxiv.org/html/2609.39973"
+      "teamSource": "https://arxiv.org/html/2609.39973",
+      "paramsB": 8.524,
+      "paramsSource": "https://huggingface.co/HaoWang00/EWAM",
+      "note": "按 robotwin-c2r 的模型状态统计视频、视觉语言、动作及交互模块，忽略分片填充。权重合计 8,524,035,280 个参数。",
+      "paramsReferences": [
+        "https://huggingface.co/HaoWang00/EWAM",
+        "https://huggingface.co/HaoWang00/EWAM/tree/0211c7cb599e19ff28efea1af7bb7cb4b8d3bcfd",
+        "https://github.com/XPolicyLab/XPolicyLab/blob/main/policy/EWAM/README.md"
+      ]
     },
     "ViGAR": {
       "type": "WAM",
@@ -1510,7 +2188,16 @@
       "dateSource": "https://robotwin-platform.github.io/data/robotwin_leaderboard.json",
       "dateKind": "listed",
       "team": "PKU",
-      "teamSource": "https://arxiv.org/html/2610.02368v1"
+      "teamSource": "https://arxiv.org/html/2610.02368v1",
+      "paramsB": 30.346,
+      "paramsSource": "https://huggingface.co/DAGroup-PKU/ViGAR",
+      "note": "两份 DCP 张量形状表分别给出 15.173B 策略与 15.173B 子目标规划器。权重合计 30,346,277,248 个参数。",
+      "paramsReferences": [
+        "https://huggingface.co/DAGroup-PKU/ViGAR",
+        "https://huggingface.co/DAGroup-PKU/ViGAR/tree/a2cfab3df41f158ff135fd9544f369f29fdaadd3",
+        "https://github.com/XPolicyLab/XPolicyLab/blob/main/policy/ViGAR/README.md",
+        "https://arxiv.org/html/2610.02368v1"
+      ]
     },
     "UniWAM": {
       "type": "WAM",
@@ -1550,7 +2237,12 @@
       "dateSource": "https://robotwin-platform.github.io/data/robotwin_leaderboard.json",
       "dateKind": "listed",
       "paramsSource": "https://huggingface.co/open-gigaai/GigaBrain-0.7-3.5B-Base",
-      "paramsEstimated": true
+      "paramsEstimated": true,
+      "paramsReferences": [
+        "https://huggingface.co/open-gigaai/GigaBrain-0.7-3.5B-Base",
+        "https://huggingface.co/open-gigaai/GigaBrain-0.7-3.5B-Base/tree/2936d6f263279a58d4f9153b2efa597812c194cb",
+        "https://arxiv.org/html/2612.40796v1"
+      ]
     },
     "WorldLA": {
       "type": "VLA",
@@ -1562,7 +2254,12 @@
       "dateKind": "listed",
       "paramsB": 3.35,
       "paramsSource": "https://github.com/XPolicyLab/XPolicyLab/blob/main/policy/WorldLA/README.md",
-      "paramsEstimated": true
+      "paramsEstimated": true,
+      "paramsReferences": [
+        "https://huggingface.co/xhx0327/WorldLA-100k-decay-full",
+        "https://huggingface.co/xhx0327/WorldLA-100k-decay-full/tree/6677aec8da5003613a7eaba5831ab9b76eba5dea",
+        "https://github.com/XPolicyLab/XPolicyLab/blob/main/policy/WorldLA/README.md"
+      ]
     },
     "WorldScape Policy 2.0": {
       "type": "WAM",
@@ -1571,10 +2268,16 @@
       "date": "2026-09-24",
       "dateSource": "https://robotwin-platform.github.io/data/robotwin_leaderboard.json",
       "dateKind": "listed",
-      "paramsB": 9,
-      "paramsSource": "https://arxiv.org/html/2607.18840v1",
-      "note": "按论文配置估算，4B 潜在推理模块和 5B 视频动作共享模型，未计小型编解码头。",
-      "paramsEstimated": true
+      "paramsB": 17.697,
+      "paramsSource": "https://huggingface.co/manifoldai-research/WorldScape-Policy-2",
+      "note": "按官方适配器默认 Auto 路径的 C2R Auto 权重估算，含自动与交互路由、动作策略及视觉记忆。Interactive 单独版本为 12.624B。权重合计 17,696,577,021 个参数。",
+      "paramsEstimated": true,
+      "paramsReferences": [
+        "https://huggingface.co/manifoldai-research/WorldScape-Policy-2",
+        "https://huggingface.co/manifoldai-research/WorldScape-Policy-2/tree/d2d65c3b955e5002b1913091a4ea5f4a54bc3ee2",
+        "https://github.com/XPolicyLab/XPolicyLab/blob/main/policy/WorldScape_Policy_2/deploy.yml",
+        "https://arxiv.org/html/2612.40796v1"
+      ]
     },
     "4D-WAM": {
       "type": "WAM",
@@ -1606,10 +2309,14 @@
       "type": "VLA",
       "training": "C",
       "source": "https://www.jushenhome.com/news_d.php?id=1771",
-      "note": "按公开报道的几何教师监督 VLA 结构归类。",
+      "note": "榜单 9 月 1 日单列 OLA-Geo，未披露推理权重或基座型号。11 月发布的 SLA 使用 π0.5，尚无来源确认两版共用推理网络。",
       "date": "2026-09-01",
       "dateSource": "https://robotwin-platform.github.io/data/robotwin_leaderboard.json",
-      "dateKind": "listed"
+      "dateKind": "listed",
+      "paramsReferences": [
+        "https://robotwin-platform.github.io/leaderboard",
+        "https://arxiv.org/html/2611.08373v1"
+      ]
     },
     "Spatial Forcing": {
       "type": "VLA",
@@ -1619,7 +2326,14 @@
       "teamSource": "https://spatial-forcing.github.io/",
       "date": "2026-08-17",
       "dateSource": "https://robotwin-platform.github.io/data/robotwin_leaderboard.json",
-      "dateKind": "listed"
+      "dateKind": "listed",
+      "note": "作者公开了 π0 和 OpenVLA 等不同实现，RoboDojo 配置使用 π0.5。RoboTwin 的 51.96% 未注明权重，不能按其他榜的版本计数。",
+      "paramsReferences": [
+        "https://robotwin-platform.github.io/leaderboard",
+        "https://github.com/OpenHelix-Team/Spatial-Forcing/tree/master/openpi-SF",
+        "https://github.com/OpenHelix-Team/Spatial-Forcing/tree/master/openvla-SF",
+        "https://github.com/XPolicyLab/XPolicyLab/blob/main/policy/Spatial_Forcing/deploy.yml"
+      ]
     },
     "X-WAM": {
       "type": "WAM",
@@ -1629,7 +2343,17 @@
       "teamSource": "https://arxiv.org/html/2604.26694v1",
       "date": "2026-08-10",
       "dateSource": "https://robotwin-platform.github.io/data/robotwin_leaderboard.json",
-      "dateKind": "listed"
+      "dateKind": "listed",
+      "paramsB": 13.061,
+      "paramsSource": "https://huggingface.co/sharinka0715/X-WAM-checkpoints",
+      "note": "RoboTwin SFT 权重按参数名去重，含 6.675B 视频动作网络、5.681B 文本编码器和 0.705B VAE。未计固定归一化常量。权重合计 13,060,510,650 个参数。",
+      "paramsEstimated": true,
+      "paramsReferences": [
+        "https://huggingface.co/sharinka0715/X-WAM-checkpoints",
+        "https://huggingface.co/sharinka0715/X-WAM-checkpoints/tree/bb6fd1643cfa8bdc751612a7ace0bd8062a8917a",
+        "https://arxiv.org/html/2604.26694v1",
+        "https://arxiv.org/html/2612.40796v1"
+      ]
     },
     "X-VLA": {
       "type": "VLA",
@@ -1656,7 +2380,11 @@
       "paramsB": 4.16,
       "paramsSource": "https://arxiv.org/html/2602.11236v1",
       "note": "按论文列出的 4B 视觉语言模型与 0.16B DiT 动作模块合计。",
-      "paramsEstimated": true
+      "paramsEstimated": true,
+      "paramsReferences": [
+        "https://arxiv.org/html/2602.11236v1",
+        "https://arxiv.org/html/2612.40796v1"
+      ]
     },
     "EventVLA": {
       "type": "VLA",
@@ -1666,7 +2394,17 @@
       "teamSource": "https://ganlin-yang.github.io/EventVLA.github.io/",
       "date": "2026-08-10",
       "dateSource": "https://robotwin-platform.github.io/data/robotwin_leaderboard.json",
-      "dateKind": "listed"
+      "dateKind": "listed",
+      "paramsB": 4.899,
+      "paramsSource": "https://huggingface.co/ganlinyang/EventVLA",
+      "note": "按作者 RoboTwin-MeM 版估算，含视觉语言模型、动作头和关键帧头，已去除观测计数器。该版和榜单任务集不同。权重合计 4,898,994,703 个参数。",
+      "paramsEstimated": true,
+      "paramsReferences": [
+        "https://huggingface.co/ganlinyang/EventVLA",
+        "https://huggingface.co/ganlinyang/EventVLA/tree/55f0f3466c471ea7cf5c91248627d4256dd2e00a",
+        "https://arxiv.org/html/2606.20092v1",
+        "https://github.com/XPolicyLab/XPolicyLab/blob/main/policy/EventVLA/README.md"
+      ]
     },
     "Xiaomi Robotics-0": {
       "type": "VLA",
@@ -1702,7 +2440,18 @@
       "teamSource": "https://arxiv.org/html/2509.00576v1",
       "date": "2026-08-17",
       "dateSource": "https://robotwin-platform.github.io/data/robotwin_leaderboard.json",
-      "dateKind": "listed"
+      "dateKind": "listed",
+      "paramsB": 3.239,
+      "paramsSource": "https://huggingface.co/OpenGalaxea/G0-VLA",
+      "note": "按 G0_3B_base.pt 估算，含联合模型、视觉塔及动作编解码器。适配器默认 G0Plus 的同容量权重为 3,239,171,838 个参数。权重合计 3,239,203,594 个参数。",
+      "paramsEstimated": true,
+      "paramsReferences": [
+        "https://huggingface.co/OpenGalaxea/G0-VLA",
+        "https://huggingface.co/OpenGalaxea/G0-VLA/tree/d24d4d154e43e3c1f87a0633438729005b2bcc31",
+        "https://arxiv.org/html/2509.00576v1",
+        "https://github.com/XPolicyLab/XPolicyLab/blob/main/policy/GalaxeaVLA/train.sh",
+        "https://arxiv.org/html/2612.40796v1"
+      ]
     },
     "Discrete Forcing": {
       "type": "VLA",
@@ -1721,15 +2470,19 @@
       "type": "WAM",
       "training": "C",
       "source": "https://serene-sivy.github.io/aha-wam/static/aha-wam.pdf#page=15",
-      "paramsB": 7.23,
-      "note": "据附录 A 合计，视频 4.99B、动作 1.02B、记忆与路由 1.22B。",
+      "paramsB": 7.349,
+      "note": "RoboTwin 标准版 robotwin_ahawam.pt，含视频动作专家、记忆编辑和查询投影，未计 Flash 变体。权重合计 7,349,428,556 个参数。",
       "team": "上海交通大学",
       "teamSource": "https://arxiv.org/html/2606.09811v1",
       "date": "2026-08-10",
       "dateSource": "https://robotwin-platform.github.io/data/robotwin_leaderboard.json",
       "dateKind": "listed",
-      "paramsSource": "https://serene-sivy.github.io/aha-wam/static/aha-wam.pdf#page=15",
-      "paramsEstimated": true
+      "paramsSource": "https://huggingface.co/SereneC/AHA-WAM-RoboTwin2.0",
+      "paramsReferences": [
+        "https://huggingface.co/SereneC/AHA-WAM-RoboTwin2.0",
+        "https://huggingface.co/SereneC/AHA-WAM-RoboTwin2.0/tree/8a82a6d25d89f64198b2f534fa7bdd9d1888b1de",
+        "https://serene-sivy.github.io/aha-wam/static/aha-wam.pdf#page=15"
+      ]
     },
     "π0": {
       "type": "VLA",
@@ -1773,7 +2526,11 @@
       "paramsB": 7.79,
       "paramsSource": "https://arxiv.org/html/2611.08156v2#A3.T17",
       "note": "参考 La-JEPA 表 17 实测的 StarVLA 交叉注意力 DiT 版本，具体提交权重未单列。",
-      "paramsEstimated": true
+      "paramsEstimated": true,
+      "paramsReferences": [
+        "https://github.com/XPolicyLab/XPolicyLab/blob/main/policy/StarVLA/README.md",
+        "https://arxiv.org/html/2611.08156v2#A3.T17"
+      ]
     },
     "RDT": {
       "type": "VLA",
@@ -1821,35 +2578,58 @@
       "type": "智能体",
       "date": "2026-11-30",
       "dateSource": "https://robodojo-benchmark.com/leaderboard?bench=sim",
-      "dateKind": "listed"
+      "dateKind": "listed",
+      "note": "官网将 HexaShell 标为 Agent，使用 GPT-6.2 Astra。该版未披露完整参数量，无法由调用次数或评分换算。",
+      "paramsReferences": [
+        "https://robodojo-benchmark.com/leaderboard?bench=sim"
+      ]
     },
     "HyperBrain-RSI": {
       "source": "https://robodojo-benchmark.com/leaderboard?bench=sim",
       "type": "智能体",
       "date": "2026-12-15",
       "dateSource": "https://robodojo-benchmark.com/leaderboard?bench=sim",
-      "dateKind": "listed"
+      "dateKind": "listed",
+      "team": "Hyperplane Robotics",
+      "note": "官网将 HyperBrain-RSI 标为 Agent，使用 GPT-6.2 Astra。该版未披露完整参数量，无法由调用次数或评分换算。",
+      "paramsReferences": [
+        "https://robodojo-benchmark.com/leaderboard?bench=sim"
+      ]
     },
     "HERON-WorldRUA": {
       "source": "https://robodojo-benchmark.com/leaderboard?bench=sim",
       "type": "智能体",
       "date": "2026-12-15",
       "dateSource": "https://robodojo-benchmark.com/leaderboard?bench=sim",
-      "dateKind": "listed"
+      "dateKind": "listed",
+      "team": "SCALABOT",
+      "note": "官网将 HERON-WorldRUA 标为 Agent，使用 GPT-6.2 Astra。该版未披露完整参数量，无法由调用次数或评分换算。",
+      "paramsReferences": [
+        "https://robodojo-benchmark.com/leaderboard?bench=sim"
+      ]
     },
     "KnowinAgent-Uni Lite": {
       "source": "https://robodojo-benchmark.com/leaderboard?bench=sim",
       "type": "智能体",
       "date": "2026-12-17",
       "dateSource": "https://robodojo-benchmark.com/leaderboard?bench=sim",
-      "dateKind": "listed"
+      "dateKind": "listed",
+      "team": "KNOWIN",
+      "note": "官网将 KnowinAgent-Uni Lite 标为 Agent，使用 GPT-6.3 Astra。该版未披露完整参数量，无法由调用次数或评分换算。",
+      "paramsReferences": [
+        "https://robodojo-benchmark.com/leaderboard?bench=sim"
+      ]
     },
     "Mibot-RUA": {
       "source": "https://robodojo-benchmark.com/leaderboard?bench=sim",
       "type": "智能体",
       "date": "2026-11-26",
       "dateSource": "https://robodojo-benchmark.com/leaderboard?bench=sim",
-      "dateKind": "listed"
+      "dateKind": "listed",
+      "note": "官网将 Mibot-RUA 标为 Agent，使用 GPT-6 Astra。该版未披露完整参数量，无法由调用次数或评分换算。",
+      "paramsReferences": [
+        "https://robodojo-benchmark.com/leaderboard?bench=sim"
+      ]
     },
     "PyRUA-REAL": {
       "source": "https://robodojo-benchmark.com/leaderboard?bench=sim",
@@ -1858,63 +2638,103 @@
       "dateSource": "https://robodojo-benchmark.com/leaderboard?bench=sim",
       "dateKind": "listed",
       "team": "PKU",
-      "teamSource": "https://robodojo-benchmark.com/leaderboard?bench=sim"
+      "teamSource": "https://robodojo-benchmark.com/leaderboard?bench=sim",
+      "note": "官网将 PyRUA-REAL 标为 Agent，使用 GPT-6 Astra。该版未披露完整参数量，无法由调用次数或评分换算。",
+      "paramsReferences": [
+        "https://robodojo-benchmark.com/leaderboard?bench=sim"
+      ]
     },
     "BennuFork": {
       "source": "https://robodojo-benchmark.com/leaderboard?bench=sim",
       "type": "智能体",
       "date": "2026-12-01",
       "dateSource": "https://robodojo-benchmark.com/leaderboard?bench=sim",
-      "dateKind": "listed"
+      "dateKind": "listed",
+      "team": "RoboScience",
+      "note": "BennuFork 使用 MiMo-V2.6-Pro；公开模型卡对应 Pro-RL 版本，无法确认与提交中使用的服务端版本一致。",
+      "paramsReferences": [
+        "https://robodojo-benchmark.com/leaderboard?bench=sim",
+        "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL"
+      ]
     },
     "SOLVE": {
       "source": "https://robodojo-benchmark.com/leaderboard?bench=sim",
       "type": "智能体",
       "date": "2026-11-14",
       "dateSource": "https://robodojo-benchmark.com/leaderboard?bench=sim",
-      "dateKind": "listed"
+      "dateKind": "listed",
+      "note": "官网将 SOLVE 标为 Agent，使用 GPT-6 Astra。该版未披露完整参数量，无法由调用次数或评分换算。",
+      "paramsReferences": [
+        "https://robodojo-benchmark.com/leaderboard?bench=sim"
+      ]
     },
     "ME_Brain_RSI": {
       "source": "https://robodojo-benchmark.com/leaderboard?bench=sim",
       "type": "智能体",
       "date": "2026-12-01",
       "dateSource": "https://robodojo-benchmark.com/leaderboard?bench=sim",
-      "dateKind": "listed"
+      "dateKind": "listed",
+      "note": "官网将 ME_Brain_RSI 标为 Agent，使用 GPT-6 Astra。该版未披露完整参数量，无法由调用次数或评分换算。",
+      "paramsReferences": [
+        "https://robodojo-benchmark.com/leaderboard?bench=sim"
+      ]
     },
     "RPent-HarnessVLA": {
       "source": "https://robodojo-benchmark.com/leaderboard?bench=sim",
       "type": "智能体",
       "date": "2026-12-14",
       "dateSource": "https://robodojo-benchmark.com/leaderboard?bench=sim",
-      "dateKind": "listed"
+      "dateKind": "listed",
+      "note": "官网记录为 Agent 与 WAM 组合。使用 GPT-6.2 Astra 规划，未公开完整系统的权重规模。",
+      "paramsReferences": [
+        "https://robodojo-benchmark.com/leaderboard?bench=sim"
+      ]
     },
     "SOLVE-Base": {
       "source": "https://robodojo-benchmark.com/leaderboard?bench=sim",
       "type": "智能体",
       "date": "2026-12-15",
       "dateSource": "https://robodojo-benchmark.com/leaderboard?bench=sim",
-      "dateKind": "listed"
+      "dateKind": "listed",
+      "note": "官网将 SOLVE-Base 标为 Agent，使用 GPT-6.2 Astra。该版未披露完整参数量，无法由调用次数或评分换算。",
+      "paramsReferences": [
+        "https://robodojo-benchmark.com/leaderboard?bench=sim"
+      ]
     },
     "Q0-Preview": {
       "source": "https://robodojo-benchmark.com/leaderboard?bench=sim",
       "type": "智能体",
       "date": "2026-10-30",
       "dateSource": "https://robodojo-benchmark.com/leaderboard?bench=sim",
-      "dateKind": "listed"
+      "dateKind": "listed",
+      "team": "Qoo Tech",
+      "note": "官网将 Q0-Preview 标为 Agent，使用 Claude Opus 5.5。该版未披露完整参数量，无法由调用次数或评分换算。",
+      "paramsReferences": [
+        "https://robodojo-benchmark.com/leaderboard?bench=sim"
+      ]
     },
     "Ghost Bot": {
       "source": "https://robodojo-benchmark.com/leaderboard?bench=sim",
       "type": "智能体",
       "date": "2026-12-21",
       "dateSource": "https://robodojo-benchmark.com/leaderboard?bench=sim",
-      "dateKind": "listed"
+      "dateKind": "listed",
+      "note": "官网将 Ghost Bot 标为 Agent，使用 GPT-6.2 Sol。该版未披露完整参数量，无法由调用次数或评分换算。",
+      "paramsReferences": [
+        "https://robodojo-benchmark.com/leaderboard?bench=sim"
+      ]
     },
     "Agent-as-Policy": {
       "source": "https://robodojo-benchmark.com/leaderboard?bench=sim",
       "type": "智能体",
       "date": "2026-11-14",
       "dateSource": "https://robodojo-benchmark.com/leaderboard?bench=sim",
-      "dateKind": "listed"
+      "dateKind": "listed",
+      "team": "Realworld Labs",
+      "note": "官网将 Agent-as-Policy 标为 Agent，使用 GPT-6 Astra。该版未披露完整参数量，无法由调用次数或评分换算。",
+      "paramsReferences": [
+        "https://robodojo-benchmark.com/leaderboard?bench=sim"
+      ]
     },
     "Riemann-RUA": {
       "source": "https://robodojo-benchmark.com/leaderboard?bench=sim",
@@ -1931,14 +2751,23 @@
       "type": "智能体",
       "date": "2026-10-27",
       "dateSource": "https://robodojo-benchmark.com/leaderboard?bench=sim",
-      "dateKind": "listed"
+      "dateKind": "listed",
+      "note": "Agent 与 WAM 联合提交，Qwen3.5-2B 仅为语言组件。适配器还依赖 VAE 和视频动作权重。",
+      "paramsReferences": [
+        "https://github.com/XPolicyLab/XPolicyLab/blob/main/policy/GO_3_Nano_preview/README.md",
+        "https://robodojo-benchmark.com/leaderboard?bench=sim"
+      ]
     },
     "SenseNova-RoboRSI": {
       "source": "https://robodojo-benchmark.com/leaderboard?bench=sim",
       "type": "智能体",
       "date": "2026-11-14",
       "dateSource": "https://robodojo-benchmark.com/leaderboard?bench=sim",
-      "dateKind": "listed"
+      "dateKind": "listed",
+      "note": "官网记录为 Agent 与 VLA 组合。使用 GPT-6 Astra 规划，未公开完整系统的权重规模。",
+      "paramsReferences": [
+        "https://robodojo-benchmark.com/leaderboard?bench=sim"
+      ]
     },
     "PyRUA-Lean": {
       "source": "https://robodojo-benchmark.com/leaderboard?bench=sim",
@@ -1947,14 +2776,22 @@
       "dateSource": "https://robodojo-benchmark.com/leaderboard?bench=sim",
       "dateKind": "listed",
       "team": "PKU",
-      "teamSource": "https://robodojo-benchmark.com/leaderboard?bench=sim"
+      "teamSource": "https://robodojo-benchmark.com/leaderboard?bench=sim",
+      "note": "官网将 PyRUA-Lean 标为 Agent，使用 GPT-6 Astra。该版未披露完整参数量，无法由调用次数或评分换算。",
+      "paramsReferences": [
+        "https://robodojo-benchmark.com/leaderboard?bench=sim"
+      ]
     },
     "HexaShell-Preview": {
       "source": "https://robodojo-benchmark.com/leaderboard?bench=sim",
       "type": "智能体",
       "date": "2026-10-20",
       "dateSource": "https://robodojo-benchmark.com/leaderboard?bench=sim",
-      "dateKind": "listed"
+      "dateKind": "listed",
+      "note": "官网将 HexaShell-Preview 标为 Agent，使用 GPT-6 Astra。该版未披露完整参数量，无法由调用次数或评分换算。",
+      "paramsReferences": [
+        "https://robodojo-benchmark.com/leaderboard?bench=sim"
+      ]
     },
     "PhysBrain-1.5-VLA-3B": {
       "source": "https://robodojo-benchmark.com/leaderboard",
@@ -1971,14 +2808,23 @@
       "type": "智能体",
       "date": "2026-11-14",
       "dateSource": "https://robodojo-benchmark.com/leaderboard?bench=sim",
-      "dateKind": "listed"
+      "dateKind": "listed",
+      "note": "榜单只标注 JoyAI-VL，无法确定是 284B Preview 或其他版本。",
+      "paramsReferences": [
+        "https://robodojo-benchmark.com/leaderboard?bench=sim",
+        "https://research.joyai.com/joyai-vl"
+      ]
     },
     "WorldScape-R²SI": {
       "source": "https://robodojo-benchmark.com/leaderboard?bench=sim",
       "type": "智能体",
       "date": "2026-10-17",
       "dateSource": "https://robodojo-benchmark.com/leaderboard?bench=sim",
-      "dateKind": "listed"
+      "dateKind": "listed",
+      "note": "官网记录为 Agent 与 WAM 组合。使用 GPT-6 Astra 规划，未公开完整系统的权重规模。",
+      "paramsReferences": [
+        "https://robodojo-benchmark.com/leaderboard?bench=sim"
+      ]
     },
     "GigaBrain-0.8-WAM-Preview": {
       "source": "https://robodojo-benchmark.com/leaderboard?bench=sim",
@@ -1989,7 +2835,12 @@
       "paramsB": 12.495,
       "paramsSource": "https://huggingface.co/open-gigaai/GigaBrain-0.8-WAM-RoboDojo-Sim",
       "note": "预览版参考同系列 RoboDojo-Sim 权重，按 Hugging Face Safetensors 收录的 12,494,779,732 个参数折算。",
-      "paramsEstimated": true
+      "paramsEstimated": true,
+      "paramsReferences": [
+        "https://huggingface.co/open-gigaai/GigaBrain-0.8-WAM-RoboDojo-Sim",
+        "https://huggingface.co/open-gigaai/GigaBrain-0.8-WAM-RoboDojo-Sim/tree/5712c6f6800c470f29357509e3b0c97843dd5e80",
+        "https://robodojo-benchmark.com/leaderboard?bench=sim"
+      ]
     },
     "WALL-WM-2.0-Preview": {
       "source": "https://robodojo-benchmark.com/leaderboard?bench=sim",
@@ -2000,7 +2851,12 @@
       "paramsB": 6.385,
       "paramsSource": "https://huggingface.co/x-square-robot/wall-wm-2.0-robodojo",
       "note": "预览版参考同系列 RoboDojo 权重，按 Hugging Face Safetensors 收录的 6,385,163,002 个参数折算。",
-      "paramsEstimated": true
+      "paramsEstimated": true,
+      "paramsReferences": [
+        "https://huggingface.co/x-square-robot/wall-wm-2.0-robodojo",
+        "https://huggingface.co/x-square-robot/wall-wm-2.0-robodojo/tree/6d085debdff151dd0e249a019e02f3df64db979b",
+        "https://robodojo-benchmark.com/leaderboard?bench=sim"
+      ]
     },
     "Era0": {
       "source": "https://robodojo-benchmark.com/leaderboard?bench=sim",
@@ -2017,21 +2873,38 @@
       "type": "智能体",
       "date": "2026-12-16",
       "dateSource": "https://robodojo-benchmark.com/leaderboard?bench=sim",
-      "dateKind": "listed"
+      "dateKind": "listed",
+      "team": "Yaowu Tech",
+      "note": "官网将 ActBridge v1.0 标为 Agent，使用 GPT-6.2 Sol。该版未披露完整参数量，无法由调用次数或评分换算。",
+      "paramsReferences": [
+        "https://robodojo-benchmark.com/leaderboard?bench=sim"
+      ]
     },
     "EmbodiedEvo": {
       "source": "https://robodojo-benchmark.com/leaderboard?bench=sim",
       "type": "智能体",
       "date": "2026-10-14",
       "dateSource": "https://robodojo-benchmark.com/leaderboard?bench=sim",
-      "dateKind": "listed"
+      "dateKind": "listed",
+      "note": "官网将 EmbodiedEvo 标为 Agent，使用 GPT-6 Astra。该版未披露完整参数量，无法由调用次数或评分换算。",
+      "paramsReferences": [
+        "https://robodojo-benchmark.com/leaderboard?bench=sim"
+      ]
     },
     "WorldScape Policy 2.5-Preview": {
       "source": "https://robodojo-benchmark.com/leaderboard?bench=sim",
       "type": "WAM",
       "date": "2026-11-29",
       "dateSource": "https://robodojo-benchmark.com/leaderboard?bench=sim",
-      "dateKind": "listed"
+      "dateKind": "listed",
+      "paramsB": 17.483,
+      "paramsSource": "https://huggingface.co/manifoldai-research/WorldScape-Policy-2-5",
+      "note": "RoboDojo 专用 Preview 的八个分片，含两种条件路由、动作模型与视觉记忆。权重合计 17,482,597,885 个参数。",
+      "paramsReferences": [
+        "https://huggingface.co/manifoldai-research/WorldScape-Policy-2-5",
+        "https://huggingface.co/manifoldai-research/WorldScape-Policy-2-5/tree/02c8321f2e7f7c21ec303e746a342feae90bf81b",
+        "https://robodojo-benchmark.com/leaderboard?bench=sim"
+      ]
     },
     "Motubrain 2.0": {
       "source": "https://huggingface.co/GensPI/Motubrain2.0-RoboDojo",
@@ -2058,7 +2931,15 @@
       "type": "WAM",
       "date": "2026-11-18",
       "dateSource": "https://robodojo-benchmark.com/leaderboard?bench=sim",
-      "dateKind": "listed"
+      "dateKind": "listed",
+      "paramsB": 14.497,
+      "paramsSource": "https://huggingface.co/bageldotcom/Bagel-Robotics-1",
+      "note": "作者发布的剪枝后 video.pt 与 action.pt，分别为 12.468B、2.029B。独立文本、图像编码器另载。权重合计 14,497,214,800 个参数。",
+      "paramsReferences": [
+        "https://huggingface.co/bageldotcom/Bagel-Robotics-1",
+        "https://huggingface.co/bageldotcom/Bagel-Robotics-1/tree/f800743f2bc513d2d55530bc871d0b8dee2eef27",
+        "https://robodojo-benchmark.com/leaderboard?bench=sim"
+      ]
     },
     "Era0-Preview": {
       "source": "https://robodojo-benchmark.com/leaderboard?bench=sim",
@@ -2077,7 +2958,11 @@
       "dateSource": "https://robodojo-benchmark.com/leaderboard?bench=sim",
       "dateKind": "listed",
       "team": "香港大学",
-      "teamSource": "https://mmlab.hk/research/PhysicalRSI"
+      "teamSource": "https://mmlab.hk/research/PhysicalRSI",
+      "note": "官网记录为 Agent 与 VLA 组合。使用 GPT-6 Astra 规划，未公开完整系统的权重规模。",
+      "paramsReferences": [
+        "https://robodojo-benchmark.com/leaderboard?bench=sim"
+      ]
     },
     "WALL-OSS-1.0-lite": {
       "source": "https://robodojo-benchmark.com/leaderboard?bench=sim",
@@ -2085,17 +2970,32 @@
       "date": "2026-10-28",
       "dateSource": "https://robodojo-benchmark.com/leaderboard?bench=sim",
       "dateKind": "listed",
-      "paramsB": 5.324,
-      "paramsSource": "https://huggingface.co/x-square-robot/wall-oss-1.0-lite-robodojo-base",
-      "note": "WALL-OSS-1.0-lite 的 RoboDojo 基础权重，按 Hugging Face Safetensors 收录的 5,323,759,872 个参数折算。",
-      "paramsEstimated": true
+      "paramsB": 6.108,
+      "paramsSource": "https://huggingface.co/x-square-robot/wall-oss-1.0-lite-robodojo",
+      "note": "按 RoboDojo 评测权重 checkpoint/model.safetensors 统计，排除独立归一化文件。权重合计 6,108,254,392 个参数。",
+      "paramsReferences": [
+        "https://huggingface.co/x-square-robot/wall-oss-1.0-lite-robodojo",
+        "https://huggingface.co/x-square-robot/wall-oss-1.0-lite-robodojo/tree/6d0686cc14e6bc20533b3354d6a6e1b49591c1e2",
+        "https://huggingface.co/x-square-robot/wall-oss-1.0-lite-robodojo-base",
+        "https://robodojo-benchmark.com/leaderboard?bench=sim"
+      ]
     },
     "Awomo-0.5": {
       "source": "https://robodojo-benchmark.com/leaderboard?bench=sim",
       "type": "WAM",
       "date": "2026-10-02",
       "dateSource": "https://robodojo-benchmark.com/leaderboard?bench=sim",
-      "dateKind": "listed"
+      "dateKind": "listed",
+      "paramsB": 4.008,
+      "paramsSource": "https://huggingface.co/Auwomo/Awomo-0.5-Robodojo",
+      "note": "按 model.pt 的共享视觉动作网络、LoRA 与本体感知模块统计 4,007,780,352 个参数，单流与双流块的同形别名各计一次，外部编码器另载。",
+      "paramsEstimated": true,
+      "paramsReferences": [
+        "https://huggingface.co/Auwomo/Awomo-0.5-Robodojo",
+        "https://huggingface.co/Auwomo/Awomo-0.5-Robodojo/tree/28dbb5ad49ed5a5a375be5fe4aec5e44e152bf48",
+        "https://github.com/XPolicyLab/XPolicyLab/blob/main/policy/Awomo05/README.md",
+        "https://robodojo-benchmark.com/leaderboard?bench=sim"
+      ]
     },
     "SANA-Robot": {
       "source": "https://arxiv.org/html/2611.28943v1",
@@ -2112,14 +3012,36 @@
       "type": "VLA",
       "date": "2026-09-23",
       "dateSource": "https://robodojo-benchmark.com/leaderboard?bench=sim",
-      "dateKind": "listed"
+      "dateKind": "listed",
+      "paramsB": 3.374,
+      "paramsSource": "https://huggingface.co/SIPAILab/sipai-robodojo-eval-ae",
+      "note": "核对 XPolicyLab 指定的 sipai-robodojo-eval-ae 模型卡，含 2.944B 主干和 0.430B 动作头。权重合计 3,374,422,288 个参数。",
+      "team": "Simate",
+      "paramsReferences": [
+        "https://huggingface.co/SIPAILab/sipai-robodojo-eval-ae",
+        "https://huggingface.co/SIPAILab/sipai-robodojo-eval-ae/tree/0738aab54e0c873db76d4d2aec7a467ca1b04120",
+        "https://github.com/XPolicyLab/XPolicyLab/blob/main/policy/Simate_beta/README.md",
+        "https://robodojo-benchmark.com/leaderboard?bench=sim"
+      ]
     },
     "Rex-M1 Preview": {
       "source": "https://robodojo-benchmark.com/leaderboard?bench=sim",
       "type": "VLA",
       "date": "2026-10-03",
       "dateSource": "https://robodojo-benchmark.com/leaderboard?bench=sim",
-      "dateKind": "listed"
+      "dateKind": "listed",
+      "paramsB": 5.1,
+      "paramsSource": "https://github.com/XPolicyLab/XPolicyLab/blob/main/policy/Rex_M1_preview/rex_m1/configs/model/posttrain.yaml",
+      "paramsEstimated": true,
+      "note": "Rex 采用 Xiaomi-Robotics-1-5B 的完整 XR-1 结构。发布配置将新增的历史重建窗口设为 0，按 XR-1 技术报告对该版的整体规模估算。",
+      "team": "Futian Lab & VisIncept",
+      "teamSource": "https://github.com/XPolicyLab/XPolicyLab/blob/main/policy/Rex_M1_preview/README.md",
+      "paramsReferences": [
+        "https://github.com/XPolicyLab/XPolicyLab/blob/main/policy/Rex_M1_preview/rex_m1/configs/model/posttrain.yaml",
+        "https://github.com/XPolicyLab/XPolicyLab/blob/main/policy/Rex_M1_preview/rex_m1/mibot/models/VLA/xr1.py",
+        "https://github.com/XPolicyLab/XPolicyLab/blob/main/policy/Rex_M1_preview/README.md",
+        "https://arxiv.org/html/2607.15330v1"
+      ]
     },
     "HWM-0 Preview": {
       "source": "https://robodojo-benchmark.com/leaderboard?bench=sim",
@@ -2127,17 +3049,29 @@
       "date": "2026-10-30",
       "dateSource": "https://robodojo-benchmark.com/leaderboard?bench=sim",
       "dateKind": "listed",
-      "paramsB": 5.874,
-      "paramsSource": "https://huggingface.co/HorizonRobotics/HWM-0-RoboDojo",
-      "note": "预览版参考同系列 RoboDojo 权重，按 Hugging Face Safetensors 收录的 5,874,212,372 个参数折算。",
-      "paramsEstimated": true
+      "paramsB": 16.113,
+      "paramsSource": "https://huggingface.co/HorizonRobotics/HWM-0-Preview-RoboDojo",
+      "note": "Preview 的 60k EMA 完整导出含 17,162,844,810 个张量元素，其中 T5 的共享词表与编码器嵌入各占 1,050,148,864，按共享权重去重估算。",
+      "paramsEstimated": true,
+      "paramsReferences": [
+        "https://huggingface.co/HorizonRobotics/HWM-0-Preview-RoboDojo",
+        "https://huggingface.co/HorizonRobotics/HWM-0-Preview-RoboDojo/tree/f718d6cafcbcccd6b2a7e47ec22895df9b967bf7",
+        "https://huggingface.co/HorizonRobotics/HWM-0-RoboDojo",
+        "https://robodojo-benchmark.com/leaderboard?bench=sim"
+      ]
     },
     "VPP2-Preview": {
       "source": "https://robodojo-benchmark.com/leaderboard?bench=sim",
       "type": "WAM",
       "date": "2026-09-28",
       "dateSource": "https://robodojo-benchmark.com/leaderboard?bench=sim",
-      "dateKind": "listed"
+      "dateKind": "listed",
+      "note": "论文的正式配置为 14B 视频与 0.9B 动作专家。XPolicyLab 后续公开版本则搭配 2B 动作专家。9 月 28 日的 Preview 未指明所用分支，暂无统一参数值。",
+      "paramsReferences": [
+        "https://robodojo-benchmark.com/leaderboard?bench=sim",
+        "https://arxiv.org/html/2610.10270v1",
+        "https://github.com/XPolicyLab/XPolicyLab/blob/main/policy/VPP2/README.md"
+      ]
     },
     "InternW0-Δ": {
       "source": "https://robodojo-benchmark.com/leaderboard?bench=sim",
@@ -2156,21 +3090,51 @@
       "type": "WAM",
       "date": "2026-09-17",
       "dateSource": "https://robodojo-benchmark.com/leaderboard?bench=sim",
-      "dateKind": "listed"
+      "dateKind": "listed",
+      "paramsB": 10.939,
+      "paramsSource": "https://huggingface.co/LiberAI/Liber0-Preview-Robodojo",
+      "note": "Preview 的主策略 8.811B 与附带上下文编码器 2.128B 合计。权重合计 10,938,651,646 个参数。",
+      "team": "LiberAI",
+      "paramsReferences": [
+        "https://huggingface.co/LiberAI/Liber0-Preview-Robodojo",
+        "https://huggingface.co/LiberAI/Liber0-Preview-Robodojo/tree/2773a04e3b8f09096ec7beb6105bd6ed80c91da8",
+        "https://github.com/XPolicyLab/XPolicyLab/blob/main/policy/Liber_0_preview/README.md",
+        "https://robodojo-benchmark.com/leaderboard?bench=sim"
+      ]
     },
     "UniWAVE": {
       "source": "https://robodojo-benchmark.com/leaderboard?bench=sim",
       "type": "WAM",
       "date": "2026-12-21",
       "dateSource": "https://robodojo-benchmark.com/leaderboard?bench=sim",
-      "dateKind": "listed"
+      "dateKind": "listed",
+      "paramsB": 5.011,
+      "paramsSource": "https://huggingface.co/joshmiao/UniWAVE_submission",
+      "note": "公开提交权重与 UniWAVE 的 RoboDojo policy_pointmap 版文件散列相同，统计联合策略的 model.pt。权重合计 5,011,011,416 个参数。",
+      "paramsReferences": [
+        "https://huggingface.co/joshmiao/UniWAVE_submission",
+        "https://huggingface.co/joshmiao/UniWAVE_submission/tree/c71876d1b055db6ad0840f95bc6317d04a32871c",
+        "https://huggingface.co/joshmiao/UniWAVE/tree/main/models/robodojo/policy_pointmap",
+        "https://arxiv.org/abs/2612.11656",
+        "https://robodojo-benchmark.com/leaderboard?bench=sim"
+      ]
     },
     "Liber-0 Lite": {
       "source": "https://robodojo-benchmark.com/leaderboard?bench=sim",
       "type": "WAM",
       "date": "2026-09-17",
       "dateSource": "https://robodojo-benchmark.com/leaderboard?bench=sim",
-      "dateKind": "listed"
+      "dateKind": "listed",
+      "paramsB": 8.811,
+      "paramsSource": "https://huggingface.co/LiberAI/Liber0-Lite-Robodojo",
+      "note": "Lite 仅加载评测用 model.pt，未将 pretrain/ 下的训练初始化权重重复计入。权重合计 8,811,119,614 个参数。",
+      "team": "LiberAI",
+      "paramsReferences": [
+        "https://huggingface.co/LiberAI/Liber0-Lite-Robodojo",
+        "https://huggingface.co/LiberAI/Liber0-Lite-Robodojo/tree/697c4792180cd38fb2045fb94d70f7981d4638b2",
+        "https://github.com/XPolicyLab/XPolicyLab/blob/main/policy/Liber_0_lite/README.md",
+        "https://robodojo-benchmark.com/leaderboard?bench=sim"
+      ]
     },
     "GPT-6-Astra": {
       "source": "https://robodojo-benchmark.com/leaderboard?bench=sim",
@@ -2179,7 +3143,11 @@
       "teamSource": "https://openai.com/index/gpt-6-astra/",
       "date": "2026-09-16",
       "dateSource": "https://robodojo-benchmark.com/leaderboard?bench=sim",
-      "dateKind": "listed"
+      "dateKind": "listed",
+      "note": "官网将 GPT-6-Astra 标为 Agent，使用 GPT-6 Astra。该版未披露完整参数量，无法由调用次数或评分换算。",
+      "paramsReferences": [
+        "https://robodojo-benchmark.com/leaderboard?bench=sim"
+      ]
     },
     "DM0.5": {
       "source": "https://robodojo-benchmark.com/leaderboard?bench=sim",
@@ -2196,21 +3164,50 @@
       "type": "VLA",
       "date": "2026-08-31",
       "dateSource": "https://robodojo-benchmark.com/leaderboard?bench=sim",
-      "dateKind": "listed"
+      "dateKind": "listed",
+      "paramsB": 6.393,
+      "paramsSource": "https://huggingface.co/MeituanRobotics/Meituan-Robotics-0-RoboDojo",
+      "note": "RoboDojo 版主策略 5.683B 与 CD-LAM 冻结历史编码器 0.710B，视觉语言权重在主策略中只计一次。权重合计 6,393,176,674 个参数。",
+      "paramsReferences": [
+        "https://huggingface.co/MeituanRobotics/Meituan-Robotics-0-RoboDojo",
+        "https://huggingface.co/MeituanRobotics/Meituan-Robotics-0-RoboDojo/tree/b02a025c551ac3bdabfe364db8a74bea1d611f6a",
+        "https://github.com/XPolicyLab/XPolicyLab/blob/main/policy/Meituan_Robotics_0/README.md",
+        "https://robodojo-benchmark.com/leaderboard?bench=sim"
+      ]
     },
     "ME-Brain-1.0": {
       "source": "https://robodojo-benchmark.com/leaderboard?bench=sim",
       "type": "WAM",
       "date": "2026-10-02",
       "dateSource": "https://robodojo-benchmark.com/leaderboard?bench=sim",
-      "dateKind": "listed"
+      "dateKind": "listed",
+      "paramsB": 4.308,
+      "paramsSource": "https://huggingface.co/zhengjingxie/focus-vlwa",
+      "note": "XPolicyLab 的 ME-Brain-1.0 对应 Focus-VLWA。按同一 ARX X5、20 帧历史的 RoboDojo 模型估算。权重合计 4,308,080,432 个参数。",
+      "paramsEstimated": true,
+      "paramsReferences": [
+        "https://huggingface.co/zhengjingxie/focus-vlwa",
+        "https://huggingface.co/zhengjingxie/focus-vlwa/tree/a0bc1dd766ef18b436aaa87bc987241eb95172a7",
+        "https://github.com/XPolicyLab/XPolicyLab/blob/main/policy/ME_Brain_1/README.md",
+        "https://github.com/MachEmbodied/Focus-VLWA",
+        "https://robodojo-benchmark.com/leaderboard?bench=sim"
+      ]
     },
     "GalaxeaVLA (G0.5)": {
       "source": "https://robodojo-benchmark.com/leaderboard?bench=sim",
       "type": "VLA",
       "date": "2026-08-04",
       "dateSource": "https://robodojo-benchmark.com/leaderboard?bench=sim",
-      "dateKind": "listed"
+      "dateKind": "listed",
+      "paramsB": 2.86,
+      "paramsSource": "https://huggingface.co/OpenGalaxea/g05-robodojo",
+      "note": "G0.5 的 FM-only 提交，仅计归档中 model 前缀的视觉塔、语言、动作专家及本体感知模块，排除优化器。权重合计 2,859,981,652 个参数。",
+      "paramsReferences": [
+        "https://huggingface.co/OpenGalaxea/g05-robodojo",
+        "https://huggingface.co/OpenGalaxea/g05-robodojo/tree/bb6cf7e45d0b2e8bd71c16c52961a93cc6125283",
+        "https://github.com/XPolicyLab/XPolicyLab/blob/main/policy/G05/README.md",
+        "https://robodojo-benchmark.com/leaderboard?bench=sim"
+      ]
     },
     "Xiaomi-Robotics-1": {
       "source": "https://arxiv.org/html/2607.15330v1",
@@ -2227,7 +3224,15 @@
       "type": "WAM",
       "date": "2026-10-09",
       "dateSource": "https://robodojo-benchmark.com/leaderboard?bench=sim",
-      "dateKind": "listed"
+      "dateKind": "listed",
+      "paramsB": 7.643,
+      "paramsSource": "https://huggingface.co/LiAuto-Foundation-Model/ME-U0-RoboDojo",
+      "note": "按参数名去除 ME-U0 模型状态中的重复权重，合计主模型 6.938B 与独立 VAE 0.705B。权重合计 7,642,665,574 个参数。",
+      "paramsReferences": [
+        "https://huggingface.co/LiAuto-Foundation-Model/ME-U0-RoboDojo",
+        "https://huggingface.co/LiAuto-Foundation-Model/ME-U0-RoboDojo/tree/89872d33817bb235aa1b1d33bbf18b4a211636e3",
+        "https://robodojo-benchmark.com/leaderboard?bench=sim"
+      ]
     },
     "OpenWAM-α": {
       "source": "https://arxiv.org/html/2612.40796v1",
@@ -2248,7 +3253,15 @@
       "dateSource": "https://robodojo-benchmark.com/leaderboard?bench=sim",
       "dateKind": "listed",
       "team": "中山大学",
-      "teamSource": "https://arxiv.org/html/2609.39973"
+      "teamSource": "https://arxiv.org/html/2609.39973",
+      "paramsB": 8.524,
+      "paramsSource": "https://huggingface.co/HaoWang00/EWAM",
+      "note": "按 RoboDojo 专用的模型状态统计，已与 RoboTwin 的独立评测权重分别核对。权重合计 8,524,035,280 个参数。",
+      "paramsReferences": [
+        "https://huggingface.co/HaoWang00/EWAM",
+        "https://github.com/XPolicyLab/XPolicyLab/blob/main/policy/EWAM/README.md",
+        "https://robodojo-benchmark.com/leaderboard?bench=sim"
+      ]
     },
     "HWM-CogWAM": {
       "source": "https://huggingface.co/HorizonRobotics/CogWAM/blob/main/checkpoint_keys.json",
@@ -2269,14 +3282,30 @@
       "paramsB": 4.527,
       "paramsSource": "https://huggingface.co/tencent/Hy-Embodied-0.5-VLA-RoboTwin",
       "note": "参照同一方法发布的 RoboTwin 和 UMI 版本，按 Hugging Face Safetensors 收录的 4,526,672,912 个参数折算。",
-      "paramsEstimated": true
+      "paramsEstimated": true,
+      "paramsReferences": [
+        "https://huggingface.co/tencent/Hy-Embodied-0.5-VLA-RoboTwin",
+        "https://huggingface.co/tencent/Hy-Embodied-0.5-VLA-RoboTwin/tree/bd7bba6f5934ad62293a2a34f74760c6a3ef2ff8",
+        "https://robodojo-benchmark.com/leaderboard?bench=sim"
+      ]
     },
     "KinRT": {
       "source": "https://robodojo-benchmark.com/leaderboard?bench=sim",
       "type": "VLA",
       "date": "2026-09-20",
       "dateSource": "https://robodojo-benchmark.com/leaderboard?bench=sim",
-      "dateKind": "listed"
+      "dateKind": "listed",
+      "paramsB": 4.262,
+      "paramsSource": "https://huggingface.co/Gleez/kinrt-robodojo-full35-a800-60k",
+      "note": "按 XPolicyLab 指定的 Full35 第 60,000 步权重统计 62 份 Zarr 张量形状，去除第 50,000 步副本。权重合计 4,261,505,808 个参数。",
+      "team": "清华大学",
+      "teamSource": "https://arxiv.org/html/2607.26807#p1.1",
+      "paramsReferences": [
+        "https://huggingface.co/Gleez/kinrt-robodojo-full35-a800-60k",
+        "https://huggingface.co/Gleez/kinrt-robodojo-full35-a800-60k/tree/9460d07a9c7677ef3c72ece08df1f34eba7e45c7",
+        "https://github.com/XPolicyLab/XPolicyLab/blob/main/policy/KinRT/README.md",
+        "https://robodojo-benchmark.com/leaderboard?bench=sim"
+      ]
     },
     "ResWAM": {
       "source": "https://robodojo-benchmark.com/leaderboard?bench=sim",
@@ -2313,7 +3342,12 @@
       "paramsB": 3.35,
       "paramsSource": "https://github.com/XPolicyLab/XPolicyLab/blob/main/policy/Spatial_Forcing/deploy.yml",
       "note": "RoboDojo 使用 pi05sf 权重，按 La-JEPA 表 17 的 π0.5 部署规模估算。",
-      "paramsEstimated": true
+      "paramsEstimated": true,
+      "paramsReferences": [
+        "https://github.com/XPolicyLab/XPolicyLab/blob/main/policy/Spatial_Forcing/deploy.yml",
+        "https://arxiv.org/html/2611.08156v2#A3.T17",
+        "https://robodojo-benchmark.com/leaderboard?bench=sim"
+      ]
     },
     "Pi-05": {
       "source": "https://arxiv.org/html/2612.40796v1",
@@ -2336,23 +3370,47 @@
       "team": "上海人工智能实验室",
       "teamSource": "https://arxiv.org/html/2607.04988v1",
       "paramsB": 2.685,
-      "paramsSource": "https://huggingface.co/InternRobotics/InternVLA-A1.5-base",
-      "note": "InternVLA-A1.5 基础权重与 RoboDojo 版本规模一致，按 Hugging Face Safetensors 收录的 2,685,264,547 个参数折算。",
-      "paramsEstimated": true
+      "paramsSource": "https://huggingface.co/hxma/internvla_a15_robodojo_60k",
+      "note": "RoboDojo 60k 公开权重与 InternRobotics 基础版的参数数量一致，未核实与上榜权重的散列。权重合计 2,685,264,547 个参数。",
+      "paramsEstimated": true,
+      "paramsReferences": [
+        "https://huggingface.co/hxma/internvla_a15_robodojo_60k",
+        "https://huggingface.co/hxma/internvla_a15_robodojo_60k/tree/0efe37a8aba05ae9bca4b0739d41391513efad68",
+        "https://huggingface.co/InternRobotics/InternVLA-A1.5-base",
+        "https://robodojo-benchmark.com/leaderboard?bench=sim"
+      ]
     },
     "StarVLA-PI_v3": {
       "source": "https://robodojo-benchmark.com/leaderboard?bench=sim",
       "type": "VLA",
       "date": "2026-09-09",
       "dateSource": "https://robodojo-benchmark.com/leaderboard?bench=sim",
-      "dateKind": "listed"
+      "dateKind": "listed",
+      "paramsB": 5.46,
+      "paramsSource": "https://huggingface.co/StarVLA/StarVLA-Qwen3vl4b-PIv3-RoboDojo",
+      "note": "PI_v3 的第 100,000 步权重，含动作模型和跨层投影。权重合计 5,460,064,808 个参数。",
+      "paramsReferences": [
+        "https://huggingface.co/StarVLA/StarVLA-Qwen3vl4b-PIv3-RoboDojo",
+        "https://huggingface.co/StarVLA/StarVLA-Qwen3vl4b-PIv3-RoboDojo/tree/288cfe9b5baf60ca2db29f9e0e96f6a9eb1f1fb0",
+        "https://github.com/XPolicyLab/XPolicyLab/blob/main/policy/StarVLA/README.md",
+        "https://robodojo-benchmark.com/leaderboard?bench=sim"
+      ]
     },
     "VLAct": {
       "source": "https://robodojo-benchmark.com/leaderboard?bench=sim",
       "type": "VLA",
       "date": "2026-07-31",
       "dateSource": "https://robodojo-benchmark.com/leaderboard?bench=sim",
-      "dateKind": "listed"
+      "dateKind": "listed",
+      "paramsB": 4.903,
+      "paramsSource": "https://huggingface.co/StarVLA/VLAct-Qwen3VL4B-OFT-RoboDojo",
+      "note": "VLAct-OFT 的第 100,000 步权重，视觉语言模块与原生 OFT 的规模不同。权重合计 4,902,916,622 个参数。",
+      "paramsReferences": [
+        "https://huggingface.co/StarVLA/VLAct-Qwen3VL4B-OFT-RoboDojo",
+        "https://huggingface.co/StarVLA/VLAct-Qwen3VL4B-OFT-RoboDojo/tree/9b6579c93836bdd46e90f4d6d42c02adafb73c49",
+        "https://github.com/XPolicyLab/XPolicyLab/blob/main/policy/StarVLA/README.md",
+        "https://robodojo-benchmark.com/leaderboard?bench=sim"
+      ]
     },
     "X-VLA": {
       "source": "https://arxiv.org/abs/2510.10274",
@@ -2383,14 +3441,32 @@
       "type": "VLA",
       "date": "2026-09-09",
       "dateSource": "https://robodojo-benchmark.com/leaderboard?bench=sim",
-      "dateKind": "listed"
+      "dateKind": "listed",
+      "paramsB": 4.988,
+      "paramsSource": "https://huggingface.co/StarVLA/Qwen3vl4b-GR00T-RoboDojo",
+      "note": "GR00T 的第 130,000 步权重，含约 161M 动作头。权重合计 4,988,264,462 个参数。",
+      "paramsReferences": [
+        "https://huggingface.co/StarVLA/Qwen3vl4b-GR00T-RoboDojo",
+        "https://huggingface.co/StarVLA/Qwen3vl4b-GR00T-RoboDojo/tree/0926a16692f8d2b09ec04546a0460b9b0e8d4d3a",
+        "https://github.com/XPolicyLab/XPolicyLab/blob/main/policy/StarVLA/README.md",
+        "https://robodojo-benchmark.com/leaderboard?bench=sim"
+      ]
     },
     "StarVLA-OFT": {
       "source": "https://robodojo-benchmark.com/leaderboard?bench=sim",
       "type": "VLA",
       "date": "2026-09-09",
       "dateSource": "https://robodojo-benchmark.com/leaderboard?bench=sim",
-      "dateKind": "listed"
+      "dateKind": "listed",
+      "paramsB": 4.892,
+      "paramsSource": "https://huggingface.co/StarVLA/Qwen3vl4b-OFT-RoboDojo",
+      "note": "OFT 的第 100,000 步权重，含约 66M 动作头。权重合计 4,892,430,862 个参数。",
+      "paramsReferences": [
+        "https://huggingface.co/StarVLA/Qwen3vl4b-OFT-RoboDojo",
+        "https://huggingface.co/StarVLA/Qwen3vl4b-OFT-RoboDojo/tree/7f38f041b21f6eadf6ff923932afb5dce951c891",
+        "https://github.com/XPolicyLab/XPolicyLab/blob/main/policy/StarVLA/README.md",
+        "https://robodojo-benchmark.com/leaderboard?bench=sim"
+      ]
     },
     "X-WAM": {
       "source": "https://robodojo-benchmark.com/leaderboard?bench=sim",
@@ -2399,7 +3475,16 @@
       "teamSource": "https://arxiv.org/html/2604.26694v1",
       "date": "2026-07-06",
       "dateSource": "https://robodojo-benchmark.com/leaderboard?bench=sim",
-      "dateKind": "listed"
+      "dateKind": "listed",
+      "paramsB": 13.061,
+      "paramsSource": "https://huggingface.co/sharinka0715/X-WAM-checkpoints",
+      "note": "按同架构 RoboTwin 权重估算，主模型与冻结文本编码器、VAE 分别统计后去重，未找到 RoboDojo 专用权重。权重合计 13,060,510,650 个参数。",
+      "paramsEstimated": true,
+      "paramsReferences": [
+        "https://huggingface.co/sharinka0715/X-WAM-checkpoints",
+        "https://arxiv.org/html/2604.26694v1",
+        "https://robodojo-benchmark.com/leaderboard?bench=sim"
+      ]
     },
     "Xiaomi-Robotics-0": {
       "source": "https://arxiv.org/html/2602.12684v1",
@@ -2424,7 +3509,13 @@
       "paramsB": 7.79,
       "paramsSource": "https://arxiv.org/html/2611.08156v2#A3.T17",
       "note": "参考 La-JEPA 表 17 实测的 StarVLA 交叉注意力 DiT 版本，具体提交权重未单列。",
-      "paramsEstimated": true
+      "paramsEstimated": true,
+      "paramsReferences": [
+        "https://github.com/XPolicyLab/XPolicyLab/blob/main/policy/StarVLA/README.md",
+        "https://arxiv.org/html/2607.04434v1",
+        "https://arxiv.org/html/2611.08156v2#A3.T17",
+        "https://robodojo-benchmark.com/leaderboard?bench=sim"
+      ]
     },
     "GigaWorld-Policy-0": {
       "source": "https://robodojo-benchmark.com/leaderboard?bench=sim",
@@ -2433,7 +3524,18 @@
       "teamSource": "https://github.com/open-gigaai/giga-world-policy",
       "date": "2026-07-06",
       "dateSource": "https://robodojo-benchmark.com/leaderboard?bench=sim",
-      "dateKind": "listed"
+      "dateKind": "listed",
+      "paramsB": 6.02,
+      "paramsSource": "https://github.com/XPolicyLab/XPolicyLab/blob/3e6cd252fd1e8eace576d39e17969a82d019a823/policy/GigaWorldPolicy/giga_world_policy/experiment/xpolicylab/inference_server.py",
+      "paramsEstimated": true,
+      "note": "按 7 月 4 日首版 XPolicyLab 推理代码估算。Wan2.2 视频专家约 5.00B，30 层动作专家含注意力、前馈、条件投影及动作编解码约 1.02B，合计约 6.02B。",
+      "paramsReferences": [
+        "https://github.com/XPolicyLab/XPolicyLab/blob/3e6cd252fd1e8eace576d39e17969a82d019a823/policy/GigaWorldPolicy/giga_world_policy/experiment/xpolicylab/inference_server.py",
+        "https://github.com/XPolicyLab/XPolicyLab/blob/3e6cd252fd1e8eace576d39e17969a82d019a823/policy/GigaWorldPolicy/giga_world_policy/src/world_action_model/models/action_state_dit.py",
+        "https://github.com/XPolicyLab/XPolicyLab/blob/3e6cd252fd1e8eace576d39e17969a82d019a823/policy/GigaWorldPolicy/giga_world_policy/src/world_action_model/models/transformer_wa_mot.py",
+        "https://github.com/XPolicyLab/XPolicyLab/blob/3e6cd252fd1e8eace576d39e17969a82d019a823/policy/GigaWorldPolicy/giga_world_policy/configs/xpolicylab_gigaworld.py",
+        "https://arxiv.org/html/2607.04434v1#A11"
+      ]
     },
     "GalaxeaVLA (G0)": {
       "source": "https://robodojo-benchmark.com/leaderboard?bench=sim",
@@ -2442,7 +3544,17 @@
       "teamSource": "https://arxiv.org/html/2509.00576v1",
       "date": "2026-07-06",
       "dateSource": "https://robodojo-benchmark.com/leaderboard?bench=sim",
-      "dateKind": "listed"
+      "dateKind": "listed",
+      "paramsB": 3.239,
+      "paramsSource": "https://huggingface.co/OpenGalaxea/G0-VLA",
+      "paramsEstimated": true,
+      "note": "按 G0_3B_base.pt 估算，含联合模型、视觉塔及动作编解码器。适配器默认 G0Plus 的同容量权重为 3,239,171,838 个参数。权重合计 3,239,203,594 个参数。",
+      "paramsReferences": [
+        "https://huggingface.co/OpenGalaxea/G0-VLA",
+        "https://arxiv.org/html/2509.00576v1",
+        "https://github.com/XPolicyLab/XPolicyLab/blob/main/policy/GalaxeaVLA/train.sh",
+        "https://robodojo-benchmark.com/leaderboard?bench=sim"
+      ]
     },
     "LingBot-VLA": {
       "source": "https://robodojo-benchmark.com/leaderboard?bench=sim",
@@ -2463,7 +3575,18 @@
       "teamSource": "https://ganlin-yang.github.io/EventVLA.github.io/",
       "date": "2026-07-06",
       "dateSource": "https://robodojo-benchmark.com/leaderboard?bench=sim",
-      "dateKind": "listed"
+      "dateKind": "listed",
+      "paramsB": 4.899,
+      "paramsSource": "https://huggingface.co/ganlinyang/EventVLA",
+      "paramsEstimated": true,
+      "note": "按作者 RoboTwin-MeM 版估算，含视觉语言模型、动作头和关键帧头，已去除观测计数器。该版和榜单任务集不同。权重合计 4,898,994,703 个参数。",
+      "paramsReferences": [
+        "https://huggingface.co/ganlinyang/EventVLA",
+        "https://huggingface.co/ganlinyang/EventVLA/tree/55f0f3466c471ea7cf5c91248627d4256dd2e00a",
+        "https://arxiv.org/html/2606.20092v1",
+        "https://github.com/XPolicyLab/XPolicyLab/blob/main/policy/EventVLA/README.md",
+        "https://robodojo-benchmark.com/leaderboard?bench=sim"
+      ]
     },
     "AHA-WAM": {
       "source": "https://robodojo-benchmark.com/leaderboard?bench=sim",
@@ -2473,10 +3596,14 @@
       "date": "2026-07-06",
       "dateSource": "https://robodojo-benchmark.com/leaderboard?bench=sim",
       "dateKind": "listed",
-      "paramsB": 7.23,
-      "paramsSource": "https://serene-sivy.github.io/aha-wam/static/aha-wam.pdf#page=15",
+      "paramsB": 7.349,
+      "paramsSource": "https://huggingface.co/SereneC/AHA-WAM-RoboTwin2.0",
       "paramsEstimated": true,
-      "note": "据附录 A 合计，视频 4.99B、动作 1.02B、记忆与路由 1.22B。"
+      "note": "按同架构 RoboTwin 标准版估计，包含视频、动作、记忆编辑与投影，尚无 RoboDojo 专用权重可复核。权重合计 7,349,428,556 个参数。",
+      "paramsReferences": [
+        "https://huggingface.co/SereneC/AHA-WAM-RoboTwin2.0",
+        "https://robodojo-benchmark.com/leaderboard?bench=sim"
+      ]
     },
     "ABot-M0": {
       "source": "https://robodojo-benchmark.com/leaderboard?bench=sim",
@@ -2489,7 +3616,11 @@
       "paramsB": 4.16,
       "paramsSource": "https://arxiv.org/html/2602.11236v1",
       "paramsEstimated": true,
-      "note": "按论文列出的 4B 视觉语言模型与 0.16B DiT 动作模块合计。"
+      "note": "按论文列出的 4B 视觉语言模型与 0.16B DiT 动作模块合计。",
+      "paramsReferences": [
+        "https://arxiv.org/html/2602.11236v1",
+        "https://robodojo-benchmark.com/leaderboard?bench=sim"
+      ]
     },
     "Fast-WAM": {
       "source": "https://arxiv.org/html/2603.16666v1",
@@ -2546,7 +3677,14 @@
       "teamSource": "https://www.deepseek.com/en/news/deepseek-v4-1-flash/",
       "date": "2026-09-16",
       "dateSource": "https://robodojo-benchmark.com/leaderboard?bench=sim",
-      "dateKind": "listed"
+      "dateKind": "listed",
+      "note": "官网 9 月的 DeepSeek-V4.1-Flash 为 552B 主干，另含 196B 稀疏记忆、视觉模块和草稿模型。8B 为激活规模，未找到统一的完整参数数值。",
+      "paramsReferences": [
+        "https://deepseek.com/en/news/deepseek-v4-1-flash/",
+        "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/tree/314113f8a7dadb388215396ba5fbee2c610a04d6",
+        "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash",
+        "https://robodojo-benchmark.com/leaderboard?bench=sim"
+      ]
     },
     "SmolVLA (Single Task)": {
       "source": "https://arxiv.org/html/2506.01844v1",
@@ -2583,7 +3721,12 @@
       "paramsB": 0.08,
       "paramsSource": "https://arxiv.org/html/2605.14598v1",
       "note": "参照 DSSP 表 1 的 ACT 实现，单任务模型按单个策略计。",
-      "paramsEstimated": true
+      "paramsEstimated": true,
+      "paramsReferences": [
+        "https://github.com/XPolicyLab/XPolicyLab/blob/main/policy/ACT/deploy.yml",
+        "https://arxiv.org/html/2605.14598v1",
+        "https://robodojo-benchmark.com/leaderboard?bench=sim"
+      ]
     },
     "GO-1": {
       "source": "https://robodojo-benchmark.com/leaderboard?bench=sim",
@@ -2592,7 +3735,17 @@
       "teamSource": "https://agibot-world.com/blog/go1/",
       "date": "2026-07-06",
       "dateSource": "https://robodojo-benchmark.com/leaderboard?bench=sim",
-      "dateKind": "listed"
+      "dateKind": "listed",
+      "paramsB": 2.822,
+      "paramsSource": "https://huggingface.co/agibot-world/GO-1",
+      "note": "采用 GO-1 官方预训练权重估计，含视觉塔、语言模型、潜在规划器与动作模块。排除 GO-1-Air。权重合计 2,821,541,905 个参数。",
+      "paramsEstimated": true,
+      "paramsReferences": [
+        "https://huggingface.co/agibot-world/GO-1",
+        "https://huggingface.co/agibot-world/GO-1/tree/0bc37be9caa20b5b3d4a569ec462409072d3e244",
+        "https://github.com/XPolicyLab/XPolicyLab/blob/main/policy/GO1/README.md",
+        "https://robodojo-benchmark.com/leaderboard?bench=sim"
+      ]
     },
     "GPT-5.5": {
       "source": "https://robodojo-benchmark.com/leaderboard?bench=sim",
@@ -2601,7 +3754,11 @@
       "teamSource": "https://openai.com/index/introducing-gpt-5-5/",
       "date": "2026-09-16",
       "dateSource": "https://robodojo-benchmark.com/leaderboard?bench=sim",
-      "dateKind": "listed"
+      "dateKind": "listed",
+      "note": "官网将 GPT-5.5 标为 Agent，使用 GPT-5.5。该版未披露完整参数量，无法由调用次数或评分换算。",
+      "paramsReferences": [
+        "https://robodojo-benchmark.com/leaderboard?bench=sim"
+      ]
     },
     "H-RDT": {
       "source": "https://arxiv.org/html/2507.23523v1",
@@ -2658,7 +3815,18 @@
       "teamSource": "https://arxiv.org/html/2604.05672v1",
       "date": "2026-07-06",
       "dateSource": "https://robodojo-benchmark.com/leaderboard?bench=sim",
-      "dateKind": "listed"
+      "dateKind": "listed",
+      "paramsB": 8.46,
+      "paramsSource": "https://huggingface.co/D-eon/a1-robodojo-joint-delta/tree/main/checkpoint/step88000-unsharded",
+      "paramsEstimated": true,
+      "note": "作者发布的 step88000 非分片 model.pt 为 33,841,822,490 字节。按 XPolicyLab 的 FP32 保存配置估算约 8.46B，含微量序列化开销，权重受限未能逐张量核实。",
+      "paramsReferences": [
+        "https://huggingface.co/D-eon/a1-robodojo-joint-delta/tree/main/checkpoint/step88000-unsharded",
+        "https://github.com/XPolicyLab/XPolicyLab/blob/main/policy/A1/A1/launch_scripts/train_vla.py",
+        "https://github.com/XPolicyLab/XPolicyLab/blob/main/policy/A1/A1/a1/checkpoint.py",
+        "https://arxiv.org/html/2604.05672v1",
+        "https://github.com/XPolicyLab/XPolicyLab/blob/main/policy/A1/A1/a1/config.py"
+      ]
     },
     "Spirit v1.5": {
       "source": "https://robodojo-benchmark.com/leaderboard?bench=sim",
@@ -2679,7 +3847,13 @@
       "teamSource": "https://arxiv.org/html/2409.12514v1",
       "date": "2026-07-06",
       "dateSource": "https://robodojo-benchmark.com/leaderboard?bench=sim",
-      "dateKind": "listed"
+      "dateKind": "listed",
+      "note": "论文三档完整策略分别为 TinyVLA-S 422M、TinyVLA-B 740M、TinyVLA-H 1.3B。官方训练脚本由使用者选档，榜单未说明版本。",
+      "paramsReferences": [
+        "https://arxiv.org/html/2409.12514v1",
+        "https://github.com/XPolicyLab/XPolicyLab/blob/main/policy/TinyVLA/train.sh",
+        "https://robodojo-benchmark.com/leaderboard?bench=sim"
+      ]
     },
     "OpenVLA-OFT": {
       "source": "https://arxiv.org/abs/2611.00522",
@@ -2706,7 +3880,12 @@
       "paramsB": 3.35,
       "paramsSource": "https://arxiv.org/html/2611.08156v2#A3.T17",
       "note": "SLA 的空间教师和投影只用于训练。按 La-JEPA 表 17 的 π0.5 实测部署规模估算。",
-      "paramsEstimated": true
+      "paramsEstimated": true,
+      "paramsReferences": [
+        "https://arxiv.org/html/2611.08373v1",
+        "https://arxiv.org/html/2611.08156v2#A3.T17",
+        "https://robodojo-benchmark.com/leaderboard?bench=realworld"
+      ]
     },
     "MWA-Phoenix": {
       "source": "https://arxiv.org/html/2611.24938v1",
@@ -2773,7 +3952,17 @@
       "teamSource": "https://arxiv.org/html/2509.00576v1",
       "date": "2026-07-05",
       "dateSource": "https://arxiv.org/html/2607.04434v1",
-      "dateKind": "published"
+      "dateKind": "published",
+      "paramsB": 3.239,
+      "paramsSource": "https://huggingface.co/OpenGalaxea/G0-VLA",
+      "paramsEstimated": true,
+      "note": "按 G0_3B_base.pt 估算，含联合模型、视觉塔及动作编解码器。适配器默认 G0Plus 的同容量权重为 3,239,171,838 个参数。权重合计 3,239,203,594 个参数。",
+      "paramsReferences": [
+        "https://huggingface.co/OpenGalaxea/G0-VLA",
+        "https://arxiv.org/html/2509.00576v1",
+        "https://github.com/XPolicyLab/XPolicyLab/blob/main/policy/GalaxeaVLA/train.sh",
+        "https://robodojo-benchmark.com/leaderboard?bench=realworld"
+      ]
     },
     "Xiaomi-Robotics-0": {
       "source": "https://arxiv.org/html/2602.12684v1",
@@ -2834,7 +4023,14 @@
       "paramsB": 7.79,
       "paramsSource": "https://arxiv.org/html/2611.08156v2#A3.T17",
       "paramsEstimated": true,
-      "note": "参考 La-JEPA 表 17 实测的 StarVLA 交叉注意力 DiT 版本，具体提交权重未单列。"
+      "note": "参考 La-JEPA 表 17 实测的 StarVLA 交叉注意力 DiT 版本，具体提交权重未单列。",
+      "paramsReferences": [
+        "https://github.com/XPolicyLab/XPolicyLab/blob/main/policy/StarVLA/README.md",
+        "https://arxiv.org/html/2607.04434v1",
+        "https://arxiv.org/html/2611.08156v2#A3.T17",
+        "https://robodojo-benchmark.com/leaderboard?bench=sim",
+        "https://robodojo-benchmark.com/leaderboard?bench=realworld"
+      ]
     },
     "Spirit v1.5": {
       "source": "https://robodojo-benchmark.com/leaderboard?bench=realworld",
