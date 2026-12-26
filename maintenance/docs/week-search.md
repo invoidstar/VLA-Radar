@@ -36,7 +36,7 @@ node tests/node/test_dates.cjs
 node tests/node/test_urls.cjs
 ```
 
-`dates.js` 是新页面依赖，`.github/workflows/site.yml` 必须将它一并放入发布制品。
+`dates.js` 由 `scripts/build/stage_site.py` 随网站发布。
 
 日期测试逐日对照 1990—2040 年 Python ISO 日历，另覆盖非法日期、跨年、闰日和无精确日期等情况。URL 测试是隔离状态的单元测试，不替代真实线上跳转检查。
 

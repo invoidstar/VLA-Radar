@@ -30,4 +30,4 @@ RIS使用TY/ER记录边界、多条AU及已知字段；CSL-JSON保留真实日�
 
 `build_catalog.py` 生成 `data/tools/` 下的公开索引及书目分片，不手改生成文件，也不上传浏览器状态。按 [MAINTENANCE.md](../../MAINTENANCE.md) 更新相关论文与笔记，只有符合[主榜规则](../policies/benchmark-content-policy.md)的总体成功率才新增榜单记录。
 
-validate_all加入tools纯函数/构建/隐私/格式/资源预算回归；site.yml保留原四套浏览器测试并增加browser_tools.py，测试实际HTTP、快捷键/焦点、跟随范围、取消、跨刷新/跨标签页、禁用存储、失败重试、引用格式和320/390/740窄屏。模拟规模和CI视口不等于真实手机或网络实测。正常分支→PR→诚实自检→精确HEAD CI→合并→核实Pages，无独立审核冒充或保护绕过。
+用 `validate_all.py` 检查工具功能与资源预算，并用 `scripts/browser/browser_tools.py` 验证键盘操作、焦点和导出。

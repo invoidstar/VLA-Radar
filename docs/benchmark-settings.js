@@ -71,7 +71,7 @@
     const cols=twin&&task>=0?['Clean','Random']:mode==='gen'?['Gen-Std','Gen-Rand']:
       agent?['Average','Generalization','Precision','Long Horizon','Memory']:perTask?['Score']:board.columns;
     const columns=cols;
-    const title=[type,opts.lbTask,isSR?'SR (%)':'Score',opts.lbDim,twin&&'C',opts.lbHide&&'隐藏标注项'].filter(Boolean).join(' · ');
+    const title=[type,opts.lbTask,isSR?'SR (%)':'Score',opts.lbDim,opts.lbHide&&'隐藏标注项'].filter(Boolean).join(' · ');
     const setting={id:board.id+'-'+mode,unit,direction:'higher',metric,columns,official:true,name:settings.dataset+' · '+title};
     const toRow=(e,i)=>{
       const pairs=mode==='gen'?e.splits:e.values;
@@ -119,7 +119,7 @@
     const spec=official&&data.officialBoards[mode==='real'?'RoboDojo real':dataset];
     const ui={mode:mode!=='task'&&query.get('lbChart')==='scatter'?'scatter':'overview',expanded:false};
     const names=new Map(papers.map(p=>[p.id,p.name]));
-    const figures=g.RadarFigures?Promise.resolve():import(new URL('benchmark-figures.js?v=d2a26405011c',document.baseURI).href).catch(()=>null);
+    const figures=g.RadarFigures?Promise.resolve():import(new URL('benchmark-figures.js?v=39ca584db40b',document.baseURI).href).catch(()=>null);
     const [shard,profiles]=await Promise.all([official?loadJson(spec.resultUrl):loadSetting(setting,data),
       loadJson(data.modelIndexUrl),figures]);
     if(!isCurrent())return;

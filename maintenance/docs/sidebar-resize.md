@@ -4,4 +4,4 @@
 
 宽度只保存在本浏览器的vla-radar.sidebar-width.v1，不上报、不加入阅读备份，不改动reading.v1。禁用存储时仍能调宽；异常值回退默认，窗口缩放只钳制显示，不抹掉较宽屏幕的原偏好。拖拽用requestAnimationFrame合并样式更新，仅结束时写存储；无第三方依赖、无数据请求，失焦/指针取消/捕获丢失结束临时拖动状态。打印隐藏手柄。
 
-sidebar.js与sidebar.css为轻量布局资产，不触发论文、结果或新闻预加载。新增scripts/browser/browser_sidebar.py真实HTTP浏览器回归，并纳入site.yml的PR及发布CI。测试包含鼠标、键盘、复位、刷新恢复、窄屏、移动抽屉、存储拒绝、取消捕获与既有阅读状态不变性。CI视口模拟不等于真实手机测试。
+侧栏脚本和样式独立发布。更改后用 `scripts/browser/browser_sidebar.py` 检查响应式布局和键盘操作。
