@@ -55,6 +55,18 @@ ok('scatter retains ties without moving scores or hiding a point',()=>{
  a(chart.includes('stroke-dasharray="3 2"'));
  a(!chart.includes('<example>'));
 });
+ok('model attribution and reviewed scope survive the build',()=>{
+ const {models,aliases,icons}=require('../../'+index.modelIndexUrl);
+ for(const r of Object.values(models).flatMap(group=>Object.values(group))){
+   if(r.teamNote)a(icons[aliases[r.team]]&&r.iconSource.startsWith('https://'));
+   if(r.paramsScope)a(r.note&&r.paramsReferences.length);
+   if(r.paramsEstimated)a(r.paramsB>0&&r.paramsSource);
+ }
+ const nj=models.paper['r-simvla-2-libero-7'];
+ a(nj.team.includes('南京大学')&&nj.team.includes('Frontier Robotics'));
+ a.notEqual(aliases[nj.team],aliases['Frontier Robotics']);
+ a.notEqual(models.robotwin2['CloudRobo-WM-Preview'].paramsB,models.robotwin2['CloudRobo-WM'].paramsB);
+});
 ok('time zoom is reversible and includes both endpoints',()=>{
  const start=Date.parse('2022-01-01'),end=Date.parse('2026-11-30');
  for(const linear of [false,true]){

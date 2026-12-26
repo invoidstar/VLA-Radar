@@ -55,11 +55,11 @@
     return r.icon?`<image x="${x-d/2}" y="${y-d/2}" width="${d}" height="${d}" preserveAspectRatio="xMidYMid meet" href="${esc(r.icon)}"/>`:
       rect(x-d/2,y-d/2,d,d,bg,d/3)+text(x,y+d*.16,initials(r),'middle',fg,Math.min(12,d*.44),720);
   }
-  const parameters=r=>(r.paramsEstimated?'≈':'')+sizeLabel(r.paramsB);
+  const parameters=r=>r.paramsB?(r.paramsEstimated?'≈':'')+sizeLabel(r.paramsB):r.paramsScope||'—';
   const dateLabel=r=>r.date?(r.dateKind==='listed'?'上榜 ':'首发 ')+r.date:'';
   const modalities=r=>(r.inputs||[]).join(' / ');
   function reportLabel(r,metric,unit){
-    return [r.method,teamName(r),r.type,dateLabel(r),r.paramsB?parameters(r):'',modalities(r),
+    return [r.method,teamName(r),r.type,dateLabel(r),r.paramsB?[r.paramsScope,parameters(r)].filter(Boolean).join(' '):r.paramsDetail||r.paramsScope,modalities(r),
       metric+' '+fmt(r.values[metric],unit)].filter(Boolean).join(' · ');
   }
   function overview(w,model){
@@ -89,7 +89,7 @@
     rows.forEach((r,i)=>{
       const y=38+(i+.5)*step,v=r.values[metric],type=family(r),[fg,bg]=colors[type];
       const tip=reportLabel(r,metric,unit);
-      const detail=[teamName(r).replace('Open-HumanWAM Team (DAGroup, PKU)','PKU DAGroup'),small&&r.paramsB?parameters(r):'',modalities(r)].filter(Boolean);
+      const detail=[teamName(r).replace('Open-HumanWAM Team (DAGroup, PKU)','PKU DAGroup'),small&&(r.paramsB||r.paramsScope)?parameters(r):'',modalities(r)].filter(Boolean);
       const capacity=xType-labelX-36;
       const suffix=detail.slice(1).join(' · ');
       const infoSize=small?10:11.5;
@@ -214,7 +214,7 @@
         x+=2*r+(small?52:66);
       }
     }
-    if(dated.some(r=>!r.paramsB))body+=text(w-4,y+4,small?'虚线 · 未知':'虚线圈 · 参数量未知','end',muted,11);
+    if(dated.some(r=>!r.paramsB))body+=text(w-4,y+4,small?'虚线 · 未知':'虚线圈 · 总量未确定','end',muted,11);
     return svg(w,y+29,setting.name+' · '+metric+' · '+label,body);
   }
   function pairPlot(w,model,a,b){
@@ -442,7 +442,9 @@
           ${modalities(r)?`<span>+ ${esc(modalities(r))}</span>`:''}
           ${r.date?`<span>${esc(dateLabel(r))}</span>`:''}
         </div>
-        ${refs.length?`<h4>${!r.paramsB?'参数量未列出':r.paramsEstimated?'参数量估算':'参数统计范围'}</h4>`:''}
+        ${r.teamNote?`<p>${esc(r.teamNote)}${/^https:\/\//.test(r.iconSource||'')?` <a href="${esc(r.iconSource)}" target="_blank" rel="noopener noreferrer">标识来源 ↗</a>`:''}</p>`:''}
+        ${refs.length?`<h4>${!r.paramsB?'总参数量待核':r.paramsEstimated?'参数量估算':'参数统计范围'}${r.paramsScope?' · '+esc(r.paramsScope):''}</h4>`:''}
+        ${r.paramsDetail?`<p class="bf-component">${esc(r.paramsDetail)}</p>`:''}
         ${r.profileNote?`<p>${esc(r.profileNote)}</p>`:''}
         ${refs.length?`<div class="bf-references">${refs.map((s,i)=>{
           const name=s.split('/')[2].replace(/^www\./,'');

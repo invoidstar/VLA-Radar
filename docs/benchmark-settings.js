@@ -111,7 +111,8 @@
       const visible=filterRows(items,query);
       if(!visible.length)return '';
       return `<details class="sr-refs" ${query?'open':''}><summary>${title} · ${visible.length}</summary>${visible.map(r=>
-        `<div><strong>${esc(r.method)}</strong><span>${esc(r.entry?.agent||r.entry?.contributor)}</span><b>${Number.isFinite(r.values[metric])?esc(r.values[metric])+(setting.unit==='percent'?'%':''):'—'}</b></div>`).join('')}</details>`;
+        `<div>${r.icon?`<img src="${esc(r.icon)}" width="22" height="22" alt="" title="${esc(r.teamNote||r.team)}">`:''}
+          <strong>${esc(r.method)}</strong><span>${esc([r.team||r.entry?.contributor,r.entry?.agent].filter(Boolean).join(' · '))}</span><b>${Number.isFinite(r.values[metric])?esc(r.values[metric])+(setting.unit==='percent'?'%':''):'—'}</b></div>`).join('')}</details>`;
     };
     return group('官网参考提交 · 不参与排名',refs)+group('未报告此项',missing);
   }
@@ -128,7 +129,7 @@
     const spec=official&&data.officialBoards[mode==='real'?'RoboDojo real':dataset];
     const ui={mode:mode!=='task'&&query.get('lbChart')==='scatter'?'scatter':'overview',expanded:false};
     const names=new Map(papers.map(p=>[p.id,p.name]));
-    const figures=g.RadarFigures?Promise.resolve():import(new URL('benchmark-figures.js?v=c161cacdb6fb',document.baseURI).href).catch(()=>null);
+    const figures=g.RadarFigures?Promise.resolve():import(new URL('benchmark-figures.js?v=2352030ca15d',document.baseURI).href).catch(()=>null);
     const [shard,profiles]=await Promise.all([official?loadJson(spec.resultUrl):loadSetting(setting,data),
       loadJson(data.modelIndexUrl),figures]);
     if(!isCurrent())return;
@@ -200,6 +201,7 @@
       const inputs=[...(p.inputs||[])];
       if(r.entry?.depth&&!inputs.includes('深度')&&!inputs.includes('点云'))inputs.push('深度');
       return {...r,team,type,paramsB:p.paramsB,training:p.training,profileNote:p.note,paramsReferences:p.paramsReferences,
+        paramsScope:p.paramsScope,paramsDetail:p.paramsDetail,teamNote:p.teamNote,iconSource:p.iconSource,
         teamSource:p.teamSource||p.source,profileSource:p.paramsSource||p.source,inputs,inputSource:p.inputSource,
         paramsEstimated:p.paramsEstimated,date:p.date,dateSource:p.dateSource,dateKind:p.dateKind,
         icon:profiles.icons[profiles.aliases[team]]};

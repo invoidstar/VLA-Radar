@@ -77,6 +77,14 @@ ok('arXiv variants share navigation key only',()=>a.equal(R.sourceKey('https://a
 ok('distinct papers stay distinct',()=>a.notEqual(R.sourceKey('https://arxiv.org/abs/2608.08023'),R.sourceKey('https://arxiv.org/abs/2607.05468')));
 ok('publisher HTML and PDF alias',()=>a.equal(R.sourceKey('https://proceedings.mlr.press/v164/shridhar22a.html'),R.sourceKey('https://proceedings.mlr.press/v164/shridhar22a/shridhar22a.pdf')));
 ok('official version query never dropped',()=>a.notEqual(R.sourceKey('https://example.org/board?v=1'),R.sourceKey('https://example.org/board?v=2')));
+ok('partial sizes stay out of the numeric parameter field',()=>{
+ const [head,line]=C.csv(track,[{...rows[0],team:'Example',type:'WAM',paramsScope:'已知组件',paramsDetail:'执行器 3B',paramsReferences:['https://example.org/weights']}]).split('\r\n');
+ const fields=head.split(','), cells=line.split(',');
+ a.equal(fields.length,cells.length);
+ a.equal(cells[fields.indexOf('"Params (B)"')],'""');
+ a.equal(cells[fields.indexOf('"Components or variants"')],'"执行器 3B"');
+ a.equal(cells[fields.indexOf('"Parameter references"')],'"https://example.org/weights"');
+});
 ok('unsafe or invalid source absent',()=>{for(const u of ['',null,'javascript:alert(1)','https://user:pass@example.org'])a.equal(R.sourceKey(u),'');});
 const nav=[{id:'a',dataset:'RoboCasa',source:'https://arxiv.org/html/2406.02523v1',name:'Original · 1',comparisonScope:'paper-table',columns:['S']},{id:'b',dataset:'RoboCasa',source:'https://arxiv.org/html/2406.02523v2',name:'Original · 2',comparisonScope:'protocol',columns:['L']},{id:'c',dataset:'RoboCasa365',source:'https://arxiv.org/html/2406.02523v1',name:'Other',comparisonScope:'protocol'}, {id:'x',dataset:'RoboCasa',source:'',name:'Missing'}, {id:'y',dataset:'RoboCasa',source:'',name:'Missing'}];
 const navCopy=JSON.stringify(nav);

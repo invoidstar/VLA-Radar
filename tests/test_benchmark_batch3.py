@@ -10,11 +10,21 @@ class BatchThreeTests(unittest.TestCase):
   self.assertEqual(read('catalog/papers/p090.json')['paper']['arxiv'],'2306.17817')
   self.assertEqual(read('catalog/papers/p091.json')['paper']['arxiv'],'2308.16891')
   self.assertIn('ChainedDiffuser',read('catalog/papers/p092.json')['paper']['title'])
- def test_unknown_first_date_not_replaced_by_publication(self):
+ def test_openreview_visibility_precedes_proceedings(self):
   p=read('catalog/papers/p092.json')
-  self.assertIsNone(p['paper']['firstPublished']);self.assertEqual(p['paper']['arxiv'],'')
+  self.assertEqual(p['paper']['firstPublished'],'2023-08-30')
+  self.assertEqual(p['paper']['arxiv'],'')
+  self.assertIn('odate',p['paper']['dateNote'])
+  self.assertTrue(any('W0zgY2mBTA8' in s['url'] for s in p['paper']['sources']))
   self.assertEqual(p['publication']['publishedAt'],'2023-12-02')
   self.assertTrue(p['paper']['dateNote'])
+ def test_verified_online_dates_and_first_public_locks(self):
+  locks=read('catalog/first-public.json')
+  for paper,first in [('p043','2026-04-13'),('p046','2026-02-16'),('p092','2023-08-30')]:
+   record=read('catalog/papers/'+paper+'.json')
+   self.assertEqual(locks[paper],first)
+   self.assertEqual(record['paper']['firstPublished'],first)
+   self.assertTrue(any(e['date']==first and e['kind']=='first_public_correction' for e in record['publication']['history']))
  def test_act3d_scopes_and_original_precision(self):
   a=self.tracks['rlbench-act3d-corl2023-74single'];b=self.tracks['rlbench-act3d-corl2023-18multi']
   self.assertEqual(a['tasks'],'74');self.assertEqual(b['tasks'],'18')
