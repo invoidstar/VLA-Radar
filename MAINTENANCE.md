@@ -1,19 +1,27 @@
-# VLA-Radar 维护说明
+# VLA Radar 维护标准
 
-自 2026-12-22 起仅在用户发起时由 GPT 更新。旧版操作文档中的周期安排、触发器和配额均已停用。既有审计文件用于回查，不作为任务指令。
+[正式网站](https://invoidstar.github.io/VLA-Radar/)是唯一发布入口。由 GPT 按要求核对并更新资料，保留三个日常任务。仓库不设置定时同步、自动收录、更新中心或清理工作流。
 
-## 日常维护范围
+## 一、论文与笔记
 
-1. 新增论文和中文笔记。先核对 arXiv、DOI、规范标题和最早日期，保留既有 ID。维护目录、首发锁、书目、资源及复现审计。按[内容标准](maintenance/policies/content-standard.md)阅读原文并标明版本、训练与部署差异、对照和失败条件。未完成全文及来源核实的候选留在审计记录。
-2. 仅按指定论文[制作精读](maintenance/docs/close-reading.md)。复用论文编号，逐项核对原文位置、图表、版本与中文分析。
-3. 只为以上论文更新[成功率主榜](maintenance/policies/benchmark-content-policy.md)。[主榜名单](catalog/sr-leaderboards.json)最多纳入 10 个常用数据集，每个数据集固定一种论文主榜口径，只收录论文明确报告的作者主模型总体成功率。RoboTwin 的两项环境成绩可单独收录在论文分项。RoboTwin 与 RoboDojo 的官网分组与论文分开维护，更新时一并核对官网快照、提交资格与分项。消融、配置扫描、自定义子集和引用基线只在笔记或精读中分析。逐篇更新 `maintenance/state/benchmark-review.json` 并保留历史证据。
+- 按 arXiv、DOI、标题和版本去重，保留论文编号、首发日和既有阅读记录。阅读全文后按[内容标准](maintenance/policies/content-standard.md)写中文笔记，写清研究问题、方法、训练与推理差异、实验条件、结果与适用范围。每篇给出基准处理结论。
+- 逐项核查作者主页与官方仓库。只有可访问的实现入口和复现卡代码状态 `available` 同时成立时，才将论文纳入“只看开源代码”，卡片和表格用深绿色边框标记。只有 README、页面、清单或预告的项目可保留相关链接。权重、许可、训练、推理和评测分别核对。
+- 常规增补与全库检索分开记录。仅在明确要求时进行全库检索，保留未完成项和已有审计，失败的检索不推进检查点。
 
-完整检索仅在明确要求时执行。按 [AGENTS.md](AGENTS.md) 核对各检索通道、记录候选和边界，再通过 discovery_coverage.py 更新检查点。单篇新增、来源可访问或生成索引均不表示完成了全库检索。
+## 二、指定论文精读
 
-## 发布前
+仅为指定论文增加[精读](maintenance/docs/close-reading.md)。复用现有编号，逐段解释原文，补全有编号的公式、图表和算法，解释变量、推导、实验对照和结论边界。核对原文版本、页码、段落和定位范围。
 
-- 阅读 [AGENTS.md](AGENTS.md) 与[发布规则](maintenance/policies/publishing-policy.md)。从最新 main 建分支，保留准确的 BASE_SHA。只使用公开信息。
-- 核查实际来源及关联记录，运行 `python scripts/maintenance/maintenance_queue.py` 和 `python scripts/maintenance/capture_activity.py --base <BASE_SHA>`，再运行 `python scripts/build/build_catalog.py` 和 `python scripts/validate/validate_all.py`。生成文件随源记录一起提交。
-- 在目标 PR 上核对提交、来源和完整 CI。按既有授权自检记录并正常合并，核对同一 main 提交的 Pages 构建、部署和线上检查。保护规则或 CI 阻塞时如实报告。
+优先在页面中重建对应版本的 arXiv HTML，点选批注时定位并标出相关文字或图表。π1 使用官方 PDF 在同页按页联动。上架前检查桌面对照、手机阅读、搜索、原文全屏和直达链接。
 
-不再定时安排内容更新或分支清理。历史批处理工具仅保留供复查，禁止将迁移脚本当作新批次维护入口。PR 测试和合并后的静态发布继续运行。
+## 三、Benchmark
+
+按[榜单标准](maintenance/policies/benchmark-content-policy.md)核对原表与官网提交。选用不超过十个常用数据集，每个数据集保留一个论文成功率主榜。保留可比的官网分组，消融、配置扫描、内部变体留在笔记与精读。
+
+- 核查第一单位、联合团队、图标和部署类型。额外模态随具体方法及实测配置显示。RoboTwin 只按训练示范 C 与 C+R 分组。
+- 模型规模区分公开数值、可追溯估算和未知。散点图时间取论文首发日或官网上榜日，纵轴为所选成功率。逐任务只有 Score 时保留得分排名。
+- 分项可单独降序，并列同名次，缺失不当作零。逐条核对链接、导出和手机端显示。
+
+## 发布
+
+执行[发布核验](maintenance/policies/publishing-policy.md)。仓库只长期保留 main，网站由该分支的 docs 目录提供。历史审计、一次性迁移脚本和旧配置仅供回查。

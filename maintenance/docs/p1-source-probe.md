@@ -8,7 +8,7 @@
 - RoboDojo使用 **`https://robodojo-benchmark.com/data/leaderboard.generated.json`**。若可以完整取得原JSON，以SHA-256及原始字节保存在CI artifact中，状态为`fetched-unverified`。这依旧**不等于**已核对模型个数、真实模型ID、Score与SR、Sim/Real、Preview/论文及官方更新日期，禁止直接覆盖正式固定SHA快照。
 - 错误时只记录真实错误类别、请求源与scope。严禁伪造HTTP状态或把受限抓取标为完全成功。
 - 该作业**不更新main、不更改canonical Benchmark、不推进lastSuccessfulSearchAt、不发布结果数值**；仅供后续人工原始证据核查。
-- GitHub Actions：`.github/workflows/p1-evidence-probe.yml`，在相关PR修改时触发，也可以在公开仓库手动workflow_dispatch运行；结果上传`bounded-p1-evidence-probe-<runid>`，14日保留。官方源响应如需入库，先审计完整字段、来源哈希和许可证，然后以独立PR经严格CI合并。
+- 证据复核按需执行。
 
 ## 后续证据闭环
 若API成功响应，需要另行执行完整日期窗口、分页和候选来源去重（direct arXiv、independent index、curated feed、official reverse四路均覆盖2026-09-20至运行目标日期），通过`scripts/discovery/discovery_coverage.py validate`，才可申请推进完整成功检查点。中英文新闻有独立日期逐日审计，仍保持自身状态机。RoboDojo全量JSON必须先逐条核对与固定版本，保留旧快照至迁移核验通过。

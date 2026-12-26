@@ -1,18 +1,6 @@
-# 运行维护、分支清理与性能预算
+# 站点维护与性能预算
 
-## 安全清理
-
-`python scripts/maintenance/repo_housekeeping.py`默认只预览；`--apply`执行策略允许的删除。只维护invoidstar/VLA-Radar。仓库最新main必须有已成功Pages deploy，已合并PR的merge commit也必须在该main历史中。当前分支HEAD须等于该PR合并时HEAD；squash合并亦可据此验证，不依赖`git branch --merged`误判。
-
-保留main/master/develop/gh-pages、pre-update-safety、backup/archive/keep前缀、protected分支、open PR引用的head/base和所有未合并工作。其余managedPrefixes内分支只有在合并6小时后才可删除，每次最多10个。仅因为30天未更新不代表代码无价值，未合并旧分支只能报告。每次删除前重新获取PR和branch，用精确SHA lease完成原子条件删除；branch有并发更新则拒绝。这个条件删除不是强制推送新历史的授权。
-
-`housekeeping.yml`每周日09:20（Asia/Singapore，UTC 01:20）检查，在main成功发布后也检查；同一并发组避免重叠。主任务应查看其审计结果，不再写一份不安全的按年龄删分支逻辑。即使本周没有新论文也会清理。报告保存原SHA、PR和保留理由，Actions artifact保留30天。不把读报告等同于实际删除成功。
-
-## main保护
-
-目标：必须PR、必须最新base的validate检查、禁止force-update和删除main、管理员同样遵守；required approving reviews=0以配合已授权助手自检，而不是冒充另一人批准。`maintenance/policies/main-protection.json`为待安装配置。
-
-配置端点需Administration(write)。`python scripts/maintenance/configure_main_protection.py --apply`仅在确认main未保护时安装，遇403停止；已有保护只读、不覆盖。审计/候选配置不等于远端已启用。未取得管理权限时，普通CI与PR流程继续，但不能声称GitHub已强制执行保护。
+按[发布规则](../policies/publishing-policy.md)使用 main 的 docs 目录。仓库不配置工作流、自动清理和定时同步。
 
 ## 发表状态
 
@@ -24,6 +12,6 @@ API失效而回退成功计入明确provider；剩余失败或未到期不混为
 
 保留既有原始来源证据。首次打开只下载紧凑文献目录，首次检索才加载搜索索引。阅读笔记和查看[成功率榜单](leaderboard-analysis.md)时按需加载相应数据，历史兼容导出不用作主榜来源。
 
-性能 CI 检查每篇文献的启动开销、内容哈希文件与协议隔离，并用不同规模的模拟文献库验证检索性能。真实移动设备或 CDN 的加载速度需另行测量。
+性能测试检查每篇文献的启动开销、内容哈希文件与协议隔离，并用不同规模的模拟文献库验证检索性能。真实移动设备或 CDN 的加载速度需另行测量。
 
 若将来轻量目录本身超过约2MB gzip或真实设备交互明显变慢，再将首页目录按年份/分页构建并做分片检索；不以固定篇数过早引入服务器。图表只在相应视图加载，保留表格/无动画模式，原图许可不明时提供来源链接而非复制大图。

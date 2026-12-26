@@ -71,7 +71,7 @@
     const cols=twin&&task>=0?['Clean','Random']:mode==='gen'?['Gen-Std','Gen-Rand']:
       agent?['Average','Generalization','Precision','Long Horizon','Memory']:perTask?['Score']:board.columns;
     const columns=cols;
-    const title=[type,opts.lbTask,isSR?'SR (%)':'Score',opts.lbDim,twin&&'C',opts.lbHide&&'隐藏标注项'].filter(Boolean).join(' · ');
+    const title=[type,opts.lbTask,isSR?'SR (%)':'Score',opts.lbDim,opts.lbHide&&'隐藏标注项'].filter(Boolean).join(' · ');
     const setting={id:board.id+'-'+mode,unit,direction:'higher',metric,columns,official:true,name:settings.dataset+' · '+title};
     const toRow=(e,i)=>{
       const pairs=mode==='gen'?e.splits:e.values;

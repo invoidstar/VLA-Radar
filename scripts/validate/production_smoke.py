@@ -15,7 +15,7 @@ def fetch(url:str)->str:
 
 def main(base:str):
     base=base.rstrip('/')+'/'
-    expected=hashlib.sha256((ROOT/'site/js/core/math.js').read_bytes()).hexdigest()[:12]
+    expected=hashlib.sha256((ROOT/'site/js/core/math.js').read_text(encoding='utf-8').encode('utf-8')).hexdigest()[:12]
     wanted=f'math.js?v={expected}'
     source=(ROOT/'site/index.html').read_text(encoding='utf-8')
     title=re.search(r'<title>VLA Research Radar · [^<]+</title>',source)
@@ -30,7 +30,7 @@ def main(base:str):
         time.sleep(4)
     else:
         raise SystemExit(f'Pages did not expose current title and math asset: expected {title.group()} and {wanted}; last={last[:300]!r}')
-    assert 'data-view="news"' not in html and 'data-view="timeline"' not in html
+    assert 'data-view="news"' not in html and 'data-view="timeline"' not in html and 'data-view="updates"' not in html and 'id="filter-code"' in html
     actual=json.loads(fetch(base+'data/library.json'))
     library=json.loads((ROOT/'data/library.json').read_text(encoding='utf-8'))
     assert actual == library, 'Live library differs from the published commit'
@@ -44,6 +44,10 @@ def main(base:str):
     assert 'id="original-html"' in close and '<iframe' not in close
     assert 'id="original-panel"' in close and 'id="original-html"' in close and 'id="original-html-file"' in close and 'id="source-toggle"' in close
     assert re.search(r'reader\.js\?v=[0-9a-f]{12}',close), 'missing versioned original-paper reader'
+    report=fetch(base+'close-reading/p220/')
+    assert 'id="original-panel"' in report and 'reader.js?v=' in report
+    model_data=json.loads(fetch(base+json.loads(fetch(base+actual['boardIndexUrl']))['modelIndexUrl']))
+    assert model_data['models']['robotwin2']['PICA-WAM']['team']=='上海交通大学'
     original=json.loads(fetch(base+'data/close-readings/p148.json'))
     assert original['paperId']=='p148' and original['pdfUrl'].startswith('https://arxiv.org/pdf/2611.08373v1')
     print(f'PASS production Pages smoke: {len(refs)} hashed assets; MathML, reader deep link, close-reading HTML source, in-browser import and page assets.')

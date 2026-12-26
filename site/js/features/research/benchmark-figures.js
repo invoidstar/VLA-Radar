@@ -263,7 +263,7 @@
     const reports=rows.map(r=>`<option value="${esc(r.id)}">${esc(label(r))}</option>`).join('');
     const choose=(val,except)=>ids.has(val)&&val!==except?val:(valid.find(r=>r.id!==except)||rows.find(r=>r.id!==except))?.id;
     ui.a=choose(ui.a);ui.b=choose(ui.b,ui.a);
-    const caption=()=>ui.mode==='pair'?'向左 B 较优，向右 A 较优 · pp 为百分点':ui.mode==='scatter'?'圆越大，参数越多'+(ui.spread?' · 引线指向实际坐标':''):'点列名降序 · 点模型查看详情';
+    const caption=()=>ui.mode==='pair'?'向左 B 较优，向右 A 较优 · pp 为百分点':ui.mode==='scatter'?'圆越大，参数越多'+(ui.spread?' · 引线指向实际坐标':''):'选指标降序 · 点模型查看详情';
     function draw(){
       if(!host.isConnected)return;
       const w=Math.max(268,Math.floor(mount.getBoundingClientRect().width));
