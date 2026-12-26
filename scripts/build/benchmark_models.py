@@ -4,6 +4,7 @@ Leave missing parameter counts empty. A backbone, a complete model and a mixture
 of active experts do not in general have the same number of parameters.
 """
 from base64 import b64encode
+from datetime import date
 import json
 import math
 from pathlib import Path
@@ -38,12 +39,22 @@ def model_index(root, config, official):
             size = item.get('paramsB')
             if size is not None and (type(size) not in (int, float) or not math.isfinite(size) or size <= 0):
                 raise ValueError('Invalid parameter count for ' + report_id)
-            if item.get('type') not in ('VLA', 'WAM', '其他'):
+            if item.get('type') not in ('VLA', 'WAM', 'VA', '扩散策略', '模仿学习', '智能体', '大语言模型', '多模态模型'):
                 raise ValueError('Missing method family for ' + report_id)
+            if size and not item.get('paramsSource') or item.get('paramsEstimated') and not (size and item.get('note')):
+                raise ValueError('Document the parameter estimate for ' + report_id)
+            if not item.get('dateSource') or item.get('dateKind') not in ('listed','published') or date.fromisoformat(item['date']).isoformat()!=item['date']:
+                raise ValueError('Missing timeline date or source for ' + report_id)
+            inputs = item.get('inputs', [])
+            if not isinstance(inputs, list) or len(set(inputs)) != len(inputs) or any(
+                    v not in {'深度','点云','触觉','目标图像','力觉','音频','力矩','腕力','双目'} for v in inputs):
+                raise ValueError('Invalid extra inputs for ' + report_id)
+            if inputs and not item.get('inputSource'):
+                raise ValueError('Document additional input for ' + report_id)
             if item.get('training') not in (('C', 'C+R', None) if dataset == 'RoboTwin' else (None,)):
                 raise ValueError('Invalid demonstration split for ' + report_id)
             if not item.get('source') or any(not item[k].startswith('https://') for k in
-                                              ('source','teamSource','paramsSource') if k in item):
+                                              ('source','teamSource','paramsSource','inputSource','dateSource') if k in item):
                 raise ValueError('Missing model source for ' + report_id)
 
     directory = catalog / 'team-icons'

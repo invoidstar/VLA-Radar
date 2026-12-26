@@ -1,0 +1,418 @@
+{
+  "schemaVersion": 2,
+  "paper": {
+    "id": "p183",
+    "name": "EffectVLA",
+    "title": "EffectVLA: Grounding Action Representations through Effect Prediction",
+    "team": "Menglin Zou, Zhirui Sun, Qin Wan et al.",
+    "venue": "arXiv",
+    "publicationType": "preprint",
+    "publicationStatus": "arXiv v1 预印本",
+    "firstPublished": "2026-12-16",
+    "dateNote": "首次公开日期以 arXiv v1 为据。",
+    "collectionMonth": "2026-12",
+    "versionNote": "已核对 arXiv 2612.25986v1 方法与原表，首发日保留 v1 日期。",
+    "topics": [
+      "action",
+      "spatial"
+    ],
+    "tags": [
+      "视觉变化",
+      "动作专家",
+      "双臂协同"
+    ],
+    "priority": "deep",
+    "contribution": "用动作执行前后的局部特征差监督动作专家中间层，并用错误动作配对检验预测是否依赖动作。",
+    "findings": "LIBERO 97.8%，零样本迁移 Plus 七类宏平均 86.6%，Plus 专项训练后报告 88.2%。",
+    "limitations": "视觉变化中含遮挡与相机运动，全部核心任务在仿真中验证。",
+    "insight": "比较同一模型在不同层接受监督的结果，并独立检查相机、初态和语言扰动。",
+    "readingFocus": "LIBERO、LIBERO-Plus、DexJoCo",
+    "evidence": "checked",
+    "evidenceNote": "作者报告及实验条件，未独立复现。",
+    "hasCautionaryResult": true,
+    "sources": [
+      {
+        "label": "首发版本",
+        "url": "https://arxiv.org/abs/2612.25986v1"
+      },
+      {
+        "label": "正文与实验 · v1",
+        "url": "https://arxiv.org/html/2612.25986v1"
+      }
+    ],
+    "paperUrl": "https://arxiv.org/abs/2612.25986v1",
+    "arxiv": "2612.25986",
+    "doi": ""
+  },
+  "publication": {
+    "firstArxivAt": "2026-12-16",
+    "firstArxivSource": "https://arxiv.org/abs/2612.25986v1",
+    "latestArxivVersion": "v1",
+    "latestArxivAt": "2026-12-16",
+    "status": "preprint",
+    "venue": "arXiv",
+    "doi": "",
+    "acceptedAt": null,
+    "publishedAt": null,
+    "lastCheckedAt": "2026-12-22",
+    "history": [
+      {
+        "kind": "arxiv_first",
+        "date": "2026-12-16",
+        "observedAt": "2026-12-22",
+        "venue": "arXiv",
+        "source": "https://arxiv.org/abs/2612.25986v1",
+        "note": "原始提交日期。"
+      }
+    ],
+    "alerts": []
+  },
+  "note": {
+    "status": "expanded",
+    "updatedAt": "2026-12-22",
+    "verifiedAt": "2026-12-22",
+    "version": "arXiv 2612.25986v1 · 方法与实验",
+    "sections": [
+      {
+        "id": "reading-1",
+        "title": "怎样知道动作表示理解了后果",
+        "body": "看到杯子和“推到左边”的指令，模型可能不看实际动作就预测出杯子向左移动。这样的未来预测对语言理解很有帮助，但无法区分手确实碰到杯子、从上方掠过和朝相反方向推动。作者从已经混入动作信息的专家中间层预测变化，并把同一个现场与不同动作配对，使问题更接近给定动作会造成什么影响。",
+        "sources": [
+          {
+            "label": "arXiv 2612.25986v1 · S1",
+            "url": "https://arxiv.org/html/2612.25986v1#S1"
+          }
+        ]
+      },
+      {
+        "id": "reading-2",
+        "title": "变化的监督从哪里来",
+        "body": "冻结 DINOv2 ViT-B/14，把当前图和动作段结束时的图按相同方式处理成 224 像素见方。十六乘十六的图块网格池化成八乘八，每个位置保留 768 维。用对应位置在两帧间的特征差构造目标，距离同时考虑变化量和方向。空间网格没有被压成一个向量，因而可以区分变化主要出现在桌面左侧还是右侧。",
+        "sources": [
+          {
+            "label": "arXiv 2612.25986v1 · S3.SS2",
+            "url": "https://arxiv.org/html/2612.25986v1#S3.SS2"
+          }
+        ]
+      },
+      {
+        "id": "reading-3",
+        "title": "为什么需要错配动作",
+        "body": "保持观察到的变化目标不动，分别输入真实动作和不匹配的动作，要求后者预测的距离至少大出一段间隔。仅靠当前画面猜测的模型很难满足这个条件。不过同一目标可能有多条有效路径，错配样本有时也会造成类似结果。若要进一步检查动作辨别能力，最好在同一初态执行两个可控动作并保留两种实际后果。",
+        "sources": [
+          {
+            "label": "arXiv 2612.25986v1 · S3.SS3",
+            "url": "https://arxiv.org/html/2612.25986v1#S3.SS3"
+          }
+        ]
+      },
+      {
+        "id": "reading-4",
+        "title": "训练梯度具体流向哪里",
+        "body": "动作生成仍按流匹配学习。辅助路径另构造低噪声动作，让中间层保留足够多的动作信息，噪声水平从零到 0.25 之间采样，效果损失权重为 0.3。复用上下文缓存时截断返回视觉语言主干的梯度，因此辅助监督直接更新参与中间表示计算的动作专家。部署删除目标编码器与预测分支，从高斯噪声积分得到动作段。",
+        "sources": [
+          {
+            "label": "arXiv 2612.25986v1 · S4.SS1",
+            "url": "https://arxiv.org/html/2612.25986v1#S4.SS1"
+          }
+        ]
+      },
+      {
+        "id": "reading-5",
+        "title": "双手动作为什么要成对修正",
+        "body": "双臂灵巧操作每只手臂和手具有二十二维绝对目标，三十个时刻共六十个交错位置，并显式注明左右身份。初步速度场产生后，成对修正模块读取两边隐藏状态和初始速度，再把修正量加回输出。它可以利用另一只手即将执行的动作。该模块在部署仍然存在，辅助预测移除带来的节省不能推及全部双臂改造。",
+        "sources": [
+          {
+            "label": "arXiv 2612.25986v1 · S3.SS4",
+            "url": "https://arxiv.org/html/2612.25986v1#S3.SS4"
+          }
+        ]
+      },
+      {
+        "id": "reading-6",
+        "title": "监督位置的对照",
+        "body": "在训练步 29999 的检查点，每任务五十轮，首层读出为 95.7%，动作末层 96.7%，视觉语言末层 96.8%，中间层 97.8%。早期表示可能尚未充分整合条件，末层则更偏向瞬时速度预测。这个解释符合结果，但层间比较仍没有直接测量网络到底编码了接触、位姿还是视觉运动。",
+        "sources": [
+          {
+            "label": "arXiv 2612.25986v1 · A2.T7",
+            "url": "https://arxiv.org/html/2612.25986v1#A2.T7"
+          }
+        ]
+      },
+      {
+        "id": "reading-7",
+        "title": "何时视觉差分会误导动作学习",
+        "body": "相机跟随手腕转动时，背景特征也会大范围移动。刚接触物体却尚未产生明显位移时，重要的受力变化反而难从图像发现。可将固定视角和腕部视角的预测误差分别列出，再用外部物体位姿区分相机自运动和实际移动。对精细接触还需要触觉或力信息验证，当前模拟器结果无法直接回答这一点。",
+        "sources": [
+          {
+            "label": "arXiv 2612.25986v1 · S6",
+            "url": "https://arxiv.org/html/2612.25986v1#S6"
+          }
+        ]
+      },
+      {
+        "id": "reading-8",
+        "title": "LIBERO · Table 1 成功率",
+        "body": "LIBERO 四套任务成功率，表一。\n标准任务训练，十步动作窗口。\n与 VLA-JEPA 相比空间和目标项更好，长程落后。均值差小于一个百分点。\n按表内数值复算，EffectVLA 相比 VLA-JEPA，Spatial 高 2.4 个百分点，Object 低 0.2 个百分点，Goal 高 1.8 个百分点，Long 低 1.8 个百分点，Average 高 0.6 个百分点。两者在 Long 与 Spatial 上的优劣次序相反。",
+        "sources": [
+          {
+            "label": "arXiv 2612.25986v1 · S5.T1",
+            "url": "https://arxiv.org/html/2612.25986v1#S5.T1"
+          }
+        ]
+      },
+      {
+        "id": "reading-9",
+        "title": "LIBERO-Plus · Table 2 成功率",
+        "body": "Plus 专项监督训练，10030 个实例各一次。\n使用 Plus 示范，保留表二报告均值。\n相机和机器人初态明显改善，语言与布局仍低于 π0.5。不要把这行当作零样本结果。\n按表内数值复算，EffectVLA 相比 π0.5，Camera 高 22.3 个百分点，Robot 高 29.1 个百分点，Language 低 10.1 个百分点，Light 低 0.6 个百分点，Background 低 0.8 个百分点，Noise 高 9.4 个百分点，Layout 低 6.8 个百分点，Average 高 6.1 个百分点。两者在 Language 与 Robot 上的优劣次序相反。",
+        "sources": [
+          {
+            "label": "arXiv 2612.25986v1 · S5.T2",
+            "url": "https://arxiv.org/html/2612.25986v1#S5.T2"
+          }
+        ]
+      },
+      {
+        "id": "reading-10",
+        "title": "LIBERO-Plus · Table 3 成功率",
+        "body": "标准 LIBERO 直接迁移至 Plus，各类等权平均。\n无 Plus 专属适配，每实例一轮。\n传感噪声上的差距最大。与专项训练相比，语言和布局反而更高，专项训练的收益并不均匀。\n按表内数值复算，EffectVLA 相比 VLA-JEPA，Camera 高 11 个百分点，Robot 高 9.7 个百分点，Language 低 0.8 个百分点，Light 低 1.2 个百分点，Background 高 0.9 个百分点，Noise 高 26.5 个百分点，Layout 高 3.5 个百分点，Average 高 7.1 个百分点。两者在 Light 与 Noise 上的优劣次序相反。",
+        "sources": [
+          {
+            "label": "arXiv 2612.25986v1 · S5.T3",
+            "url": "https://arxiv.org/html/2612.25986v1#S5.T3"
+          }
+        ]
+      },
+      {
+        "id": "reading-11",
+        "title": "DexJoCo · Table 4 成功率",
+        "body": "单臂六项均值，三种子，每项每条件每种子五十轮。\n物体随机改变摆放和桌高，完整随机再改变相机、光照与纹理。\n敲钉子由 86.0% 降到 22.0%，浇水却从 90.7% 降至 81.3%。\n按表内数值复算，EffectVLA 相比 π0.5，Rand obj 高 5.9 个百分点，Rand full 高 5.2 个百分点。",
+        "sources": [
+          {
+            "label": "arXiv 2612.25986v1 · S5.T4",
+            "url": "https://arxiv.org/html/2612.25986v1#S5.T4"
+          }
+        ]
+      },
+      {
+        "id": "reading-12",
+        "title": "DexJoCo · Table 5 成功率",
+        "body": "双臂五项均值，三种子，每项每条件每种子五十轮。\n双手成对修正，基线引用原基准结果。\n完整随机条件下差距收窄。双臂组与单臂组任务不同，不能从两者均值差推断协调模块的作用。\n按表内数值复算，EffectVLA 相比 π0.5，Rand obj 高 7.5 个百分点，Rand full 高 2.4 个百分点。",
+        "sources": [
+          {
+            "label": "arXiv 2612.25986v1 · S5.T5",
+            "url": "https://arxiv.org/html/2612.25986v1#S5.T5"
+          }
+        ]
+      }
+    ],
+    "coverage": {
+      "level": "deep",
+      "scope": "primary-methods-experiments",
+      "source": "https://arxiv.org/html/2612.25986v1"
+    },
+    "figures": [],
+    "tables": [
+      {
+        "title": "LIBERO · Table 1（%）",
+        "columns": [
+          "方法或配置",
+          "Spatial",
+          "Object",
+          "Goal",
+          "Long",
+          "Average"
+        ],
+        "rows": [
+          [
+            "GR00T-N1.7",
+            "97.7",
+            "98.5",
+            "97.5",
+            "94.4",
+            "97"
+          ],
+          [
+            "VLA-JEPA",
+            "96.2",
+            "99.6",
+            "97.2",
+            "95.8",
+            "97.2"
+          ],
+          [
+            "EffectVLA",
+            "98.6",
+            "99.4",
+            "99",
+            "94",
+            "97.8"
+          ]
+        ],
+        "locator": "Table 1",
+        "caption": "LIBERO 四套任务成功率，表一。"
+      },
+      {
+        "title": "LIBERO-Plus · Table 2（%）",
+        "columns": [
+          "方法或配置",
+          "Camera",
+          "Robot",
+          "Language",
+          "Light",
+          "Background",
+          "Noise",
+          "Layout",
+          "Average"
+        ],
+        "rows": [
+          [
+            "π0",
+            "79.6",
+            "21.1",
+            "72.5",
+            "84.7",
+            "86.2",
+            "68.3",
+            "69.4",
+            "68.8"
+          ],
+          [
+            "π0.5",
+            "71.6",
+            "53.5",
+            "85.8",
+            "95.3",
+            "95.7",
+            "86.2",
+            "86.9",
+            "82.1"
+          ],
+          [
+            "EffectVLA",
+            "93.9",
+            "82.6",
+            "75.7",
+            "94.7",
+            "94.9",
+            "95.6",
+            "80.1",
+            "88.2"
+          ]
+        ],
+        "locator": "Table 2",
+        "caption": "Plus 专项监督训练，10030 个实例各一次。"
+      },
+      {
+        "title": "LIBERO-Plus · Table 3（%）",
+        "columns": [
+          "方法或配置",
+          "Camera",
+          "Robot",
+          "Language",
+          "Light",
+          "Background",
+          "Noise",
+          "Layout",
+          "Average"
+        ],
+        "rows": [
+          [
+            "GR00T-N1.7",
+            "64.4",
+            "38.4",
+            "83.9",
+            "94.9",
+            "93.7",
+            "84.4",
+            "74.9",
+            "76.4"
+          ],
+          [
+            "VLA-JEPA",
+            "63.3",
+            "67.1",
+            "85.4",
+            "95.6",
+            "93.6",
+            "66.3",
+            "85.1",
+            "79.5"
+          ],
+          [
+            "EffectVLA",
+            "74.3",
+            "76.8",
+            "84.6",
+            "94.4",
+            "94.5",
+            "92.8",
+            "88.6",
+            "86.6"
+          ]
+        ],
+        "locator": "Table 3",
+        "caption": "标准 LIBERO 直接迁移至 Plus，各类等权平均。"
+      },
+      {
+        "title": "DexJoCo · Table 4（%）",
+        "columns": [
+          "方法或配置",
+          "Rand obj",
+          "Rand full"
+        ],
+        "rows": [
+          [
+            "GR00T N1.5",
+            "56.2",
+            "45.7"
+          ],
+          [
+            "π0.5",
+            "69.7",
+            "47.3"
+          ],
+          [
+            "EffectVLA",
+            "75.6",
+            "52.5"
+          ]
+        ],
+        "locator": "Table 4",
+        "caption": "单臂六项均值，三种子，每项每条件每种子五十轮。"
+      },
+      {
+        "title": "DexJoCo · Table 5（%）",
+        "columns": [
+          "方法或配置",
+          "Rand obj",
+          "Rand full"
+        ],
+        "rows": [
+          [
+            "GR00T N1.5",
+            "21.1",
+            "12.4"
+          ],
+          [
+            "π0.5",
+            "35.3",
+            "31.9"
+          ],
+          [
+            "EffectVLA",
+            "42.8",
+            "34.3"
+          ]
+        ],
+        "locator": "Table 5",
+        "caption": "双臂五项均值，三种子，每项每条件每种子五十轮。"
+      }
+    ],
+    "benchmarkReview": {
+      "status": "extracted",
+      "checkedAt": "2026-12-22",
+      "note": "已核对 LIBERO、LIBERO-Plus、DexJoCo 相关的原表与评测条件。视觉变化中含遮挡与相机运动，全部核心任务在仿真中验证。"
+    }
+  }
+}

@@ -93,6 +93,11 @@ try:
         yes('overview ranks by SR and breaks ties by model name',visible_ids(page)==ids[:10])
         yes('first figure displays success percentages','%' in page.locator('#bf-plot svg').text_content())
         page.screenshot(path=str(OUT/'sr-desktop.png'))
+        page.locator('[data-sort="Spatial"]').click()
+        yes('column header updates descending order',page.input_value('[data-filter=lbDim]')=='Spatial')
+        values={r['id']:r['values'].get('Spatial') for r in ranked}
+        yes('highest spatial scores only',[values[i] for i in visible_ids(page)]==sorted((v for v in values.values() if v is not None),reverse=True)[:10])
+        page.select_option('[data-filter=lbDim]',value='SR')
         page.locator('#sr-expand').click()
         wait_ids(page,ids)
         yes('expand shows every report exactly once in SR order',visible_ids(page)==ids)
@@ -169,6 +174,9 @@ try:
         yes('scatter uses team logos and distinguishes missing parameter counts',
             scatter.locator('[data-report] image').count()>0 and
             scatter.locator('[data-report] circle[stroke-dasharray]').count()>0)
+        yes('scatter displays timeline and SR', '首发日期' in scatter.text_content() and '成功率 (%)' in scatter.text_content())
+        page.locator('#bf-spread input').check()
+        yes('separating overlapping methods preserves reports',sorted(visible_ids(page))==sorted(ids))
         scatter.locator('[data-report]').first.focus()
         yes('keyboard can inspect a scatter point',page.locator('#bf-hover').is_visible())
         page.keyboard.press('Enter')

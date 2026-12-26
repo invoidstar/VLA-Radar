@@ -10,11 +10,11 @@ class ExperienceTests(unittest.TestCase):
  def test_original_records_not_mutated(self):
   prior=copy.deepcopy([self.records,self.tracks,self.results]);outputs(ROOT,self.records,self.tracks,self.results);self.assertEqual(prior,[self.records,self.tracks,self.results])
  def test_no_first_collection_date_inferred(self):
-  out,_=outputs(ROOT,self.records,self.tracks,self.results)
-  for path,text in out.items():
-   if '/events-' not in path:continue
-   for e in json.loads(text)['events']:
-    if e['mode']=='snapshot':self.assertIsNone(e['observedAt']);self.assertNotEqual(e['kind'],'collected')
+  out,url,observations=outputs(ROOT,self.records,self.tracks,self.results)
+  self.assertNotIn('updatesUrl',json.loads(out[url]))
+  self.assertFalse(any('/events-' in path for path in out))
+  logged={e['id'] for e in json.loads((ROOT/'catalog/activity.json').read_text(encoding='utf8'))['events']}
+  self.assertTrue(all(e['id'] in logged for e in observations if e['kind']=='collected'))
  def test_metadata_check_is_not_note_update(self):
   old=copy.deepcopy(self.records[0]);new=copy.deepcopy(old);new['publication']['lastCheckedAt']='2026-09-18';new['note']['status']='needs_review'
   self.assertEqual(paper_events(old,new,'2026-09-18T06:00:00Z','a'*40),[])
@@ -31,5 +31,5 @@ class ExperienceTests(unittest.TestCase):
  def test_publication_vs_revision(self):
   old=copy.deepcopy(self.records[0]);new=copy.deepcopy(old);new['publication']['latestArxivVersion']='v99';new['publication']['status']='published';e=paper_events(old,new,'2026-09-18T06:00:00Z','a'*40);self.assertEqual({x['kind'] for x in e},{'revision','publication'})
  def test_derived_manifest_small(self):
-  out,url=outputs(ROOT,self.records,self.tracks,self.results);self.assertLess(len(out[url]),1000)
+  out,url,_=outputs(ROOT,self.records,self.tracks,self.results);self.assertLess(len(out[url]),1000)
 if __name__=='__main__':unittest.main()

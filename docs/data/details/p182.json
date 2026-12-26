@@ -1,0 +1,377 @@
+{
+  "schemaVersion": 2,
+  "paper": {
+    "id": "p182",
+    "name": "RePlan-VLA",
+    "title": "RePlan-VLA: Progress-Aware Replanning for Long-Horizon Vision-Language-Action Models",
+    "team": "Apoorva Vashisth, Manav Kulshrestha, Damon Conover et al.",
+    "venue": "arXiv",
+    "publicationType": "preprint",
+    "publicationStatus": "arXiv v1 预印本",
+    "firstPublished": "2026-11-18",
+    "dateNote": "首次公开日期以 arXiv v1 为据。",
+    "collectionMonth": "2026-12",
+    "versionNote": "已核对 arXiv 2611.23843v1 方法与原表，首发日保留 v1 日期。",
+    "topics": [
+      "memory",
+      "evaluation",
+      "action"
+    ],
+    "tags": [
+      "失败恢复",
+      "局部进度",
+      "重规划"
+    ],
+    "priority": "deep",
+    "contribution": "在短程策略外增加指令核验和局部进度判断，让规划器根据失败原因调整剩余任务。",
+    "findings": "厨房组合任务平均 62.5%，CALVIN 困难子集平均完成 4.10 项，五项全成 58%。",
+    "limitations": "底层策略冻结但进度模型经过训练，规划和检查有额外延迟，困难子集按基线成绩选取。",
+    "insight": "恢复所需的记忆至少要区分已完成的操作、失败的目标和失败原因。",
+    "readingFocus": "RoboCasa365、CALVIN",
+    "evidence": "checked",
+    "evidenceNote": "作者报告及实验条件，未独立复现。",
+    "hasCautionaryResult": true,
+    "sources": [
+      {
+        "label": "首发版本",
+        "url": "https://arxiv.org/abs/2611.23843v1"
+      },
+      {
+        "label": "正文与实验 · v1",
+        "url": "https://arxiv.org/html/2611.23843v1"
+      }
+    ],
+    "paperUrl": "https://arxiv.org/abs/2611.23843v1",
+    "arxiv": "2611.23843",
+    "doi": ""
+  },
+  "publication": {
+    "firstArxivAt": "2026-11-18",
+    "firstArxivSource": "https://arxiv.org/abs/2611.23843v1",
+    "latestArxivVersion": "v1",
+    "latestArxivAt": "2026-11-18",
+    "status": "preprint",
+    "venue": "arXiv",
+    "doi": "",
+    "acceptedAt": null,
+    "publishedAt": null,
+    "lastCheckedAt": "2026-12-22",
+    "history": [
+      {
+        "kind": "arxiv_first",
+        "date": "2026-11-18",
+        "observedAt": "2026-12-22",
+        "venue": "arXiv",
+        "source": "https://arxiv.org/abs/2611.23843v1",
+        "note": "原始提交日期。"
+      }
+    ],
+    "alerts": []
+  },
+  "note": {
+    "status": "expanded",
+    "updatedAt": "2026-12-22",
+    "verifiedAt": "2026-12-22",
+    "version": "arXiv 2611.23843v1 · 方法与实验",
+    "sections": [
+      {
+        "id": "reading-1",
+        "title": "一个动作失败会怎样破坏后续步骤",
+        "body": "假设机器人要把樱桃放在派上，然后把盘子端走。如果夹爪第一次抓空，仍按最初顺序移动，盘子可能到达正确位置，樱桃却留在桌上。只在最后检查任务成败很难找到应该回退的位置。这里把短程控制能力保留下来，额外构造一套能在过程中检查、解释和改写后续操作的系统。",
+        "sources": [
+          {
+            "label": "arXiv 2611.23843v1 · S1",
+            "url": "https://arxiv.org/html/2611.23843v1#S1"
+          }
+        ]
+      },
+      {
+        "id": "reading-2",
+        "title": "规划器怎样把任务交给执行器",
+        "body": "少样本视觉语言规划器先找任务涉及的物体，借助检测模型给场景补充定位信息，再输出子任务和内部原语。接近并抓住目标用 go_to 表达，把目标送往指定位置用 move_to 表达。这一分解确定了进度估计的参照物。抓取时要看夹爪与樱桃，搬运时则看樱桃与目的地，不能从头到尾只算一种距离。",
+        "sources": [
+          {
+            "label": "arXiv 2611.23843v1 · S3",
+            "url": "https://arxiv.org/html/2611.23843v1#S3"
+          }
+        ]
+      },
+      {
+        "id": "reading-3",
+        "title": "执行前和执行后分别检查什么",
+        "body": "指令核验器只看子任务是否符合已有策略可以处理的语言形式。不符合时把解释反馈给规划器重写。指令合格仍可能拿错物体，所以执行阶段另由进度估计器观察历史画面，判断当前阶段是否结束、是否停滞，并输出错误说明与重新规划标记。把接口错误和物理错误分开，也便于追查反复重试的原因。",
+        "sources": [
+          {
+            "label": "arXiv 2611.23843v1 · S3",
+            "url": "https://arxiv.org/html/2611.23843v1#S3"
+          }
+        ]
+      },
+      {
+        "id": "reading-4",
+        "title": "冻结策略还需要哪些训练",
+        "body": "规划器和进度估计器的基础模型都是 Qwen3-VL-8B。后者用厨房、CALVIN 与真实示范中的操作阶段和空间关系构建连续监督，隐藏状态接回归头，另用低秩适配学习失败识别。单张 H100 训练八万步。仿真中的 Awomo-0.5I 先按任务适配，接入这套框架后冻结。因此无需再训练原执行器不等于系统无需新增训练。",
+        "sources": [
+          {
+            "label": "arXiv 2611.23843v1 · S4.SS1",
+            "url": "https://arxiv.org/html/2611.23843v1#S4.SS1"
+          }
+        ]
+      },
+      {
+        "id": "reading-5",
+        "title": "五帧证据决定何时切换",
+        "body": "每五十个环境步检查一次，读入相隔十步的五次观测。接近抓取与运输的完成阈值分别为 0.8 和 0.65。切换过早会把没有抓牢的物体当成已拿起，切换过晚可能在完成之后继续推挤。迁移到不同控制频率时，应先换算观察窗口覆盖的物理时长，再比较同一组阈值是否有效。",
+        "sources": [
+          {
+            "label": "arXiv 2611.23843v1 · S4.SS1",
+            "url": "https://arxiv.org/html/2611.23843v1#S4.SS1"
+          }
+        ]
+      },
+      {
+        "id": "reading-6",
+        "title": "哪些上下文对恢复最重要",
+        "body": "删去完成历史平均为 34.4%，删去失败子任务为 21.9%，删去失败解释为 28.1%。规划器需要知道哪些操作应当保留，也要知道当前失败的对象和方式。即使场景恢复成与初始时接近的外观，这三类记录仍能限制重新规划的搜索范围。消融只改变单个条件，几个降幅存在交互，不能把它们直接相加。",
+        "sources": [
+          {
+            "label": "arXiv 2611.23843v1 · S4.T3",
+            "url": "https://arxiv.org/html/2611.23843v1#S4.T3"
+          }
+        ]
+      },
+      {
+        "id": "reading-7",
+        "title": "纠错的时间代价",
+        "body": "已见和未见任务每回合分别重新规划 1.62 和 1.06 次，进度估计各需 2.31 和 2.39 秒一次。输出格式错误的重试率很低，但指令核验失败仍分别引发 30.95% 和 18.18% 的重询。约 0.58 秒的单步端到端时间包含仿真与策略成本。评估系统响应能力时还应单看发生重试时最长的一次停顿。",
+        "sources": [
+          {
+            "label": "arXiv 2611.23843v1 · S4.T4",
+            "url": "https://arxiv.org/html/2611.23843v1#S4.T4"
+          }
+        ]
+      },
+      {
+        "id": "reading-8",
+        "title": "能否换一个执行器",
+        "body": "真实 Franka Research 3 实验改用适配后冻结的 π0.5-DROID，任务链长也改成三项。它提供了接口可移植的实例，但没有理由直接沿用仿真五项链的数值。进一步验证可主动插入抓空、误抓和目标被人移动三种事件，分别统计发现延迟、回退次数以及恢复后是否重复做了已完成的工作。",
+        "sources": [
+          {
+            "label": "arXiv 2611.23843v1 · S4.SS5",
+            "url": "https://arxiv.org/html/2611.23843v1#S4.SS5"
+          }
+        ]
+      },
+      {
+        "id": "reading-9",
+        "title": "定位、指令与恢复的耦合",
+        "body": "只给物体名称时平均成功率 34.4%，换成 Grounding DINO 框为 37.5%，用 SAM3 分割为 40.7%。取消指令核验又降至 34.45%。这些对照说明即便能找到对象，描述形式仍可能超出执行器掌握的词汇。若计划质量很差，后续可能多次进入纠错循环。复查时可以分别统计第一条子任务有多少通过语言核验、其中有多少指向正确物体，以及在正确指认的条件下实际抓取的成功率。这样的条件统计有助于分辨底层操作和上游指令哪个更值得投入训练资源。",
+        "sources": [
+          {
+            "label": "arXiv 2611.23843v1 · S4.T3",
+            "url": "https://arxiv.org/html/2611.23843v1#S4.T3"
+          }
+        ]
+      },
+      {
+        "id": "reading-10",
+        "title": "RoboCasa365 · Table 1 成功率",
+        "body": "组合任务已见与未见各十六项，每项五个回合。\n冻结短程策略，另训进度判断，表一保留原文平均。\n从显示的两列重算会遇到舍入差异，保留论文精度。未见组合仍低于已见组合。\n按表内数值复算，RePlan-VLA 相比 Long-WAM + GPT-6 Astra，Seen 高 30 个百分点，Unseen 高 21.3 个百分点，Average 高 25.6 个百分点。",
+        "sources": [
+          {
+            "label": "arXiv 2611.23843v1 · S4.T1",
+            "url": "https://arxiv.org/html/2611.23843v1#S4.T1"
+          }
+        ]
+      },
+      {
+        "id": "reading-11",
+        "title": "CALVIN · Table 2 平均完成长度",
+        "body": "ABCD 到 harD，根据基线低分选出一百条困难序列，最多完成五项。\n各方法在相同子集上比较。\n平均完成项数等于五个连续通过率之和除以一百，完整模型可复算为 4.10。\n按表内数值复算，RePlan-VLA 相比 FLOWER，Average length 高 1.24 分。",
+        "sources": [
+          {
+            "label": "arXiv 2611.23843v1 · S4.T2",
+            "url": "https://arxiv.org/html/2611.23843v1#S4.T2"
+          }
+        ]
+      },
+      {
+        "id": "reading-12",
+        "title": "CALVIN · Table 2 成功率",
+        "body": "同一百条困难序列，分别记录连续完成至少一至五项的比例。\n使用与平均长度相同的评测条件。\n第四项通过到第五项通过损失十八个百分点，最大的一段损失出现在末尾。\n按表内数值复算，RePlan-VLA 相比 FLOWER，One 高 6 个百分点，Two 高 22 个百分点，Three 高 42 个百分点，Four 高 34 个百分点，Five 高 20 个百分点。",
+        "sources": [
+          {
+            "label": "arXiv 2611.23843v1 · S4.T2",
+            "url": "https://arxiv.org/html/2611.23843v1#S4.T2"
+          }
+        ]
+      },
+      {
+        "id": "reading-13",
+        "title": "RoboCasa365 · Table 3 成功率",
+        "body": "厨房组合任务组件消融，各取十六项，每任务五回合。\n固定执行框架，替换进度判断模块。\n用全局进度时降幅很大。一个局部步骤的前进可能只占全任务极小比例，因此全局估计容易掩盖当前是否停滞。\n按表内数值复算，RePlan-VLA 相比 RePlan-VLA 零样本估计，Seen 高 25 个百分点，Unseen 高 25 个百分点，Average 高 24.9 个百分点。",
+        "sources": [
+          {
+            "label": "arXiv 2611.23843v1 · S4.T3",
+            "url": "https://arxiv.org/html/2611.23843v1#S4.T3"
+          }
+        ]
+      }
+    ],
+    "coverage": {
+      "level": "deep",
+      "scope": "primary-methods-experiments",
+      "source": "https://arxiv.org/html/2611.23843v1"
+    },
+    "figures": [],
+    "tables": [
+      {
+        "title": "RoboCasa365 · Table 1（%）",
+        "columns": [
+          "方法或配置",
+          "Seen",
+          "Unseen",
+          "Average"
+        ],
+        "rows": [
+          [
+            "Long-WAM",
+            "15.8",
+            "6.1",
+            "10.9"
+          ],
+          [
+            "REKI-2B",
+            "32",
+            "14.1",
+            "23.1"
+          ],
+          [
+            "Long-WAM + GPT-6 Astra",
+            "38.8",
+            "35",
+            "36.9"
+          ],
+          [
+            "RePlan-VLA",
+            "68.8",
+            "56.3",
+            "62.5"
+          ]
+        ],
+        "locator": "Table 1",
+        "caption": "组合任务已见与未见各十六项，每项五个回合。"
+      },
+      {
+        "title": "CALVIN · Table 2（分）",
+        "columns": [
+          "方法或配置",
+          "Average length"
+        ],
+        "rows": [
+          [
+            "π0.5",
+            "1.68"
+          ],
+          [
+            "NIAF",
+            "2.78"
+          ],
+          [
+            "FLOWER",
+            "2.86"
+          ],
+          [
+            "RePlan-VLA",
+            "4.10"
+          ]
+        ],
+        "locator": "Table 2",
+        "caption": "ABCD 到 harD，根据基线低分选出一百条困难序列，最多完成五项。"
+      },
+      {
+        "title": "CALVIN · Table 2（%）",
+        "columns": [
+          "方法或配置",
+          "One",
+          "Two",
+          "Three",
+          "Four",
+          "Five"
+        ],
+        "rows": [
+          [
+            "π0.5",
+            "80",
+            "42",
+            "20",
+            "16",
+            "10"
+          ],
+          [
+            "NIAF",
+            "96",
+            "76",
+            "44",
+            "34",
+            "28"
+          ],
+          [
+            "FLOWER",
+            "94",
+            "68",
+            "44",
+            "42",
+            "38"
+          ],
+          [
+            "RePlan-VLA",
+            "100",
+            "90",
+            "86",
+            "76",
+            "58"
+          ]
+        ],
+        "locator": "Table 2",
+        "caption": "同一百条困难序列，分别记录连续完成至少一至五项的比例。"
+      },
+      {
+        "title": "RoboCasa365 · Table 3（%）",
+        "columns": [
+          "方法或配置",
+          "Seen",
+          "Unseen",
+          "Average"
+        ],
+        "rows": [
+          [
+            "RePlan-VLA 全局进度",
+            "18.7",
+            "18.8",
+            "18.8"
+          ],
+          [
+            "RePlan-VLA 零样本估计",
+            "43.8",
+            "31.3",
+            "37.6"
+          ],
+          [
+            "RePlan-VLA",
+            "68.8",
+            "56.3",
+            "62.5"
+          ]
+        ],
+        "locator": "Table 3",
+        "caption": "厨房组合任务组件消融，各取十六项，每任务五回合。"
+      }
+    ],
+    "benchmarkReview": {
+      "status": "extracted",
+      "checkedAt": "2026-12-22",
+      "note": "已核对 RoboCasa365、CALVIN 相关的原表与评测条件。底层策略冻结但进度模型经过训练，规划和检查有额外延迟，困难子集按基线成绩选取。"
+    }
+  }
+}

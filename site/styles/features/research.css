@@ -138,3 +138,16 @@
  #leaderboards-content .sr-search-group #sr-search{flex:1;width:0}
  .sr-search-group select{height:34px;padding:4px 6px}
 }
+
+#bf-plot [data-sort]{cursor:pointer}
+#bf-plot [data-sort]:is(:hover,:focus-visible) text{fill:#00695c;text-decoration:underline}
+.sr-search-group [data-filter=lbDim]{max-width:176px;color:#05695e;font-weight:600}
+@media(max-width:600px){
+  #leaderboards-content .sr-board .sr-search-group:has([data-filter=lbDim]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  #leaderboards-content .sr-search-group:has([data-filter=lbDim]) select{width:100%;max-width:none}
+  #leaderboards-content .sr-search-group:has([data-filter=lbDim]) #sr-search{grid-column:1/-1;width:100%}
+}
+
+#bf-spread{font-size:12px;white-space:nowrap;cursor:pointer;color:var(--muted)}
+#bf-spread input{vertical-align:middle;accent-color:var(--green)}
+@media(max-width:640px){#bf-spread{order:5;flex-basis:100%}}

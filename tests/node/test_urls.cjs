@@ -13,12 +13,16 @@ let c=fixture('https://example.test/VLA-Radar/?view=topics');
 assert.equal(c.state.view,'coverage');assert.equal(c.makeUrl().searchParams.get('view'),'coverage');
 c=fixture('https://example.test/VLA-Radar/?resource=code');
 assert.equal(c.state.resource,'code');assert.equal(c.makeUrl().searchParams.get('resource'),'code');
+c=fixture('https://example.test/VLA-Radar/?view=reading&q=openvla&resource=code&topic=vla');
+assert.equal(c.makeUrl(false,true).search,'?q=openvla&topic=vla&resource=code');
+c=fixture('https://example.test/VLA-Radar/?resource=project');
+assert.equal(c.state.resource,'');assert(!c.makeUrl().searchParams.has('resource'));
 c=fixture('https://example.test/VLA-Radar/?year=2025&week=2026-W35');
 assert.equal(c.state.year,'2026');assert.equal(c.state.week,'2026-W35');
 assert.equal(c.makeUrl().searchParams.get('week'),'2026-W35');
 c=fixture('https://example.test/VLA-Radar/?week=2025-W53');assert.equal(c.state.week,'');
 c=fixture('https://example.test/VLA-Radar/?month=2026-08');assert.equal(c.state.month,'2026-08');assert.equal(c.makeUrl().searchParams.get('month'),'2026-08');
-for(const view of ['timeline','news']){c=fixture('https://example.test/VLA-Radar/?view='+view);assert.equal(c.state.view,'papers');}
+for(const view of ['timeline','news','updates']){c=fixture('https://example.test/VLA-Radar/?view='+view);assert.equal(c.state.view,'papers');}
 c=fixture('https://example.test/VLA-Radar/?year=2026&week=undated');assert.equal(c.state.week,'undated');
 c=fixture('https://example.test/VLA-Radar/?view=reading&q=RT-1&week=2022-W50#paper=p052');c.state.status='read';
 assert.equal(c.makeUrl(true,true).searchParams.has('view'),false);assert.equal(c.makeUrl(true,true).searchParams.has('status'),false);

@@ -29,11 +29,11 @@ def test_operational_directories_are_not_flat_dumps():
     top_files={p.name for p in (ROOT/'maintenance').iterdir() if p.is_file()}
     assert top_files=={'README.md'}
 
-def test_current_automation_uses_structured_site_paths():
-    batch=(ROOT/'.github/workflows/content-batch.yml').read_text()
-    assert 'site/js/features/research/research.js' in batch
-    assert 'site/styles/features/research.css' in batch
-    assert ' CHANGELOG.md research.js research.css ' not in batch
+def test_checked_in_publication_matches_the_public_asset_list():
+    from scripts.build.stage_site import check_publication
+    check_publication()
+
+def test_migration_uses_structured_site_paths():
     upgrader=(ROOT/'scripts/migrations/upgrade_batch_ui.py').read_text()
     assert "R/'site/js/features/research/research.js'" in upgrader
     assert "R/'site/styles/features/research.css'" in upgrader

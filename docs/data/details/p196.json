@@ -1,0 +1,564 @@
+{
+  "schemaVersion": 2,
+  "paper": {
+    "id": "p196",
+    "name": "LoopQ",
+    "title": "Quantizing in the Loop: Drift-Aware Ultra-Low-Bit Vision-Language-Action Models",
+    "team": "Yanlong Chen, Thongthornpatch Chamadol, Yichen Guo et al.",
+    "venue": "arXiv",
+    "publicationType": "preprint",
+    "publicationStatus": "arXiv v2 预印本",
+    "firstPublished": "2026-11-23",
+    "dateNote": "首次公开日期以 arXiv v1 为据。",
+    "collectionMonth": "2026-12",
+    "versionNote": "已核对 arXiv 2611.30178v2 方法与原表，首发日保留 v1 日期。",
+    "topics": [
+      "efficiency",
+      "action"
+    ],
+    "tags": [
+      "极低比特量化",
+      "闭环校准",
+      "读出对齐"
+    ],
+    "priority": "deep",
+    "contribution": "让量化策略亲自采集校准状态，再对齐全精度教师送往动作头的表示。",
+    "findings": "两比特 GR00T N1.7 在两类 LIBERO-Plus 扰动取得 60.4%，全精度为 61.8%。",
+    "limitations": "线性层位宽、整模存储、显存与实测耗时对应不同开销。",
+    "insight": "优先检验压缩策略自己会访问的状态，尤其是长程误差开始积累之后。",
+    "readingFocus": "LIBERO-Plus、LIBERO、SimplerEnv、LoopQ Piper real",
+    "evidence": "checked",
+    "evidenceNote": "作者报告及实验条件，未独立复现。",
+    "hasCautionaryResult": true,
+    "sources": [
+      {
+        "label": "首发版本",
+        "url": "https://arxiv.org/abs/2611.30178v1"
+      },
+      {
+        "label": "正文与实验 · v2",
+        "url": "https://arxiv.org/html/2611.30178v2"
+      }
+    ],
+    "paperUrl": "https://arxiv.org/abs/2611.30178v2",
+    "arxiv": "2611.30178",
+    "doi": ""
+  },
+  "publication": {
+    "firstArxivAt": "2026-11-23",
+    "firstArxivSource": "https://arxiv.org/abs/2611.30178v1",
+    "latestArxivVersion": "v2",
+    "latestArxivAt": "2026-12-07",
+    "status": "preprint",
+    "venue": "arXiv",
+    "doi": "",
+    "acceptedAt": null,
+    "publishedAt": null,
+    "lastCheckedAt": "2026-12-22",
+    "history": [
+      {
+        "kind": "arxiv_first",
+        "date": "2026-11-23",
+        "observedAt": "2026-12-22",
+        "venue": "arXiv",
+        "source": "https://arxiv.org/abs/2611.30178v1",
+        "note": "原始提交日期。"
+      },
+      {
+        "kind": "arxiv_version",
+        "date": "2026-12-07",
+        "observedAt": "2026-12-22",
+        "venue": "arXiv",
+        "source": "https://arxiv.org/abs/2611.30178v2",
+        "note": "按最新 v2 核对正文与对应原表。"
+      }
+    ],
+    "alerts": []
+  },
+  "note": {
+    "status": "expanded",
+    "updatedAt": "2026-12-22",
+    "verifiedAt": "2026-12-22",
+    "version": "arXiv 2611.30178v2 · 方法与实验",
+    "sections": [
+      {
+        "id": "reading-1",
+        "title": "校准数据为何会过时",
+        "body": "量化引入的轻微偏转在一次离线前向中可能并不起眼。机器人执行后，相机和夹爪都已经来到新的位置，下一次决策不得不处理专家演示从未经过的状态。仅在干净示范上拟合重构误差，恰好漏掉了最需要纠正的那些偏离。",
+        "sources": [
+          {
+            "label": "arXiv 2611.30178v2 · S1",
+            "url": "https://arxiv.org/html/2611.30178v2#S1"
+          }
+        ]
+      },
+      {
+        "id": "reading-2",
+        "title": "先改变取样，再改变目标",
+        "body": "允许量化策略闭环执行，把实际经过的状态用于校准。随后对齐动作头真正读取的骨干表示，全精度网络提供目标。这个顺序将两个问题分开，前一步确定在哪里逼近，后一步决定哪些方向的误差会传到控制输出。实际使用还需计入采集回合的成本。",
+        "sources": [
+          {
+            "label": "arXiv 2611.30178v2 · S3",
+            "url": "https://arxiv.org/html/2611.30178v2#S3"
+          }
+        ]
+      },
+      {
+        "id": "reading-3",
+        "title": "哪些参数需要保留可调性",
+        "body": "优化时锁住离散编码，只更新轻量查找表和缩放因子，使读出接近教师而无需重新训练整套模型。部署端沿用压缩表示，没有必要为每次动作再跑一遍教师。表中两比特指所量化的线性权重，π0.5 整模仍约为每权重 2.92 比特，不能直接以十六除二估算占用。",
+        "sources": [
+          {
+            "label": "arXiv 2611.30178v2 · S3",
+            "url": "https://arxiv.org/html/2611.30178v2#S3"
+          }
+        ]
+      },
+      {
+        "id": "reading-4",
+        "title": "LIBERO-Plus · Table 1 成功率",
+        "body": "只评相机和初态变化，右侧四列按任务套件重新分组，All 是原表总计。\nGR00T N1.7 的 432 个线性层含动作头，量化目标为两比特。\n读出对齐改善长程结果，却使物体项略降。相机扰动与全精度仍差三点，整体接近未必意味着每类扰动都恢复。\n按表内数值复算，LoopQ GR00T 相比 仅闭环校准，Camera 高 4.4 个百分点，Init 高 1.4 个百分点，Spatial 高 4.1 个百分点，Object 低 1.6 个百分点，Goal 高 3.2 个百分点，Long 高 6.1 个百分点，All 高 2.9 个百分点。两者在 Object 与 Long 上的优劣次序相反。\n换一个问题看，若每个分项都允许其余 6 行中表现最好的一行出场，LoopQ GR00T 在 6 项中有 2 项单独领先、0 项持平。Long 上，GR00T FP 给出的参照是 52.8%，LoopQ GR00T 为 49.2%，两者相差 3.6 个百分点。Spatial 上，GR00T FP 给出的参照是 74.7%，LoopQ GR00T 为 75.1%，两者相差 0.4 个百分点。",
+        "sources": [
+          {
+            "label": "arXiv 2611.30178v2 · S4.T1",
+            "url": "https://arxiv.org/html/2611.30178v2#S4.T1"
+          }
+        ]
+      },
+      {
+        "id": "reading-5",
+        "title": "LIBERO-Plus · Table 1 成功率",
+        "body": "两类扰动和四个套件为重叠切片，汇总列不对前六列重复求均值。\nπ0.5 骨干与动作专家共 414 个线性层，保持全精度参照。\n只校准时的长程成功率低于 QTIP，加入读出对齐后才反超。压缩策略在不同阶段的表现并不随拟合过程单调改善。\n按表内数值复算，LoopQ π0.5 相比 仅闭环校准，Camera 高 2.6 个百分点，Init 高 0.4 个百分点，Spatial 高 1.7 个百分点，Object 低 2 个百分点，Goal 高 1.6 个百分点，Long 高 4.8 个百分点，All 高 1.5 个百分点。两者在 Object 与 Long 上的优劣次序相反。\n换一个问题看，若每个分项都允许其余 6 行中表现最好的一行出场，LoopQ π0.5 在 6 项中有 1 项单独领先、0 项持平。Object 上，π0.5 FP 给出的参照是 81.7%，LoopQ π0.5 为 77.7%，两者相差 4 个百分点。Spatial 上，π0.5 FP 给出的参照是 82%，LoopQ π0.5 为 82.9%，两者相差 0.9 个百分点。",
+        "sources": [
+          {
+            "label": "arXiv 2611.30178v2 · S4.T1",
+            "url": "https://arxiv.org/html/2611.30178v2#S4.T1"
+          }
+        ]
+      },
+      {
+        "id": "reading-6",
+        "title": "LIBERO · Table 2 成功率",
+        "body": "仅取本文复测区块，标准四套。排除保留高精度动作专家的外部结果。\nπ0.5 全部 414 个线性层做两比特量化。\n在标准环境里仅用闭环校准取得更高均值，不能从受扰环境中读出对齐的增益推断它对标准任务也总是有利。\n按表内数值复算，LoopQ 2 bit 相比 仅闭环校准，Spatial 低 0.2 个百分点，Object 低 0.4 个百分点，Goal 低 0.4 个百分点，Long 低 1.2 个百分点，Average 低 0.5 个百分点。\n换一个问题看，若每个分项都允许其余 8 行中表现最好的一行出场，LoopQ 2 bit 在 4 项中有 0 项单独领先、0 项持平。Long 上，仅闭环校准 给出的参照是 96%，LoopQ 2 bit 为 94.8%，两者相差 1.2 个百分点。Spatial 上，QTIP、仅闭环校准 给出的参照是 98.6%，LoopQ 2 bit 为 98.4%，两者相差 0.2 个百分点。\n原表平均列中，LoopQ 2 bit 为 97.6%，较 仅闭环校准 的 98.1%低 0.5 个百分点。",
+        "sources": [
+          {
+            "label": "arXiv 2611.30178v2 · S4.T2",
+            "url": "https://arxiv.org/html/2611.30178v2#S4.T2"
+          }
+        ]
+      },
+      {
+        "id": "reading-7",
+        "title": "LIBERO · Table 2 成功率",
+        "body": "沿用同一套标准任务，省略原表标记 fails 且无四套完整明细的配置。\n相同层范围再压缩到约一比特，整模约 2.11 比特。\n长程与目标出现明显损失，空间和物体仍接近高分。用标准四套平均值选择压缩强度，会低估依赖连续阶段的控制退化。\n按表内数值复算，LoopQ 1 bit 相比 仅闭环校准，Spatial 高 0.2 个百分点，Object 高 0.4 个百分点，Goal 高 11.2 个百分点，Long 高 12.8 个百分点，Average 高 6.1 个百分点。\n换一个问题看，若每个分项都允许其余 4 行中表现最好的一行出场，LoopQ 1 bit 在 4 项中有 4 项单独领先、0 项持平。Spatial 上，仅闭环校准 给出的参照是 95%，LoopQ 1 bit 为 95.2%，两者相差 0.2 个百分点。Long 上，仅闭环校准 给出的参照是 43.6%，LoopQ 1 bit 为 56.4%，两者相差 12.8 个百分点。\n原表平均列中，LoopQ 1 bit 为 80%，较 仅闭环校准 的 73.9%高 6.1 个百分点。",
+        "sources": [
+          {
+            "label": "arXiv 2611.30178v2 · S4.T2",
+            "url": "https://arxiv.org/html/2611.30178v2#S4.T2"
+          }
+        ]
+      },
+      {
+        "id": "reading-8",
+        "title": "SimplerEnv · Table S4 成功率",
+        "body": "Bridge 共 840 回合，按成功次数对应的原表百分数记。\nGR00T N1.7 两比特，比较离线演示校准与闭环校准。\n最终方案成功 536 次，QuIP# 有 533 次，差三次。只有闭环校准的方案还低于演示校准，读出调整和模型量化方式需要一并看。\n按表内数值复算，LoopQ 相比 仅闭环校准，Average 高 2.8 个百分点。\n在所摘录的 5 个条件里，Average 的两端分别是 LoopQ（63.8%）和 全精度（60.4%），跨度 3.4 个百分点。处于两端之间的读数包括QuIP# 的 63.5%、Trellis 演示校准 的 61.2%、仅闭环校准 的 61%。",
+        "sources": [
+          {
+            "label": "arXiv 2611.30178v2 · A3.T4",
+            "url": "https://arxiv.org/html/2611.30178v2#A3.T4"
+          }
+        ]
+      },
+      {
+        "id": "reading-9",
+        "title": "LoopQ Piper real · Table 3 成功率",
+        "body": "AgileX Piper 三任务各二十五次，录入原表百分比均值。\nRTX 6000 Ada 上对比全精度和两比特 π0.5。\n三项成功次数从 25、21、13 变为 25、21、12，只差一次。磁盘从 6.47 降至 1.58 GB，显存从 6.65 降至 3.72 GB，每块耗时仅由 81.6 降到 74.6 毫秒，存储节省明显大于时延缩短。\n按表内数值复算，LoopQ 2 bit 相比 全精度，Average 低 1.4 个百分点。",
+        "sources": [
+          {
+            "label": "arXiv 2611.30178v2 · S5.T3",
+            "url": "https://arxiv.org/html/2611.30178v2#S5.T3"
+          }
+        ]
+      }
+    ],
+    "coverage": {
+      "level": "deep",
+      "scope": "primary-methods-experiments",
+      "source": "https://arxiv.org/html/2611.30178v2"
+    },
+    "figures": [],
+    "tables": [
+      {
+        "title": "LIBERO-Plus · Table 1（%）",
+        "columns": [
+          "方法或配置",
+          "Camera",
+          "Init",
+          "Spatial",
+          "Object",
+          "Goal",
+          "Long",
+          "All"
+        ],
+        "rows": [
+          [
+            "GR00T FP",
+            "65.2",
+            "58.4",
+            "74.7",
+            "50.2",
+            "69.5",
+            "52.8",
+            "61.8"
+          ],
+          [
+            "AQLM",
+            "40.2",
+            "40.0",
+            "58.4",
+            "39.0",
+            "40.6",
+            "22.6",
+            "40.1"
+          ],
+          [
+            "VPTQ",
+            "51.6",
+            "47.4",
+            "65.7",
+            "44.2",
+            "55.9",
+            "32.3",
+            "49.5"
+          ],
+          [
+            "QuIP#",
+            "54.4",
+            "51.8",
+            "67.3",
+            "45.0",
+            "59.0",
+            "41.1",
+            "53.1"
+          ],
+          [
+            "QTIP",
+            "54.4",
+            "57.4",
+            "71.4",
+            "48.6",
+            "60.2",
+            "43.5",
+            "55.9"
+          ],
+          [
+            "仅闭环校准",
+            "57.8",
+            "57.2",
+            "71.0",
+            "50.6",
+            "65.2",
+            "43.1",
+            "57.5"
+          ],
+          [
+            "LoopQ GR00T",
+            "62.2",
+            "58.6",
+            "75.1",
+            "49.0",
+            "68.4",
+            "49.2",
+            "60.4"
+          ]
+        ],
+        "locator": "Table 1",
+        "caption": "只评相机和初态变化，右侧四列按任务套件重新分组，All 是原表总计。"
+      },
+      {
+        "title": "LIBERO-Plus · Table 1（%）",
+        "columns": [
+          "方法或配置",
+          "Camera",
+          "Init",
+          "Spatial",
+          "Object",
+          "Goal",
+          "Long",
+          "All"
+        ],
+        "rows": [
+          [
+            "π0.5 FP",
+            "74.4",
+            "78.6",
+            "82.0",
+            "81.7",
+            "76.6",
+            "65.7",
+            "76.5"
+          ],
+          [
+            "AQLM",
+            "60.8",
+            "67.0",
+            "73.1",
+            "71.7",
+            "60.5",
+            "50.4",
+            "63.9"
+          ],
+          [
+            "QuIP#",
+            "64.6",
+            "67.8",
+            "73.5",
+            "70.9",
+            "68.8",
+            "51.6",
+            "66.2"
+          ],
+          [
+            "VPTQ",
+            "65.8",
+            "71.2",
+            "78.8",
+            "74.9",
+            "68.0",
+            "52.4",
+            "68.5"
+          ],
+          [
+            "QTIP",
+            "71.0",
+            "74.2",
+            "79.2",
+            "77.3",
+            "71.1",
+            "62.9",
+            "72.6"
+          ],
+          [
+            "仅闭环校准",
+            "70.2",
+            "76.6",
+            "81.2",
+            "79.7",
+            "74.2",
+            "58.5",
+            "73.4"
+          ],
+          [
+            "LoopQ π0.5",
+            "72.8",
+            "77.0",
+            "82.9",
+            "77.7",
+            "75.8",
+            "63.3",
+            "74.9"
+          ]
+        ],
+        "locator": "Table 1",
+        "caption": "两类扰动和四个套件为重叠切片，汇总列不对前六列重复求均值。"
+      },
+      {
+        "title": "LIBERO · Table 2（%）",
+        "columns": [
+          "方法或配置",
+          "Spatial",
+          "Object",
+          "Goal",
+          "Long",
+          "Average"
+        ],
+        "rows": [
+          [
+            "π0.5 FP",
+            "98.2",
+            "98.8",
+            "96.8",
+            "91.8",
+            "96.4"
+          ],
+          [
+            "AWQ",
+            "80.2",
+            "68.0",
+            "44.4",
+            "13.6",
+            "51.5"
+          ],
+          [
+            "GPTQ",
+            "89.6",
+            "97.2",
+            "47.6",
+            "45.6",
+            "70.0"
+          ],
+          [
+            "AQLM",
+            "98.2",
+            "99.0",
+            "95.4",
+            "90.4",
+            "95.8"
+          ],
+          [
+            "QuIP#",
+            "98.0",
+            "98.0",
+            "97.4",
+            "91.6",
+            "96.3"
+          ],
+          [
+            "VPTQ",
+            "98.4",
+            "98.6",
+            "98.0",
+            "93.0",
+            "97.0"
+          ],
+          [
+            "QTIP",
+            "98.6",
+            "99.6",
+            "97.8",
+            "94.2",
+            "97.6"
+          ],
+          [
+            "仅闭环校准",
+            "98.6",
+            "99.6",
+            "98.2",
+            "96.0",
+            "98.1"
+          ],
+          [
+            "LoopQ 2 bit",
+            "98.4",
+            "99.2",
+            "97.8",
+            "94.8",
+            "97.6"
+          ]
+        ],
+        "locator": "Table 2",
+        "caption": "仅取本文复测区块，标准四套。排除保留高精度动作专家的外部结果。"
+      },
+      {
+        "title": "LIBERO · Table 2（%）",
+        "columns": [
+          "方法或配置",
+          "Spatial",
+          "Object",
+          "Goal",
+          "Long",
+          "Average"
+        ],
+        "rows": [
+          [
+            "QuIP#",
+            "55.6",
+            "25.2",
+            "18.4",
+            "0.0",
+            "24.8"
+          ],
+          [
+            "AQLM",
+            "70.0",
+            "29.6",
+            "20.6",
+            "1.0",
+            "30.3"
+          ],
+          [
+            "QTIP",
+            "92.0",
+            "92.2",
+            "50.0",
+            "28.2",
+            "65.6"
+          ],
+          [
+            "仅闭环校准",
+            "95.0",
+            "98.6",
+            "58.2",
+            "43.6",
+            "73.9"
+          ],
+          [
+            "LoopQ 1 bit",
+            "95.2",
+            "99.0",
+            "69.4",
+            "56.4",
+            "80.0"
+          ]
+        ],
+        "locator": "Table 2",
+        "caption": "沿用同一套标准任务，省略原表标记 fails 且无四套完整明细的配置。"
+      },
+      {
+        "title": "SimplerEnv · Table S4（%）",
+        "columns": [
+          "方法或配置",
+          "Average"
+        ],
+        "rows": [
+          [
+            "全精度",
+            "60.4"
+          ],
+          [
+            "QuIP#",
+            "63.5"
+          ],
+          [
+            "Trellis 演示校准",
+            "61.2"
+          ],
+          [
+            "仅闭环校准",
+            "61.0"
+          ],
+          [
+            "LoopQ",
+            "63.8"
+          ]
+        ],
+        "locator": "Table S4",
+        "caption": "Bridge 共 840 回合，按成功次数对应的原表百分数记。"
+      },
+      {
+        "title": "LoopQ Piper real · Table 3（%）",
+        "columns": [
+          "方法或配置",
+          "Average"
+        ],
+        "rows": [
+          [
+            "全精度",
+            "78.7"
+          ],
+          [
+            "LoopQ 2 bit",
+            "77.3"
+          ]
+        ],
+        "locator": "Table 3",
+        "caption": "AgileX Piper 三任务各二十五次，录入原表百分比均值。"
+      }
+    ],
+    "benchmarkReview": {
+      "status": "extracted",
+      "checkedAt": "2026-12-22",
+      "note": "已核对 LIBERO-Plus、LIBERO、SimplerEnv、LoopQ Piper real 相关的原表与评测条件。线性层位宽、整模存储、显存与实测耗时对应不同开销。"
+    }
+  }
+}

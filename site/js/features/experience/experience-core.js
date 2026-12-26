@@ -43,9 +43,9 @@
     specs.map(s=>s.metric+'='+s[key]).join(' | ');
   const unit=describe('unit'),direction=describe('direction');
   const profiles=rows.some(r=>r.type||r.team);
-  const header=['Method',...track.columns,...(profiles?['Team','Type','Params (B)','Demos','Depth','Profile source','Parameter source']:[]),'Unit','Protocol','Source','Version','Locator','Training data','Evaluation notes','Direction'];
+  const header=['Method',...track.columns,...(profiles?['Team','Type','Params (B)','Demos','Additional inputs','Estimated','Date','Date kind','Date source','Profile source','Parameter source']:[]),'Unit','Protocol','Source','Version','Locator','Training data','Evaluation notes','Direction'];
   const body=rows.map(r=>[r.method,...track.columns.map(k=>r.values[k]??''),
-    ...(profiles?[r.team,r.type,r.paramsB,r.training,r.depth===undefined?'':r.depth?'yes':'no',r.teamSource,r.paramsB?r.profileSource:'']:[]),unit,track.id,
+    ...(profiles?[r.team,r.type,r.paramsB,r.training,(r.inputs||[]).join(' / '),r.paramsEstimated?'yes':'',r.date,r.dateKind,r.dateSource,r.teamSource,r.paramsB?r.profileSource:'']:[]),unit,track.id,
     url(r.source),r.sourceVersion,r.locator,r.trainingData,r.evaluationNotes,direction]);
   return '\uFEFF'+[header,...body].map(row=>row.map(csvCell).join(',')).join('\r\n');
  }
@@ -104,8 +104,7 @@
   });
   return '\uFEFF'+[header,...body].map(row=>row.map(csvCell).join(',')).join('\r\n');
  }
- function isNew(e,since){if(!since||!e.observedAt)return false;const d=e.observedAt;return d.length===10?d>=String(since).slice(0,10):Date.parse(d)>Date.parse(since);}
  function localJSON(key,fallback){try{const s=localStorage.getItem(key);return s?JSON.parse(s):fallback;}catch{return fallback;}}
  function store(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true;}catch{return false;}}
- const api={esc,url,uniqueIds,dimensions,sectionsFor,signature,tex,bibtex,markdown,csv,csvCell,chartData,exactDay,scatterData,scatterCSV,isNew,localJSON,store};g.RadarExperienceCore=api;if(typeof module!=='undefined')module.exports=api;
+ const api={esc,url,uniqueIds,dimensions,sectionsFor,signature,tex,bibtex,markdown,csv,csvCell,chartData,exactDay,scatterData,scatterCSV,localJSON,store};g.RadarExperienceCore=api;if(typeof module!=='undefined')module.exports=api;
 })(typeof window==='undefined'?globalThis:window);

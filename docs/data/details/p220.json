@@ -1,0 +1,337 @@
+{
+  "schemaVersion": 2,
+  "paper": {
+    "id": "p220",
+    "name": "π1",
+    "title": "π1: Action-native pre-training for long-horizon reasoning and dexterous control",
+    "team": "Physical Intelligence",
+    "venue": "技术报告",
+    "publicationType": "report",
+    "publicationStatus": "官方技术报告",
+    "firstPublished": "2026-12-16",
+    "dateNote": "以官方公告首发日为准。",
+    "collectionMonth": "2026-12",
+    "versionNote": "Physical Intelligence · 2026-12-16 技术报告 · 正文、实验与附录。",
+    "topics": [
+      "pretraining",
+      "action",
+      "memory",
+      "evaluation"
+    ],
+    "priority": "deep",
+    "evidence": "checked",
+    "evidenceNote": "核对作者原稿的实验设计和报告值，未独立复现。",
+    "hasCautionaryResult": true,
+    "sources": [
+      {
+        "label": "官方发布",
+        "url": "https://www.pi.website/blog/pi1"
+      },
+      {
+        "label": "技术报告",
+        "url": "https://www.pi.website/download/pi1.pdf"
+      }
+    ],
+    "paperUrl": "https://www.pi.website/download/pi1.pdf",
+    "arxiv": "",
+    "doi": "",
+    "tags": [
+      "PI1",
+      "π₁",
+      "动作原生预训练",
+      "任务时域",
+      "价值估计",
+      "吞吐量"
+    ],
+    "contribution": "把动作、未来视频和价值估计带入多模态预训练，在执行中交替进行语言推理与灵巧控制。",
+    "findings": "在同一组评测中，达到 50% 任务进度的拟合时域从 π0.7 的 39 秒升至 π1 的 6 分 53 秒。每小时完成量从 9.9 项升至 30.6 项。",
+    "limitations": "时域的单位是专家遥操作耗时，部分进度也计分。该指标不能直接回答整项任务一次成功的概率。",
+    "insight": "把机器人能承担多复杂的工作和一小时能完成多少工作分开，才看得出提升来自推理、恢复还是执行速度。",
+    "readingFocus": "动作与视频联合监督、优势条件、语言推理、长任务测量与吞吐量"
+  },
+  "publication": {
+    "firstArxivAt": null,
+    "firstArxivSource": "",
+    "latestArxivVersion": null,
+    "latestArxivAt": null,
+    "status": "report",
+    "venue": "技术报告",
+    "doi": "",
+    "acceptedAt": null,
+    "publishedAt": null,
+    "lastCheckedAt": "2026-12-23",
+    "history": [
+      {
+        "kind": "report",
+        "date": "2026-12-16",
+        "observedAt": "2026-12-23",
+        "venue": "技术报告",
+        "source": "https://www.pi.website/blog/pi1",
+        "note": "首次公开。"
+      }
+    ],
+    "alerts": []
+  },
+  "note": {
+    "status": "expanded",
+    "updatedAt": "2026-12-23",
+    "verifiedAt": "2026-12-23",
+    "version": "Physical Intelligence · 2026-12-16 技术报告",
+    "sections": [
+      {
+        "id": "reading-1",
+        "title": "该让机器人何时学会看图？",
+        "body": "读 π₁ 最值得先问，为什么一套已经很会看图的模型还要重来一次视觉训练？设想从工作台上夹起一把平放的手锯。物体名称、颜色和类别都对，依然可能因为夹爪没有插入的间隙而失败。视觉特征里能否保留锯框和桌面的接触关系，取决于模型最早从什么误差中学习。团队选择保留 Qwen3 的八十亿参数纯语言主干，让新视觉编码器从开始学习时就接触机器人动作，同时吸收网络图文、文本和人的第一视角视频。把这个顺序称为动作原生预训练，能解释为什么一个已经完成图文训练、后来又接触同样数量机器人样本的模型，仍是有意义的对照。要判断该做法的效果，优先看图 17 中同尺寸底座对照，再回到图 1 了解历代整套系统的变化。",
+        "sources": [
+          {
+            "label": "π₁ 技术报告 · PDF p.1",
+            "url": "https://www.pi.website/download/pi1.pdf#page=1"
+          },
+          {
+            "label": "π₁ 技术报告 · PDF p.4",
+            "url": "https://www.pi.website/download/pi1.pdf#page=4"
+          },
+          {
+            "label": "π₁ 技术报告 · PDF p.18",
+            "url": "https://www.pi.website/download/pi1.pdf#page=18"
+          }
+        ]
+      },
+      {
+        "id": "reading-2",
+        "title": "动作经验怎样进入视觉特征？",
+        "body": "看图 3 时要区分主干学习和专家学习。主干既承担文字推理，也收到离散动作监督。视觉编码器除图文对比和描述外，还引入动作绝对误差、动作对比学习、目标框与关键点预测，以及深度、法线和分割等稠密目标。以抓住工具手柄为例，框能排除另一把相似工具，关键点有助于指明有效部位，深度和表面方向进一步限制夹爪接近路径。后面冻结视觉编码器、只训练预测头的探针实验，可以检验表征是否保留了这些信息。由于生成与价值专家的反向梯度受到隔离，不能把视觉变化简单解释为连续动作损失直接反传到了每一层。真正参与更新的目标和共享的前向计算是两件需要分开追踪的事。",
+        "sources": [
+          {
+            "label": "π₁ 技术报告 · PDF p.4",
+            "url": "https://www.pi.website/download/pi1.pdf#page=4"
+          },
+          {
+            "label": "π₁ 技术报告 · PDF p.5",
+            "url": "https://www.pi.website/download/pi1.pdf#page=5"
+          },
+          {
+            "label": "π₁ 技术报告 · PDF p.17",
+            "url": "https://www.pi.website/download/pi1.pdf#page=17"
+          }
+        ]
+      },
+      {
+        "id": "reading-3",
+        "title": "为什么预测未来画面，却不用等未来画面生成？",
+        "body": "动作轨迹记录了机械臂发出的命令，未来画面还会显示命令是否产生预期接触。夹爪从盒边擦过和确实把盒子推动，末端运动可能非常近似，画面结果却能区分。生成专家把连续动作和经冻结视频编码器压缩的未来潜变量放进同一次条件流匹配训练。注意力只允许视频位置读取动作，反方向被屏蔽，动作路径因此无需等待未来画面。视频噪声还被刻意加重，让模型更多依据当前观察和动作推断变化，减少靠修补近乎干净的未来帧完成训练的机会。这个设计让未来预测的负担主要留在训练阶段。判断它是否值得，可查看图 17 的视频损失消融，该组保留了潜变量输入，主要改变监督目标。",
+        "sources": [
+          {
+            "label": "π₁ 技术报告 · PDF p.4",
+            "url": "https://www.pi.website/download/pi1.pdf#page=4"
+          },
+          {
+            "label": "π₁ 技术报告 · PDF p.5",
+            "url": "https://www.pi.website/download/pi1.pdf#page=5"
+          },
+          {
+            "label": "π₁ 技术报告 · PDF p.6",
+            "url": "https://www.pi.website/download/pi1.pdf#page=6"
+          }
+        ]
+      },
+      {
+        "id": "reading-4",
+        "title": "优势分位如何利用做错过的示范？",
+        "body": "同样一次重抓，若刚刚失手，它可能是当前最有用的补救。若物品已经放稳，它却可能浪费时间。给整条轨迹一个好坏标签很难表达这种差别。π₁ 在共享上下文上加入价值专家，同步学习参考策略下的状态价值和动作价值，以连续分位表示特定状态下一个动作块的相对质量。分位越高，部署越倾向选择估计更好的行为。这里的数字描述相对位置，即使在某个困难状态中排名靠前，也未必有很高的绝对成功概率。报告把零分位用作常规模仿的参照。尤其要留意图 17 的实验方式，切换发生在推理时，参与比较的策略已经接触价值训练，不能把这组差异外推成从头删除全部强化学习组件的净收益。",
+        "sources": [
+          {
+            "label": "π₁ 技术报告 · PDF p.5",
+            "url": "https://www.pi.website/download/pi1.pdf#page=5"
+          },
+          {
+            "label": "π₁ 技术报告 · PDF p.6",
+            "url": "https://www.pi.website/download/pi1.pdf#page=6"
+          },
+          {
+            "label": "π₁ 技术报告 · PDF p.18",
+            "url": "https://www.pi.website/download/pi1.pdf#page=18"
+          }
+        ]
+      },
+      {
+        "id": "reading-5",
+        "title": "短时视觉与长期文字怎样合用？",
+        "body": "机器人看向另一边时，几分钟前放进抽屉的物件已经不在画面中。π₁ 的视觉窗口包含当前多路观察和此前五次按每秒一次采样的画面，覆盖最近约五秒，加入新画面后淘汰最早一项。较久的事实依靠文字维护，计划记录还剩哪些工作，物件记录说明工具、抽屉和手里物品的当前状态。二者不能互相替代。比如刚才已经拿起手锯，后来手锯滑落，最初的拿取动作发生过，但手里现在没有锯。任务层必须用最新视觉证据修正记录，必要时重开某个步骤。有限窗口控制了视觉计算量，代价是离开视野后只能依赖先前写下的摘要。若第一次记录就错了，后面的推理可能很久都得不到纠正机会。",
+        "sources": [
+          {
+            "label": "π₁ 技术报告 · PDF p.5",
+            "url": "https://www.pi.website/download/pi1.pdf#page=5"
+          },
+          {
+            "label": "π₁ 技术报告 · PDF p.6",
+            "url": "https://www.pi.website/download/pi1.pdf#page=6"
+          },
+          {
+            "label": "π₁ 技术报告 · PDF p.7",
+            "url": "https://www.pi.website/download/pi1.pdf#page=7"
+          }
+        ]
+      },
+      {
+        "id": "reading-6",
+        "title": "任务规划与手部动作为什么分频？",
+        "body": "图 4 把收拾工具台拆得很具体。任务层先确认哪件工具已经归入托盘、哪只手有空、抽屉是否仍需保持打开，再决定下一子目标。运动层关心的是锯框露在哪一侧、另一只手还要移动多远才能接触、何时可以松开。动作专家把最近可用的意图变成一段连续轨迹。任务层约每一至两秒刷新一次，运动层约每四分之一秒刷新一次，动作更新更快。模型还能选择当前是否值得投入较长推理，并配合推测解码和异步服务减少等待。由此也多了一项系统风险，旧运动建议可能晚于新计划到达。若要复现和排查实机失败，最好保留各路观察、计划、运动意图和最终动作对应的时间戳，才能辨别抓空是几何判断出了错，还是决策依据已经过时。",
+        "sources": [
+          {
+            "label": "π₁ 技术报告 · PDF p.6",
+            "url": "https://www.pi.website/download/pi1.pdf#page=6"
+          },
+          {
+            "label": "π₁ 技术报告 · PDF p.7",
+            "url": "https://www.pi.website/download/pi1.pdf#page=7"
+          },
+          {
+            "label": "π₁ 技术报告 · PDF p.11",
+            "url": "https://www.pi.website/download/pi1.pdf#page=11"
+          }
+        ]
+      },
+      {
+        "id": "reading-7",
+        "title": "六分五十三秒与每小时三十点六次如何同时成立？",
+        "body": "图 7 的任务跨度以人类专家完成同一任务所需的遥操作时间标定难度，单纯重复同一种工序不能无限累加。第 4 节的严格文字先判断单局进度是否过半，再寻找达标概率为一半的任务时长。后文也用平均进度达到一半来简称这个交点。两种统计一般不相等，报告没有把拟合器细节完全展开，精确复现应先确认采用哪一种。作者给 π₁ 的跨度是四百一十三秒，π₀.₇ 为三十九秒，按展示值相除约为十点六倍。另一方面，每小时成功三十点六次使用机器人评测实际经过的总时间，包含短任务、失败和返工。折算每次成功摊到约一百一十八秒，这不等于刚才的任务跨度，也不能作为成功回合本身的平均耗时。两个量分别描述可承担的复杂程度与单位时间能完成的工作量。",
+        "sources": [
+          {
+            "label": "π₁ 技术报告 · PDF p.8",
+            "url": "https://www.pi.website/download/pi1.pdf#page=8"
+          },
+          {
+            "label": "π₁ 技术报告 · PDF p.9",
+            "url": "https://www.pi.website/download/pi1.pdf#page=9"
+          },
+          {
+            "label": "π₁ 技术报告 · PDF p.10",
+            "url": "https://www.pi.website/download/pi1.pdf#page=10"
+          }
+        ]
+      },
+      {
+        "id": "reading-8",
+        "title": "新环境是否意味着从没做过这类事？",
+        "body": "评测使用八个训练时没有出现过的家庭和商业场景，覆盖厨房、教室、包装工位、办公桌等，物体也为评测另行购置。三百多条提示按专家遥操作时长分组后，最短一组中有近一半能在训练集中找到语义相近的描述，第三组只剩七十五条中的两条，最长组七十五条里没有检出匹配。这个结果说明完整指令的新颖程度随任务长度改变，常用动作和局部子目标却仍可能反复出现。读图 8 还要注意两点。每个格子展示一条具体任务，但颜色和百分数对应该场景及时间段内全部任务的平均进度。图中展示用的时间分段和检查训练重合时使用的四分位边界也不同。把一个卡片上的百分比当成单条指令的成功率，会同时读错指标和样本范围。",
+        "sources": [
+          {
+            "label": "π₁ 技术报告 · PDF p.7",
+            "url": "https://www.pi.website/download/pi1.pdf#page=7"
+          },
+          {
+            "label": "π₁ 技术报告 · PDF p.8",
+            "url": "https://www.pi.website/download/pi1.pdf#page=8"
+          },
+          {
+            "label": "π₁ 技术报告 · PDF p.10",
+            "url": "https://www.pi.website/download/pi1.pdf#page=10"
+          }
+        ]
+      },
+      {
+        "id": "reading-9",
+        "title": "六项真实应用应怎样分组？",
+        "body": "把图 11 六个面板放在一起看，最容易忽略它们经历了不同的专门训练。整理杂货、烹饪和衣物收纳先用任务族数据微调，测试留出具体场景、物件和要求。制作线束、装配零件套装和调节咖啡则使用针对性更强的数据，测试仍在熟悉的要求范围内。烹饪按多个准备环节计进度，杂货按十二件物品的正确去向评分，咖啡看实际萃取时长离目标有几秒，最多记十二秒误差。完全没有萃取和偏差极大可能拿到相同分数。比较这六项时，应分别检查指标方向、各方法的试验数和必要验收条件。还要把图 10 单次录像时长与图 11 成功或接近成功试验的中位时长分开，二者都不能替代图 7 的人类时间基准。",
+        "sources": [
+          {
+            "label": "π₁ 技术报告 · PDF p.11",
+            "url": "https://www.pi.website/download/pi1.pdf#page=11"
+          },
+          {
+            "label": "π₁ 技术报告 · PDF p.12",
+            "url": "https://www.pi.website/download/pi1.pdf#page=12"
+          },
+          {
+            "label": "π₁ 技术报告 · PDF p.13",
+            "url": "https://www.pi.website/download/pi1.pdf#page=13"
+          },
+          {
+            "label": "π₁ 技术报告 · PDF p.14",
+            "url": "https://www.pi.website/download/pi1.pdf#page=14"
+          }
+        ]
+      },
+      {
+        "id": "reading-10",
+        "title": "第一次接触新硬件，迁移到了哪一层？",
+        "body": "跨平台实验切换到相对末端动作，使不同机械臂能以相近的空间位移描述目标。八种未见仿真配置做入箱、插笔和堆叠方块，每种方法在每台设备每项任务各试一百次。真机换成两台形态或尺寸明显不同的平台，各测两项整理工作，每个组合只试十次。开启推理的新版在仿真里从已见平台转到未见平台相对下降约四分之一，旧版损失超过九成。两台新真机上，新版的平均进度都超过九成。这组结果支持相对末端接口下的操作迁移。由于真机图没有给出同等完整的新版推理开关比较，增益不能全部归到推理。更重要的是，换硬件之后是否还能按陌生菜谱连续准备整道菜，依旧需要把两类难度放进同一试验。",
+        "sources": [
+          {
+            "label": "π₁ 技术报告 · PDF p.14",
+            "url": "https://www.pi.website/download/pi1.pdf#page=14"
+          },
+          {
+            "label": "π₁ 技术报告 · PDF p.15",
+            "url": "https://www.pi.website/download/pi1.pdf#page=15"
+          }
+        ]
+      },
+      {
+        "id": "reading-11",
+        "title": "哪些实验最值得复现？",
+        "body": "优先复现实机闭环里三类改动。第一类是在相同机器人样本量下比较从纯语言起步和从现成视觉语言模型起步，观察早期动作监督是否改变最终能力。第二类在同一个已训练模型上简化推理，记录首次失误、发现失误到恢复所用时间，再对照吞吐与进度。第三类把目前只在短任务复测的视频和优势开关带到长任务，检查接触监督与动作偏好是否在连续转场后表现得不同。图 17 的长任务组只保留影响较大的部分版本，缺失配置不能自行补出。视觉问答和冻结特征探针可辅助定位原因，但表 2 有些成绩来自外部论文，划分和指标未必相同。最有价值的新证据会来自同一套场景和控制接口下、完整记录每次失误与恢复结果的对照。",
+        "sources": [
+          {
+            "label": "π₁ 技术报告 · PDF p.16",
+            "url": "https://www.pi.website/download/pi1.pdf#page=16"
+          },
+          {
+            "label": "π₁ 技术报告 · PDF p.17",
+            "url": "https://www.pi.website/download/pi1.pdf#page=17"
+          },
+          {
+            "label": "π₁ 技术报告 · PDF p.18",
+            "url": "https://www.pi.website/download/pi1.pdf#page=18"
+          },
+          {
+            "label": "π₁ 技术报告 · PDF p.19",
+            "url": "https://www.pi.website/download/pi1.pdf#page=19"
+          }
+        ]
+      }
+    ],
+    "coverage": {
+      "level": "deep",
+      "scope": "official-technical-report",
+      "source": "https://www.pi.website/download/pi1.pdf"
+    },
+    "figures": [
+      {
+        "title": "图 7 · 时域与吞吐量",
+        "url": "https://www.pi.website/download/pi1.pdf#page=9",
+        "caption": "先按专家完成时间理解横轴，再对照模型的平均任务进度与单位时间产出。"
+      }
+    ],
+    "tables": [
+      {
+        "title": "在相同评测中比较工作量",
+        "columns": [
+          "模型",
+          "50% 进度时域",
+          "每小时成功数"
+        ],
+        "rows": [
+          [
+            "π0.7",
+            "39 秒",
+            "9.9"
+          ],
+          [
+            "π1",
+            "6 分 53 秒",
+            "30.6"
+          ]
+        ],
+        "locator": "§5 · pp.9–10",
+        "caption": "时域用专家遥操作时长表示。两个指标都不能换算为成功率。"
+      }
+    ],
+    "benchmarkReview": {
+      "status": "not-applicable",
+      "checkedAt": "2026-12-23",
+      "note": "官方真机实验报告任务进度、按人类耗时拟合的时域和每小时完成量。未找到可对应现有标准榜的同协议总体 SR。"
+    }
+  }
+}

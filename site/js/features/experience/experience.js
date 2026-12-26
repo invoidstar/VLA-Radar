@@ -3,14 +3,13 @@
 (function(g){
  const C=g.RadarExperienceCore,R=g.RadarResearch,{esc,url}=C;
  let lib,api,byId,ids,token=0,cleanup=()=>{},compare=[],indexPromise;
- const keys={compare:'vla-radar.compare.v1',reader:'vla-radar.reader.v1',settings:'vla-radar.reader-settings.v1',seen:'vla-radar.updates-seen.v1'};
- const kindNames={all:'全部动态',collected:'新收录',revision:'版本修订',publication:'录用与出版',note:'笔记更新',result:'评测结果',site:'网站更新'};
+ const keys={compare:'vla-radar.compare.v1',reader:'vla-radar.reader.v1',settings:'vla-radar.reader-settings.v1'};
  const buttons=(id)=>`<button class="btn primary" data-focus="${esc(id)}">专注阅读 ↗</button><button class="btn" data-compare="${esc(id)}">＋ 对比</button>`;
  const heading=(en,title,desc)=>`<header class="workspace-header"><div class="eyebrow">${en}</div><h1 tabindex="-1">${title}</h1><p>${desc}</p></header>`;
  const sourceLinks=s=>R.links(s||[]);
- const resourceButtons=p=>{const r=p.resources||{};return (r.project?`<a class="btn" href="${esc(url(r.project))}" target="_blank" rel="noopener noreferrer">项目主页 ↗</a>`:'')+(r.code?`<a class="btn" href="${esc(url(r.code))}" target="_blank" rel="noopener noreferrer">开源代码 ↗</a>`:'');};
+ const resourceButtons=p=>{const r=p.resources||{};return (r.project?`<a class="btn" href="${esc(url(r.project))}" target="_blank" rel="noopener noreferrer">项目主页 ↗</a>`:'')+(r.code?`<a class="btn" href="${esc(url(r.code))}" target="_blank" rel="noopener noreferrer">${api.hasCode(p)?'开源代码':'资料仓库'} ↗</a>`:'');};
  const lookup=id=>byId.get(id);
- async function record(id){const p=lookup(id);if(!p)throw new Error('Unknown paper');const r=await R.detail(p);return {...r,paper:{...r.paper,resources:p.resources||{}}};}
+ async function record(id){const p=lookup(id);if(!p)throw new Error('Unknown paper');const r=await R.detail(p);return {...r,paper:{...r.paper,codeStatus:p.codeStatus,resources:p.resources||{}}};}
  function configure(c,a){lib=c;api=a;byId=new Map(c.papers.map(p=>[p.id,p]));ids=new Set(byId.keys());compare=C.uniqueIds(C.localJSON(keys.compare,[]),ids);updatePicks();}
  function leave(){token++;cleanup();cleanup=()=>{};document.body.classList.remove('reader-active');}
  function updatePicks(){const n=document.getElementById('compare-count');if(n)n.textContent=compare.length?String(compare.length):'';document.querySelectorAll('[data-compare]').forEach(b=>{const yes=compare.includes(b.dataset.compare);b.setAttribute('aria-pressed',yes);b.classList.toggle('is-picked',yes);b.textContent=yes?'✓ 已选':'＋ 对比';});}
@@ -65,15 +64,6 @@
   host.querySelector('#compare-export').onclick=()=>exportDialog(compare);candidates();await draw();
  }
  async function manifest(){if(!lib.experienceUrl)throw new Error('网站版本不一致，请刷新');if(!indexPromise)indexPromise=g.RadarRuntime.loadJson(lib.experienceUrl).catch(e=>{indexPromise=null;throw e;});return indexPromise;}
- async function updates(host,t){
-  const m=await manifest(),data=await g.RadarRuntime.loadJson(m.updatesUrl);if(t!==token)return;
-  let type='all',only=false,page=0,loaded=[],seq=0;const marked=C.localJSON(keys.seen,null),since=typeof marked==='string'&&Number.isFinite(Date.parse(marked))?marked:api.previousVisit;
-  host.innerHTML=heading('WHAT CHANGED & WHY','让每一次更新，都有来处。','新收录、论文版本、发表状态、笔记与评测分开展示。日期不够明确的历史快照不会冒充新事件。')+`<div class="updates-controls"><label>更新类型<select id="updates-kind">${Object.entries(kindNames).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></label><label><input id="updates-since" type="checkbox" ${since?'':'disabled'}> 上次访问后</label><span>${since?'比较基线：'+esc(new Date(since).toISOString().slice(0,19).replace('T',' '))+' UTC':'首次访问：尚无本地比较基线'}</span><button class="btn" id="updates-mark">标记已看</button></div><p class="workspace-hint">“发现日期”与“事件日期”分别保留。只精确到日的记录采用保守比较，同日可能重复提示；现存笔记快照不表示首次收录日。</p><div id="updates-list"></div><button class="btn" id="updates-more">加载更多记录</button>`;
-  const draw=()=>{const shown=loaded.filter(e=>!only||C.isNew(e,since));host.querySelector('#updates-list').innerHTML=shown.length?shown.map(e=>`<article class="update-event"><div class="update-marker ${esc(e.kind)}">${esc(kindNames[e.kind]||e.kind)}</div><div><div class="update-date">${e.observedAt?'发现于 '+esc(e.observedAt):'历史快照 · '+esc(e.date||'日期未知')} ${e.date&&e.observedAt?' / 事件日期 '+esc(e.date):''}</div><h2>${esc(e.title)}</h2><p>${esc(e.summary||'')}</p>${e.changes?.length?`<details class="update-diff"><summary>查看记录差异 · ${e.changes.length} 项</summary>${e.changes.map(c=>`<section><h3>${esc(c.field)}</h3><div class="diff-before"><b>之前</b><p>${esc(c.before??'未记录')}</p></div><div class="diff-after"><b>之后</b><p>${esc(c.after??'未记录')}</p></div></section>`).join('')}</details>`:''}<div class="update-links">${e.paperId?`<button class="text-link" data-focus="${esc(e.paperId)}">阅读 ${esc(lookup(e.paperId)?.name||e.paperId)} ↗</button>`:''}<a class="text-link" href="${esc(url(e.source))}" target="_blank" rel="noopener noreferrer">追溯来源 ↗</a></div></div></article>`).join(''):'<div class="workspace-empty"><h2>当前已加载范围没有匹配记录。</h2><p>可调整类型或继续加载更早记录；不代表外部没有新论文。</p></div>';const more=host.querySelector('#updates-more');more.hidden=page>=(data.streams[type]||[]).length;more.disabled=false;more.textContent='加载更多记录';};
-  async function more(reset=false){const id=++seq;if(reset){page=0;loaded=[];}const pages=data.streams[type]||[];if(page>=pages.length){draw();return;}const b=host.querySelector('#updates-more');b.disabled=true;b.textContent='读取中…';try{const chunk=await g.RadarRuntime.loadJson(pages[page].url);if(t!==token||id!==seq)return;loaded.push(...chunk.events);page++;draw();}catch(e){if(t!==token||id!==seq)return;b.disabled=false;b.textContent='加载失败，点击重试';}}
-  host.querySelector('#updates-kind').onchange=e=>{type=e.target.value;more(true);};host.querySelector('#updates-since').onchange=e=>{only=e.target.checked;draw();};host.querySelector('#updates-more').onclick=()=>more();
-  host.querySelector('#updates-mark').onclick=()=>{const ok=C.store(keys.seen,new Date().toISOString());api.notify(ok?'已记录查看时间，仅存本机。重新打开更新中心使用新基线。':'当前浏览器无法保存查看时间。');};await more();
- }
  async function coverage(host,t){
   const topics=lib.topics;
   const papers=new Map(topics.map(topic=>[topic.id,lib.papers.filter(p=>p.topics.includes(topic.id))]));
@@ -269,6 +259,6 @@
  }
  function exportDialog(selected){return g.RadarTools.export(selected);}
  async function action(type,arg){if(type==='focus'){api.navigate('reader',{paper:arg});return;}if(type==='compare'){addCompare(arg);return;}if(type==='export')return exportDialog();if(type==='cite')return exportDialog([arg]);if(type==='chart')return chart(arg);if(type==='csv')return api.download(arg.track.id+'.csv',C.csv(arg.track,arg.rows),'text/csv;charset=utf-8');}
- async function render(view,host){const t=token;try{await ({reader,compare:compareView,updates,coverage})[view](host,t);}catch(e){if(t!==token)return;host.innerHTML=heading('RETRY','内容暂时没有载入。','请检查网络后重试。')+`<button class="btn" data-view="${esc(view)}">重试</button>`;console.warn('Workspace:',e.message);}}
+ async function render(view,host){const t=token;try{await ({reader,compare:compareView,coverage})[view](host,t);}catch(e){if(t!==token)return;host.innerHTML=heading('RETRY','内容暂时没有载入。','请检查网络后重试。')+`<button class="btn" data-view="${esc(view)}">重试</button>`;console.warn('Workspace:',e.message);}}
  g.RadarExperience={configure,leave,render,action,refreshPicks:updatePicks};
 })(window);

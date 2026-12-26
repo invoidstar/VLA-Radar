@@ -1,0 +1,179 @@
+/* Keep labels legible; all panes share --sidebar, including toasts. */
+@media (min-width:701px) {
+  :root { --sidebar:clamp(244px,var(--sidebar-user-width,260px),min(380px,calc(100vw - 400px))); }
+}
+.sidebar { overflow-x:hidden; }
+.sidebar .nav-link { white-space:nowrap; }
+.sidebar .nav-link > [data-icon],
+.sidebar .nav-count,
+.sidebar .local-indicator,
+.sidebar #compare-count { flex-shrink:0; }
+.sidebar-resizer {
+  position:fixed; z-index:35; top:0; bottom:0;
+  left:calc(var(--sidebar) - 5px); width:10px;
+  cursor:col-resize; touch-action:none; user-select:none;
+  display:flex; align-items:center; justify-content:center;
+}
+.sidebar-resizer::before {
+  content:""; position:absolute; top:0; bottom:0; width:2px;
+  background:var(--line); transition:background-color .15s;
+}
+.sidebar-resizer::after {
+  content:""; position:relative; width:4px; height:44px;
+  border-radius:4px; background:#b7b1e3;
+}
+.sidebar-resizer:hover::before,
+.sidebar-resizer:focus-visible::before,
+.sidebar-resizing .sidebar-resizer::before { background:var(--accent); }
+.sidebar-resizer:hover::after,
+.sidebar-resizer:focus-visible::after,
+.sidebar-resizing .sidebar-resizer::after { background:var(--accent); }
+.sidebar-resizer:focus-visible { outline:2px solid #b9b3fa; outline-offset:-2px; }
+.sidebar-resizing, .sidebar-resizing * { cursor:col-resize!important; user-select:none!important; }
+@media (max-width:700px) {
+  /* The existing mobile drawer stays independent of the desktop preference. */
+  .sidebar { width:min(280px,calc(100vw - 40px)); }
+  .sidebar-resizer { display:none; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .sidebar-resizer::before { transition:none; }
+}
+@media print { .sidebar-resizer { display:none!important; } }
+
+
+/* Information architecture: four durable navigation areas, with topic shortcuts nested in Discover. */
+.sidebar .nav-main { display:block; }
+.nav-group { margin:0; }
+.nav-group + .nav-group {
+  margin-top:15px;
+  padding-top:15px;
+  border-top:1px solid #f0f0f6;
+}
+.nav-group .side-heading { margin:0 13px 7px; }
+.nav-group-links { display:grid; gap:3px; }
+.nav-group .nav-link { padding-top:10px; padding-bottom:10px; }
+.nav-group[data-nav-group="personal"] .nav-link { color:#6f7489; }
+.nav-group[data-nav-group="personal"] .nav-link.active { color:var(--accent); }
+.side-topic-panel {
+  margin:7px 4px 0;
+  border:1px solid transparent;
+  border-radius:8px;
+}
+.side-topic-panel[open] {
+  border-color:#eeeef5;
+  background:#fafafe;
+  padding-bottom:5px;
+}
+.side-topic-panel summary {
+  list-style:none;
+  display:flex;
+  align-items:center;
+  gap:9px;
+  padding:8px 9px;
+  border-radius:7px;
+  color:#8b90a3;
+  font-size:10px;
+  cursor:pointer;
+  user-select:none;
+}
+.side-topic-panel summary::-webkit-details-marker { display:none; }
+.side-topic-panel summary:hover { background:#f1f1f8; color:var(--accent); }
+.side-topic-panel summary [data-icon] svg { width:14px; height:14px; }
+.side-topic-panel .topic-summary-count {
+  margin-left:auto;
+  font-size:7px;
+  letter-spacing:1px;
+  color:#b0b3c0;
+}
+.side-topic-panel[open] .topic-summary-count { color:var(--accent); }
+.side-topic-panel .side-topics {
+  padding:1px 4px 2px;
+  max-height:220px;
+  overflow:auto;
+}
+.side-topic-panel .side-topic { padding:7px 8px; font-size:10px; }
+.side-topic-panel .topic-count { font-size:9px; }
+.side-bottom { padding-top:20px; }
+.side-bottom-links { display:grid; gap:3px; }
+.side-bottom .nav-link { padding-top:10px; padding-bottom:10px; }
+.side-external .external-mark { margin-left:auto; opacity:.55; }
+.side-external .external-mark svg { width:12px; height:12px; }
+.github-star-cta {
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:center;
+  gap:10px;
+  margin:10px 3px 0;
+  padding:11px 12px;
+  border:1px solid #d9d5f7;
+  border-radius:10px;
+  background:linear-gradient(135deg,#f4f2ff 0%,#ece9ff 100%);
+  color:#5e55b8;
+  transition:transform .16s,border-color .16s,box-shadow .16s,background-color .16s;
+}
+.github-star-cta:hover {
+  transform:translateY(-1px);
+  border-color:#bbb4ef;
+  background:linear-gradient(135deg,#f1eeff 0%,#e7e3ff 100%);
+  box-shadow:0 7px 22px rgba(81,73,219,.10);
+}
+.github-star-cta:focus-visible { outline:3px solid #b9b3fa; outline-offset:3px; }
+.github-star-mark {
+  width:28px;
+  height:28px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:8px;
+  background:#fff;
+  box-shadow:0 2px 8px rgba(81,73,219,.09);
+  font-size:15px;
+  line-height:1;
+  color:#6b61c5;
+}
+.github-star-copy { min-width:0; line-height:1.25; }
+.github-star-copy strong {
+  display:block;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.15px;
+  color:#5149a8;
+}
+.github-star-copy small {
+  display:block;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  margin-top:4px;
+  font-size:8px;
+  color:#8d87b7;
+}
+.github-star-arrow { font-size:12px; color:#8c85bd; }
+.sidebar .privacy-card { margin-top:12px; }
+
+@media (max-width:960px) {
+  .nav-group + .nav-group { margin-top:12px; padding-top:12px; }
+  .nav-group .side-heading { margin-bottom:5px; }
+  .nav-group .nav-link { padding-top:9px; padding-bottom:9px; }
+  .side-topic-panel summary { padding:7px 6px; font-size:9px; }
+}
+@media (max-width:700px) {
+  .nav-group + .nav-group { margin-top:14px; padding-top:14px; }
+  .nav-group .nav-link { padding-top:10px; padding-bottom:10px; }
+  .side-topic-panel summary { font-size:11px; padding:9px 8px; }
+  .side-topic-panel .side-topic { font-size:11px; padding:8px; }
+}
+
+.sidebar{background:#fff}
+.sidebar .nav-group .side-heading{font-size:12px;letter-spacing:.05em;color:#617782}
+.sidebar .nav-group .nav-link{font-size:14px}
+.sidebar .nav-link.active,.sidebar .nav-link:hover{background:var(--accent-soft);color:var(--accent)}
+.sidebar .nav-count,.sidebar .brand-icon{color:var(--accent);background:#e1f3ee;border-color:#70b7a9}
+.sidebar .brand-icon:before,.sidebar .brand-icon:after{border-color:var(--accent)}
+.sidebar .github-star-cta,.sidebar .github-star-cta:hover{background:#f5faf9;border-color:#d3e6e1;color:var(--accent)}
+.sidebar .github-star-copy small,.sidebar .github-star-arrow,.sidebar .github-star-mark{color:#47766c;font-size:11px}
+.sidebar .github-star-copy strong,.sidebar .privacy-card p{font-size:11px}
+.sidebar .side-foot{display:none}

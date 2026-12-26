@@ -1,5 +1,5 @@
 from __future__ import annotations
-import argparse, hashlib, json, re, shutil
+import argparse, hashlib, json, re, shutil, tempfile
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[2]
@@ -49,28 +49,34 @@ def _stamp(text:str,name:str,digest:str)->str:
 
 def _stamp_lazy_assets(output:Path)->None:
     for loader,names in LAZY_REFERENCES.items():
-        path=output/loader;text=path.read_text()
+        path=output/loader;text=path.read_text(encoding='utf-8')
         for name in names:text=_stamp(text,name,_digest(output/name))
-        path.write_text(text)
+        path.write_text(text,encoding='utf-8',newline='\n')
 
 def _stamp_index_assets(output:Path)->None:
-    path=output/'index.html';text=path.read_text()
+    path=output/'index.html';text=path.read_text(encoding='utf-8')
     for name in sorted({dst for dst in PUBLIC_FILES.values() if dst.endswith(('.js','.css'))}):
         text=_stamp(text,name,_digest(output/name))
-    path.write_text(text)
+    path.write_text(text,encoding='utf-8',newline='\n')
 
 def stage(output:Path)->Path:
     output=output if output.is_absolute() else ROOT/output
     source=ROOT/'site'
     if output.resolve() in {source.resolve(),(ROOT/'data').resolve()}:raise ValueError('refusing destructive output path')
-    if output.exists():shutil.rmtree(output)
+    if output.exists():
+        if output.is_symlink() or (any(output.iterdir()) and not (output/'.nojekyll').is_file()):
+            raise ValueError('Refusing to replace an unmanaged directory')
+        shutil.rmtree(output)
     output.mkdir(parents=True)
     for src,dst in PUBLIC_FILES.items():
         source_file=ROOT/src
         if not source_file.is_file():raise FileNotFoundError(source_file)
         (output/dst).parent.mkdir(parents=True,exist_ok=True)
-        shutil.copy2(source_file,output/dst)
-    shutil.copytree(ROOT/'data',output/'data')
+        (output/dst).write_text(source_file.read_text(encoding='utf-8'), encoding='utf-8', newline='\n')
+    for record in (ROOT/'data').rglob('*.json'):
+        dest=output/record.relative_to(ROOT)
+        dest.parent.mkdir(parents=True,exist_ok=True)
+        dest.write_text(record.read_text(encoding='utf-8'),encoding='utf-8',newline='\n')
     # Stage dedicated paper URLs from validated generated metadata, not from raw untrusted URLs.
     index=json.loads((output/'data/close-readings/index.json').read_text(encoding='utf-8'))
     template=(ROOT/'site/close-reading/index.html').read_text(encoding='utf-8')
@@ -82,12 +88,30 @@ def stage(output:Path)->Path:
             html=_stamp(html,'../'+asset,_digest(output/'close-reading'/asset))
         target=output/'close-reading'/pid/'index.html'
         target.parent.mkdir(parents=True,exist_ok=True)
-        target.write_text(html,encoding='utf-8')
+        target.write_text(html,encoding='utf-8',newline='\n')
     _stamp_lazy_assets(output)
     _stamp_index_assets(output)
     (output/'.nojekyll').touch()
     return output
 
+def check_publication():
+    # The only files published from main are the generated Pages tree.
+    def contents(path):
+        return {f.relative_to(path): hashlib.sha256(f.read_bytes()).digest()
+                for f in path.rglob('*') if f.is_file()}
+    with tempfile.TemporaryDirectory() as tmp:
+        expected=contents(stage(Path(tmp)/'pages'))
+        actual=contents(ROOT/'docs')
+        stale=[str(f) for f in expected.keys() | actual.keys() if expected.get(f)!=actual.get(f)]
+        if stale:
+            raise ValueError('Rebuild docs with stage_site.py --output docs: '+', '.join(sorted(stale)[:8]))
+        print(f'PASS: {len(expected)} public files match main/docs.')
+
 if __name__=='__main__':
-    ap=argparse.ArgumentParser();ap.add_argument('--output',type=Path,default=Path('_site'));a=ap.parse_args()
-    print(stage(a.output))
+    ap=argparse.ArgumentParser()
+    group=ap.add_mutually_exclusive_group(required=True)
+    group.add_argument('--output',type=Path)
+    group.add_argument('--check',action='store_true')
+    a=ap.parse_args()
+    if a.check:check_publication()
+    else:print(stage(a.output))

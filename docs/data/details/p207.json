@@ -1,0 +1,608 @@
+{
+  "schemaVersion": 2,
+  "paper": {
+    "id": "p207",
+    "name": "Atom-0.5",
+    "title": "Atom-0.5: Continual Pretraining of World Action Models from Human Egocentric and Robot Data",
+    "team": "Xiaoquan Sun, Dongchen Zheng, Junyang Zheng et al.",
+    "venue": "arXiv",
+    "publicationType": "preprint",
+    "publicationStatus": "arXiv v1 预印本",
+    "firstPublished": "2026-12-09",
+    "dateNote": "首次公开日期以 arXiv v1 为据。",
+    "collectionMonth": "2026-12",
+    "versionNote": "已核对 arXiv 2612.15177v1 方法与原表，首发日保留 v1 日期。",
+    "topics": [
+      "world",
+      "pretraining",
+      "memory"
+    ],
+    "tags": [
+      "持续预训练",
+      "多源数据",
+      "子任务记忆"
+    ],
+    "priority": "deep",
+    "contribution": "通过质量筛选、历史数据回放和分阶段训练整合人类第一视角、真机及仿真轨迹。",
+    "findings": "RoboMemArena 完整成功率 51.5%，移除记忆为 29.9%。真机分布外平均 53.1%。",
+    "limitations": "第二阶段同时增加训练量并调整数据来源，难以归因到单独模态。",
+    "insight": "数据配比、记忆读写和进度预测分别影响不同的能力，需按任务拆读。",
+    "readingFocus": "RoboDojo、RoboMemArena、Atom-0.5 real、LIBERO-Plus",
+    "evidence": "checked",
+    "evidenceNote": "作者报告及实验条件，未独立复现。",
+    "hasCautionaryResult": true,
+    "sources": [
+      {
+        "label": "首发版本",
+        "url": "https://arxiv.org/abs/2612.15177v1"
+      },
+      {
+        "label": "正文与实验 · v1",
+        "url": "https://arxiv.org/html/2612.15177v1"
+      }
+    ],
+    "paperUrl": "https://arxiv.org/abs/2612.15177v1",
+    "arxiv": "2612.15177",
+    "doi": ""
+  },
+  "publication": {
+    "firstArxivAt": "2026-12-09",
+    "firstArxivSource": "https://arxiv.org/abs/2612.15177v1",
+    "latestArxivVersion": "v1",
+    "latestArxivAt": "2026-12-09",
+    "status": "preprint",
+    "venue": "arXiv",
+    "doi": "",
+    "acceptedAt": null,
+    "publishedAt": null,
+    "lastCheckedAt": "2026-12-22",
+    "history": [
+      {
+        "kind": "arxiv_first",
+        "date": "2026-12-09",
+        "observedAt": "2026-12-22",
+        "venue": "arXiv",
+        "source": "https://arxiv.org/abs/2612.15177v1",
+        "note": "原始提交日期。"
+      }
+    ],
+    "alerts": []
+  },
+  "note": {
+    "status": "expanded",
+    "updatedAt": "2026-12-22",
+    "verifiedAt": "2026-12-22",
+    "version": "arXiv 2612.15177v1 · 方法与实验",
+    "sections": [
+      {
+        "id": "reading-1",
+        "title": "先区分数据为什么不可用",
+        "body": "跨来源的画面、动作和指令并不天然同步。Atom-Cur 分别筛查视觉质量、跨模态运动一致性以及视频和指令的对应。即使视频足够清楚，动作时序错误或文字指向另一任务也可能给控制分支错误监督。因此总小时数之外还需要看有效配对如何建立。",
+        "sources": [
+          {
+            "label": "arXiv 2612.15177v1 · S3",
+            "url": "https://arxiv.org/html/2612.15177v1#S3"
+          }
+        ]
+      },
+      {
+        "id": "reading-2",
+        "title": "六千一百小时包含重复样本",
+        "body": "两阶段合计约六千一百小时、十四个来源。第二阶段约 3,087 小时，其中人类第一视角 845 小时、机器人 2,242 小时。按时长计算有 15% 来自上一阶段。阶段投入可以相加，独立采集的样本量却需要先去掉回放部分。",
+        "sources": [
+          {
+            "label": "arXiv 2612.15177v1 · S5",
+            "url": "https://arxiv.org/html/2612.15177v1#S5"
+          }
+        ]
+      },
+      {
+        "id": "reading-3",
+        "title": "预训练之后还学什么",
+        "body": "视频分支与动作专家通过联合注意力交换信息，采用流匹配学习视觉动态和连续控制。随后各仿真基准分别用目标示范微调，联合优化进度预测。记忆模块用于 RoboMemArena 和 RoboDojo 的记忆、长程类别，不能把每个任务的提高都归给在线记忆。",
+        "sources": [
+          {
+            "label": "arXiv 2612.15177v1 · S5",
+            "url": "https://arxiv.org/html/2612.15177v1#S5"
+          }
+        ]
+      },
+      {
+        "id": "reading-4",
+        "title": "怎样把做过的事带回当前决策",
+        "body": "把子任务的文字描述与关键观察配对存储，规划器据此判断下一步该执行哪个子任务。单看图像无法区分第一次拿起与重复拿起时，历史里保留的事件顺序可以消除歧义。另一方面，如果阶段记录在失败时过早推进，进度估计也可能把错误带到后续动作。",
+        "sources": [
+          {
+            "label": "arXiv 2612.15177v1 · S4",
+            "url": "https://arxiv.org/html/2612.15177v1#S4"
+          }
+        ]
+      },
+      {
+        "id": "reading-5",
+        "title": "RoboDojo · Table 1 成功率",
+        "body": "RoboDojo 把泛化拆为标准和随机场景，保留原表汇总列与完整成功率。\n分别使用第一、第二阶段初始化，再按目标任务训练。\n继续训练后，精度提高接近七点，开放类却下滑。两列泛化来自同一能力类别，不能按六个独立类别重新给权重。\n按表内数值复算，Atom-0.5 II 相比 Atom-0.5 I，Gen std 高 5 个百分点，Gen rand 高 2.55 个百分点，Precision 高 6.92 个百分点，Long 高 0.42 个百分点，Memory 高 0.22 个百分点，Open 低 0.67 个百分点，Average 高 2.13 个百分点。两者在 Open 与 Precision 上的优劣次序相反。\n换一个问题看，若每个分项都允许其余 7 行中表现最好的一行出场，Atom-0.5 II 在 6 项中有 2 项单独领先、0 项持平。Long 上，Galaxea G0.5 给出的参照是 32.25%，Atom-0.5 II 为 28.5%，两者相差 3.75 个百分点。Gen rand 上，Xiaomi-Robotics-1、Galaxea G0.5 给出的参照是 6%，Atom-0.5 II 为 7.44%，两者相差 1.44 个百分点。\n原表平均列中，Atom-0.5 II 为 16.24%，较 Galaxea G0.5 的 14.88%高 1.36 个百分点。仅将这里的分项等权相加会得到约 16.44%，与论文的汇总不同。此处保留原表值，不能用展示列直接还原权重。",
+        "sources": [
+          {
+            "label": "arXiv 2612.15177v1 · S6.T1",
+            "url": "https://arxiv.org/html/2612.15177v1#S6.T1"
+          }
+        ]
+      },
+      {
+        "id": "reading-6",
+        "title": "RoboDojo · Table 1 过程得分",
+        "body": "同一评测读取每组右边的部分完成得分，百分制。\n保持两个持续训练阶段，外部基线使用作者表中报告值。\n长程得分超过四十但完整成功不到三成。阶段二在该列增加有限，相对精度的增幅较小，不能用训练规模变化预测所有能力增长。\n按表内数值复算，Atom-0.5 II 相比 Atom-0.5 I，Gen std 高 4.36 分，Gen rand 高 2.89 分，Precision 高 7.33 分，Long 高 0.43 分，Memory 高 0.16 分，Open 低 1.28 分，Average 高 2.05 分。两者在 Open 与 Precision 上的优劣次序相反。\n换一个问题看，若每个分项都允许其余 7 行中表现最好的一行出场，Atom-0.5 II 在 6 项中有 2 项单独领先、0 项持平。Long 上，Galaxea G0.5 给出的参照是 44.12分，Atom-0.5 II 为 40.15分，两者相差 3.97 分。Gen rand 上，Xiaomi-Robotics-1 给出的参照是 11.44分，Atom-0.5 II 为 12.69分，两者相差 1.25 分。\n原表平均列中，Atom-0.5 II 为 21.52分，较 Galaxea G0.5 的 20.23分高 1.29 分。仅将这里的分项等权相加会得到约 21.94分，与论文的汇总不同。此处保留原表值，不能用展示列直接还原权重。",
+        "sources": [
+          {
+            "label": "arXiv 2612.15177v1 · S6.T1",
+            "url": "https://arxiv.org/html/2612.15177v1#S6.T1"
+          }
+        ]
+      },
+      {
+        "id": "reading-7",
+        "title": "RoboMemArena · Table 2 成功率",
+        "body": "多物转移、遮挡、计数和顺序任务，TSR 要求整项完成。\n同一模型移除记忆，与具备记忆的完整策略配对。\n遮挡条件改善最大。线索从画面消失后历史观察可以补上信息，多物转移则仍受到即时抓取和放置精度制约。\n按表内数值复算，Atom-0.5 相比 无记忆模块，Transfer 高 5 个百分点，Occlusion 高 31.8 个百分点，Counting 高 20 个百分点，Sequence 高 13.1 个百分点，Average 高 21.6 个百分点。\n换一个问题看，若每个分项都允许其余 5 行中表现最好的一行出场，Atom-0.5 在 4 项中有 4 项单独领先、0 项持平。Transfer 上，PrediMem 给出的参照是 22.5%，Atom-0.5 为 25.6%，两者相差 3.1 个百分点。Occlusion 上，PrediMem 给出的参照是 27.3%，Atom-0.5 为 52%，两者相差 24.7 个百分点。\n原表平均列中，Atom-0.5 为 51.5%，较 PrediMem 的 38.5%高 13 个百分点。",
+        "sources": [
+          {
+            "label": "arXiv 2612.15177v1 · S6.T2",
+            "url": "https://arxiv.org/html/2612.15177v1#S6.T2"
+          }
+        ]
+      },
+      {
+        "id": "reading-8",
+        "title": "RoboMemArena · Table 2 成功率",
+        "body": "原文 CSR 表示已完成阶段比例，记录累计成功指标。\n同一批记忆试验，各项分数允许部分完成。\n顺序任务整项成功率高于 PrediMem，阶段完成比例却略低于它。优化最终完成与平均完成更多步骤是两个不同目标。\n按表内数值复算，Atom-0.5 相比 无记忆模块，Transfer 高 8.8 个百分点，Occlusion 高 33.4 个百分点，Counting 高 17.5 个百分点，Sequence 高 8.1 个百分点，Average 高 21.5 个百分点。\n换一个问题看，若每个分项都允许其余 5 行中表现最好的一行出场，Atom-0.5 在 4 项中有 2 项单独领先、0 项持平。Transfer 上，PrediMem 给出的参照是 45.2%，Atom-0.5 为 41.9%，两者相差 3.3 个百分点。Occlusion 上，PrediMem 给出的参照是 38.4%，Atom-0.5 为 68.6%，两者相差 30.2 个百分点。\n原表平均列中，Atom-0.5 为 68.4%，较 PrediMem 的 55.2%高 13.2 个百分点。仅将这里的分项等权相加会得到约 67.60%，与论文的汇总不同。此处保留原表值，不能用展示列直接还原权重。",
+        "sources": [
+          {
+            "label": "arXiv 2612.15177v1 · S6.T2",
+            "url": "https://arxiv.org/html/2612.15177v1#S6.T2"
+          }
+        ]
+      },
+      {
+        "id": "reading-9",
+        "title": "Atom-0.5 real · Table 4 成功率",
+        "body": "三平台十八任务，每档六项，每项测试二十次，分布外试验随机分配五类扰动。\n每任务二百条示范，监督微调两轮，ID 与 OOD 各自汇总。\n困难任务从 46.7% 到 21.7%，损失二十五点。整体分布外均值过半主要由简单和中等任务支撑，不能解释成困难操作已有相同可靠性。\n按表内数值复算，Atom-0.5 相比 OpenWAM-α，Easy ID 高 4.2 个百分点，Easy OOD 高 2.5 个百分点，Medium ID 高 4.2 个百分点，Medium OOD 高 10 个百分点，Hard ID 高 5.9 个百分点，Hard OOD 高 4.2 个百分点，ID 高 4.7 个百分点，OOD 高 5.6 个百分点。\n换一个问题看，若每个分项都允许其余 2 行中表现最好的一行出场，Atom-0.5 在 8 项中有 7 项单独领先、0 项持平。Easy ID 上，π0.5 给出的参照是 87.5%，Atom-0.5 为 85%，两者相差 2.5 个百分点。Medium OOD 上，OpenWAM-α 给出的参照是 49.2%，Atom-0.5 为 59.2%，两者相差 10 个百分点。",
+        "sources": [
+          {
+            "label": "arXiv 2612.15177v1 · S6.T4",
+            "url": "https://arxiv.org/html/2612.15177v1#S6.T4"
+          }
+        ]
+      },
+      {
+        "id": "reading-10",
+        "title": "LIBERO-Plus · Table 6 成功率",
+        "body": "LIBERO-PLUS 仅三个消融任务，沿用作者编号。\n分别取消进度头与时间回退增强，保持完整模型作参照。\n取消回退增强在三个任务中都更差。第三项即使使用完整配置仍不足一半，说明进度监督尚无法弥补所有状态偏移。\n按表内数值复算，Atom-0.5 相比 无时间回退，Task 1 高 6.4 个百分点，Task 2 高 9.9 个百分点，Task 3 高 11.5 个百分点，Average 高 9.3 个百分点。\n换一个问题看，若每个分项都允许其余 2 行中表现最好的一行出场，Atom-0.5 在 3 项中有 3 项单独领先、0 项持平。Task 1 上，无进度头 给出的参照是 98.2%，Atom-0.5 为 98.9%，两者相差 0.7 个百分点。Task 2 上，无进度头 给出的参照是 74%，Atom-0.5 为 80.3%，两者相差 6.3 个百分点。\n原表平均列中，Atom-0.5 为 76.2%，较 无进度头 的 73.1%高 3.1 个百分点。",
+        "sources": [
+          {
+            "label": "arXiv 2612.15177v1 · S6.T6",
+            "url": "https://arxiv.org/html/2612.15177v1#S6.T6"
+          }
+        ]
+      }
+    ],
+    "coverage": {
+      "level": "deep",
+      "scope": "primary-methods-experiments",
+      "source": "https://arxiv.org/html/2612.15177v1"
+    },
+    "figures": [],
+    "tables": [
+      {
+        "title": "RoboDojo · Table 1（%）",
+        "columns": [
+          "方法或配置",
+          "Gen std",
+          "Gen rand",
+          "Precision",
+          "Long",
+          "Memory",
+          "Open",
+          "Average"
+        ],
+        "rows": [
+          [
+            "π0.5",
+            "15.00",
+            "1.00",
+            "5.50",
+            "14.67",
+            "4.56",
+            "0.67",
+            "6.91"
+          ],
+          [
+            "Xiaomi-Robotics-1",
+            "28.00",
+            "6.00",
+            "18.83",
+            "23.67",
+            "6.56",
+            "3.58",
+            "13.93"
+          ],
+          [
+            "Galaxea G0.5",
+            "20.00",
+            "6.00",
+            "20.42",
+            "32.25",
+            "7.33",
+            "1.58",
+            "14.88"
+          ],
+          [
+            "Fast-WAM",
+            "2.00",
+            "0.00",
+            "0.00",
+            "5.17",
+            "3.44",
+            "0.42",
+            "2.03"
+          ],
+          [
+            "X-WAM",
+            "5.00",
+            "1.00",
+            "1.83",
+            "9.08",
+            "4.67",
+            "0.25",
+            "3.83"
+          ],
+          [
+            "OpenWAM-α",
+            "25.56",
+            "4.11",
+            "9.25",
+            "25.33",
+            "10.56",
+            "1.08",
+            "11.92"
+          ],
+          [
+            "Atom-0.5 I",
+            "22.44",
+            "4.89",
+            "10.33",
+            "28.08",
+            "14.56",
+            "3.92",
+            "14.11"
+          ],
+          [
+            "Atom-0.5 II",
+            "27.44",
+            "7.44",
+            "17.25",
+            "28.50",
+            "14.78",
+            "3.25",
+            "16.24"
+          ]
+        ],
+        "locator": "Table 1",
+        "caption": "RoboDojo 把泛化拆为标准和随机场景，保留原表汇总列与完整成功率。"
+      },
+      {
+        "title": "RoboDojo · Table 1（分）",
+        "columns": [
+          "方法或配置",
+          "Gen std",
+          "Gen rand",
+          "Precision",
+          "Long",
+          "Memory",
+          "Open",
+          "Average"
+        ],
+        "rows": [
+          [
+            "π0.5",
+            "20.93",
+            "5.82",
+            "12.40",
+            "23.54",
+            "5.78",
+            "1.98",
+            "11.41"
+          ],
+          [
+            "Xiaomi-Robotics-1",
+            "35.65",
+            "11.44",
+            "26.69",
+            "38.39",
+            "7.81",
+            "3.94",
+            "20.07"
+          ],
+          [
+            "Galaxea G0.5",
+            "26.74",
+            "11.16",
+            "28.25",
+            "44.12",
+            "8.61",
+            "1.73",
+            "20.23"
+          ],
+          [
+            "Fast-WAM",
+            "4.33",
+            "0.34",
+            "1.96",
+            "9.14",
+            "3.55",
+            "0.42",
+            "3.48"
+          ],
+          [
+            "X-WAM",
+            "11.24",
+            "3.54",
+            "6.72",
+            "17.47",
+            "6.32",
+            "0.57",
+            "7.69"
+          ],
+          [
+            "OpenWAM-α",
+            "33.16",
+            "8.26",
+            "18.45",
+            "34.93",
+            "11.17",
+            "1.41",
+            "17.18"
+          ],
+          [
+            "Atom-0.5 I",
+            "30.95",
+            "9.80",
+            "17.15",
+            "39.72",
+            "15.26",
+            "4.85",
+            "19.47"
+          ],
+          [
+            "Atom-0.5 II",
+            "35.31",
+            "12.69",
+            "24.48",
+            "40.15",
+            "15.42",
+            "3.57",
+            "21.52"
+          ]
+        ],
+        "locator": "Table 1",
+        "caption": "同一评测读取每组右边的部分完成得分，百分制。"
+      },
+      {
+        "title": "RoboMemArena · Table 2（%）",
+        "columns": [
+          "方法或配置",
+          "Transfer",
+          "Occlusion",
+          "Counting",
+          "Sequence",
+          "Average"
+        ],
+        "rows": [
+          [
+            "π0.5",
+            "20.0",
+            "12.7",
+            "14.3",
+            "60.0",
+            "21.5"
+          ],
+          [
+            "HiF-VLA",
+            "17.5",
+            "12.7",
+            "8.6",
+            "42.5",
+            "16.9"
+          ],
+          [
+            "MemoryVLA",
+            "15.0",
+            "7.3",
+            "14.3",
+            "37.5",
+            "15.0"
+          ],
+          [
+            "PrediMem",
+            "22.5",
+            "27.3",
+            "45.7",
+            "72.5",
+            "38.5"
+          ],
+          [
+            "无记忆模块",
+            "20.6",
+            "20.2",
+            "30.7",
+            "64.4",
+            "29.9"
+          ],
+          [
+            "Atom-0.5",
+            "25.6",
+            "52.0",
+            "50.7",
+            "77.5",
+            "51.5"
+          ]
+        ],
+        "locator": "Table 2",
+        "caption": "多物转移、遮挡、计数和顺序任务，TSR 要求整项完成。"
+      },
+      {
+        "title": "RoboMemArena · Table 2（%）",
+        "columns": [
+          "方法或配置",
+          "Transfer",
+          "Occlusion",
+          "Counting",
+          "Sequence",
+          "Average"
+        ],
+        "rows": [
+          [
+            "π0.5",
+            "42.8",
+            "17.2",
+            "50.9",
+            "71.6",
+            "38.7"
+          ],
+          [
+            "HiF-VLA",
+            "38.9",
+            "27.1",
+            "45.9",
+            "70.2",
+            "39.8"
+          ],
+          [
+            "MemoryVLA",
+            "37.2",
+            "13.1",
+            "55.1",
+            "65.2",
+            "35.3"
+          ],
+          [
+            "PrediMem",
+            "45.2",
+            "38.4",
+            "69.3",
+            "89.5",
+            "55.2"
+          ],
+          [
+            "无记忆模块",
+            "33.1",
+            "35.2",
+            "54.3",
+            "80.0",
+            "46.9"
+          ],
+          [
+            "Atom-0.5",
+            "41.9",
+            "68.6",
+            "71.8",
+            "88.1",
+            "68.4"
+          ]
+        ],
+        "locator": "Table 2",
+        "caption": "原文 CSR 表示已完成阶段比例，记录累计成功指标。"
+      },
+      {
+        "title": "Atom-0.5 real · Table 4（%）",
+        "columns": [
+          "方法或配置",
+          "Easy ID",
+          "Easy OOD",
+          "Medium ID",
+          "Medium OOD",
+          "Hard ID",
+          "Hard OOD",
+          "ID",
+          "OOD"
+        ],
+        "rows": [
+          [
+            "π0.5",
+            "87.5",
+            "73.3",
+            "55.8",
+            "34.2",
+            "38.3",
+            "15.8",
+            "60.6",
+            "41.1"
+          ],
+          [
+            "OpenWAM-α",
+            "80.8",
+            "75.8",
+            "65.0",
+            "49.2",
+            "40.8",
+            "17.5",
+            "62.2",
+            "47.5"
+          ],
+          [
+            "Atom-0.5",
+            "85.0",
+            "78.3",
+            "69.2",
+            "59.2",
+            "46.7",
+            "21.7",
+            "66.9",
+            "53.1"
+          ]
+        ],
+        "locator": "Table 4",
+        "caption": "三平台十八任务，每档六项，每项测试二十次，分布外试验随机分配五类扰动。"
+      },
+      {
+        "title": "LIBERO-Plus · Table 6（%）",
+        "columns": [
+          "方法或配置",
+          "Task 1",
+          "Task 2",
+          "Task 3",
+          "Average"
+        ],
+        "rows": [
+          [
+            "无进度头",
+            "98.2",
+            "74.0",
+            "47.1",
+            "73.1"
+          ],
+          [
+            "无时间回退",
+            "92.5",
+            "70.4",
+            "37.8",
+            "66.9"
+          ],
+          [
+            "Atom-0.5",
+            "98.9",
+            "80.3",
+            "49.3",
+            "76.2"
+          ]
+        ],
+        "locator": "Table 6",
+        "caption": "LIBERO-PLUS 仅三个消融任务，沿用作者编号。"
+      }
+    ],
+    "benchmarkReview": {
+      "status": "extracted",
+      "checkedAt": "2026-12-22",
+      "note": "已核对 RoboDojo、RoboMemArena、Atom-0.5 real、LIBERO-Plus 相关的原表与评测条件。第二阶段同时增加训练量并调整数据来源，难以归因到单独模态。"
+    }
+  }
+}

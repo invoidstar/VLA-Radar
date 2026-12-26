@@ -55,7 +55,6 @@
       <div class="side-heading" id="nav-workspace">工具</div>
       <div class="nav-group-links">
         <button class="nav-link" data-view="compare"><span data-icon="table"></span>论文对比 <small id="compare-count"></small></button>
-        <button class="nav-link" data-view="updates"><span data-icon="clock"></span>更新中心</button>
         <button class="nav-link" data-workspace-export="true" data-nav-action="export" aria-haspopup="dialog"><span data-icon="download"></span>引用与导出</button>
       </div>
     </section>
@@ -70,7 +69,7 @@
   </nav>
   <div class="side-bottom">
     <div class="side-bottom-links">
-      <button class="nav-link" data-view="about"><span data-icon="info"></span>关于与维护</button>
+      <button class="nav-link" data-view="about"><span data-icon="info"></span>关于本站</button>
       <a class="nav-link side-external" href="https://github.com/invoidstar/VLA-Radar/tree/main" target="_blank" rel="noopener noreferrer"><span data-icon="github"></span>GitHub<span class="external-mark" data-icon="external"></span></a>
     </div>
     <a class="github-star-cta" href="https://github.com/invoidstar/VLA-Radar" target="_blank" rel="noopener noreferrer" aria-label="在 GitHub 为 VLA-Radar 点 Star">
@@ -79,7 +78,7 @@
       <span class="github-star-arrow" aria-hidden="true">↗</span>
     </a>
     <div class="privacy-card"><span data-icon="shield"></span><div><strong>阅读记录，只留本地</strong><p>收藏与进度不上传服务器。<br>跨设备使用请导出备份。</p></div></div>
-    <div class="side-foot">READ PAPERS. FOLLOW 数据.</div>
+    <div class="side-foot">READ PAPERS. FOLLOW EVIDENCE.</div>
   </div>
 </aside>
 <div class="app-shell">
@@ -108,6 +107,7 @@
       <div class="reading-notice hidden" id="reading-notice"><span data-icon="shield"></span><div><strong>这是这台浏览器的私人阅读清单</strong><span>清空浏览器数据会丢失记录。备份文件只包含论文 ID、收藏和阅读状态。</span></div><button class="btn subtle" id="export-reading">导出备份</button><button class="btn subtle" id="import-reading">恢复备份</button></div>
       <div class="search-panel">
         <div class="search-box"><span data-icon="search"></span><input id="search" type="search" maxlength="240" autocomplete="off" aria-label="检索论文标题、作者团队、贡献、结论" placeholder="搜索标题、作者、方法或结论"><kbd>⌘ / Ctrl K</kbd></div>
+        <button type="button" id="filter-code" aria-pressed="false" aria-controls="results"><span data-icon="github"></span>只看开源代码<span data-icon="check"></span></button>
         <button type="button" id="more-filters" aria-expanded="false" aria-controls="date-fields paper-fields">展开筛选</button>
         <div id="date-fields" class="time-filters" aria-label="论文首发时间筛选">
           <label>首发年份<select id="filter-year" aria-describedby="time-context"><option value="">全部年份</option></select></label>
@@ -132,14 +132,13 @@
 <section id="leaderboards-section" class="page-section hidden" aria-labelledby="leaderboards-title"><h1 id="leaderboards-title">Benchmark 排行榜</h1><div id="leaderboards-content"></div></section>
     <section id="about-section" class="page-section hidden" aria-labelledby="about-title"><div class="eyebrow">ABOUT THE LIBRARY</div><h1 id="about-title">关于 VLA Radar</h1><p class="page-intro">机器人学习论文、精读与评测数据。</p>
       <div class="about-grid"><article class="info-card"><span class="card-index">01 / 数据</span><h2>从结论回到原文</h2><p>文献库按首发日期整理 VLA、WAM 与机器人学习研究。论文笔记记录方法、量化结果和实验局限，附阅读版本与原始出处。</p><p>研究地图按方向和数据集展示相关文献。Benchmark 提供官网提交和论文成绩，点选模型可查看评测条件。</p></article>
-      <article class="info-card"><span class="card-index">02 / PRIVACY</span><h2>公开事实，私有进度</h2><p>网站不设置账号，检索在浏览器内计算，收藏和阅读状态不提交服务器；页面仅加载 <a href="https://www.busuanzi.cc/" target="_blank" rel="noopener noreferrer">不蒜子</a> 的第三方访问统计，用于展示当前项目页面的 PV / UV，不与同一 GitHub Pages 域名下的其他项目共用站点级计数。该服务可能收集访问记录用于统计、分析与展示。</p><p>收藏和阅读进度使用本浏览器的 localStorage，不是加密保险箱，也不会自动跨设备同步。请不要在共享设备上保存敏感信息。</p><p>访问托管网站仍会产生 GitHub Pages 的常规访问日志。分享筛选链接会把检索词和筛选条件放入 URL，请勿分享敏感检索。点击外部论文链接后适用对方网站的隐私规则。</p></article>
-      <article class="info-card"><span class="card-index">03 / READING</span><h2>如何选择阅读深度</h2><p><strong>精读：</strong>适合深入阅读方法、消融与证据链。<br><strong>选读：</strong>提炼局部方法或某类结果。<br><strong>了解：</strong>建立背景、技术前提或应用边界。</p><p>你可以把任意论文加入自己的本地清单，并随时调整阅读状态。</p></article>
-      <article class="info-card"><span class="card-index">04 / MAINTENANCE</span><h2>一份数据，持续积累</h2><p>文献源为 <code>catalog/papers/</code> 下逐篇记录。构建器生成检索目录、按需详情与兼容 JSON 导出；仅在收到明确请求后由 GPT 整理论文与笔记、制作指定精读或更新关联榜单。每批变更经来源复核和测试后发布。</p><p>新增论文应先核对原始来源，再填写结论和边界。可运行 <code>python scripts/validate/validate_schema.py</code> 检查数据结构、<code>node tests/node/test_dates.cjs</code> 检查周历；它们不会自动验证论文事实。周次由首发日期自动计算，不增加待人工同步的日期字段。</p><a class="btn primary" href="https://github.com/invoidstar/VLA-Radar/tree/main/catalog/papers" target="_blank" rel="noopener noreferrer"><span data-icon="edit"></span>在 GitHub 维护数据</a><a class="text-link" href="https://github.com/invoidstar/VLA-Radar/blob/main/README.md" target="_blank" rel="noopener noreferrer">维护说明 ↗</a></article></div>
-      <div class="maintenance-bar"><div><h3>带走一份公开文献数据</h3><p>JSON 用于归档与维护；CSV 用于表格阅读。个人阅读进度不包含在公开导出中。</p></div><button class="btn" id="export-all-json"><span data-icon="download"></span>导出公开 JSON</button></div>
+      <article class="info-card"><span class="card-index">02 / 隐私</span><h2>阅读进度保存在浏览器中</h2><p>收藏、关注和阅读状态仅保存在本机。更换设备前，可以从“我的阅读”导出收藏和进度。分享链接包含检索词和公开筛选条件。</p><p>本站由 GitHub Pages 托管，使用 <a href="https://www.busuanzi.cc/" target="_blank" rel="noopener noreferrer">不蒜子</a> 统计当前项目页面的 PV / UV。托管与统计服务可能记录访问信息。</p></article>
+      <article class="info-card"><span class="card-index">03 / 阅读</span><h2>如何选择阅读深度</h2><p><strong>精读：</strong>适合深入阅读方法、消融与证据链。<br><strong>选读：</strong>提炼局部方法或某类结果。<br><strong>了解：</strong>建立背景、技术前提或应用边界。</p><p>你可以把任意论文加入自己的本地清单，并随时调整阅读状态。</p></article>
+      <article class="info-card"><span class="card-index">04 / 开源</span><h2>查找论文实现</h2><p>点击“只看开源代码”，筛选提供公开实现的论文。深绿色边框标出这些条目，点击“开源代码”即可跳转仓库。</p><p>“资料仓库”提供论文、图片或文献清单。训练脚本、模型权重与许可证的开放情况可在笔记详情中查看。</p><a class="text-link" href="https://github.com/invoidstar/VLA-Radar/blob/main/README.md" target="_blank" rel="noopener noreferrer">了解项目 ↗</a></article></div>
+      <div class="maintenance-bar"><div><h3>导出文献库</h3><p>下载全部公开记录，或在文献库中将筛选结果导出为 CSV。</p></div><button class="btn" id="export-all-json"><span data-icon="download"></span>导出公开 JSON</button></div>
     </section>
     <section id="reader-section" class="page-section hidden"><div id="reader-content"></div></section>
     <section id="compare-section" class="page-section hidden"><div id="compare-content"></div></section>
-    <section id="updates-section" class="page-section hidden"><div id="updates-content"></div></section>
     <section id="coverage-section" class="page-section hidden"><div id="coverage-content"></div></section>
     <footer class="footer"><span>VLA RADAR</span><span class="footer-traffic" aria-label="当前项目页面访问统计" aria-live="polite"><span>PV <strong id="busuanzi_page_pv">—</strong></span><span class="footer-dot" aria-hidden="true">·</span><span>UV <strong id="busuanzi_page_uv">—</strong></span></span><span>Read the paper. Compare the protocol.</span></footer>
   </main>
