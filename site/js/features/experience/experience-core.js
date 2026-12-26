@@ -17,7 +17,7 @@
  function sectionsFor(record,dimension){const d=dimensions.find(x=>x[0]===dimension);return d?(record.note?.sections||[]).filter(s=>d[2].test(s.id+' '+s.title)).slice(0,2):[];}
  function signature(r,key){return sectionsFor(r,key).map(s=>s.body.replace(/\s+/g,' ').trim()).join('\n');}
  function tex(s){return String(s??'').replace(/[\u0000-\u001f]/g,' ').replace(/\\/g,'\\textbackslash{}').replace(/[{}]/g,'').replace(/[%&#_$]/g,x=>'\\'+x).replace(/~/g,'\\textasciitilde ').replace(/\^/g,'\\textasciicircum ');}
- function bibtex(r){const p=r.paper,n=r.note,year=(p.firstPublished||p.collectionMonth||'').slice(0,4);const f=[['title',p.title],['year',year],['url',url(p.paperUrl)]];
+ function bibtex(r){const p=r.paper,n=r.note,year=(p.firstPublished||'').slice(0,4);const f=[['title',p.title],['year',year],['url',url(p.paperUrl)]];
   if(p.arxiv)f.push(['eprint',p.arxiv],['archivePrefix','arXiv']);if(p.doi)f.push(['doi',p.doi]);
   f.push(['note',`VLA-Radar reading version: ${n?.version||'not verified'}; verified: ${n?.verifiedAt||'unknown'}. Basic metadata only; verify authors and final venue at the primary source.`]);
   return `@misc{vlaradar_${p.id}_${year},\n${f.filter(([,v])=>v).map(([k,v])=>'  '+k+' = {'+tex(v)+'}').join(',\n')}\n`;

@@ -151,3 +151,22 @@
 #bf-spread{font-size:12px;white-space:nowrap;cursor:pointer;color:var(--muted)}
 #bf-spread input{vertical-align:middle;accent-color:var(--green)}
 @media(max-width:640px){#bf-spread{order:5;flex-basis:100%}}
+
+#bf-range:not([hidden]),.bf-dates{display:flex;align-items:center;gap:8px}
+#bf-range{flex-wrap:wrap;margin:12px 0;color:var(--muted);font-size:12px}
+#bf-range :is(input,button,select){touch-action:manipulation;height:34px;padding:5px 9px;min-width:0;width:auto;border-radius:8px;border:1px solid var(--line);background:#fff;color:#214754;font:inherit}
+#bf-range :is(button:not(:disabled):hover,button[aria-pressed=true]){border-color:var(--green);color:var(--green);background:#e7f6f1}
+#bf-range button:disabled{opacity:.5;cursor:default}
+#bf-message{font-variant-numeric:tabular-nums;color:#116554}
+#bf-plot[data-figure-mode=scatter] svg{user-select:none;cursor:crosshair}
+#bf-plot.brushing{touch-action:none}
+#bf-plot .bf-selection{pointer-events:none;fill:#0b8573;fill-opacity:.12;stroke:#0a8070;stroke-width:1.5;stroke-dasharray:4 2}
+@media(max-width:640px){
+  .bf-dates{width:100%}
+  #bf-range{gap:6px}
+  #bf-range input{flex:1}
+  #bf-range :is(input,button,select){padding:4px}
+}
+
+.bf-references{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px}
+.bf-references a{color:#086a5e;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}

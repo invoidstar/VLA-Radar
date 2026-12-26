@@ -90,32 +90,29 @@ const notes=$('#reading-units');
       <a href="${esc(validUrl(unit.sourceUrl))}" target="_blank" rel="noopener noreferrer">原稿第 ${page} 页 ↗</a>`;
     return part;
   }
-  // Only the publisher's PDF for this report can enter the reading pane.
-  const reportUrl='https://www.pi.website/download/pi1.pdf';
-  let reportFrame;
-  function showReport(force=false){
-    if(!active||doc.pdfUrl!==reportUrl||pid!=='p220'||!Number.isSafeInteger(active.pdfPage)||active.pdfPage<1)return;
-    const url=reportUrl+'#page='+active.pdfPage;
-    if(active.sourceUrl!==url)return;
-    if(force||!reportFrame||reportFrame.src!==url){
-      // A fresh browsing context also re-applies #page in native PDF viewers.
-      reportFrame=document.createElement('iframe');
-      reportFrame.title='π1 · 官方 PDF 原文 · 第 '+active.pdfPage+' 页';
-      reportFrame.referrerPolicy='no-referrer';
-      reportFrame.src=url;
-      articleHost.replaceChildren(reportFrame);
-    }
-    status.textContent='第 '+active.pdfPage+' 页 · '+active.title;
-  }
-  function reportGuide(){
-    articleHost.classList.add('pdf-viewer');
-    articleHost.setAttribute('aria-label','π1 官方技术报告');
-    $('#original-panel strong').textContent='原文 PDF';
-    $('#original-panel .finder').hidden=true;
-    $('#refocus').textContent='重载本页';
-    $('#mobile-load').textContent='';
-    sourceReady=true;
-    showReport();
+  async function reportGuide(){
+    loading=true;
+    articleHost.classList.add('report-content');
+    articleHost.setAttribute('aria-label','π1 原文');
+    const controller=new AbortController();
+    const timeout=setTimeout(()=>controller.abort(),65000);
+    const progress=msg=>{status.textContent=msg;$('#mobile-load').textContent=msg;};
+    progress('正在读取 Physical Intelligence 原文…');
+    articleHost.textContent='正在重排正文与图表…';
+    try{
+      const {articleFromReport}=await import(new URL('../report.js?v=56ce9b322514',document.baseURI).href);
+      await articleFromReport(doc,articleHost,controller.signal,(p,n)=>progress('正在定位原文 · '+p+' / '+n));
+      indexSource();sourceReady=true;$('#source-find').disabled=false;
+      progress('');goToSource();
+    }catch{
+      controller.abort();
+      articleHost.textContent='暂时无法读取对应版本，可从页码链接查看原稿。';
+      for(const el of [status,$('#mobile-load')]){
+        el.textContent='原文暂不可用。';
+        const btn=document.createElement('button');
+        btn.textContent='重试';btn.onclick=loadArticle;el.append(btn);
+      }
+    }finally{clearTimeout(timeout);loading=false;}
   }
   function indexSource(){
     const groups=new Map();
@@ -125,7 +122,7 @@ const notes=$('#reading-units');
     }
     for(const [anchor,units] of groups){
       let target=document.getElementById('ax-'+anchor);
-      if(!target&&units[0].pdfOnly){
+      if(!target&&units[0].pdfOnly&&pid!=='p220'){
         target=pageGuide(units[0]);
         articleHost.querySelector('article')?.prepend(target);
       }
@@ -194,14 +191,13 @@ const notes=$('#reading-units');
     }
   }
   function goToSource(move=true){
-    if(articleHost.classList.contains('pdf-viewer'))return showReport();
     const target=targets.get(active.id);
     articleHost.querySelector('.ax-active')?.classList.remove('ax-active');
     if(target){
       target.classList.add('ax-active');
       if(move)align(target);
       for(const img of target.querySelectorAll('img'))img.loading='eager';
-      status.textContent=active.pdfOnly?'官方 PDF 第 '+active.pdfPage+' 页 · 点页码查看原稿':active.id+' · '+(target.querySelector('.ink')?'高亮文字对应当前批注':'已框选对应图表或公式')+' · 点选其他编号可反查批注';
+      status.textContent=active.pdfOnly&&pid!=='p220'?'官方 PDF 第 '+active.pdfPage+' 页 · 点页码查看原稿':active.id+' · '+(target.querySelector('.ink')?'高亮文字对应当前批注':'已框选对应图表或公式')+' · 点选其他编号可反查批注';
     }else{
       const section=document.getElementById('ax-'+active.htmlAnchor.split('.')[0]);
       if(move&&section)align(section);
@@ -246,7 +242,7 @@ const notes=$('#reading-units');
   articleHost.addEventListener('keydown',e=>{
     if(e.key==='Enter'&&e.target.matches('[data-ref]'))handleSource(e);
   });
-  $('#refocus').onclick=()=>{if(reportFrame)showReport(true);else if(sourceReady)goToSource();else loadArticle();};
+  $('#refocus').onclick=()=>{if(sourceReady)goToSource();else loadArticle();};
 
   const find=$('#source-find');
   let hits=[],hit=0;
@@ -288,7 +284,7 @@ const notes=$('#reading-units');
   find.onkeydown=e=>{if(e.key==='Enter')nextHit(e.shiftKey?-1:1);};
   async function loadArticle(){
     if(loading||sourceReady)return;
-    if(all.length&&all.every(u=>u.pdfOnly)){reportGuide();return;}
+    if(pid==='p220')return reportGuide();
     loading=true;document.body.classList.remove('unavailable');
     const status=$('.original-fallback'),base=htmlSource();
     status.textContent='正从 arXiv 读取对应版本…';
@@ -391,7 +387,7 @@ const showMeta=u=>[u.id,u.title,u.argumentRole,u.function,u.criticalNote,u.sourc
       lead.map(s=>'<p class="lead">'+esc(s)+'</p>').join('')+
       '<aside class="annotation" aria-label="'+u.id+' 中文论证批注"><p>'+esc(u.criticalNote)+'</p></aside>'+
       (terms?'<div class="keywords" lang="en">'+terms+'</div>':'')+
-      '<div class="source-button-row"><button class="source-jump" data-unit-id="'+u.id+'" aria-pressed="false">'+(u.pdfOnly?'查看原文第 '+u.pdfPage+' 页':'定位原文')+'</button>'+
+      '<div class="source-button-row"><button class="source-jump" data-unit-id="'+u.id+'" aria-pressed="false">'+('定位原文')+'</button>'+
       evidence+'<button class="copy" title="复制这条批注的链接">复制链接</button></div></article>';
   }
   function renderUnits(){
@@ -542,7 +538,6 @@ const showMeta=u=>[u.id,u.title,u.argumentRole,u.function,u.criticalNote,u.sourc
       if(e.target.closest('.source-jump')){
         if(inlineOriginal.has(id)){setMode('notes');choose(u);return;}
         if(sourceMode==='notes')setMode('both');
-        if(reportFrame){choose(u);if(mobile.matches)setMode('source');return;}
         find.value='';searchText();choose(u);
         if(mobile.matches)row(u).querySelector('.expand[aria-expanded="false"]')?.click();
         return;

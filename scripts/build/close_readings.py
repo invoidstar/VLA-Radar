@@ -31,6 +31,32 @@ def check_text(value, name, min_length=1, max_length=4000):
     require(not any(tag in value.lower() for tag in ("<script", "<iframe", "data:image/", "base64,")), name + " has untrusted markup or embedded media")
 
 
+def validate_report(data):
+    layout = data.get("reportLayout", {})
+    require(data["pdfUrl"] == "https://www.pi.website/download/pi1.pdf", "Unexpected report")
+    require(re.fullmatch("[0-9a-f]{32}", layout.get("fingerprint", "")), "Report fingerprint")
+    pages = layout.get("pageItems", [])
+    paragraphs = layout.get("paragraphs", {})
+    figures = layout.get("figures", {})
+    require(pages and all(type(n) is int and n > 0 for n in pages), "Invalid PDF page counts")
+    units = {u["id"]: u for s in data["sections"] for u in s["units"]}
+    require(set(paragraphs) == {k for k in units if k.startswith("P")}, "Report text coverage")
+    require(set(figures) == (set(units) - set(paragraphs)) | {"EQ1"}, "Report graphic coverage")
+    for key, ranges in paragraphs.items():
+        require(ranges and units[key]["pdfPage"] in {r[0] for r in ranges}, key + " PDF link")
+        for span in ranges:
+            require(len(span) == 5 and all(type(n) is int and n >= 0 for n in span), key + " invalid span")
+            page, start, offset, end, stop = span
+            require(1 <= page <= len(pages) and (start, offset) < (end, stop)
+                    and end < pages[page - 1], key + " invalid PDF location")
+    for key, rect in figures.items():
+        require(len(rect) == 7 and all(type(n) is int for n in rect), key + " invalid graphic")
+        page, left, top, right, bottom, a, b = rect
+        require(page == units["P031" if key == "EQ1" else key]["pdfPage"]
+                and page <= len(pages) and 0 <= left < right <= 612 and 0 <= top < bottom <= 792
+                and (a == b == 0 if key == "EQ1" else 0 <= a < b < pages[page - 1]), key + " invalid crop")
+
+
 def validate_reading(data, known_papers, known_tracks):
     require(data.get("schemaVersion") == 1, "schemaVersion")
     require(re.fullmatch(r"p\d{3,}", data.get("paperId", "")), "paperId format")
@@ -114,6 +140,10 @@ def validate_reading(data, known_papers, known_tracks):
         require(origin.get("source") == data["pdfUrl"], "editorial source PDF")
     else:
         require(origin.get("kind") == "user-provided-bilingual-annotation-HTML", "source provenance")
+    if pid == "p220":
+        validate_report(data)
+    else:
+        require("reportLayout" not in data, "Unexpected PDF layout")
     return counts
 
 

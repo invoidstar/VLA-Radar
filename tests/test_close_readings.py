@@ -20,6 +20,17 @@ class CloseReadingTests(unittest.TestCase):
         cls.paper_ids={x["paper"]["id"] for x in cls.records}
         cls.track_ids={x["id"] for x in cls.tracks}
 
+    def test_report_layout_matches_units_and_version(self):
+        doc = json.loads((ROOT/"catalog/close-readings/p220.json").read_text(encoding="utf8"))
+        self.assertEqual(validate_reading(doc, self.paper_ids, self.track_ids),
+                         {"paragraphs": 137, "figures": 17, "tables": 2})
+        for group, key, bad in (("paragraphs", "P001", [[1, 4, 0, 5000, 0]]),
+                                ("figures", "FIG7", [9, 66, 55, 12, 500, 20, 50])):
+            broken = copy.deepcopy(doc)
+            broken["reportLayout"][group][key] = bad
+            with self.assertRaises(ValueError):
+                validate_reading(broken, self.paper_ids, self.track_ids)
+
     def test_all_source_units_and_legal_boundary(self):
         counts=validate_reading(self.doc,self.paper_ids,self.track_ids)
         self.assertEqual(counts,{"paragraphs":101,"figures":6,"tables":16})

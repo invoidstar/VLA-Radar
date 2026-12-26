@@ -156,15 +156,25 @@ try:
                 page.locator('#'+eq['id']+' .source-jump').click()
                 yes(engine+" "+paper+" equation mapping",page.locator('.ax-active math').count()==1)
                 page.unroute("https://arxiv.org/**")
-            page.route("https://www.pi.website/download/pi1.pdf*",lambda route:route.fulfill(status=200,content_type='text/plain',body='Report endpoint'))
+            report_url='https://www.pi.website/download/pi1.pdf'
+            page.route(report_url,lambda route:route.fulfill(status=503,headers={'Access-Control-Allow-Origin':'*'},body='Offline'))
             page.goto(base+'close-reading/p220/#FIG7',wait_until='domcontentloaded')
-            frame=page.locator('#original-html iframe')
-            frame.wait_for(state='visible')
-            yes(engine+' official report uses the exact page',
-                page.locator('#source-external').get_attribute('href')=='https://www.pi.website/download/pi1.pdf#page=9')
-            yes(engine+' original opens inline',frame.get_attribute('src')=='https://www.pi.website/download/pi1.pdf#page=9')
-            page.locator('.source-jump').first.click()
-            yes(engine+' selected annotation switches page',frame.count()==1 and frame.get_attribute('src')==page.locator('#source-external').get_attribute('href') and '#page=9' not in frame.get_attribute('src'))
+            page.wait_for_selector('.original-fallback button',state='attached')
+            yes(engine+' no embedded viewer',not page.locator('iframe,object,embed').count())
+            yes(engine+' original page reference',page.locator('#source-external').get_attribute('href')==report_url+'#page=9')
+            page.locator('#P001 .source-jump').click()
+            yes(engine+' fallback tracks selected annotation',page.locator('#source-external').get_attribute('href')==report_url+'#page=1')
+            if os.environ.get('RADAR_PI1_PDF'):
+                page.unroute(report_url)
+                page.route(report_url,lambda route:route.fulfill(path=os.environ['RADAR_PI1_PDF'],
+                    headers={'Access-Control-Allow-Origin':'*'},content_type='application/pdf'))
+                page.locator('.original-fallback button').click()
+                page.wait_for_selector('#original-html .linked',timeout=40000)
+                yes(engine+' full paragraph coverage',page.locator('#original-html .linked').count()==156)
+                for key in ['FIG7','P031','TAB2']:
+                    page.locator('#'+key+' .source-jump').click()
+                    page.wait_for_selector('#original-html .ax-active img[src]',timeout=20000)
+                    yes(engine+' linked '+key,page.locator('#original-html .ax-active').get_attribute('data-ref')==key)
             context.close()
             browser.close()
         yes("no uncaught page errors",not errors)

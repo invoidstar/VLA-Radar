@@ -28,6 +28,15 @@
       <button id="export-setting-csv" title="导出筛选结果" aria-label="下载 CSV 数据">↓ CSV</button>
     </div>
     <div id="bf-pair" hidden></div>
+    <div id="bf-range" hidden>
+      <div class="bf-dates">
+        <input id="bf-from" aria-label="起始日期" type="date"><span>至</span><input id="bf-to" aria-label="结束日期" type="date">
+      </div>
+      <select id="bf-scale" aria-label="时间刻度"><option value="recent">近期放大</option><option value="linear">等距时间</option></select>
+      <button id="bf-brush" type="button" aria-pressed="false" title="拖出矩形放大局部，按 Esc 取消">框选放大</button>
+      <button id="bf-back" type="button" aria-label="撤销上次缩放">撤销</button><button id="bf-reset" type="button">重置</button>
+      <span id="bf-message" role="status"></span>
+    </div>
     <div id="bf-plot"></div><div id="bf-hover" hidden></div>
     <button id="sr-expand" hidden></button>
     <figcaption><span id="bf-caption"></span><span id="bf-note"></span></figcaption>
@@ -119,7 +128,7 @@
     const spec=official&&data.officialBoards[mode==='real'?'RoboDojo real':dataset];
     const ui={mode:mode!=='task'&&query.get('lbChart')==='scatter'?'scatter':'overview',expanded:false};
     const names=new Map(papers.map(p=>[p.id,p.name]));
-    const figures=g.RadarFigures?Promise.resolve():import(new URL('benchmark-figures.js?v=39ca584db40b',document.baseURI).href).catch(()=>null);
+    const figures=g.RadarFigures?Promise.resolve():import(new URL('benchmark-figures.js?v=c161cacdb6fb',document.baseURI).href).catch(()=>null);
     const [shard,profiles]=await Promise.all([official?loadJson(spec.resultUrl):loadSetting(setting,data),
       loadJson(data.modelIndexUrl),figures]);
     if(!isCurrent())return;
@@ -190,7 +199,7 @@
       const type=p.type;
       const inputs=[...(p.inputs||[])];
       if(r.entry?.depth&&!inputs.includes('深度')&&!inputs.includes('点云'))inputs.push('深度');
-      return {...r,team,type,paramsB:p.paramsB,training:p.training,profileNote:p.note,
+      return {...r,team,type,paramsB:p.paramsB,training:p.training,profileNote:p.note,paramsReferences:p.paramsReferences,
         teamSource:p.teamSource||p.source,profileSource:p.paramsSource||p.source,inputs,inputSource:p.inputSource,
         paramsEstimated:p.paramsEstimated,date:p.date,dateSource:p.dateSource,dateKind:p.dateKind,
         icon:profiles.icons[profiles.aliases[team]]};

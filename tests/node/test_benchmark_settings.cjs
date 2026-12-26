@@ -55,6 +55,21 @@ ok('scatter retains ties without moving scores or hiding a point',()=>{
  a(chart.includes('stroke-dasharray="3 2"'));
  a(!chart.includes('<example>'));
 });
+ok('time zoom is reversible and includes both endpoints',()=>{
+ const start=Date.parse('2022-01-01'),end=Date.parse('2026-11-30');
+ for(const linear of [false,true]){
+   const axis=F.timeAxis(start,end,linear);
+   a.equal(axis.position(start),0);a.equal(axis.position(end),1);
+   for(const u of [0,.15,.5,.9,1])a(Math.abs(axis.position(axis.date(u))-u)<1e-9);
+   a.equal(F.timeAxis(end,end,linear).position(end),.5);
+   a.equal(F.timeAxis(end,end,linear).date(.4),end);
+   if(!linear)a(axis.position((end+start)/2)<.5);
+ }
+ const box={start,end,y:[55,80]};
+ for(const [date,score,inside] of [['2022-01-01',55,true],['2026-11-30',80,true],['2026-11-30',81,false],['2026-12-01',65,false]]){
+   a.equal(F.within({date,values:{SR:score}},'SR',box),inside);
+ }
+});
 ok('figures keep units, escape source text and omit missing deltas',()=>{
  const model={rows:raw,valid:raw,metric:'Time',setting:mixed,unit:'seconds'};
  for(const w of [308,960]){

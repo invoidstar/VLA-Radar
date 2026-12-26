@@ -64,6 +64,14 @@ try:
         page.on('request',lambda r:requests.append(r.url))
         page.goto(base,wait_until='networkidle');page.wait_for_selector('.paper-card')
         yes('home still has twelve cards',page.locator('.paper-card').count()==12)
+        dates = [r['firstPublished'][:7] for r in lib['papers'] if r['firstPublished']]
+        latest = max(dates)
+        page.locator('#analysis-toggle').click()
+        yes('publication month controls chart and filter',
+            page.locator('[data-period="'+latest+'"] b').inner_text() == str(dates.count(latest)))
+        page.locator('[data-period="'+latest+'"]').click()
+        yes('publication filter URL', 'month='+latest in page.url)
+        yes('publication filter value',page.locator('#filter-month').input_value()==latest)
         yes('chart data and optional code not loaded on home',not any('experience.js?' in u or 'board-index.' in u or '/data/boards/' in u for u in requests))
         # Resolve metadata from the same lightweight manifest as the public entry point.
         settings={s['dataset']:s for s in index['settings']}
@@ -175,6 +183,20 @@ try:
             scatter.locator('[data-report] image').count()>0 and
             scatter.locator('[data-report] circle[stroke-dasharray]').count()>0)
         yes('scatter displays timeline and SR', '首发日期' in scatter.text_content() and '成功率 (%)' in scatter.text_content())
+        scatter.evaluate("(el)=>el.scrollIntoView({block:'center',behavior:'instant'})")
+        rect = scatter.bounding_box()
+        page.mouse.move(rect['x']+rect['width']*.57, rect['y']+30)
+        page.mouse.down()
+        page.mouse.move(rect['x']+rect['width']-15, rect['y']+rect['height']*.66, steps=14)
+        page.mouse.up()
+        yes('brush zoom reduces visible set',0<len(visible_ids(page))<len(ids))
+        page.locator('#bf-back').click()
+        yes('undo restores all points',sorted(visible_ids(page))==sorted(ids))
+        page.locator('#bf-scale').select_option('linear')
+        page.locator('#bf-from').fill(page.locator('#bf-to').input_value())
+        page.locator('#bf-from').blur()
+        yes('single day zoom',0<len(visible_ids(page))<len(ids))
+        page.locator('#bf-reset').click()
         page.locator('#bf-spread input').check()
         yes('separating overlapping methods preserves reports',sorted(visible_ids(page))==sorted(ids))
         scatter.locator('[data-report]').first.focus()

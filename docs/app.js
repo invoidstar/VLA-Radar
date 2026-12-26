@@ -59,11 +59,12 @@
   function saveState(){try{localStorage.setItem(STORE,JSON.stringify(reading));}catch{storageAvailable=false;notify('浏览器禁止本地保存；关闭页面前请导出备份。');}}
   const local = id => reading[id]||{status:'unread',saved:false};
   function notify(message){$('#toast').textContent=message;$('#toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),3600);}
-  function parseUrl(){const q=new URLSearchParams(location.search);const requested=q.get('view')==='topics'?'coverage':q.get('view');state.view=Object.hasOwn(views,requested)?requested:'papers';state.resource=q.get('resource')==='code'?'code':'';for(const k of ['q','topic','month','year','week','venue','priority'])state[k]=(q.get(k)||'').slice(0,240);state.sort=['recommended','newest','oldest','title'].includes(q.get('sort'))?q.get('sort'):'recommended';if(state.year&&!/^[1-9]\d{3}$/.test(state.year))state.year='';if(state.week!==TIME_UNKNOWN&&!Dates.fromKey(state.week))state.week='';if(Dates.fromKey(state.week))state.year=Dates.fromKey(state.week).year;state.page=1;}
+  function parseUrl(){const q=new URLSearchParams(location.search);const requested=q.get('view')==='topics'?'coverage':q.get('view');state.view=Object.hasOwn(views,requested)?requested:'papers';state.analysis=q.get('analysis')==='1';state.resource=q.get('resource')==='code'?'code':'';for(const k of ['q','topic','month','year','week','venue','priority'])state[k]=(q.get(k)||'').slice(0,240);state.sort=['recommended','newest','oldest','title'].includes(q.get('sort'))?q.get('sort'):'recommended';if(state.year&&!/^[1-9]\d{3}$/.test(state.year))state.year='';if(state.week!==TIME_UNKNOWN&&!Dates.fromKey(state.week))state.week='';if(Dates.fromKey(state.week))state.year=Dates.fromKey(state.week).year;state.page=1;}
   function makeUrl(includePaper=true,publicOnly=false){
     const u=new URL(location.href);u.search='';u.hash='';
     const view=publicOnly&&state.view==='reading'?'papers':state.view;
     if(view!=='papers')u.searchParams.set('view',view);
+    else if(state.analysis)u.searchParams.set('analysis','1');
     for(const k of ['q','topic','month','year','week','venue','priority'])if(state[k])u.searchParams.set(k,state[k]);
     if(state.resource)u.searchParams.set('resource',state.resource);
     if(state.sort!=='recommended')u.searchParams.set('sort',state.sort);
@@ -91,6 +92,7 @@
     $('#breadcrumb').textContent=views[state.view];
   }
   function showView(){
+    showAnalysis();
     if(state.view!=='leaderboards')window.RadarResearch.cancelBoards();
     $('#hero').classList.toggle('hidden',state.view!=='papers');$('#stats').classList.toggle('hidden',state.view!=='papers');
     $('#library-section').classList.toggle('hidden',!['papers','reading'].includes(state.view));
@@ -104,15 +106,74 @@
   }
   function goView(view){state.view=view;state.page=1;if(!['papers','reading'].includes(view)){state.q='';state.topic='';state.month='';state.year='';state.week='';state.venue='';state.priority='';state.status='';state.resource='';}syncUrl(true);showView();closeSidebar();window.scrollTo({top:0,behavior:'smooth'});}
   function closeSidebar(){$('#sidebar').classList.remove('open');$('#mobile-menu').setAttribute('aria-expanded','false');}
+  const monthOf=p=>p.firstPublished?.slice(0,7)||TIME_UNKNOWN;
+  const monthLabel=m=>m===TIME_UNKNOWN?'首发月待核实':m;
+  const yearOf=p=>p.firstPublished?.slice(0,4)||'';
+  function setupAnalysis(months){
+    const picker=$('#analysis-year'),panel=$('#library-analysis');
+    const years=[...new Set(months.map(m=>m.slice(0,4)))].sort();
+    picker.innerHTML='<option value="">历年</option>'+years.slice().reverse().map(y=>`<option value="${y}">${y} 年</option>`).join('');
+    picker.value=years.at(-1)||'';
+    const readings=new Set((data.closeReadings||[]).map(x=>x.paperId));
+    function render(){
+      const year=picker.value;
+      const corpus=data.papers.filter(p=>!year||year===yearOf(p));
+      const unknown=corpus.filter(p=>!yearOf(p)).length;
+      const codes=corpus.filter(hasCode).length;
+      const close=corpus.filter(p=>readings.has(p.id)).length;
+      const bins=year?Array.from({length:12},(_,i)=>year+'-'+String(i+1).padStart(2,'0')):years;
+      const series=bins.map(key=>{
+        const papers=corpus.filter(p=>(year?monthOf(p):yearOf(p))===key);
+        return {key,n:papers.length,code:papers.filter(hasCode).length};
+      });
+      const max=Math.max(1,...series.map(x=>x.n));
+      const topics=data.topics.map(t=>({...t,n:corpus.filter(p=>p.topics.includes(t.id)).length})).sort((a,b)=>b.n-a.n);
+      $('#analysis-body').innerHTML=`<div class="la-trend">
+        <p><b>${corpus.length} 篇</b> · 精读 ${close} 篇 · 开源代码 ${codes} 篇（${Math.round(codes*100/Math.max(1,corpus.length))}%）</p>
+        <div class="la-series">${series.map(({key,n,code})=>{
+          const title=key+' 首发 '+n+' 篇，其中开源代码 '+code+' 篇';
+          return `<button data-period="${key}" aria-label="${title}" title="${title}" ${n?'':'disabled'}>
+            <b>${n}</b><i style="height:${n*72/max}%"><i style="height:${code*100/(n||1)}%"></i></i>
+            <span>${year?Number(key.slice(-2)):key}</span></button>`;
+        }).join('')}</div>
+        <div class="la-legend"><span>首发篇数 / ${year?'月':'年'}</span><span>其中开源</span>
+          ${unknown?`<button data-period="undated">首发月待核实 ${unknown} 篇 ↗</button>`:''}
+        </div></div>
+        <div class="la-topics"><p><b>研究方向</b> · 一篇可涉及多个方向</p>
+          ${topics.map(t=>`<button data-field="${esc(t.id)}" ${t.n?'':'disabled'}><span>${esc(t.name)}</span><i><i style="width:${100*t.n/(topics[0].n||1)}%"></i></i><b>${t.n}</b></button>`).join('')}
+        </div>`;
+    }
+    picker.onchange=render;
+    $('#analysis-toggle').onclick=()=>{state.analysis=!state.analysis;syncUrl();showAnalysis();};
+    panel.onclick=e=>{
+      const hit=e.target.closest('[data-period],[data-field]');
+      if(!hit)return;
+      const {period,field}=hit.dataset;
+      if(period?.length===4){picker.value=period;render();return;}
+      clearFilters();
+      if(field){state.topic=field;state.year=picker.value;}
+      else state.month=period;
+      syncUrl(true);updateControls();renderResults();
+      $('#library-section').scrollIntoView({behavior:'smooth',block:'start'});
+    };
+    render();
+  }
+  function showAnalysis(){
+    const open=state.view==='papers'&&state.analysis;
+    $('#library-analysis').hidden=!open;
+    $('#analysis-toggle').setAttribute('aria-expanded',String(open));
+  }
   function populate(){
     data.topics.forEach(t=>topicMap[t.id]=t);
     $('#nav-total').textContent=data.papers.length;
     $('#updated-at').textContent='更新 '+data.updatedAt.replaceAll('-','.');
     $('#side-topics').innerHTML=data.topics.map(t=>`<button class="side-topic ${esc(t.color)}" data-topic="${esc(t.id)}"><i class="topic-dot"></i><span>${esc(t.name)}</span><span class="topic-count">${data.papers.filter(p=>p.topics.includes(t.id)).length}</span></button>`).join('');
-    const latest=data.papers.map(p=>p.collectionMonth).sort().at(-1);
+    const months=[...new Set(data.papers.map(monthOf))].filter(m=>m!==TIME_UNKNOWN).sort();
+    const latest=months.at(-1)||TIME_UNKNOWN;
+    setupAnalysis(months);
     const stats=[
       ['all',data.papers.length,'全部论文'],
-      ['month',data.papers.filter(p=>p.collectionMonth===latest).length,Number(latest.slice(-2))+' 月收录'],
+      ['month',data.papers.filter(p=>monthOf(p)===latest).length,latest===TIME_UNKNOWN?'首发月待核实':Number(latest.slice(-2))+' 月首发'],
       ['code',data.papers.filter(hasCode).length,'开源代码'],
       ['close-reading',data.closeReadings?.length||0,'论文精读']
     ];
@@ -129,7 +190,7 @@
     };
     const addOptions=(el,list)=>{$(el).insertAdjacentHTML('beforeend',list.map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join(''));};
     addOptions('#filter-topic',data.topics.map(t=>[t.id,t.name]));
-    addOptions('#filter-month',[...new Set(data.papers.map(p=>p.collectionMonth))].sort().reverse().map(m=>[m,m]));
+    addOptions('#filter-month',[...months.slice().reverse(),...(data.papers.some(p=>monthOf(p)===TIME_UNKNOWN)?[TIME_UNKNOWN]:[])].map(m=>[m,monthLabel(m)]));
     addOptions('#filter-venue',[...new Set(data.papers.map(p=>p.venue))].sort().map(v=>[v,v]));
     index=data.papers.map(p=>({paper:p,year:Dates.yearOf(p.firstPublished),week:Dates.isoWeek(p.firstPublished)}));
     window.RadarResearch.configure(data);
@@ -141,7 +202,7 @@
   // Week-year is ISO 8601: Monday–Sunday, week 01 contains January 4.
   // Month-only dates are searchable by known year but never assigned to a guessed week.
   function populateTimeControls(){
-    const years=[...new Set(data.papers.map(p=>Dates.yearOf(p.firstPublished)).filter(Boolean))];
+    const years=[...new Set(data.papers.flatMap(p=>[yearOf(p),Dates.yearOf(p.firstPublished)]).filter(Boolean))];
     if(state.year&&!years.includes(state.year))years.push(state.year);
     $('#filter-year').innerHTML='<option value="">全部年份</option>'+years.sort().reverse().map(y=>`<option value="${esc(y)}">${esc(y)} 年</option>`).join('');
     const counts={};let partial=0;
@@ -194,8 +255,8 @@
       if(state.view==='reading'&&!l.saved&&l.status==='unread')continue;
       if(state.topic&&!p.topics.includes(state.topic))continue;
       if(state.resource==='code'&&!hasCode(p))continue;
-      if(state.month&&p.collectionMonth!==state.month)continue;
-      if(state.year&&entry.year!==state.year)continue;
+      if(state.month&&monthOf(p)!==state.month)continue;
+      if(state.year&&(Dates.fromKey(state.week)?entry.year:yearOf(p))!==state.year)continue;
       const pubWeek=entry.week;
       if(state.week===TIME_UNKNOWN&&pubWeek)continue;
       if(state.week&&state.week!==TIME_UNKNOWN&&pubWeek?.key!==state.week)continue;
@@ -281,7 +342,7 @@
     if(request!==renderSequence)return;
     filtered=getFiltered();const pages=Math.ceil(filtered.length/PAGE_SIZE);state.page=Math.max(1,Math.min(state.page,pages||1));
     $('#result-count').textContent=`${filtered.length} 篇文献`;
-    const filters=[['q',state.q&&'检索：'+state.q],['topic',topicMap[state.topic]?.name],['resource',state.resource&&'开源代码'],['month',state.month&&'收录批次：'+state.month],['year',state.year&&'首发年：'+state.year],['week',state.week&&(state.week===TIME_UNKNOWN?'日期未精确到日':Dates.label(state.week,true))],['venue',state.venue],['priority',priorityText[state.priority]],['status',state.status==='saved'?'已收藏':statusText[state.status]]].filter(([,v])=>v);
+    const filters=[['q',state.q&&'检索：'+state.q],['topic',topicMap[state.topic]?.name],['resource',state.resource&&'开源代码'],['month',state.month&&monthLabel(state.month)],['year',state.year&&'首发年：'+state.year],['week',state.week&&(state.week===TIME_UNKNOWN?'日期未精确到日':Dates.label(state.week,true))],['venue',state.venue],['priority',priorityText[state.priority]],['status',state.status==='saved'?'已收藏':statusText[state.status]]].filter(([,v])=>v);
     $('#active-filters').innerHTML=filters.map(([key,v])=>`<button class="filter-chip" data-clear="${key}">${esc(v)} ×</button>`).join('');
     if(!filtered.length){const isReading=state.view==='reading'&&!Object.keys(reading).some(id=>local(id).saved||local(id).status!=='unread');$('#results').innerHTML=`<div class="empty-state">${icon(isReading?'bookmark':'search')}<h3>${isReading?'从一篇感兴趣的论文开始':'没有找到匹配的文献'}</h3><p>${isReading?'在文献卡片上点击收藏，或在详情中标记阅读状态。清单只保存在当前浏览器。':'试试减少关键词、改用方法名或清除筛选。'}</p><button class="btn" ${isReading?'data-view="papers"':'data-reset="true"'}>${isReading?'去浏览文献':'清除筛选'}</button></div>`;$('#pagination').innerHTML='';return;}
     const page=filtered.slice((state.page-1)*PAGE_SIZE,state.page*PAGE_SIZE);
@@ -311,7 +372,7 @@
     }
     const l=local(id);
     $('#paper-detail').innerHTML=`<div class="dialog-labels">${badge(p)}<span class="venue-label">${esc(p.venue)}</span>${p.topics.map(t=>`<button class="tag" data-topic="${esc(t)}">${esc(topicMap[t].name)}</button>`).join('')}</div><h2 id="dialog-title">${esc(p.name)}</h2><p class="dialog-full-title">${esc(p.title)}</p><div class="dialog-team">${esc(p.team)}</div>
-      <div class="date-grid"><div><label>首次公开</label><span>${esc(p.firstPublished||p.dateNote)}</span></div><div><label>收录批次</label><span>${esc(p.collectionMonth)}</span></div><div class="wide"><label>首发周（ISO 8601）</label><span>${esc(Dates.isoWeek(p.firstPublished)?Dates.label(Dates.isoWeek(p.firstPublished).key):'日期未精确到日')}</span></div><div class="wide"><label>日期口径</label><span>${esc(p.dateNote||'按原始来源的首发日记录。')}</span></div><div class="wide"><label>发表状态与阅读版本</label><span>${esc(p.publicationStatus).replaceAll('\n',' · ')}<br>${esc(p.versionNote)}</span></div></div>
+      <div class="date-grid"><div><label>首次公开</label><span>${esc(p.firstPublished||p.dateNote)}</span></div><div class="wide"><label>首发周（ISO 8601）</label><span>${esc(Dates.isoWeek(p.firstPublished)?Dates.label(Dates.isoWeek(p.firstPublished).key):'日期未精确到日')}</span></div><div class="wide"><label>日期口径</label><span>${esc(p.dateNote||'按原始来源的首发日记录。')}</span></div><div class="wide"><label>发表状态与阅读版本</label><span>${esc(p.publicationStatus).replaceAll('\n',' · ')}<br>${esc(p.versionNote)}</span></div></div>
       <section class="detail-section"><h3><span class="num">01</span>核心贡献</h3><div class="detail-prose">${math(p.contribution)}</div></section>
       <section class="detail-section results-box"><h3><span class="num">02</span>具体结论与数据 <small>· 作者报告</small></h3><div class="detail-prose">${math(p.findings)}</div></section>
       <section class="detail-section limit-box"><h3>${icon('info')}实验局限</h3><div class="detail-prose">${math(p.limitations)}</div></section>
@@ -345,7 +406,7 @@
     const selected=new Set(filtered.map(p=>p.id));let exportRows;
     try{const response=await fetch('data/papers.json',{credentials:'omit',cache:'no-cache'});if(!response.ok)throw new Error();const all=new Map((await response.json()).papers.map(p=>[p.id,p]));exportRows=filtered.map(p=>all.get(p.id)).filter(Boolean);}
     catch(error){notify('完整导出数据暂不可用，请重试。');return;}
-    const cols=[['论文简称','name'],['论文题目','title'],['作者团队','team'],['出处','venue'],['发表状态','publicationStatus'],['首次公开','firstPublished'],['首发周（ISO）',p=>Dates.isoWeek(p.firstPublished)?.key||''],['首发周起止',p=>{const w=Dates.isoWeek(p.firstPublished);return w?w.start+' / '+w.end:'';}],['日期口径','dateNote'],['收录批次','collectionMonth'],['阅读版本','versionNote'],['研究方向',p=>p.topics.map(t=>topicMap[t].name).join(' / ')],['阅读建议',p=>priorityText[p.priority]],['核心贡献','contribution'],['具体结论','findings'],['证据边界','limitations'],['阅读启示','insight'],['重点阅读','readingFocus'],['证据状态',p=>evidenceText[p.evidence]],['原始来源',p=>p.sources.map(s=>s.url).join('\n')]];
+    const cols=[['论文简称','name'],['论文题目','title'],['作者团队','team'],['出处','venue'],['发表状态','publicationStatus'],['首次公开','firstPublished'],['首发周（ISO）',p=>Dates.isoWeek(p.firstPublished)?.key||''],['首发周起止',p=>{const w=Dates.isoWeek(p.firstPublished);return w?w.start+' / '+w.end:'';}],['日期口径','dateNote'],['首发月份',p=>monthOf(p)===TIME_UNKNOWN?'':monthOf(p)],['阅读版本','versionNote'],['研究方向',p=>p.topics.map(t=>topicMap[t].name).join(' / ')],['阅读建议',p=>priorityText[p.priority]],['核心贡献','contribution'],['具体结论','findings'],['证据边界','limitations'],['阅读启示','insight'],['重点阅读','readingFocus'],['证据状态',p=>evidenceText[p.evidence]],['原始来源',p=>p.sources.map(s=>s.url).join('\n')]];
     const cell=x=>{let s=String(x??'');if(/^[\s]*[=+\-@]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"';};
     const lines=[cols.map(c=>cell(c[0])).join(',')];for(const p of exportRows)lines.push(cols.map(([,k])=>cell(typeof k==='function'?k(p):p[k])).join(','));
     download('vla-radar-papers.csv','\uFEFF'+lines.join('\r\n'),'text/csv');notify(`已导出 ${filtered.length} 篇公开记录，不含阅读状态。`);
@@ -358,7 +419,7 @@
       reading={...reading,...recovered};saveState();renderResults();notify(`已恢复 ${Object.keys(recovered).length} 条本地记录。`);
     }catch{notify('不是有效的 VLA Radar 阅读备份，未修改现有记录。');}finally{$('#reading-file').value='';}
   }
-  function bibtex(id){const p=data.papers.find(p=>p.id===id);if(!p)return;const clean=s=>String(s).replace(/[{}\\]/g,'').replaceAll('\n',' ');const year=(p.firstPublished||p.collectionMonth).slice(0,4);let out=`@misc{${p.id}_${year},\n  title = {${clean(p.title)}},\n  year = {${year}},\n  url = {${safeUrl(p.paperUrl)}}`;
+  function bibtex(id){const p=data.papers.find(p=>p.id===id);if(!p)return;const clean=s=>String(s).replace(/[{}\\]/g,'').replaceAll('\n',' ');const year=yearOf(p)||'n.d.';let out=`@misc{${p.id}_${year},\n  title = {${clean(p.title)}},\n  year = {${year}},\n  url = {${safeUrl(p.paperUrl)}}`;
     if(p.arxiv)out+=`,\n  eprint = {${p.arxiv}},\n  archivePrefix = {arXiv}`;if(p.doi)out+=`,\n  doi = {${clean(p.doi)}}`;out+='\n}\n';
     // Affiliation strings are not repurposed as a complete author list.
     download(p.id+'.bib',out,'application/x-bibtex');notify('已导出基础 BibTeX；完整作者与最终出版信息请从原文补齐。');
@@ -402,7 +463,7 @@
       if(el){clearTimeout(intentTimer);intentPrefetch(el);}
     });
     $('#search').addEventListener('input',e=>{clearTimeout(queryTimer);queryTimer=setTimeout(()=>{state.q=e.target.value;state.page=1;syncUrl();renderResults();},160);});
-    for(const key of ['topic','month','year','week','venue','priority','status'])$('#filter-'+key).addEventListener('change',e=>{state[key]=e.target.value;if(key==='year')state.week='';if(key==='week'&&Dates.fromKey(state.week))state.year=Dates.fromKey(state.week).year;state.page=1;syncUrl();updateControls();renderResults();});
+    for(const key of ['topic','month','year','week','venue','priority','status'])$('#filter-'+key).addEventListener('change',e=>{state[key]=e.target.value;if(key==='year'){state.week='';state.month='';}if(key==='month'){state.year='';state.week='';}if(key==='week')state.month='';if(key==='week'&&Dates.fromKey(state.week))state.year=Dates.fromKey(state.week).year;state.page=1;syncUrl();updateControls();renderResults();});
     $('#filter-code').addEventListener('click',()=>{
       state.resource=state.resource==='code'?'':'code';
       state.page=1;

@@ -143,25 +143,41 @@
     return points;
   }
   const stamp=r=>Date.parse(r.date+'T00:00:00Z');
+  const day=86400000;
+  const asDate=time=>new Date(time).toISOString().slice(0,10);
+  // Equal steps on log(1 + age / 30 days) devote more room to recent results.
+  function timeAxis(start,end,linear=false){
+    const span=end-start,window=30*day,denom=Math.log1p(span/window);
+    return {
+      position:t=>!span ? .5:linear?(t-start)/span:1-Math.log1p((end-t)/window)/denom,
+      date:f=>linear?start+f*span:end-window*Math.expm1((1-f)*denom)
+    };
+  }
+  function within(r,metric,box){
+    const t=stamp(r),v=r.values[metric];
+    return Number.isFinite(t)&&(!box||t>=box.start&&t<=box.end&&(!box.y||v>=box.y[0]&&v<=box.y[1]));
+  }
   function scatter(w,model){
     const {valid,setting,metric,unit}=model;
     const small=w<550,left=small?49:67,right=w-(small?18:35),top=43;
     const bottom=top+Math.max(small?339:352,Math.ceil(valid.length*6.5));
-    const dated=valid.filter(r=>Number.isFinite(stamp(r)));
+    const dated=valid.filter(r=>within(r,metric,model.box));
     if(!dated.length)return svg(w,120,setting.name,text(14,56,'暂无已核实日期', 'start',muted));
-    const [start,end]=extent(dated.map(stamp));
+    const [start,end]=model.box?[model.box.start,model.box.end]:extent(dated.map(stamp));
+    const axis=timeAxis(start,end,model.linear);
     const [lo,hi]=tickSpan(extent(dated.map(r=>r.values[metric])));
-    const domain=unit==='percent'?[Math.max(0,lo),Math.min(100,hi)]:[lo,hi];
-    const maxSize=Math.max(0,...dated.map(r=>r.paramsB||0));
+    const domain=model.box?.y||(unit==='percent'?[Math.max(0,lo),Math.min(100,hi)]:[lo,hi]);
+    const maxSize=Math.max(0,...valid.map(r=>r.paramsB||0));
     const maxR=model.spread?(small?15:24):(small?10:16),baseR=small?6:8;
     // A bounded floor keeps small policies and team badges selectable.
     const radius=n=>!n?baseR:Math.sqrt(baseR**2+(maxR**2-baseR**2)*n/maxSize);
     const pts=dated.map(row=>({row,r:radius(row.paramsB),
-      x:left+scale(stamp(row),[start,end])*(right-left),
+      x:left+axis.position(stamp(row))*(right-left),
       y:bottom-scale(row.values[metric],domain)*(bottom-top)
     }));
     if(model.spread)pack(pts,[left-8,top-12,w-3,bottom+13]);
     else for(const p of pts){p.cx=p.x;p.cy=p.y;}
+    model.geometry?.({left,right,top,bottom,axis,domain,pts});
     const listed=dated.filter(r=>r.dateKind==='listed').length;
     const label=listed===dated.length?'上榜日期':listed?'上榜 / 首发日期':'论文首发日期';
     let body=text(5,16,(unit==='percent'?'成功率 (%)':'得分')+' · '+short(metric),'start',mint,12,680)
@@ -172,10 +188,10 @@
       const y=bottom-(bottom-top)*i/5;
       body+=rule(left,y,right,y)+text(left-12,y+4,axisNumber(Number(v.toFixed(2))),'end',muted,11);
     }
-    const ticks=Math.min(Math.ceil((end-start)/86400000),Math.max(1,Math.floor((right-left)/105)));
+    const ticks=Math.min(Math.ceil((end-start)/86400000),Math.max(1,Math.floor((right-left)/(small?120:112))));
     for(let i=0;i<=ticks;i++){
       const fraction=ticks?i/ticks:.5,x=left+fraction*(right-left);
-      const date=new Date(start+Math.round(fraction*(end-start)/86400000)*86400000).toISOString().slice(0,10);
+      const date=asDate(Math.round(axis.date(fraction)/day)*day);
       body+=rule(x,top,x,bottom,'3 5')+text(x,bottom+32,date,i===ticks&&ticks?'end':'middle',muted,11);
     }
     for(const {cx,cy,x,y,row} of pts){
@@ -260,21 +276,129 @@
     const desc=host.querySelector('#bf-desc');
     const pair=host.querySelector('#bf-pair');
     const download=host.querySelector('#bf-save');
+    const pick=id=>host.querySelector('#bf-'+id);
+    const controls=pick('range'),from=pick('from'),to=pick('to'),reset=pick('reset'),undo=pick('back');
+    const brush=pick('brush'),msg=pick('message'),scaleChoice=pick('scale'),csv=host.querySelector('#export-setting-csv');
+    const dates=valid.map(stamp).filter(Number.isFinite);
+    const full={start:Math.min(...dates),end:Math.max(...dates)};
+    const history=[];
+    let box=full,geo,drag,swallow=false;
+    const rowsInView=()=>ui.mode==='scatter'?valid.filter(r=>within(r,metric,box)):valid;
+    function setBrush(active){
+      brush.setAttribute('aria-pressed',String(active));
+      mount.classList.toggle('brushing',active);
+    }
+    function changeRange(next,remember=true){
+      if(remember)history.push(box);
+      box=next;msg.textContent='';paint();
+    }
+    function setDates(){
+      reset.disabled=false;
+      if(!from.value||!to.value){msg.textContent='请选择完整日期';return;}
+      const start=from.valueAsNumber,end=to.valueAsNumber;
+      if(start>end||!from.validity.valid||!to.validity.valid){
+        msg.textContent='请选择有效的起止日期';return;
+      }
+      if(start!==box.start||end!==box.end||box.y)changeRange({start,end});
+      else {msg.textContent='';updateRange();}
+    }
+    from.onchange=to.onchange=setDates;
+    reset.onclick=()=>{history.length=0;changeRange(full,false);};
+    undo.onclick=()=>{if(history.length)changeRange(history.pop(),false);};
+    scaleChoice.value=ui.linear?'linear':'recent';
+    scaleChoice.onchange=()=>{ui.linear=scaleChoice.value==='linear';draw();};
+    brush.onclick=()=>setBrush(!mount.classList.contains('brushing'));
+    function updateRange(){
+      const enabled=ui.mode==='scatter'&&dates.length>0;
+      controls.hidden=!enabled;
+      if(!enabled)setBrush(false);
+      if(enabled){
+        from.value=asDate(box.start);to.value=asDate(box.end);
+        from.min=to.min=asDate(full.start);from.max=to.max=asDate(full.end);
+        undo.disabled=!history.length;reset.disabled=box===full;
+        if(!box.y)msg.textContent='';
+        if(box.y)msg.textContent=box.y.map(v=>Number(v.toFixed(2))+suffix(unit)).join(' – ');
+      }
+      const shown=ui.mode==='scatter'?rowsInView():rows;
+      desc.textContent=(ui.mode!=='scatter'||shown.length===valid.length?shown.length:shown.length+' / '+valid.length)+' 个模型';
+      csv.disabled=!shown.length;
+      csv.onclick=()=>g.RadarWorkspace.action('csv',{track:setting,rows:shown});
+    }
+    function pointer(e){
+      const svg=mount.querySelector('svg'),p=svg.createSVGPoint();
+      p.x=e.clientX;p.y=e.clientY;
+      return p.matrixTransform(svg.getScreenCTM().inverse());
+    }
+    function cancel(){
+      if(!drag)return;
+      const old=drag;drag=null;
+      old.overlay.remove();
+      if(mount.hasPointerCapture(old.id))mount.releasePointerCapture(old.id);
+    }
+    function begin(e){
+      swallow=false;
+      if(ui.mode!=='scatter'||!geo||drag||e.button!==0||!e.isPrimary)return;
+      if(e.pointerType==='touch'&&!mount.classList.contains('brushing'))return;
+      const svg=mount.querySelector('svg');if(!svg)return;
+      const {x,y}=pointer(e);
+      if(x<geo.left-27||x>geo.right+27||y<geo.top-23||y>geo.bottom+23)return;
+      const overlay=document.createElementNS('http://www.w3.org/2000/svg','rect');
+      overlay.setAttribute('class','bf-selection');svg.append(overlay);
+      drag={x,y,id:e.pointerId,overlay};
+    }
+    function move(e){
+      if(!drag||e.pointerId!==drag.id||!geo)return;
+      const p=pointer(e);
+      if(!drag.active&&Math.hypot(p.x-drag.x,p.y-drag.y)<5)return;
+      if(!drag.active){mount.setPointerCapture(drag.id);drag.active=true;}
+      const x=Math.max(geo.left,Math.min(geo.right,p.x)),y=Math.max(geo.top,Math.min(geo.bottom,p.y));
+      const w=Math.abs(x-drag.x),h=Math.abs(y-drag.y);
+      const rect={x:Math.min(x,drag.x),y:Math.min(y,drag.y),width:w,height:h};
+      for(const [key,v] of Object.entries(rect))drag.overlay.setAttribute(key,v);
+      drag.rect=rect;tip.hidden=true;
+    }
+    function finish(e){
+      if(!drag||drag.id!==e.pointerId)return;
+      const rect=drag.rect;cancel();
+      if(!rect)return;
+      swallow=true;
+      if(rect.width<5||rect.height<5)return;
+      const {x,y,width,height}=rect;
+      const picked=geo.pts.filter(p=>p.cx>=x&&p.cx<=x+width&&p.cy>=y&&p.cy<=y+height);
+      if(!picked.length){msg.textContent='未选中模型，请重新框选';return;}
+      const {left,right,top,bottom,axis,domain}=geo;
+      const time=x=>axis.date(Math.max(0,Math.min(1,(x-left)/(right-left))));
+      const score=y=>domain[1]-(y-top)/(bottom-top)*(domain[1]-domain[0]);
+      const stamps=picked.map(p=>stamp(p.row)),values=picked.map(p=>p.row.values[metric]);
+      const start=Math.max(box.start,Math.min(...stamps,Math.ceil(time(x)/day-1e-7)*day));
+      const end=Math.min(box.end,Math.max(...stamps,Math.floor(time(x+width)/day+1e-7)*day));
+      const low=Math.max(domain[0],Math.min(...values,score(y+height)));
+      const high=Math.min(domain[1],Math.max(...values,score(y)));
+      changeRange({start,end,y:high>low?[low,high]:undefined});
+    }
+    mount.onpointerdown=begin;mount.onpointermove=move;mount.onpointerup=finish;
+    mount.onpointercancel=e=>{if(e.pointerId===drag?.id)cancel();};
+    // Touch initially captures the SVG child. Its lost capture bubbles when the plot takes over.
+    mount.onlostpointercapture=e=>{if(e.target===mount&&e.pointerId===drag?.id)cancel();};
     const reports=rows.map(r=>`<option value="${esc(r.id)}">${esc(label(r))}</option>`).join('');
     const choose=(val,except)=>ids.has(val)&&val!==except?val:(valid.find(r=>r.id!==except)||rows.find(r=>r.id!==except))?.id;
     ui.a=choose(ui.a);ui.b=choose(ui.b,ui.a);
-    const caption=()=>ui.mode==='pair'?'向左 B 较优，向右 A 较优 · pp 为百分点':ui.mode==='scatter'?'圆越大，参数越多'+(ui.spread?' · 引线指向实际坐标':''):'选指标降序 · 点模型查看详情';
+    const caption=()=>ui.mode==='pair'?'向左 B 较优，向右 A 较优 · pp 为百分点':ui.mode==='scatter'?'拖动框选放大 · 圆越大，参数越多'+(ui.spread?' · 引线指向实际坐标':''):'选指标降序 · 点模型查看详情';
     function draw(){
       if(!host.isConnected)return;
+      cancel();geo=null;
       const w=Math.max(268,Math.floor(mount.getBoundingClientRect().width));
       mount.dataset.figureMode=ui.mode;
       host.querySelector('#bf-hover').hidden=true;
       if(!valid.length&&ui.mode!=='pair'){
         mount.innerHTML='<p class="bf-empty">没有匹配的模型</p>';download.disabled=true;return;
       }
+      if(ui.mode==='scatter'&&!rowsInView().length){
+        mount.innerHTML='<p class="bf-empty">时间范围内暂无结果</p>';download.disabled=true;return;
+      }
       download.disabled=false;
       if(ui.mode==='pair')mount.innerHTML=pairPlot(w,data,ids.get(ui.a),ids.get(ui.b));
-      else if(ui.mode==='scatter')mount.innerHTML=scatter(w,{...data,spread:ui.spread});
+      else if(ui.mode==='scatter')mount.innerHTML=scatter(w,{...data,spread:ui.spread,box,linear:ui.linear,geometry:value=>{geo=value;}});
       else mount.innerHTML=overview(w,{...data,expanded:ui.expanded});
     }
     function paint(){
@@ -289,7 +413,7 @@
       pair.hidden=ui.mode!=='pair';
       more.hidden=ui.mode!=='overview'||rows.length<=10;
       more.textContent=ui.expanded?'收起排名 ↑':'查看全部 '+rows.length+' 个模型 ↓';
-      desc.textContent=valid.length+' 个模型';
+      updateRange();
       host.querySelector('#bf-caption').textContent=caption();
       if(ui.mode==='pair'){
         pair.innerHTML=['a','b'].map(k=>`<label><b>${k.toUpperCase()}</b><select aria-label="选择报告 ${k.toUpperCase()}" data-side="${k}">${reports}</select></label>`).join('');
@@ -306,6 +430,7 @@
       const r=ids.get(el?.dataset.report);if(!r)return;
 
       const source=/^https?:\/\//i.test(r.source)?r.source:'#';
+      const refs=(r.paramsReferences||[]).filter(s=>/^https:\/\//.test(s));
       const details=setting.columns.filter(c=>Number.isFinite(r.values[c]));
       info.innerHTML=`<button type="button" aria-label="关闭" data-info-close>×</button>
         <h3 id="sr-method">${esc(r.method)}</h3>
@@ -317,7 +442,12 @@
           ${modalities(r)?`<span>+ ${esc(modalities(r))}</span>`:''}
           ${r.date?`<span>${esc(dateLabel(r))}</span>`:''}
         </div>
+        ${refs.length?`<h4>${!r.paramsB?'参数量未列出':r.paramsEstimated?'参数量估算':'参数统计范围'}</h4>`:''}
         ${r.profileNote?`<p>${esc(r.profileNote)}</p>`:''}
+        ${refs.length?`<div class="bf-references">${refs.map((s,i)=>{
+          const name=s.split('/')[2].replace(/^www\./,'');
+          return `<a href="${esc(s)}" title="${esc(s)}" target="_blank" rel="noopener noreferrer">${i+1} · ${esc(name)} ↗</a>`;
+        }).join('')}</div>`:''}
         ${r.pairs?'<h4>Score / SR</h4>':''}<div class="sr-numbers">${details.map(c=>`<span>${esc(c)} <b>${esc(r.pairs?fmt(r.pairs[c]?.score,'score')+' / '+fmt(r.pairs[c]?.sr,'percent'):fmt(r.values[c],unit))}</b></span>`).join('')}</div>
         <h4>${setting.official?'提交信息':'训练数据'}</h4><p>${esc(r.trainingData)}</p>
         <h4>评测说明</h4><p>${esc(r.evaluationNotes)}</p>
@@ -330,7 +460,7 @@
           ${r.dateSource&&r.dateSource!==r.source?`<a href="${esc(r.dateSource)}" target="_blank" rel="noopener noreferrer">日期来源 ↗</a>`:''}
           ${r.inputSource&&r.inputSource!==r.source?`<a href="${esc(r.inputSource)}" target="_blank" rel="noopener noreferrer">输入来源 ↗</a>`:''}
           ${r.teamSource&&r.teamSource!==r.source&&(!r.paramsB||r.teamSource!==r.profileSource)?`<a href="${esc(r.teamSource)}" target="_blank" rel="noopener noreferrer">团队来源 ↗</a>`:''}
-          ${r.profileSource&&r.profileSource!==r.source&&r.paramsB?`<a href="${esc(r.profileSource)}" target="_blank" rel="noopener noreferrer">参数来源 ↗</a>`:''}
+          ${r.profileSource&&r.profileSource!==r.source&&!refs.includes(r.profileSource)&&r.paramsB?`<a href="${esc(r.profileSource)}" target="_blank" rel="noopener noreferrer">参数来源 ↗</a>`:''}
           <button type="button" data-pair-start ${model.total<2?"disabled":""}>加入对比</button>
         </div>`;
       info.querySelector('[data-pair-start]').onclick=()=>model.compare(r.id);
@@ -344,6 +474,7 @@
     };
     const tip=host.querySelector('#bf-hover');
     function hint(e){
+      if(drag?.active)return;
       const point=e.target.closest('[data-report]'),r=ids.get(point?.dataset.report);
       tip.hidden=!r||ui.mode!=='scatter';
       if(tip.hidden)return;
@@ -359,9 +490,11 @@
     mount.addEventListener('focusin',hint,events);
     mount.addEventListener('focusout',hideHint,events);
     mount.onpointerover=hint;
-    mount.onpointerleave=hideHint;
+    mount.onpointerleave=()=>{hideHint();if(!drag?.active)cancel();};
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'){cancel();setBrush(false);}},events);
     mount.onscroll=hideHint;
     mount.onclick=e=>{
+      if(swallow&&e.type==='click'){swallow=false;return;}
       const col=e.target.closest('[data-sort]');
       if(col)return model.onMetric(col.dataset.sort);
       inspect(e.target.closest('[data-report]'));
@@ -380,7 +513,8 @@
       const graphic=mount.querySelector('svg')?.cloneNode(true);if(!graphic)return;
       const width=Number(graphic.getAttribute('width')),height=Number(graphic.getAttribute('height'));
       const scope=model.query?'筛选 · '+model.query:'';
-      const header=[setting.name,scope,desc.textContent,caption(),ui.mode==='pair'?['A '+label(ids.get(ui.a)),'B '+label(ids.get(ui.b))]:[],host.querySelector('#bf-note').textContent].flat();
+      const range=ui.mode==='scatter'?[asDate(box.start)+' – '+asDate(box.end),scaleChoice.selectedOptions[0].textContent]:[];
+      const header=[setting.name,scope,range,desc.textContent,caption(),ui.mode==='pair'?['A '+label(ids.get(ui.a)),'B '+label(ids.get(ui.b))]:[],host.querySelector('#bf-note').textContent].flat();
       const lines=header.flatMap(s=>s.match(new RegExp('.{1,'+Math.max(18,Math.floor((width-12)/14))+'}','gu'))||[]);
       const offset=lines.length*22+22;
       const content=svg(width+32,height+offset+18,setting.name,
@@ -399,6 +533,6 @@
     ui.observer=observer;observer.observe(mount);
     paint();
   }
-  g.RadarFigures={bind,meta,overview,scatter,pack,pairPlot,tickSpan};
+  g.RadarFigures={bind,meta,overview,scatter,pack,pairPlot,tickSpan,timeAxis,within};
   if(typeof module!=='undefined')module.exports=g.RadarFigures;
 })(typeof window!=='undefined'?window:globalThis);
