@@ -1910,8 +1910,8 @@
     },
     "p161": {
       "level": "baseline",
-      "verifiedAt": "2026-12-22",
-      "note": "已检查论文列出的公开项目与源代码入口。未独立运行训练、权重和评测。",
+      "verifiedAt": "2026-12-27",
+      "note": "LIBERO 提供世界模型、三组逆动力学模型和 canon.pt，RoboTwin 提供世界模型与三组逆动力学模型。 已核对公开文件清单，未独立执行训练或评测。",
       "items": {
         "project": {
           "status": "available",
@@ -1924,6 +1924,12 @@
           "url": "https://github.com/DAGroup-PKU/SwiftWAM",
           "source": "https://github.com/DAGroup-PKU/SwiftWAM",
           "note": "作者仓库含实现与运行说明，未独立复现。"
+        },
+        "weights": {
+          "status": "available",
+          "url": "https://huggingface.co/Laplx/SwiftWAM",
+          "source": "https://huggingface.co/Laplx/SwiftWAM/tree/f8e00149148dd8dcbd3797468bb8616c9692b9e9",
+          "note": "LIBERO 提供世界模型、三组逆动力学模型和 canon.pt，RoboTwin 提供世界模型与三组逆动力学模型。"
         }
       }
     },
@@ -1942,14 +1948,26 @@
     },
     "p163": {
       "level": "baseline",
-      "verifiedAt": "2026-12-22",
-      "note": "已检查论文列出的公开项目与源代码入口。未独立运行训练、权重和评测。",
+      "verifiedAt": "2026-12-27",
+      "note": "作者发布 LIBERO-Plus 和 RoboDojo 的 model.pt。按仓库说明另备基础模型与分词器。 已核对公开文件清单，未独立执行训练或评测。",
       "items": {
         "project": {
           "status": "available",
           "url": "https://go-wam.github.io/",
           "source": "https://go-wam.github.io/",
           "note": "作者项目主页。"
+        },
+        "weights": {
+          "status": "available",
+          "url": "https://huggingface.co/WhitemainJoey/GoWAM",
+          "source": "https://huggingface.co/WhitemainJoey/GoWAM/tree/0831a44e295cf1532272bb80542701fc10dd979c",
+          "note": "作者发布 LIBERO-Plus 和 RoboDojo 的 model.pt。按仓库说明另备基础模型与分词器。"
+        },
+        "code": {
+          "status": "available",
+          "url": "https://github.com/Go-WAM/GoWAM",
+          "source": "https://github.com/Go-WAM/GoWAM",
+          "note": "作者仓库给出推理、权重准备及评测入口。"
         }
       }
     },
@@ -3717,6 +3735,1002 @@
       "verifiedAt": "2026-12-27",
       "note": "核对论文列出的公开资源，尚未确认可复现对应配置的完整训练和评测流程。",
       "items": {}
+    },
+    "p317": {
+      "level": "baseline",
+      "verifiedAt": "2026-12-27",
+      "note": "核对项目页、训练入口和 CALVIN 模型文件。须另备 Wan 基座和数据，未独立运行。",
+      "items": {
+        "project": {
+          "status": "available",
+          "note": "预测与操作演示。",
+          "url": "https://lostxine.github.io/MWMs/",
+          "source": "https://lostxine.github.io/MWMs/"
+        },
+        "code": {
+          "status": "available",
+          "note": "两阶段视频及动作策略实现。",
+          "url": "https://github.com/LostXine/MWMs",
+          "source": "https://github.com/LostXine/MWMs"
+        },
+        "weights": {
+          "status": "partial",
+          "note": "提供适配器、基础版和增强版仿真权重。",
+          "url": "https://huggingface.co/variante/MWMs-CALVIN",
+          "source": "https://huggingface.co/variante/MWMs-CALVIN"
+        },
+        "training": {
+          "status": "available",
+          "note": "动作阶段训练入口。",
+          "url": "https://github.com/LostXine/MWMs/blob/main/scripts/calvin/04_train_policy.sh",
+          "source": "https://github.com/LostXine/MWMs/blob/main/scripts/calvin/04_train_policy.sh"
+        }
+      }
+    },
+    "p318": {
+      "level": "baseline",
+      "verifiedAt": "2026-12-27",
+      "note": "核对附录 A.1 的工具定义、阈值和 A.2 发布说明。作者计划公开轨迹、日志与评测脚本。论文引用的比赛冠军页面关联另一篇报告，未作为本方法代码入口。",
+      "items": {}
+    },
+    "p319": {
+      "level": "baseline",
+      "verifiedAt": "2026-12-27",
+      "note": "正文给出切点、物理释放、成对比较和在线触发协议。论文指向 https://github.com/yikise/RUA-Forget ，本次未取得可核实的公开实现，不标记已开源。",
+      "items": {}
+    },
+    "p320": {
+      "level": "baseline",
+      "verifiedAt": "2026-12-27",
+      "note": "公开仓库提供测量工具、示例与上游评测器适配。被测策略的权重和环境需要分别准备。",
+      "items": {
+        "project": {
+          "status": "available",
+          "url": "https://wan-research-group.github.io/EmbodiedPerf/",
+          "source": "https://wan-research-group.github.io/EmbodiedPerf/",
+          "note": "作者项目展示。"
+        },
+        "code": {
+          "status": "available",
+          "url": "https://github.com/wan-research-group/EmbodiedPerf",
+          "source": "https://github.com/wan-research-group/EmbodiedPerf",
+          "note": "策略调用、回合和周期控制测量工具。"
+        },
+        "evaluation": {
+          "status": "partial",
+          "url": "https://github.com/wan-research-group/EmbodiedPerf/tree/main/integrations",
+          "source": "https://github.com/wan-research-group/EmbodiedPerf/tree/main/integrations",
+          "note": "提供与上游评测流程衔接的适配说明，硬件与模型需要另行配置。"
+        },
+        "license": {
+          "status": "available",
+          "url": "https://github.com/wan-research-group/EmbodiedPerf",
+          "source": "https://github.com/wan-research-group/EmbodiedPerf",
+          "note": "作者仓库标示 MIT，范围为测量实现。"
+        }
+      }
+    },
+    "p321": {
+      "level": "baseline",
+      "verifiedAt": "2026-12-27",
+      "note": "原文附录给出各任务训练和评测条件。已核对作者链接及同名项目检索，未确认有可直接复现这组结果的官方训练代码与权重。",
+      "items": {}
+    },
+    "p322": {
+      "level": "baseline",
+      "verifiedAt": "2026-12-27",
+      "note": "原文给出配对动作采样、预测器条件、交叉熵搜索和独立计时方法。未找到可确认匹配的同名官方训练仓库。",
+      "items": {}
+    },
+    "p323": {
+      "level": "baseline",
+      "verifiedAt": "2026-12-27",
+      "note": "核对作者归档的训练目标、统计脚本与逐回合清单说明。统计复算与模拟器重新训练需要分别验证。",
+      "items": {
+        "code": {
+          "status": "available",
+          "note": "训练目标和复核文件。",
+          "url": "https://github.com/Qingfeng-Liu/MV-JEPA",
+          "source": "https://github.com/Qingfeng-Liu/MV-JEPA"
+        },
+        "evaluation": {
+          "status": "available",
+          "note": "按回合结果重新汇总统计量。",
+          "url": "https://github.com/Qingfeng-Liu/MV-JEPA/blob/main/analysis/reproduce.py",
+          "source": "https://github.com/Qingfeng-Liu/MV-JEPA/blob/main/analysis/reproduce.py"
+        }
+      }
+    },
+    "p324": {
+      "level": "baseline",
+      "verifiedAt": "2026-12-27",
+      "note": "已核对官方演示、采样入口与模型目录。发布的适配器需配套基础模型。",
+      "items": {
+        "project": {
+          "status": "available",
+          "note": "三组未来视频。",
+          "url": "https://robbyant-research.github.io/DreamTamer-projpage/",
+          "source": "https://robbyant-research.github.io/DreamTamer-projpage/"
+        },
+        "code": {
+          "status": "available",
+          "note": "多视角采样示例。",
+          "url": "https://github.com/robbyant-research/DreamTamer/blob/main/examples/genie/infer.py",
+          "source": "https://github.com/robbyant-research/DreamTamer/blob/main/examples/genie/infer.py"
+        },
+        "weights": {
+          "status": "partial",
+          "note": "三套后训练适配参数，需分别准备预训练模型。",
+          "url": "https://huggingface.co/Robbyant-Research/DreamTamer",
+          "source": "https://huggingface.co/Robbyant-Research/DreamTamer"
+        }
+      }
+    },
+    "p325": {
+      "level": "baseline",
+      "verifiedAt": "2026-12-27",
+      "note": "核对作者模型实现、评测入口与六个任务的权重和配置目录。两种时间提示分别使用对应协议。",
+      "items": {
+        "code": {
+          "status": "available",
+          "note": "联合生成与规划实现。",
+          "url": "https://github.com/Thrillcrazyer/SunyaWM",
+          "source": "https://github.com/Thrillcrazyer/SunyaWM"
+        },
+        "training": {
+          "status": "available",
+          "note": "训练入口与配置。",
+          "url": "https://github.com/Thrillcrazyer/SunyaWM",
+          "source": "https://github.com/Thrillcrazyer/SunyaWM"
+        },
+        "evaluation": {
+          "status": "available",
+          "note": "评测脚本支持不同规划条件。",
+          "url": "https://github.com/Thrillcrazyer/SunyaWM",
+          "source": "https://github.com/Thrillcrazyer/SunyaWM"
+        },
+        "weights": {
+          "status": "available",
+          "note": "六个环境各有 best.pt 及配置。",
+          "url": "https://huggingface.co/Thrillcrazyer/SunyaWM",
+          "source": "https://huggingface.co/Thrillcrazyer/SunyaWM"
+        }
+      }
+    },
+    "p326": {
+      "level": "baseline",
+      "verifiedAt": "2026-12-27",
+      "note": "已核查图结构、训练和留出种子，未找到与论文对应的完整技能图、执行器与记忆快照发布。",
+      "items": {}
+    },
+    "p327": {
+      "level": "baseline",
+      "verifiedAt": "2026-12-27",
+      "note": "核对作者训练与评测说明、分阶段适配器和关键帧头。需要另取 Matilda 主干，未执行仿真或真机复现。",
+      "items": {
+        "code": {
+          "status": "available",
+          "url": "https://github.com/AIGeeksGroup/JevBot",
+          "source": "https://github.com/AIGeeksGroup/JevBot",
+          "note": "作者训练、部署与评测说明。"
+        },
+        "weights": {
+          "status": "available",
+          "url": "https://huggingface.co/AIGeeksGroup/JevBot",
+          "source": "https://huggingface.co/AIGeeksGroup/JevBot",
+          "note": "BC、DAgger 和最终 RL 分目录发布，包含适配器与决策头。"
+        }
+      }
+    },
+    "p328": {
+      "level": "baseline",
+      "verifiedAt": "2026-12-27",
+      "note": "核对作者程序、模拟器接入说明及外部推理服务。仓库比较对象有更新，本文成绩以首版原表为准，未调用外部模型复跑。",
+      "items": {
+        "project": {
+          "status": "available",
+          "url": "https://wuro-ai.github.io/WorldRUA/",
+          "source": "https://wuro-ai.github.io/WorldRUA/",
+          "note": "项目演示与原文入口。"
+        },
+        "code": {
+          "status": "available",
+          "url": "https://github.com/WURO-AI/WorldRUA",
+          "source": "https://github.com/WURO-AI/WorldRUA",
+          "note": "作者世界模型与仿真评估实现，语言模型由外部提供。"
+        }
+      }
+    },
+    "p329": {
+      "level": "baseline",
+      "verifiedAt": "2026-12-27",
+      "note": "核对两套仿真入口及视觉骨干。公开 LIBERO 流程以基础版为主，正文增强版和扰动评测不能直接按同一脚本复现。",
+      "items": {
+        "project": {
+          "status": "available",
+          "note": "项目演示。",
+          "url": "https://teee000.github.io/Roll-JEPA/",
+          "source": "https://teee000.github.io/Roll-JEPA/"
+        },
+        "code": {
+          "status": "available",
+          "note": "共享视觉编码器。",
+          "url": "https://github.com/teee000/Roll-JEPA/blob/main/models/vision_encoder.py",
+          "source": "https://github.com/teee000/Roll-JEPA/blob/main/models/vision_encoder.py"
+        },
+        "training": {
+          "status": "partial",
+          "note": "基础训练与统计脚本，公开配置层数同论文存在差异。",
+          "url": "https://github.com/teee000/Roll-JEPA/tree/main/benchmarks/libero",
+          "source": "https://github.com/teee000/Roll-JEPA/tree/main/benchmarks/libero"
+        },
+        "evaluation": {
+          "status": "partial",
+          "note": "含单视角、任务编号版评测及各项记录。",
+          "url": "https://github.com/teee000/Roll-JEPA/tree/main/benchmarks/robotwin",
+          "source": "https://github.com/teee000/Roll-JEPA/tree/main/benchmarks/robotwin"
+        }
+      }
+    },
+    "p330": {
+      "level": "baseline",
+      "verifiedAt": "2026-12-27",
+      "note": "原文给出选择器的训练配方和推理预算。核到上游 OpenVLA-OFT 权重，未确认 InfoGainVLA 同版训练脚本或选择器权重。",
+      "items": {}
+    },
+    "p331": {
+      "level": "baseline",
+      "verifiedAt": "2026-12-27",
+      "note": "核对视觉投影与语言初始化来源。已找到的非官方实现及前代参考库不能证明本文的下游模块、标注和检查点已经发布。",
+      "items": {}
+    },
+    "p332": {
+      "level": "baseline",
+      "verifiedAt": "2026-12-27",
+      "note": "作者项目与原文给出控制流程和演示。真实重建依赖相机、物体特征与逐任务规格，未确认完整程序发布。",
+      "items": {
+        "project": {
+          "status": "available",
+          "url": "https://vsap-robot.github.io/",
+          "source": "https://vsap-robot.github.io/",
+          "note": "作者项目主页。"
+        }
+      }
+    },
+    "p333": {
+      "level": "baseline",
+      "verifiedAt": "2026-12-27",
+      "note": "核实论文列出的项目入口。正文给出主干和解码方法，尚未核准同版实现与权重。",
+      "items": {
+        "project": {
+          "status": "available",
+          "url": "https://vast-eden.ai/?p=mira-action",
+          "source": "https://vast-eden.ai/?p=mira-action",
+          "note": "作者项目页。"
+        }
+      }
+    },
+    "p334": {
+      "level": "baseline",
+      "verifiedAt": "2026-12-27",
+      "note": "已核对表 I 与 IV-A 的训练配置，未匹配作者发布的整模或同任务权重。表 I 的 100k 步用于 LIBERO-90，四个十任务套件为 30k 步。",
+      "items": {}
+    },
+    "p335": {
+      "level": "deep",
+      "verifiedAt": "2026-12-27",
+      "note": "逐项核对三阶段说明、LIBERO 评测入口及第 5000 步发布权重。几何和视觉基座需要另行准备。",
+      "items": {
+        "project": {
+          "status": "available",
+          "url": "https://haoming99.github.io/4DTac/",
+          "source": "https://haoming99.github.io/4DTac/",
+          "note": "作者项目。"
+        },
+        "code": {
+          "status": "available",
+          "url": "https://github.com/Haoming99/4DTac",
+          "source": "https://github.com/Haoming99/4DTac",
+          "note": "实现、离线接触生成与在线评测。"
+        },
+        "training": {
+          "status": "available",
+          "url": "https://github.com/Haoming99/4DTac/blob/main/docs/LIBERO.md",
+          "source": "https://github.com/Haoming99/4DTac/blob/main/docs/LIBERO.md",
+          "note": "三阶段数据和训练说明。"
+        },
+        "inference": {
+          "status": "available",
+          "url": "https://huggingface.co/Haoming99/4DTac",
+          "source": "https://huggingface.co/Haoming99/4DTac",
+          "note": "提供渲染器与策略检查点。"
+        },
+        "weights": {
+          "status": "available",
+          "url": "https://huggingface.co/Haoming99/4DTac",
+          "source": "https://huggingface.co/Haoming99/4DTac",
+          "note": "含 LIBERO、UniVTAC 和真机的策略文件。"
+        },
+        "evaluation": {
+          "status": "available",
+          "url": "https://github.com/Haoming99/4DTac/blob/main/docs/LIBERO.md",
+          "source": "https://github.com/Haoming99/4DTac/blob/main/docs/LIBERO.md",
+          "note": "四套件及 Plus 命令和统计说明。"
+        },
+        "license": {
+          "status": "partial",
+          "url": "https://github.com/Haoming99/4DTac",
+          "source": "https://github.com/Haoming99/4DTac",
+          "note": "代码采用 MIT。作者发布模型采用 CC BY-NC-SA 4.0，其他上游模型另有条款。"
+        }
+      }
+    },
+    "p336": {
+      "level": "baseline",
+      "verifiedAt": "2026-12-27",
+      "note": "核对论文列出的公开资源，尚未确认可复现对应配置的完整训练和评测流程。",
+      "items": {}
+    },
+    "p337": {
+      "level": "baseline",
+      "verifiedAt": "2026-12-27",
+      "note": "核对 NVIDIA 项目页交互案例及论文测试协议。未确认覆盖全部三套框架、验证器与独立重复搜索的公开实现。",
+      "items": {
+        "project": {
+          "status": "available",
+          "url": "https://research.nvidia.com/labs/agentic-robot-intelligence-lab/projects/robneme/",
+          "source": "https://research.nvidia.com/labs/agentic-robot-intelligence-lab/projects/robneme/",
+          "note": "作者项目展示不同物理假设下的场景和执行过程。"
+        }
+      }
+    },
+    "p338": {
+      "level": "baseline",
+      "verifiedAt": "2026-12-27",
+      "note": "核对作者仓库默认模型、权重版本及哈希，未执行仿真评测。",
+      "items": {
+        "project": {
+          "status": "available",
+          "url": "https://suhzhang.github.io/AsyncRUA/",
+          "source": "https://suhzhang.github.io/AsyncRUA/",
+          "note": "作者项目页。"
+        },
+        "code": {
+          "status": "available",
+          "url": "https://github.com/SuhZhang/AsyncRUA",
+          "source": "https://github.com/SuhZhang/AsyncRUA",
+          "note": "异步调度与配对评估实现。"
+        },
+        "weights": {
+          "status": "available",
+          "url": "https://huggingface.co/manyuan97/SPAR-9B-RL-LIBERO-Fast/tree/687eef37396ac265732b496f26148beadee94365",
+          "source": "https://huggingface.co/manyuan97/SPAR-9B-RL-LIBERO-Fast/tree/687eef37396ac265732b496f26148beadee94365",
+          "note": "作者默认配置指定的冻结 SPAR 快速版。"
+        }
+      }
+    },
+    "p339": {
+      "level": "baseline",
+      "verifiedAt": "2026-12-27",
+      "note": "HoloAgent 作者仓库明确当前部署说明适用于旧版，首版报告对应实现计划于 2027 年 1 月初开放。已核实项目演示和报告，未标记新版本代码可用。",
+      "items": {
+        "project": {
+          "status": "available",
+          "url": "https://horizonrobotics.github.io/robot_lab/holoagent_1",
+          "source": "https://horizonrobotics.github.io/robot_lab/holoagent_1",
+          "note": "作者报告、演示及版本链接。"
+        }
+      }
+    },
+    "p340": {
+      "level": "deep",
+      "verifiedAt": "2026-12-27",
+      "note": "公开数据卡提供按平台下载和逐臂时间对齐说明。QSafe 仓库提供基于 LingBot-VLA 的训练、混合与部署流程。",
+      "items": {
+        "code": {
+          "status": "available",
+          "url": "https://github.com/inclusionAI/qsafe",
+          "source": "https://github.com/inclusionAI/qsafe",
+          "note": "作者 QSafe 实现。"
+        },
+        "dataset": {
+          "status": "available",
+          "url": "https://huggingface.co/datasets/inclusionAI/SafeRobo",
+          "source": "https://huggingface.co/datasets/inclusionAI/SafeRobo",
+          "note": "按平台提供轨迹和安全分段。"
+        },
+        "training": {
+          "status": "available",
+          "url": "https://github.com/inclusionAI/qsafe",
+          "source": "https://github.com/inclusionAI/qsafe",
+          "note": "单数据集和混合训练入口。"
+        },
+        "inference": {
+          "status": "partial",
+          "url": "https://github.com/inclusionAI/qsafe/blob/main/deploy/README.md",
+          "source": "https://github.com/inclusionAI/qsafe/blob/main/deploy/README.md",
+          "note": "需准备导出检查点和归一化参数。"
+        },
+        "license": {
+          "status": "partial",
+          "url": "https://huggingface.co/datasets/inclusionAI/SafeRobo",
+          "source": "https://huggingface.co/datasets/inclusionAI/SafeRobo",
+          "note": "数据集为 CC BY-NC-SA 4.0，上游模型许可分别适用。"
+        }
+      }
+    },
+    "p341": {
+      "level": "baseline",
+      "verifiedAt": "2026-12-27",
+      "note": "论文给出配准阈值、阶段判定、模型训练样本和分组协议。核对文内链接与同名仓库后，尚未确认作者发布了完整实现及对应权重。",
+      "items": {}
+    },
+    "p342": {
+      "level": "baseline",
+      "verifiedAt": "2026-12-27",
+      "note": "核对两套公开底层策略及论文给出的评测预算。上游策略仓库不作为 TreeHarness 自身开源实现。",
+      "items": {}
+    },
+    "p343": {
+      "level": "baseline",
+      "verifiedAt": "2026-12-27",
+      "note": "核实第六节的采样量、分组与训练起点。引用的通用基础设施不能替代 Saros 权重、关键帧清单、逐项奖励和 RIMPO 完整实现。",
+      "items": {}
+    },
+    "p344": {
+      "level": "baseline",
+      "verifiedAt": "2026-12-27",
+      "note": "项目公开了训练代码与阶段配置。仓库列出的数据和检查点仍待发布。",
+      "items": {
+        "project": {
+          "status": "available",
+          "note": "多模态预测及机器人演示。",
+          "url": "https://mumucc01.github.io/KRUG",
+          "source": "https://mumucc01.github.io/KRUG"
+        },
+        "code": {
+          "status": "available",
+          "note": "动作编码、联合注意力和动作解码。",
+          "url": "https://github.com/mumucc01/KRUG/blob/main/krug/models/action_expert.py",
+          "source": "https://github.com/mumucc01/KRUG/blob/main/krug/models/action_expert.py"
+        },
+        "training": {
+          "status": "partial",
+          "note": "串联三个训练步骤，仍依赖数据和分阶段权重。",
+          "url": "https://github.com/mumucc01/KRUG/blob/main/scripts/train_all.sh",
+          "source": "https://github.com/mumucc01/KRUG/blob/main/scripts/train_all.sh"
+        }
+      }
+    },
+    "p345": {
+      "level": "baseline",
+      "verifiedAt": "2026-12-27",
+      "note": "附录 A.3 与 B.2–B.4 给出真机划分、受控布局、专家轨迹与加权误差算法。尚未核实包含全部场景资产和专家轨迹的作者发布包。",
+      "items": {}
+    },
+    "p346": {
+      "level": "baseline",
+      "verifiedAt": "2026-12-27",
+      "note": "已核对 RoboCasa365 智能体规则与论文汇总回合数。未确认 EmbodiMind 对应的完整运行框架、可复用的技能配置或公开权重。",
+      "items": {
+        "evaluation": {
+          "status": "partial",
+          "note": "官方智能体提交与评测接口要求，未确认本方法专用评测文件。",
+          "url": "https://github.com/robocasa-benchmark/leaderboard#agentic-submissions",
+          "source": "https://github.com/robocasa-benchmark/leaderboard#agentic-submissions"
+        }
+      }
+    },
+    "p347": {
+      "level": "baseline",
+      "verifiedAt": "2026-12-27",
+      "note": "核对评测仓库与逐回合清单。作者 PRIME-27B 的十五片公开权重索引共 27,356,728,560 个参数，不含 §4.8 外接模型。未执行强化学习或真实机器人复现。",
+      "items": {
+        "project": {
+          "status": "available",
+          "url": "https://umass-embodied-agi.github.io/PRIME/",
+          "source": "https://umass-embodied-agi.github.io/PRIME/",
+          "note": "作者论文及真机演示。"
+        },
+        "code": {
+          "status": "available",
+          "url": "https://github.com/UMass-Embodied-AGI/PRIME",
+          "source": "https://github.com/UMass-Embodied-AGI/PRIME",
+          "note": "公开评测接入与程序接口。"
+        },
+        "weights": {
+          "status": "available",
+          "url": "https://huggingface.co/zhouqh/PRIME-27B",
+          "source": "https://huggingface.co/zhouqh/PRIME-27B",
+          "note": "原始模型的分片权重和配置，不含额外分割、抓取和规划工具。"
+        }
+      }
+    },
+    "p348": {
+      "level": "baseline",
+      "verifiedAt": "2026-12-27",
+      "note": "核对论文列出的公开资源，尚未确认可复现对应配置的完整训练和评测流程。",
+      "items": {
+        "code": {
+          "status": "available",
+          "url": "https://github.com/Jason2Wang07/CLEAR",
+          "source": "https://github.com/Jason2Wang07/CLEAR",
+          "note": "作者公开实现。"
+        },
+        "project": {
+          "status": "available",
+          "url": "https://huggingface.co/Jason2Jason/CLEAR",
+          "source": "https://huggingface.co/Jason2Jason/CLEAR",
+          "note": "作者项目主页。"
+        }
+      }
+    },
+    "p349": {
+      "level": "baseline",
+      "verifiedAt": "2026-12-27",
+      "note": "核对文中调度算法、实验设置和作者同名项目检索。暂未确认对应完整代码或可独立复现的调度实现，原始策略与调度版本分开看。",
+      "items": {}
+    },
+    "p350": {
+      "level": "deep",
+      "verifiedAt": "2026-12-27",
+      "note": "核对作者工具系统、模型卡、LIBERO-PRO 和 ManiSkill3 评测命令。27B 仅为决策模型，另需准备工具依赖。",
+      "items": {
+        "project": {
+          "status": "available",
+          "url": "https://auro-rua.github.io/",
+          "source": "https://auro-rua.github.io/",
+          "note": "项目与交互示例。"
+        },
+        "weights": {
+          "status": "available",
+          "url": "https://huggingface.co/ruili3/AuroRUA-27B",
+          "source": "https://huggingface.co/ruili3/AuroRUA-27B",
+          "note": "决策模型权重与调用示例。"
+        },
+        "code": {
+          "status": "available",
+          "url": "https://github.com/ruili3/auro-rua",
+          "source": "https://github.com/ruili3/auro-rua",
+          "note": "工具实现、模型服务和评测流程。"
+        },
+        "inference": {
+          "status": "available",
+          "url": "https://huggingface.co/ruili3/AuroRUA-27B",
+          "source": "https://huggingface.co/ruili3/AuroRUA-27B",
+          "note": "工具调用示例。"
+        },
+        "evaluation": {
+          "status": "available",
+          "url": "https://github.com/ruili3/auro-rua",
+          "source": "https://github.com/ruili3/auro-rua",
+          "note": "位置和任务两项扰动及跨平台评测入口。"
+        },
+        "license": {
+          "status": "partial",
+          "url": "https://huggingface.co/ruili3/AuroRUA-27B",
+          "source": "https://huggingface.co/ruili3/AuroRUA-27B",
+          "note": "决策模型为 Apache-2.0，外部工具模型分别授权。"
+        }
+      }
+    },
+    "p351": {
+      "level": "baseline",
+      "verifiedAt": "2026-12-27",
+      "note": "作者仓库列出快速启动、真实机器人演示与项目材料。复现硬件更新仍需对应工作站、教师和重置程序。",
+      "items": {
+        "project": {
+          "status": "available",
+          "url": "https://manicycle.github.io/",
+          "source": "https://manicycle.github.io/",
+          "note": "作者项目主页。"
+        },
+        "code": {
+          "status": "available",
+          "url": "https://github.com/ManiCycle/manicycle",
+          "source": "https://github.com/ManiCycle/manicycle",
+          "note": "作者公开实现。"
+        }
+      }
+    },
+    "p352": {
+      "level": "baseline",
+      "verifiedAt": "2026-12-27",
+      "note": "可核对统一模型、块因果注意力和滚动采样实现。尚未核对成套任务权重及评测流程。",
+      "items": {
+        "project": {
+          "status": "available",
+          "note": "作者项目页及真机演示。",
+          "url": "https://solis-robotics.github.io/",
+          "source": "https://solis-robotics.github.io/"
+        },
+        "code": {
+          "status": "available",
+          "note": "统一模型及采样函数。",
+          "url": "https://github.com/solis-robotics/Solis/blob/main/model/df_unified_model.py",
+          "source": "https://github.com/solis-robotics/Solis/blob/main/model/df_unified_model.py"
+        },
+        "inference": {
+          "status": "partial",
+          "note": "视频编码及网络接口，仍需基座与任务权重。",
+          "url": "https://github.com/solis-robotics/Solis/blob/main/model/wan_model.py",
+          "source": "https://github.com/solis-robotics/Solis/blob/main/model/wan_model.py"
+        }
+      }
+    },
+    "p353": {
+      "level": "baseline",
+      "verifiedAt": "2026-12-27",
+      "note": "附录列出策略、指标与前缀截取条件。复现需要保存动作块与预测分布，未核到作者发布同一批执行记录及完整计算脚本。",
+      "items": {}
+    },
+    "p354": {
+      "level": "baseline",
+      "verifiedAt": "2026-12-27",
+      "note": "原表及正文可核对输入约束、官方容器与分组协议。作者称将开放实现，本次未核实到与该预览版对应的公开代码或完整权重。",
+      "items": {}
+    },
+    "p355": {
+      "level": "deep",
+      "verifiedAt": "2026-12-27",
+      "note": "核对项目说明、三阶段配置、评测脚本和作者发布权重。完整历史与可选裁剪开关分开测试。",
+      "items": {
+        "project": {
+          "status": "available",
+          "url": "https://czg1225.github.io/PEAR-Go-Project-Page/",
+          "source": "https://czg1225.github.io/PEAR-Go-Project-Page/",
+          "note": "作者项目页。"
+        },
+        "code": {
+          "status": "available",
+          "url": "https://github.com/czg1225/PEAR-Go",
+          "source": "https://github.com/czg1225/PEAR-Go",
+          "note": "作者训练与评测仓库。"
+        },
+        "weights": {
+          "status": "available",
+          "url": "https://huggingface.co/Zigeng/PEAR-Go-27B-LIBERO",
+          "source": "https://huggingface.co/Zigeng/PEAR-Go-27B-LIBERO",
+          "note": "模型卡和 Safetensors 权重索引。"
+        },
+        "dataset": {
+          "status": "available",
+          "url": "https://huggingface.co/datasets/Zigeng/LIBERO-Atomic",
+          "source": "https://huggingface.co/datasets/Zigeng/LIBERO-Atomic",
+          "note": "作者的原子任务起点数据。"
+        },
+        "training": {
+          "status": "available",
+          "url": "https://github.com/czg1225/PEAR-Go/blob/178df3c7c0f433865f6a12136575fc3cbd3ae566/examples/pear_go/train.sh",
+          "source": "https://github.com/czg1225/PEAR-Go/blob/178df3c7c0f433865f6a12136575fc3cbd3ae566/examples/pear_go/train.sh",
+          "note": "三阶段训练入口，另有八卡与十六卡配置。"
+        },
+        "inference": {
+          "status": "available",
+          "url": "https://github.com/czg1225/PEAR-Go/blob/178df3c7c0f433865f6a12136575fc3cbd3ae566/examples/pear_go/released_model.sh",
+          "source": "https://github.com/czg1225/PEAR-Go/blob/178df3c7c0f433865f6a12136575fc3cbd3ae566/examples/pear_go/released_model.sh",
+          "note": "发布模型使用入口。"
+        },
+        "evaluation": {
+          "status": "available",
+          "url": "https://github.com/czg1225/PEAR-Go/blob/178df3c7c0f433865f6a12136575fc3cbd3ae566/examples/pear_go/eval.sh",
+          "source": "https://github.com/czg1225/PEAR-Go/blob/178df3c7c0f433865f6a12136575fc3cbd3ae566/examples/pear_go/eval.sh",
+          "note": "原版、PRO 与 Plus 的评测命令和裁剪选项。"
+        },
+        "license": {
+          "status": "available",
+          "url": "https://huggingface.co/Zigeng/PEAR-Go-27B-LIBERO",
+          "source": "https://huggingface.co/Zigeng/PEAR-Go-27B-LIBERO",
+          "note": "模型卡与项目说明标注 Apache-2.0。"
+        }
+      }
+    },
+    "p356": {
+      "level": "baseline",
+      "verifiedAt": "2026-12-27",
+      "note": "核对作者仓库目录与模型文件清单。仓库目前展示项目结果及图片，模型页仅列说明文件，未确认可运行代码和权重。",
+      "items": {
+        "project": {
+          "status": "available",
+          "note": "项目页提供模拟示例。",
+          "url": "https://zoushilong1024.github.io/Pelican-Sim2.0/",
+          "source": "https://zoushilong1024.github.io/Pelican-Sim2.0/"
+        },
+        "code": {
+          "status": "partial",
+          "note": "项目说明及榜单结果。",
+          "url": "https://github.com/Open-X-Humanoid/Pelican-Sim2.0",
+          "source": "https://github.com/Open-X-Humanoid/Pelican-Sim2.0"
+        },
+        "weights": {
+          "status": "unavailable",
+          "note": "当前快照未列模型分片。",
+          "url": null,
+          "source": "https://huggingface.co/ShilongZou/Pelican-Sim2.0"
+        }
+      }
+    },
+    "p357": {
+      "level": "baseline",
+      "verifiedAt": "2026-12-27",
+      "note": "核对官方模型结构、流式推理入口、六个 BF16 分片及检查点索引。完整多阶段训练流程未复跑。",
+      "items": {
+        "code": {
+          "status": "available",
+          "note": "生成主干、相机几何与动作注入。",
+          "url": "https://github.com/UNIA0735/roboforcing-code",
+          "source": "https://github.com/UNIA0735/roboforcing-code"
+        },
+        "project": {
+          "status": "available",
+          "note": "跨本体视频示例。",
+          "url": "https://unia0735.github.io/roboforcing/",
+          "source": "https://unia0735.github.io/roboforcing/"
+        },
+        "weights": {
+          "status": "available",
+          "note": "四步 Causal-DMD，平均权重第九百步。",
+          "url": "https://huggingface.co/rickchains/RoboForcing",
+          "source": "https://huggingface.co/rickchains/RoboForcing"
+        },
+        "inference": {
+          "status": "available",
+          "note": "官方流式生成实现。",
+          "url": "https://github.com/UNIA0735/roboforcing-code",
+          "source": "https://github.com/UNIA0735/roboforcing-code"
+        }
+      }
+    },
+    "p358": {
+      "level": "baseline",
+      "verifiedAt": "2026-12-27",
+      "note": "已核对作者项目演示及公开仓库的运行框架、初始工具、后台更新流程与设备接口。真机复现仍需硬件适配和外部模型服务。",
+      "items": {
+        "project": {
+          "status": "available",
+          "url": "https://hydrofoooil.github.io/COHERE/",
+          "source": "https://hydrofoooil.github.io/COHERE/",
+          "note": "作者公开双臂场景准备与执行演示。"
+        },
+        "code": {
+          "status": "available",
+          "url": "https://github.com/PhysicalRSI/COHERE",
+          "source": "https://github.com/PhysicalRSI/COHERE",
+          "note": "官方仓库提供代理运行框架、共享库演化流程和参考适配器。"
+        }
+      }
+    },
+    "p359": {
+      "level": "baseline",
+      "verifiedAt": "2026-12-27",
+      "note": "原文给出分支构造、训练目标、仿真预算和逐任务数字。未核实能重建这些相同起点与专家接管的公开执行包。",
+      "items": {}
+    },
+    "p360": {
+      "level": "baseline",
+      "verifiedAt": "2026-12-27",
+      "note": "核对作者任务目录、代码仓库与 Hugging Face 数据集公开元数据。复跑七种服务仍依赖外部模型接口和通过计时检查的仿真硬件。",
+      "items": {
+        "project": {
+          "status": "available",
+          "url": "https://ruabench.github.io/",
+          "source": "https://ruabench.github.io/",
+          "note": "任务目录、执行协议与演示。"
+        },
+        "code": {
+          "status": "available",
+          "url": "https://github.com/RLinf/RUABench",
+          "source": "https://github.com/RLinf/RUABench",
+          "note": "作者代码库及部署文档。"
+        },
+        "dataset": {
+          "status": "available",
+          "url": "https://huggingface.co/datasets/RLinf/RUABench",
+          "source": "https://huggingface.co/datasets/RLinf/RUABench",
+          "note": "RLinf 公开数据集，已核实元数据与数据清单。"
+        }
+      }
+    },
+    "p361": {
+      "level": "baseline",
+      "verifiedAt": "2026-12-27",
+      "note": "已核对原文动作边界、附录案例和回归流程。未取得作者可公开下载的完整修订器、逐次轨迹及测试环境清单。",
+      "items": {}
+    },
+    "p362": {
+      "level": "baseline",
+      "verifiedAt": "2026-12-27",
+      "note": "核对附录 B 至 E 的评分器结构、分支扰动、闭环步长和速度。初始策略有独立发布，未确认 RoboPRM 作者提供同版训练脚本和评分器权重。",
+      "items": {}
+    },
+    "p363": {
+      "level": "baseline",
+      "verifiedAt": "2026-12-27",
+      "note": "作者项目展示和论文已公开。仓库仍注明实现和数据准备发布，TrackCraft3R 是上游模型。",
+      "items": {
+        "project": {
+          "status": "available",
+          "url": "https://cvlab-kaist.github.io/TAM/",
+          "source": "https://cvlab-kaist.github.io/TAM/",
+          "note": "交互演示与论文。"
+        },
+        "code": {
+          "status": "unavailable",
+          "url": null,
+          "source": "https://github.com/cvlab-kaist/TAM",
+          "note": "作者 README 的 Code 段说明实现仍在准备。"
+        },
+        "dataset": {
+          "status": "unavailable",
+          "url": null,
+          "source": "https://github.com/cvlab-kaist/TAM",
+          "note": "同页说明合成训练数据准备发布。"
+        }
+      }
+    },
+    "p364": {
+      "level": "baseline",
+      "verifiedAt": "2026-12-27",
+      "note": "核对作者仓库的一阶段控制逻辑、二阶段离线数据和低秩适配训练说明。外部模型依赖独立获取，未运行仿真或核实全部后训练权重。",
+      "items": {
+        "code": {
+          "status": "available",
+          "url": "https://github.com/DataArcTech/Bayesian-RUA",
+          "source": "https://github.com/DataArcTech/Bayesian-RUA",
+          "note": "作者实现、环境接入和训练数据说明。"
+        }
+      }
+    },
+    "p365": {
+      "level": "baseline",
+      "verifiedAt": "2026-12-27",
+      "note": "仓库提供实现与评测数据入口。运行还需 RoboDojo 环境、外部规划模型权限及独立感知服务依赖。",
+      "items": {
+        "code": {
+          "status": "available",
+          "url": "https://github.com/zhaolin-Sun-AI/Uni-MapX",
+          "source": "https://github.com/zhaolin-Sun-AI/Uni-MapX",
+          "note": "作者公开实现。"
+        }
+      }
+    },
+    "p366": {
+      "level": "baseline",
+      "verifiedAt": "2026-12-27",
+      "note": "核对论文、作者仓库和最终强化学习版权重。监督与强化发布包不同，未把监督模型或训练状态计入主榜。",
+      "items": {
+        "project": {
+          "status": "available",
+          "url": "https://littleor.github.io/TurboRUA",
+          "source": "https://littleor.github.io/TurboRUA",
+          "note": "项目页。"
+        },
+        "code": {
+          "status": "available",
+          "url": "https://github.com/Littleor/TurboRUA",
+          "source": "https://github.com/Littleor/TurboRUA",
+          "note": "监督训练、强化与评测说明。"
+        },
+        "weights": {
+          "status": "available",
+          "url": "https://huggingface.co/336labs/Qwen3.5-4B-TurboRUA-RL",
+          "source": "https://huggingface.co/336labs/Qwen3.5-4B-TurboRUA-RL",
+          "note": "最终 RL 推理权重。"
+        }
+      }
+    },
+    "p367": {
+      "level": "baseline",
+      "verifiedAt": "2026-12-27",
+      "note": "项目与作者仓库已核对，README 预告代码开放。未取得正式实现或任务权重。",
+      "items": {
+        "project": {
+          "status": "available",
+          "url": "https://bafr-robot.github.io/",
+          "source": "https://bafr-robot.github.io/",
+          "note": "作者项目主页。"
+        }
+      }
+    },
+    "p368": {
+      "level": "baseline",
+      "verifiedAt": "2026-12-27",
+      "note": "作者公开仓库当前提供概述与引用，未见可直接运行的场景评测器和策略权重。",
+      "items": {
+        "project": {
+          "status": "available",
+          "url": "https://github.com/Linzeyin/RoboClutter",
+          "source": "https://github.com/Linzeyin/RoboClutter",
+          "note": "基准设计与引用入口。"
+        },
+        "code": {
+          "status": "unavailable",
+          "url": null,
+          "source": "https://github.com/Linzeyin/RoboClutter",
+          "note": "检查主目录，仅有中英文说明及引用文件。"
+        }
+      }
+    },
+    "p369": {
+      "level": "baseline",
+      "verifiedAt": "2026-12-27",
+      "note": "项目页提供论文、扩展材料和演示。作者保留各基座的原始检查点，未核实独立的 AVATAR 发布权重。",
+      "items": {
+        "project": {
+          "status": "available",
+          "url": "https://xxkkxxx.github.io/AVATAR-Project/",
+          "source": "https://xxkkxxx.github.io/AVATAR-Project/",
+          "note": "作者项目主页。"
+        }
+      }
+    },
+    "p370": {
+      "level": "deep",
+      "verifiedAt": "2026-12-27",
+      "note": "arXiv 摘要给出 APXinf-robo。主分支说明包含 π0.5 推理和 LIBERO 评测，尚未确认完整路由搜索和三套智能体实验脚本。",
+      "items": {
+        "code": {
+          "status": "partial",
+          "url": "https://github.com/RLinf/APXinf-robo",
+          "source": "https://github.com/RLinf/APXinf-robo",
+          "note": "端侧推理与仿真接口可查。"
+        },
+        "inference": {
+          "status": "partial",
+          "url": "https://github.com/RLinf/APXinf-robo",
+          "source": "https://github.com/RLinf/APXinf-robo",
+          "note": "支持 π0.5 的端侧推理，完整任务还需要外部规划服务。"
+        },
+        "evaluation": {
+          "status": "partial",
+          "url": "https://github.com/RLinf/APXinf-robo",
+          "source": "https://github.com/RLinf/APXinf-robo",
+          "note": "README 中的 LIBERO 用例不等同于论文的 Libero-Pro 工具调用评测。"
+        }
+      }
+    },
+    "p371": {
+      "level": "baseline",
+      "verifiedAt": "2026-12-27",
+      "note": "核对作者项目、按任务训练与评测说明、两种输入的权重目录和 SABench 数据清单。未复跑真机任务。",
+      "items": {
+        "project": {
+          "status": "available",
+          "note": "作者项目。",
+          "url": "https://memorydp.github.io/",
+          "source": "https://memorydp.github.io/"
+        },
+        "code": {
+          "status": "available",
+          "note": "公开策略实现。",
+          "url": "https://github.com/MemoryDP/MemoryDP",
+          "source": "https://github.com/MemoryDP/MemoryDP"
+        },
+        "weights": {
+          "status": "available",
+          "note": "按任务与输入划分的检查点。",
+          "url": "https://huggingface.co/MemoryDP/MemoryDP",
+          "source": "https://huggingface.co/MemoryDP/MemoryDP"
+        },
+        "dataset": {
+          "status": "available",
+          "note": "固定与随机布局演示。",
+          "url": "https://huggingface.co/datasets/MemoryDP/SABench",
+          "source": "https://huggingface.co/datasets/MemoryDP/SABench"
+        },
+        "training": {
+          "status": "available",
+          "note": "按单任务准备数据与训练。",
+          "url": "https://github.com/MemoryDP/MemoryDP",
+          "source": "https://github.com/MemoryDP/MemoryDP"
+        },
+        "evaluation": {
+          "status": "available",
+          "note": "仿真服务及评测入口。",
+          "url": "https://github.com/MemoryDP/MemoryDP",
+          "source": "https://github.com/MemoryDP/MemoryDP"
+        }
+      }
     }
   }
 }

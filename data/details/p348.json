@@ -1,0 +1,305 @@
+{
+  "schemaVersion": 2,
+  "paper": {
+    "id": "p348",
+    "name": "CLEAR",
+    "title": "CLEAR: Combining Scene Changes and Action Trajectories for Robot Control",
+    "team": "Jingxin Wang, Mingya Liu, Zhihao Xie et al.",
+    "venue": "arXiv",
+    "publicationType": "preprint",
+    "publicationStatus": "arXiv v1 预印本",
+    "firstPublished": "2026-12-20",
+    "dateNote": "首次公开日期按 arXiv v1 记录。",
+    "collectionMonth": "2026-12",
+    "versionNote": "核对 arXiv 2612.33052v1 的方法、实验和结果边界。",
+    "topics": [
+      "world",
+      "action"
+    ],
+    "tags": [
+      "场景变化",
+      "轨迹表示",
+      "流匹配"
+    ],
+    "priority": "deep",
+    "contribution": "用两个教师分别刻画场景变化和实现这种变化的动作轨迹，让策略在预测未来的同时保留不同执行路径。",
+    "findings": "同样额外训练 25,000 步时，LIBERO 主表中 CLEAR 为 99.1%，LaWAM 为 98.2%。真机三项平均成功率为 68.9%。",
+    "limitations": "动作轨迹多样性由示范设计引入。公开 RoboTwin 训练阶段记录和论文表 7 有差异，补充评测只改变环境种子。",
+    "insight": "把终点相近而中途绕行方向不同的示范放在一起，检查策略能否同时保留终点约束和运动轨迹。",
+    "readingFocus": "先看图 1、2 的信息流，再核表 4、图 4 的因果对照及附录 D、E.7。",
+    "evidence": "checked",
+    "evidenceNote": "原表数值来自作者报告，未独立复现。",
+    "hasCautionaryResult": true,
+    "sources": [
+      {
+        "label": "arXiv v1",
+        "url": "https://arxiv.org/abs/2612.33052v1"
+      },
+      {
+        "label": "论文原文",
+        "url": "https://arxiv.org/html/2612.33052v1"
+      }
+    ],
+    "paperUrl": "https://arxiv.org/abs/2612.33052v1",
+    "arxiv": "2612.33052",
+    "doi": ""
+  },
+  "publication": {
+    "firstArxivAt": "2026-12-20",
+    "firstArxivSource": "https://arxiv.org/abs/2612.33052v1",
+    "latestArxivVersion": "v1",
+    "latestArxivAt": "2026-12-20",
+    "status": "preprint",
+    "venue": "arXiv",
+    "doi": "",
+    "acceptedAt": null,
+    "publishedAt": null,
+    "lastCheckedAt": "2026-12-27",
+    "history": [
+      {
+        "kind": "arxiv_first",
+        "date": "2026-12-20",
+        "observedAt": "2026-12-27",
+        "venue": "arXiv",
+        "source": "https://arxiv.org/abs/2612.33052v1",
+        "note": "首版提交，未据此推断会议或期刊状态。"
+      }
+    ],
+    "alerts": []
+  },
+  "note": {
+    "status": "expanded",
+    "updatedAt": "2026-12-27",
+    "verifiedAt": "2026-12-27",
+    "version": "arXiv 2612.33052v1 · 方法与实验",
+    "sections": [
+      {
+        "id": "reading-1",
+        "title": "为什么看见终点仍然不够",
+        "body": "把同一个物体放进抽屉，可以正面直达，也可以先避开柜门再从侧面放入。动作开始和结束时拍下的两幅图像很相似，控制序列却需要在中段做出相反选择。只用末帧重建来教策略预想未来，可能把决定接触与避障的差异压掉。作者把这个问题拆成两次预测。第一次回答画面应该发生什么变化，第二次在给定变化和当前机械臂状态后，刻画哪类轨迹可以完成它。图 1 用示意分布说明这种一对多关系，曲线没有直接测量多峰程度。",
+        "sources": [
+          {
+            "label": "arXiv 2612.33052v1 · S0.F1",
+            "url": "https://arxiv.org/html/2612.33052v1#S0.F1"
+          },
+          {
+            "label": "arXiv 2612.33052v1 · S1",
+            "url": "https://arxiv.org/html/2612.33052v1#S1"
+          }
+        ]
+      },
+      {
+        "id": "reading-2",
+        "title": "把未来图像留给训练阶段",
+        "body": "第一阶段有两位教师。先用冻结的视觉网络把当前和后续图像变成空间特征，变化编码器同时看到两个时刻，输出场景变化的潜变量。世界解码器结合当前图像特征和这个变量，尝试恢复未来特征。随后冻结这条表示路径，再让动作变分自编码器读取完整示范片段。两者都接触了部署时不可获得的未来信息。因此第二阶段的关键是让策略仅用当前信息预测两位教师提供的训练目标。",
+        "sources": [
+          {
+            "label": "arXiv 2612.33052v1 · S3.F2",
+            "url": "https://arxiv.org/html/2612.33052v1#S3.F2"
+          },
+          {
+            "label": "arXiv 2612.33052v1 · S3.SS1",
+            "url": "https://arxiv.org/html/2612.33052v1#S3.SS1"
+          }
+        ]
+      },
+      {
+        "id": "reading-3",
+        "title": "如何让相似变化拥有相似表示",
+        "body": "即便解码器可以重建每个终点，它仍可为两次相似变化分配相距很远的编码。作者用冻结视觉特征的变化量给出一份邻近关系。对每个锚点，在相同候选集里排除它自己，分别从视觉变化和学习到的编码构造邻域分布，再要求两种分布接近。这给表示空间附加了相对位置约束。局限也来自参照特征，如果光照变化在视觉空间里比物体接触更突出，邻域对齐本身不会自动修正这一偏差。",
+        "sources": [
+          {
+            "label": "arXiv 2612.33052v1 · S3.SS2",
+            "url": "https://arxiv.org/html/2612.33052v1#S3.SS2"
+          },
+          {
+            "label": "arXiv 2612.33052v1 · A1.SS2",
+            "url": "https://arxiv.org/html/2612.33052v1#A1.SS2"
+          }
+        ]
+      },
+      {
+        "id": "reading-4",
+        "title": "轨迹教师还要知道机器人从哪里出发",
+        "body": "动作编码器得到的是一整段动作，以及起始状态和冻结的场景变化后验均值。在这两个条件固定时，隐变量只需解释执行过程还有哪些自由度。这里把变化均值当作条件也避免每次采样场景变化时都带入另一份噪声。两个潜空间都是 32 维，却接受不同的监督。比较它们是否有用，应该在同一个动作任务里分别移除条件和表示，不能仅凭潜空间维度相同就认定二者重复。",
+        "sources": [
+          {
+            "label": "arXiv 2612.33052v1 · S3.SS2",
+            "url": "https://arxiv.org/html/2612.33052v1#S3.SS2"
+          },
+          {
+            "label": "arXiv 2612.33052v1 · A1.SS6",
+            "url": "https://arxiv.org/html/2612.33052v1#A1.SS6"
+          }
+        ]
+      },
+      {
+        "id": "reading-5",
+        "title": "推理时怎样从指令走到动作",
+        "body": "Qwen3-VL 结合指令和当前画面提供任务条件。变化预测头先估计场景变化，再由世界解码器预测未来的局部视觉特征。稠密预测器在相应空间位置融合当前特征、预测特征及二者的差异。动作分支用包含机器人状态和变化预测的查询读取这些位置，给出轨迹表示的预测均值。模型在生成动作前就有了一份关于中间运动的条件，无须在机械臂行动前取得真实末帧。",
+        "sources": [
+          {
+            "label": "arXiv 2612.33052v1 · S3.SS3",
+            "url": "https://arxiv.org/html/2612.33052v1#S3.SS3"
+          },
+          {
+            "label": "arXiv 2612.33052v1 · S3.F2",
+            "url": "https://arxiv.org/html/2612.33052v1#S3.F2"
+          }
+        ]
+      },
+      {
+        "id": "reading-6",
+        "title": "为什么最终还保留流匹配",
+        "body": "预测均值通过适配器加到含噪动作的嵌入中。动作专家另外接收语义、状态和视觉上下文，从噪声逐步生成动作块。同一块的生成过程固定预测上下文和轨迹条件。训练同时使用表示蒸馏、未来特征预测和条件流匹配，并分阶段允许动作损失回传到表示预测器。以 LIBERO 为例，附录把额外训练分为 2,000、8,000 和 15,000 步，三个阶段总共 25,000 步。",
+        "sources": [
+          {
+            "label": "arXiv 2612.33052v1 · S3.SS3",
+            "url": "https://arxiv.org/html/2612.33052v1#S3.SS3"
+          },
+          {
+            "label": "arXiv 2612.33052v1 · A1.SS7",
+            "url": "https://arxiv.org/html/2612.33052v1#A1.SS7"
+          },
+          {
+            "label": "arXiv 2612.33052v1 · A4.T7",
+            "url": "https://arxiv.org/html/2612.33052v1#A4.T7"
+          }
+        ]
+      },
+      {
+        "id": "reading-7",
+        "title": "先把额外训练时间配平",
+        "body": "两项模拟实验都从各自的 LaWAM 监督微调检查点开始。LIBERO 采用原始示范，一个多任务策略覆盖四套共四十项任务，每项五十次。教师在 1.2 秒片段上训练，策略的动作块则为 20 Hz 下八步。主表的 Spatial、Object、Goal、Long 依次为 99.8%、100%、98.8%、97.6%。把同样的额外训练预算交给 LaWAM 后，它达到 98.2%。饱和区间中更有意义的是这个预算配平后的差异。",
+        "sources": [
+          {
+            "label": "arXiv 2612.33052v1 · S4.SS1",
+            "url": "https://arxiv.org/html/2612.33052v1#S4.SS1"
+          },
+          {
+            "label": "arXiv 2612.33052v1 · S4.T1",
+            "url": "https://arxiv.org/html/2612.33052v1#S4.T1"
+          }
+        ]
+      },
+      {
+        "id": "reading-8",
+        "title": "把表示质量和成功率分开验证",
+        "body": "同任务中前五个近邻的重合比例从 61.18% 提至 63.77%，匹配上下文后的比例从 39.10% 提至 43.98%。邻域指标只检验编码是否忠实反映参照特征的关系。另看闭环结果，保持两条分支并去掉邻域约束后，精确均分由 99.05% 降至 98.00%。从动作教师的编码器和解码器同时移除场景条件，维持容量和训练预算后降至 96.20%。这些对照检验的是不同改动，各自差值不可相加。",
+        "sources": [
+          {
+            "label": "arXiv 2612.33052v1 · S4.T4.fig1",
+            "url": "https://arxiv.org/html/2612.33052v1#S4.T4.fig1"
+          },
+          {
+            "label": "arXiv 2612.33052v1 · S4.SS4",
+            "url": "https://arxiv.org/html/2612.33052v1#S4.SS4"
+          }
+        ]
+      },
+      {
+        "id": "reading-9",
+        "title": "容易误读的两组均值",
+        "body": "RoboTwin 的正文只展示十项任务，附录给出五十项完整记录。每项在干净与随机环境下各测一百次，报告 93.86% 和 90.92%。这两列分别反映不同评测条件。作者又用两个种子补测同一检查点，三次均值分别为 93.81% 和 90.86%。这种变化说明固定权重对评测随机性的敏感度，无法回答重新训练一次会怎样。LIBERO 主表的 99.1% 对应附录中未取整的 99.05%。",
+        "sources": [
+          {
+            "label": "arXiv 2612.33052v1 · S4.T2",
+            "url": "https://arxiv.org/html/2612.33052v1#S4.T2"
+          },
+          {
+            "label": "arXiv 2612.33052v1 · A3.T6",
+            "url": "https://arxiv.org/html/2612.33052v1#A3.T6"
+          },
+          {
+            "label": "arXiv 2612.33052v1 · A5.T14.fig1",
+            "url": "https://arxiv.org/html/2612.33052v1#A5.T14.fig1"
+          }
+        ]
+      },
+      {
+        "id": "reading-10",
+        "title": "少停顿能节省多少执行时间",
+        "body": "真机在 Franka 上做三种放置任务，每项收集三十条成功示范，特意改变绕行和接近方向，每种方法每项测试三十次。CLEAR 的等任务平均成功率为 68.9%，π0.5 为 54.4%。成功回合的平均物理执行时间从 165.0 秒降到 91.7 秒。这里包括停顿和纠偏，排除了超时和失败。若模型只完成容易的起点，这个时间也可能变短，因而应把它和成功率及任务构成放在一起看。",
+        "sources": [
+          {
+            "label": "arXiv 2612.33052v1 · S4.F3",
+            "url": "https://arxiv.org/html/2612.33052v1#S4.F3"
+          },
+          {
+            "label": "arXiv 2612.33052v1 · S4.T3.fig1",
+            "url": "https://arxiv.org/html/2612.33052v1#S4.T3.fig1"
+          },
+          {
+            "label": "arXiv 2612.33052v1 · A6.SS3",
+            "url": "https://arxiv.org/html/2612.33052v1#A6.SS3"
+          }
+        ]
+      },
+      {
+        "id": "reading-11",
+        "title": "复现前先区分两份训练记录",
+        "body": "作者公开了两套仿真策略和教师材料。模型卡明确指出，RoboTwin 发布记录中三个阶段为四千、一万六千和三万步，附录写八千、一万二千和三万步。动作教师选择的检查点也有一万步与五千步的差别。阶段总数相同并不保证优化轨迹相同。榜单沿用论文数字，发布包提供加载和复核依据。原始文件里不同模块路径可能指向同一块存储，核对模型体量时只计一次共享权重。部署时保留的动作解码器是为了匹配权重结构，实际动作由流匹配专家生成。",
+        "sources": [
+          {
+            "label": "arXiv 2612.33052v1 · A4.T7",
+            "url": "https://arxiv.org/html/2612.33052v1#A4.T7"
+          },
+          {
+            "label": "arXiv 2612.33052v1 · https://huggingface.co/Jason2Jason/CLEAR",
+            "url": "https://huggingface.co/Jason2Jason/CLEAR"
+          },
+          {
+            "label": "arXiv 2612.33052v1 · https://github.com/Jason2Wang07/CLEAR/blob/main/docs/training.md",
+            "url": "https://github.com/Jason2Wang07/CLEAR/blob/main/docs/training.md"
+          }
+        ]
+      }
+    ],
+    "coverage": {
+      "level": "deep",
+      "scope": "primary-methods-experiments",
+      "source": "https://arxiv.org/html/2612.33052v1"
+    },
+    "tables": [
+      {
+        "title": "真机的完成率与执行时间",
+        "columns": [
+          "策略",
+          "成功率 %",
+          "成功回合用时 s"
+        ],
+        "rows": [
+          [
+            "π0.5",
+            "54.4",
+            "165.0"
+          ],
+          [
+            "LaWAM",
+            "46.7",
+            "170.7"
+          ],
+          [
+            "CLEAR",
+            "68.9",
+            "91.7"
+          ]
+        ],
+        "locator": "表 3",
+        "caption": "三种任务等权。只在成功样本中计算执行时间。"
+      }
+    ],
+    "figures": [
+      {
+        "title": "图 2 的两阶段监督",
+        "url": "https://arxiv.org/html/2612.33052v1#S3.F2",
+        "caption": "先沿未来图像和示范动作找到教师，再沿当前观测与语言找到部署路径。注意两种表示相接的位置。"
+      }
+    ],
+    "benchmarkReview": {
+      "status": "extracted",
+      "checkedAt": "2026-12-27",
+      "note": "LIBERO 采用表 1 四套平均。RoboTwin 使用表 2 与表 6 的全部 50 项分列，未报告合并总分。训练使用合并示范，原文未明示两类数量。"
+    }
+  }
+}

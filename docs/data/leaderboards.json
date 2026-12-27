@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "updatedAt": "2026-12-27",
   "settingCount": 8,
-  "resultCount": 187,
+  "resultCount": 215,
   "settings": [
     {
       "id": "sr-libero",
@@ -64,6 +64,18 @@
         "paper-p312-libero",
         "paper-p313-libero",
         "paper-p316-libero",
+        "paper-p329-libero",
+        "paper-p330-libero",
+        "paper-p331-libero",
+        "paper-p334-libero",
+        "paper-p335-libero",
+        "paper-p338-libero",
+        "paper-p348-libero",
+        "paper-p352-libero",
+        "paper-p355-libero",
+        "paper-p366-libero",
+        "paper-p367-libero",
+        "paper-p369-libero",
         "patchwam-v1-libero-standard",
         "proact-v1-libero",
         "qwen-robotmanip-v2-libero",
@@ -82,7 +94,7 @@
         "wam-vla-libero",
         "xiaomi0-v2-libero"
       ],
-      "resultCount": 73
+      "resultCount": 87
     },
     {
       "id": "sr-robotwin",
@@ -118,6 +130,9 @@
         "paper-p263-robotwin",
         "paper-p308-robotwin",
         "paper-p316-robotwin",
+        "paper-p328-robotwin",
+        "paper-p336-robotwin",
+        "paper-p369-robotwin",
         "patchwam-v1-robotwin-full",
         "robotwin2-flashvla-v1-pi05-all",
         "robotwin2-selfwam-27500",
@@ -130,7 +145,7 @@
         "waim-twin",
         "wam-vla-robotwin"
       ],
-      "resultCount": 37
+      "resultCount": 42
     },
     {
       "id": "sr-robodojo",
@@ -159,6 +174,8 @@
         "paper-p227-robodojo",
         "paper-p302-robodojo",
         "paper-p308-robodojo",
+        "paper-p339-robodojo",
+        "paper-p354-robodojo",
         "pyrua-v2-robodojo-sim-author-sr",
         "robodojo-coap-v1-sim-sr",
         "robodojo-physevo-v1-sim-sr",
@@ -167,7 +184,7 @@
         "sla-v1-robodojo-sim-sr",
         "steer-s1-dojo-sr"
       ],
-      "resultCount": 17
+      "resultCount": 19
     },
     {
       "id": "sr-robocasa",
@@ -219,11 +236,12 @@
         "mimic-v2-simpler",
         "paper-p276-simplerenv",
         "paper-p302-simplerenv",
+        "paper-p363-simplerenv",
         "simpler-spatialvla-v1-widowx",
         "simpler-widowx-prts-v1",
         "simpler-widowx-rldx-v2"
       ],
-      "resultCount": 8
+      "resultCount": 9
     },
     {
       "id": "sr-rlbench",
@@ -301,11 +319,15 @@
         "paper-p312-libero-plus",
         "paper-p313-libero-plus",
         "paper-p316-libero-plus",
+        "paper-p329-libero-plus",
+        "paper-p335-libero-plus",
+        "paper-p338-libero-plus",
+        "paper-p355-libero-plus",
         "sla-v1-libero-plus",
         "waim-plus",
         "wam-vla-plus"
       ],
-      "resultCount": 25
+      "resultCount": 29
     },
     {
       "id": "sr-libero-pro",
@@ -331,9 +353,11 @@
         "paper-p282-libero-pro",
         "paper-p296-libero-pro",
         "paper-p308-libero-pro",
+        "paper-p338-libero-pro",
+        "paper-p355-libero-pro",
         "sana-robot-pro"
       ],
-      "resultCount": 10
+      "resultCount": 12
     }
   ],
   "results": [
@@ -422,6 +446,34 @@
       "rank": 3
     },
     {
+      "id": "r-paper-p338-libero-1",
+      "paperId": "p338",
+      "method": "AsyncRUA (SPAR-9B)",
+      "trackId": "paper-p338-libero",
+      "values": {
+        "SR": 99.3,
+        "Spatial": 99.8,
+        "Object": 100,
+        "Goal": 99.4,
+        "Long": 98
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-27",
+      "source": "https://arxiv.org/html/2612.35234v1#S4.T1",
+      "sourceVersion": "arXiv 2612.35234v1",
+      "locator": "Table 1 · AsyncRUA (SPAR-9B)",
+      "attribution": "author-reported",
+      "trainingData": "冻结已在 LIBERO 强化学习的 SPAR-9B 快速版，无额外训练",
+      "evaluationNotes": "异步配置，同步对照共享初始状态与时间预算。20 Hz 控制，最多 100 轮。附录表 6 核总回合与成功次数。",
+      "supersedes": "",
+      "methodId": "asyncruaspar9b",
+      "displayTier": "primary",
+      "sourceClass": "paper-reported",
+      "settingId": "sr-libero",
+      "sourceColumn": "Overall",
+      "rank": 4
+    },
+    {
       "id": "r-paper-p316-libero-1",
       "paperId": "p316",
       "method": "Genius-Holo",
@@ -447,7 +499,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Average",
-      "rank": 4
+      "rank": 5
     },
     {
       "id": "r-waim-libero-2",
@@ -475,7 +527,35 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Average",
-      "rank": 4
+      "rank": 5
+    },
+    {
+      "id": "r-paper-p348-libero-1",
+      "paperId": "p348",
+      "method": "CLEAR",
+      "trackId": "paper-p348-libero",
+      "values": {
+        "SR": 99.1,
+        "Spatial": 99.8,
+        "Object": 100,
+        "Goal": 98.8,
+        "Long": 97.6
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-27",
+      "source": "https://arxiv.org/html/2612.33052v1#S4.T1",
+      "sourceVersion": "arXiv 2612.33052v1",
+      "locator": "表 1 · CLEAR",
+      "attribution": "author-reported",
+      "trainingData": "LaWAM SFT，原始示范追加 25k 步",
+      "evaluationNotes": "四套各十项，每任务 50 次。主表按一位小数报告，附录主种子为 99.05%。",
+      "supersedes": "",
+      "methodId": "clear",
+      "displayTier": "primary",
+      "sourceClass": "paper-reported",
+      "settingId": "sr-libero",
+      "sourceColumn": "Average",
+      "rank": 7
     },
     {
       "id": "r-cosmos-latent-libero-2",
@@ -503,7 +583,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Average",
-      "rank": 6
+      "rank": 7
     },
     {
       "id": "r-qwen-robotmanip-v2-libero-base",
@@ -531,7 +611,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Average",
-      "rank": 6
+      "rank": 7
     },
     {
       "id": "r-paper-p302-libero-1",
@@ -559,7 +639,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Average",
-      "rank": 6
+      "rank": 7
     },
     {
       "id": "r-cot-wam-libero-2",
@@ -587,7 +667,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Average",
-      "rank": 9
+      "rank": 11
     },
     {
       "id": "r-drift-wam-libero-2",
@@ -615,7 +695,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Average",
-      "rank": 10
+      "rank": 12
     },
     {
       "id": "r-l1ft-libero-6",
@@ -643,7 +723,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Average",
-      "rank": 10
+      "rank": 12
     },
     {
       "id": "r-paper-p313-libero-1",
@@ -671,7 +751,35 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Average",
-      "rank": 12
+      "rank": 14
+    },
+    {
+      "id": "r-paper-p335-libero-1",
+      "paperId": "p335",
+      "method": "4DTac · flex-π",
+      "trackId": "paper-p335-libero",
+      "values": {
+        "SR": 98.7,
+        "Spatial": 99.0,
+        "Object": 99.8,
+        "Goal": 99.2,
+        "Long": 96.8
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-27",
+      "source": "https://arxiv.org/html/2612.36281v1#S4.T1",
+      "sourceVersion": "arXiv 2612.36281v1",
+      "locator": "Table 1 · 4DTac · flex-π",
+      "attribution": "author-reported",
+      "trainingData": "沿用 flex-π 起点，在 LIBERO 训练接触分支。",
+      "evaluationNotes": "四套件各 10 项，每项 50 个固定初态。在线估计伪触觉。",
+      "supersedes": "",
+      "methodId": "4dtacflexpi",
+      "displayTier": "primary",
+      "sourceClass": "paper-reported",
+      "settingId": "sr-libero",
+      "sourceColumn": "Average",
+      "rank": 15
     },
     {
       "id": "r-xiaomi0-v2-libero-xiaomi-robotics-0",
@@ -699,7 +807,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Average",
-      "rank": 13
+      "rank": 15
     },
     {
       "id": "r-paper-p235-libero-1",
@@ -727,7 +835,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Overall",
-      "rank": 14
+      "rank": 17
     },
     {
       "id": "r-adapt-m-rft-6",
@@ -755,7 +863,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Average",
-      "rank": 15
+      "rank": 18
     },
     {
       "id": "r-paper-p255-libero-4",
@@ -783,7 +891,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Overall",
-      "rank": 15
+      "rank": 18
     },
     {
       "id": "r-lawam-v1-libero-lawam",
@@ -811,7 +919,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Average",
-      "rank": 15
+      "rank": 18
     },
     {
       "id": "r-reopd-libero-9",
@@ -839,7 +947,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Average",
-      "rank": 15
+      "rank": 18
     },
     {
       "id": "r-libero-cosmos-3seeds-cosmos-policy",
@@ -867,7 +975,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Average",
-      "rank": 19
+      "rank": 22
     },
     {
       "id": "r-l1ft-libero-4",
@@ -895,7 +1003,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Average",
-      "rank": 19
+      "rank": 22
     },
     {
       "id": "r-w2vla-v1-libero-w2",
@@ -923,7 +1031,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Average",
-      "rank": 19
+      "rank": 22
     },
     {
       "id": "r-paper-p259-libero-1",
@@ -951,7 +1059,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Overall",
-      "rank": 22
+      "rank": 25
     },
     {
       "id": "r-geo-first-origin-7",
@@ -979,7 +1087,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Average",
-      "rank": 22
+      "rank": 25
     },
     {
       "id": "r-leanwam-libero",
@@ -1007,7 +1115,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Average",
-      "rank": 22
+      "rank": 25
     },
     {
       "id": "r-patchwam-v1-libero",
@@ -1035,7 +1143,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Average",
-      "rank": 22
+      "rank": 25
     },
     {
       "id": "r-proact-v1-libero-proact",
@@ -1063,7 +1171,35 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Average",
-      "rank": 22
+      "rank": 25
+    },
+    {
+      "id": "r-paper-p352-libero-1",
+      "paperId": "p352",
+      "method": "Solis",
+      "trackId": "paper-p352-libero",
+      "values": {
+        "SR": 98.4,
+        "Spatial": 98.2,
+        "Object": 99.2,
+        "Goal": 98.6,
+        "Long": 97.6
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-27",
+      "source": "https://arxiv.org/html/2612.30630v1#S4.T1",
+      "sourceVersion": "arXiv 2612.30630v1",
+      "locator": "Table 1 · Solis",
+      "attribution": "author-reported",
+      "trainingData": "跨机器人预训练，1,877 条示范微调",
+      "evaluationNotes": "联合生成，滚动更新每次十次前向。按摘要和表 1 的主要结果，每套 500 次。",
+      "supersedes": "",
+      "methodId": "solis",
+      "displayTier": "primary",
+      "sourceClass": "paper-reported",
+      "settingId": "sr-libero",
+      "sourceColumn": "Overall",
+      "rank": 25
     },
     {
       "id": "r-vladelta-v1-libero-full",
@@ -1091,7 +1227,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Average",
-      "rank": 22
+      "rank": 25
     },
     {
       "id": "r-foreact3d-v1-libero-ours",
@@ -1119,7 +1255,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Average",
-      "rank": 28
+      "rank": 32
     },
     {
       "id": "r-reopd-libero-8",
@@ -1147,7 +1283,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Average",
-      "rank": 28
+      "rank": 32
     },
     {
       "id": "r-paper-p282-libero-1",
@@ -1175,7 +1311,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Overall",
-      "rank": 30
+      "rank": 34
     },
     {
       "id": "r-lajepa-libero-11",
@@ -1203,7 +1339,35 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Average",
-      "rank": 30
+      "rank": 34
+    },
+    {
+      "id": "r-paper-p367-libero-1",
+      "paperId": "p367",
+      "method": "BAFR",
+      "trackId": "paper-p367-libero",
+      "values": {
+        "SR": 98.0,
+        "Spatial": null,
+        "Object": null,
+        "Goal": null,
+        "Long": null
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-27",
+      "source": "https://arxiv.org/html/2612.20995v1#S4.T1",
+      "sourceVersion": "arXiv 2612.20995v1",
+      "locator": "表 1 Orig · BAFR",
+      "attribution": "author-reported",
+      "trainingData": "官方 π0.5 全参数微调 25k 步，批量 64，正则系数 0.0007。",
+      "evaluationNotes": "取表 1 的 Orig 整体成功率，未列各套分数和重复种子。All Avg. 混合五项，未使用。",
+      "supersedes": "",
+      "methodId": "bafr",
+      "displayTier": "primary",
+      "sourceClass": "paper-reported",
+      "settingId": "sr-libero",
+      "sourceColumn": "Average",
+      "rank": 36
     },
     {
       "id": "r-paper-p288-libero-1",
@@ -1231,7 +1395,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Overall",
-      "rank": 32
+      "rank": 36
     },
     {
       "id": "r-libero-flashvla-v1-pi05-d0-flash",
@@ -1259,7 +1423,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Average",
-      "rank": 33
+      "rank": 38
     },
     {
       "id": "r-qwen-vla-v2-libero-instruct",
@@ -1287,7 +1451,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Average",
-      "rank": 33
+      "rank": 38
     },
     {
       "id": "r-thaw-v2-libero-distilled",
@@ -1315,7 +1479,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Average",
-      "rank": 33
+      "rank": 38
     },
     {
       "id": "r-effectvla-libero-3",
@@ -1343,7 +1507,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Average",
-      "rank": 36
+      "rank": 41
     },
     {
       "id": "r-paper-p236-libero-1",
@@ -1371,7 +1535,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Overall",
-      "rank": 36
+      "rank": 41
     },
     {
       "id": "r-libero-rldx-v2-rldx-1",
@@ -1399,7 +1563,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Average",
-      "rank": 36
+      "rank": 41
     },
     {
       "id": "r-paper-p263-libero-2",
@@ -1427,7 +1591,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Average",
-      "rank": 39
+      "rank": 44
     },
     {
       "id": "r-temporalflow-v1-libero-main",
@@ -1455,7 +1619,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Average",
-      "rank": 40
+      "rank": 45
     },
     {
       "id": "r-turbovla-v3-libero-ours",
@@ -1483,7 +1647,35 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Average",
-      "rank": 41
+      "rank": 46
+    },
+    {
+      "id": "r-paper-p369-libero-5",
+      "paperId": "p369",
+      "method": "AVATAR (FastWAM)",
+      "trackId": "paper-p369-libero",
+      "values": {
+        "SR": 97.5,
+        "Spatial": null,
+        "Object": null,
+        "Goal": null,
+        "Long": null
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-27",
+      "source": "https://arxiv.org/html/2612.20857v1#Sx5.T1",
+      "sourceVersion": "arXiv 2612.20857v1",
+      "locator": "表 1 · 三种策略的 AVATAR 行 · AVATAR (FastWAM)",
+      "attribution": "author-reported",
+      "trainingData": "沿用各策略发布权重，无标签校准。",
+      "evaluationNotes": "四个官方套件，每项 50 次，未分列各套件。",
+      "supersedes": "",
+      "methodId": "avatarfastwam",
+      "displayTier": "primary",
+      "sourceClass": "paper-reported",
+      "settingId": "sr-libero",
+      "sourceColumn": "Average",
+      "rank": 47
     },
     {
       "id": "r-paper-p255-libero-1",
@@ -1511,7 +1703,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Overall",
-      "rank": 42
+      "rank": 48
     },
     {
       "id": "r-vlatalker-v1-libero-talker",
@@ -1539,7 +1731,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Average",
-      "rank": 42
+      "rank": 48
     },
     {
       "id": "r-paper-p255-libero-7",
@@ -1567,7 +1759,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Overall",
-      "rank": 44
+      "rank": 50
     },
     {
       "id": "r-l1ft-libero-2",
@@ -1595,7 +1787,35 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Average",
-      "rank": 44
+      "rank": 50
+    },
+    {
+      "id": "r-paper-p329-libero-1",
+      "paperId": "p329",
+      "method": "Roll-JEPA + Aug.",
+      "trackId": "paper-p329-libero",
+      "values": {
+        "SR": 97.3,
+        "Spatial": 99.2,
+        "Object": 98.8,
+        "Goal": 98.4,
+        "Long": 92.8
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-27",
+      "source": "https://arxiv.org/html/2612.37438v1#S4.T1",
+      "sourceVersion": "arXiv 2612.37438v1",
+      "locator": "Table 1, Table 7 · Roll-JEPA + Aug.",
+      "attribution": "author-reported",
+      "trainingData": "四套任务联合训练，第 48 轮增强版",
+      "evaluationNotes": "每项 50 次，任务编号、腕部图和本体状态。表 1 给总值，表 7 同一增强行给四套分值。",
+      "supersedes": "",
+      "methodId": "rolljepaaug",
+      "displayTier": "primary",
+      "sourceClass": "paper-reported",
+      "settingId": "sr-libero",
+      "sourceColumn": "Overall",
+      "rank": 50
     },
     {
       "id": "r-w-wam-libero",
@@ -1623,7 +1843,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Overall",
-      "rank": 44
+      "rank": 50
     },
     {
       "id": "r-alignvla-libero-1",
@@ -1651,7 +1871,35 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Average",
-      "rank": 47
+      "rank": 54
+    },
+    {
+      "id": "r-paper-p369-libero-6",
+      "paperId": "p369",
+      "method": "AVATAR (ImageWAM)",
+      "trackId": "paper-p369-libero",
+      "values": {
+        "SR": 97.2,
+        "Spatial": null,
+        "Object": null,
+        "Goal": null,
+        "Long": null
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-27",
+      "source": "https://arxiv.org/html/2612.20857v1#Sx5.T1",
+      "sourceVersion": "arXiv 2612.20857v1",
+      "locator": "表 1 · 三种策略的 AVATAR 行 · AVATAR (ImageWAM)",
+      "attribution": "author-reported",
+      "trainingData": "沿用各策略发布权重，无标签校准。",
+      "evaluationNotes": "四个官方套件，每项 50 次，未分列各套件。",
+      "supersedes": "",
+      "methodId": "avatarimagewam",
+      "displayTier": "primary",
+      "sourceClass": "paper-reported",
+      "settingId": "sr-libero",
+      "sourceColumn": "Average",
+      "rank": 54
     },
     {
       "id": "r-dms-ieee-libero-oft-dms",
@@ -1679,7 +1927,35 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Average",
-      "rank": 47
+      "rank": 54
+    },
+    {
+      "id": "r-paper-p334-libero-1",
+      "paperId": "p334",
+      "method": "SLOVA",
+      "trackId": "paper-p334-libero",
+      "values": {
+        "SR": 97.2,
+        "Spatial": 97.5,
+        "Object": 99.7,
+        "Goal": 96.9,
+        "Long": 94.5
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-27",
+      "source": "https://arxiv.org/html/2612.36421v1#S4.T2",
+      "sourceVersion": "arXiv 2612.36421v1",
+      "locator": "表 II 与 IV-A2 第二段 · SLOVA · §IV-A2, para 2",
+      "attribution": "author-reported",
+      "trainingData": "行为克隆加视觉动作对齐，四个十任务套件训练 30k 步。",
+      "evaluationNotes": "表 II 三种子分项，IV-A2 报告四套总分。排除 LIBERO-90。",
+      "supersedes": "",
+      "methodId": "slova",
+      "displayTier": "primary",
+      "sourceClass": "paper-reported",
+      "settingId": "sr-libero",
+      "sourceColumn": "Average",
+      "rank": 54
     },
     {
       "id": "r-gwm-v1-libero-gwm",
@@ -1707,7 +1983,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Average",
-      "rank": 49
+      "rank": 58
     },
     {
       "id": "r-libero-oft-multi-view-openvla-oft",
@@ -1735,7 +2011,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Average",
-      "rank": 49
+      "rank": 58
     },
     {
       "id": "r-paper-p312-libero-1",
@@ -1763,7 +2039,35 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Average",
-      "rank": 49
+      "rank": 58
+    },
+    {
+      "id": "r-paper-p330-libero-1",
+      "paperId": "p330",
+      "method": "InfoGainVLA · OFT",
+      "trackId": "paper-p330-libero",
+      "values": {
+        "SR": 97.0,
+        "Spatial": 98.9,
+        "Object": 97.9,
+        "Goal": 97.6,
+        "Long": 93.7
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-27",
+      "source": "https://arxiv.org/html/2612.37219v1#S4.T1",
+      "sourceVersion": "arXiv 2612.37219v1",
+      "locator": "Table I · InfoGainVLA · OFT",
+      "attribution": "author-reported",
+      "trainingData": "冻结 OpenVLA-OFT，单独训练 128 词元预算的 AGTP。",
+      "evaluationNotes": "四套件各 500 回合，三个种子，每配置共 6,000 回合。RTX 5090。",
+      "supersedes": "",
+      "methodId": "infogainvlaoft",
+      "displayTier": "primary",
+      "sourceClass": "paper-reported",
+      "settingId": "sr-libero",
+      "sourceColumn": "Average",
+      "rank": 61
     },
     {
       "id": "r-paper-p256-libero-1",
@@ -1791,7 +2095,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Overall",
-      "rank": 52
+      "rank": 62
     },
     {
       "id": "r-simvla-2-libero-7",
@@ -1819,7 +2123,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Average",
-      "rank": 53
+      "rank": 63
     },
     {
       "id": "r-q-vla-libero",
@@ -1847,7 +2151,35 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Overall",
-      "rank": 54
+      "rank": 64
+    },
+    {
+      "id": "r-paper-p369-libero-4",
+      "paperId": "p369",
+      "method": "AVATAR (π0.5)",
+      "trackId": "paper-p369-libero",
+      "values": {
+        "SR": 96.2,
+        "Spatial": null,
+        "Object": null,
+        "Goal": null,
+        "Long": null
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-27",
+      "source": "https://arxiv.org/html/2612.20857v1#Sx5.T1",
+      "sourceVersion": "arXiv 2612.20857v1",
+      "locator": "表 1 · 三种策略的 AVATAR 行 · AVATAR (π0.5)",
+      "attribution": "author-reported",
+      "trainingData": "沿用各策略发布权重，无标签校准。",
+      "evaluationNotes": "四个官方套件，每项 50 次，未分列各套件。",
+      "supersedes": "",
+      "methodId": "avatarpi05",
+      "displayTier": "primary",
+      "sourceClass": "paper-reported",
+      "settingId": "sr-libero",
+      "sourceColumn": "Average",
+      "rank": 65
     },
     {
       "id": "r-fastvla-v1-libero",
@@ -1875,7 +2207,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Average",
-      "rank": 55
+      "rank": 66
     },
     {
       "id": "r-native-rua-libero-2",
@@ -1903,7 +2235,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Average",
-      "rank": 56
+      "rank": 67
     },
     {
       "id": "r-dms-ieee-libero-univla-dms",
@@ -1931,7 +2263,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Average",
-      "rank": 57
+      "rank": 68
     },
     {
       "id": "r-dms-ieee-libero-pi0-dms",
@@ -1959,7 +2291,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Average",
-      "rank": 58
+      "rank": 69
     },
     {
       "id": "r-directact-libero-2",
@@ -1987,7 +2319,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Average",
-      "rank": 59
+      "rank": 70
     },
     {
       "id": "r-paper-p244-libero-4",
@@ -2015,7 +2347,35 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Overall",
-      "rank": 60
+      "rank": 71
+    },
+    {
+      "id": "r-paper-p331-libero-1",
+      "paperId": "p331",
+      "method": "JEPA Dots 2",
+      "trackId": "paper-p331-libero",
+      "values": {
+        "SR": 92.25,
+        "Spatial": 96,
+        "Object": 98.5,
+        "Goal": 88.2,
+        "Long": 86.3
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-27",
+      "source": "https://arxiv.org/html/2612.36972v1#S4.T2",
+      "sourceVersion": "arXiv 2612.36972v1",
+      "locator": "Table 2 · JEPA Dots 2",
+      "attribution": "author-reported",
+      "trainingData": "每任务 45 条训练、5 条验证，单次训练第 59 轮",
+      "evaluationNotes": "同一模型，50 初始状态乘 2 评测种子，每套 1,000 次。每两条动作重新规划。",
+      "supersedes": "",
+      "methodId": "jepadots2",
+      "displayTier": "primary",
+      "sourceClass": "paper-reported",
+      "settingId": "sr-libero",
+      "sourceColumn": "Overall",
+      "rank": 72
     },
     {
       "id": "r-savla-v1-libero-savla",
@@ -2043,7 +2403,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Average",
-      "rank": 61
+      "rank": 73
     },
     {
       "id": "r-paper-p242-libero-1",
@@ -2071,7 +2431,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Overall",
-      "rank": 62
+      "rank": 74
     },
     {
       "id": "r-paper-p244-libero-1",
@@ -2099,7 +2459,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Overall",
-      "rank": 63
+      "rank": 75
     },
     {
       "id": "r-paper-p227-libero-1",
@@ -2127,7 +2487,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Overall",
-      "rank": 64
+      "rank": 76
     },
     {
       "id": "r-paper-p229-libero-1",
@@ -2155,7 +2515,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Overall",
-      "rank": 65
+      "rank": 77
     },
     {
       "id": "r-paper-p283-libero-1",
@@ -2183,7 +2543,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Average",
-      "rank": 66
+      "rank": 78
     },
     {
       "id": "r-paper-p286-libero-1",
@@ -2211,7 +2571,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Overall",
-      "rank": 67
+      "rank": 79
     },
     {
       "id": "r-paper-p276-libero-2",
@@ -2239,7 +2599,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Overall",
-      "rank": 68
+      "rank": 80
     },
     {
       "id": "r-libero-openvla-v3-singleview-cleaned-openvla",
@@ -2267,7 +2627,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Average",
-      "rank": 69
+      "rank": 81
     },
     {
       "id": "r-dms-ieee-libero-openvla-dms",
@@ -2295,7 +2655,35 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Average",
-      "rank": 69
+      "rank": 81
+    },
+    {
+      "id": "r-paper-p355-libero-1",
+      "paperId": "p355",
+      "method": "PEAR-Go",
+      "trackId": "paper-p355-libero",
+      "values": {
+        "SR": 76.5,
+        "Spatial": 80.0,
+        "Object": 98.2,
+        "Goal": 75.8,
+        "Long": 52.0
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-27",
+      "source": "https://arxiv.org/html/2612.29072v1#S3.T2",
+      "sourceVersion": "arXiv 2612.29072v1",
+      "locator": "Table 2 · PEAR-Go",
+      "attribution": "author-reported",
+      "trainingData": "Qwen3.8-27B 在 LIBERO 原子任务与完整任务上分三阶段强化学习，第三阶段第 101 步，保留完整历史。",
+      "evaluationNotes": "四套件各 10 项，每项 50 回，共 2,000 回。双相机和状态，完整历史。",
+      "supersedes": "",
+      "methodId": "peargo",
+      "displayTier": "primary",
+      "sourceClass": "paper-reported",
+      "settingId": "sr-libero",
+      "sourceColumn": "Average",
+      "rank": 81
     },
     {
       "id": "r-libero-infoentropy-v1-100-ours",
@@ -2323,7 +2711,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Average",
-      "rank": 71
+      "rank": 84
     },
     {
       "id": "r-dms-ieee-libero-octo-dms",
@@ -2351,7 +2739,35 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Average",
-      "rank": 72
+      "rank": 85
+    },
+    {
+      "id": "r-paper-p366-libero-1",
+      "paperId": "p366",
+      "method": "TurboRUA (RL)",
+      "trackId": "paper-p366-libero",
+      "values": {
+        "SR": 74.7,
+        "Spatial": 86,
+        "Object": 95.4,
+        "Goal": 66,
+        "Long": 51.2
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-27",
+      "source": "https://arxiv.org/html/2612.21840v1#S5.T1",
+      "sourceVersion": "arXiv 2612.21840v1",
+      "locator": "Table 1 · TurboRUA (RL)",
+      "attribution": "author-reported",
+      "trainingData": "教师、专家与学生轨迹监督后在线强化学习",
+      "evaluationNotes": "每项 50 个官方初态，每个回合闭环评测一次，无外接感知模型。",
+      "supersedes": "",
+      "methodId": "turboruarl",
+      "displayTier": "primary",
+      "sourceClass": "paper-reported",
+      "settingId": "sr-libero",
+      "sourceColumn": "Average",
+      "rank": 86
     },
     {
       "id": "r-paper-p268-libero-1",
@@ -2379,7 +2795,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Overall",
-      "rank": 73
+      "rank": 87
     },
     {
       "id": "r-democritus-full-6",
@@ -2694,6 +3110,32 @@
       "rank": 12
     },
     {
+      "id": "r-paper-p336-robotwin-1",
+      "paperId": "p336",
+      "method": "CausalCache",
+      "trackId": "paper-p336-robotwin",
+      "values": {
+        "SR": 91.9,
+        "Clean": 92.8,
+        "Random": 91.0
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-27",
+      "source": "https://arxiv.org/html/2612.36088v1#S4.T1",
+      "sourceVersion": "arXiv 2612.36088v1",
+      "locator": "表 1 · B230 · CausalCache",
+      "attribution": "author-reported",
+      "trainingData": "作者使用发布的 Fast-WAM，四任务 40 回合离线标定，无权重更新。",
+      "evaluationNotes": "50 项、两类场景、每项每类 10 回合，报告五次运行平均。采用摘要与图 1 的 B230。",
+      "supersedes": "",
+      "methodId": "causalcache",
+      "displayTier": "primary",
+      "sourceClass": "paper-reported",
+      "settingId": "sr-robotwin",
+      "sourceColumn": "Average",
+      "rank": 13
+    },
+    {
       "id": "r-paper-p308-robotwin-1",
       "paperId": "p308",
       "method": "HWM-0",
@@ -2717,7 +3159,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robotwin",
       "sourceColumn": "Average",
-      "rank": 13
+      "rank": 14
     },
     {
       "id": "r-kairos32-twin-3",
@@ -2743,7 +3185,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robotwin",
       "sourceColumn": "Average",
-      "rank": 14
+      "rank": 15
     },
     {
       "id": "r-l1ft-twin-2",
@@ -2769,7 +3211,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robotwin",
       "sourceColumn": "Average",
-      "rank": 14
+      "rank": 15
     },
     {
       "id": "r-lawam-v1-robotwin-lawam",
@@ -2795,7 +3237,33 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robotwin",
       "sourceColumn": "Average",
-      "rank": 16
+      "rank": 17
+    },
+    {
+      "id": "r-paper-p369-robotwin-3",
+      "paperId": "p369",
+      "method": "AVATAR (ImageWAM)",
+      "trackId": "paper-p369-robotwin",
+      "values": {
+        "SR": 91.2,
+        "Clean": null,
+        "Random": null
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-27",
+      "source": "https://arxiv.org/html/2612.20857v1#Sx5.T1",
+      "sourceVersion": "arXiv 2612.20857v1",
+      "locator": "表 1 · 三种策略的 AVATAR 行 · AVATAR (ImageWAM)",
+      "attribution": "author-reported",
+      "trainingData": "沿用各策略发布权重，无标签校准。",
+      "evaluationNotes": "50 项双臂任务，每项每环境 100 次，报告两环境均值，未分列训练来源。",
+      "supersedes": "",
+      "methodId": "avatarimagewam",
+      "displayTier": "primary",
+      "sourceClass": "paper-reported",
+      "settingId": "sr-robotwin",
+      "sourceColumn": "Average",
+      "rank": 18
     },
     {
       "id": "r-paper-p256-robotwin-3",
@@ -2821,7 +3289,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robotwin",
       "sourceColumn": "Average",
-      "rank": 17
+      "rank": 19
     },
     {
       "id": "r-directact-twin-3",
@@ -2847,7 +3315,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robotwin",
       "sourceColumn": "Average",
-      "rank": 18
+      "rank": 20
     },
     {
       "id": "r-simvla-2-twin-6",
@@ -2873,7 +3341,33 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robotwin",
       "sourceColumn": "Average",
-      "rank": 19
+      "rank": 21
+    },
+    {
+      "id": "r-paper-p328-robotwin-1",
+      "paperId": "p328",
+      "method": "WorldRUA",
+      "trackId": "paper-p328-robotwin",
+      "values": {
+        "SR": 90.6,
+        "Clean": 96.4,
+        "Random": 84.8
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-27",
+      "source": "https://arxiv.org/html/2612.38306v1#S4.T2",
+      "sourceVersion": "arXiv 2612.38306v1",
+      "locator": "Table 2 · WorldRUA",
+      "attribution": "author-reported",
+      "trainingData": "零样本，无机器人示范训练",
+      "evaluationNotes": "每任务每种环境 5 个固定种子，各 250 回合，限时 30 分钟。Opus 5.5 驱动，使用头部与腕部 RGB-D，超时计失败。",
+      "supersedes": "",
+      "methodId": "worldrua",
+      "displayTier": "primary",
+      "sourceClass": "paper-reported",
+      "settingId": "sr-robotwin",
+      "sourceColumn": "Average",
+      "rank": 21
     },
     {
       "id": "r-robotwin2-flashvla-v1-pi05-all-flash",
@@ -2899,7 +3393,33 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robotwin",
       "sourceColumn": "Average",
-      "rank": 20
+      "rank": 23
+    },
+    {
+      "id": "r-paper-p369-robotwin-2",
+      "paperId": "p369",
+      "method": "AVATAR (FastWAM)",
+      "trackId": "paper-p369-robotwin",
+      "values": {
+        "SR": 90.2,
+        "Clean": null,
+        "Random": null
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-27",
+      "source": "https://arxiv.org/html/2612.20857v1#Sx5.T1",
+      "sourceVersion": "arXiv 2612.20857v1",
+      "locator": "表 1 · 三种策略的 AVATAR 行 · AVATAR (FastWAM)",
+      "attribution": "author-reported",
+      "trainingData": "沿用各策略发布权重，无标签校准。",
+      "evaluationNotes": "50 项双臂任务，每项每环境 100 次，报告两环境均值，未分列训练来源。",
+      "supersedes": "",
+      "methodId": "avatarfastwam",
+      "displayTier": "primary",
+      "sourceClass": "paper-reported",
+      "settingId": "sr-robotwin",
+      "sourceColumn": "Average",
+      "rank": 24
     },
     {
       "id": "r-dexwac-twin-6",
@@ -2925,7 +3445,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robotwin",
       "sourceColumn": "Average",
-      "rank": 21
+      "rank": 24
     },
     {
       "id": "r-q-vla-robotwin",
@@ -2951,7 +3471,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robotwin",
       "sourceColumn": "Average",
-      "rank": 22
+      "rank": 26
     },
     {
       "id": "r-turbovla-v3-robotwin-mixed-ours",
@@ -2977,7 +3497,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robotwin",
       "sourceColumn": "Average",
-      "rank": 23
+      "rank": 27
     },
     {
       "id": "r-paper-p263-robotwin-1",
@@ -3003,7 +3523,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robotwin",
       "sourceColumn": "Average",
-      "rank": 24
+      "rank": 28
     },
     {
       "id": "r-sana-robot-twin-3",
@@ -3029,7 +3549,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robotwin",
       "sourceColumn": "Average",
-      "rank": 25
+      "rank": 29
     },
     {
       "id": "r-waim-twin-3",
@@ -3055,7 +3575,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robotwin",
       "sourceColumn": "Average",
-      "rank": 26
+      "rank": 30
     },
     {
       "id": "r-sla-v1-robotwin-ours",
@@ -3081,7 +3601,33 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robotwin",
       "sourceColumn": "Average",
-      "rank": 27
+      "rank": 31
+    },
+    {
+      "id": "r-paper-p369-robotwin-1",
+      "paperId": "p369",
+      "method": "AVATAR (π0.5)",
+      "trackId": "paper-p369-robotwin",
+      "values": {
+        "SR": 78.9,
+        "Clean": null,
+        "Random": null
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-27",
+      "source": "https://arxiv.org/html/2612.20857v1#Sx5.T1",
+      "sourceVersion": "arXiv 2612.20857v1",
+      "locator": "表 1 · 三种策略的 AVATAR 行 · AVATAR (π0.5)",
+      "attribution": "author-reported",
+      "trainingData": "沿用各策略发布权重，无标签校准。",
+      "evaluationNotes": "50 项双臂任务，每项每环境 100 次，报告两环境均值，未分列训练来源。",
+      "supersedes": "",
+      "methodId": "avatarpi05",
+      "displayTier": "primary",
+      "sourceClass": "paper-reported",
+      "settingId": "sr-robotwin",
+      "sourceColumn": "Average",
+      "rank": 32
     },
     {
       "id": "r-swiftwam-c2r-5",
@@ -3107,7 +3653,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robotwin",
       "sourceColumn": "Average",
-      "rank": 28
+      "rank": 33
     },
     {
       "id": "r-vigar-v1-robotwin-main",
@@ -3133,7 +3679,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robotwin",
       "sourceColumn": "Average",
-      "rank": 29
+      "rank": 34
     },
     {
       "id": "r-paper-p244-robotwin-6",
@@ -3159,7 +3705,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robotwin",
       "sourceColumn": "Average",
-      "rank": 30
+      "rank": 35
     },
     {
       "id": "r-origin0-robotwin",
@@ -3185,7 +3731,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robotwin",
       "sourceColumn": "Average",
-      "rank": 31
+      "rank": 36
     },
     {
       "id": "r-paper-p255-robotwin-10",
@@ -3211,7 +3757,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robotwin",
       "sourceColumn": "Average",
-      "rank": 32
+      "rank": 37
     },
     {
       "id": "r-native-rua-twin-3",
@@ -3237,7 +3783,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robotwin",
       "sourceColumn": "Average",
-      "rank": 33
+      "rank": 38
     },
     {
       "id": "r-paper-p255-robotwin-2",
@@ -3263,7 +3809,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robotwin",
       "sourceColumn": "Average",
-      "rank": 34
+      "rank": 39
     },
     {
       "id": "r-gam-v1-robotwin-ours",
@@ -3289,7 +3835,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robotwin",
       "sourceColumn": "Average",
-      "rank": 35
+      "rank": 40
     },
     {
       "id": "r-paper-p255-robotwin-5",
@@ -3315,7 +3861,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robotwin",
       "sourceColumn": "Average",
-      "rank": 36
+      "rank": 41
     },
     {
       "id": "r-paper-p255-robotwin-8",
@@ -3341,7 +3887,36 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robotwin",
       "sourceColumn": "Average",
-      "rank": 37
+      "rank": 42
+    },
+    {
+      "id": "r-paper-p354-robodojo-1",
+      "paperId": "p354",
+      "method": "HERON-WorldRUA-Preview",
+      "trackId": "paper-p354-robodojo",
+      "values": {
+        "SR": 74.44,
+        "Generalization": 62.5,
+        "Precision": 68.4,
+        "Long-Horizon": 65.97,
+        "Memory": 100,
+        "Open": 75.35
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-27",
+      "source": "https://arxiv.org/html/2612.29099v1#S4.T1",
+      "sourceVersion": "arXiv 2612.29099v1",
+      "locator": "Table 1 · HERON-WorldRUA-Preview",
+      "attribution": "author-reported",
+      "trainingData": "冻结模型，全部任务给出成功判据，非开放任务另有定性提示",
+      "evaluationNotes": "作者在官方容器本地评测，五维等权，含 Open。34 项非开放任务最多五条无数值提示。",
+      "supersedes": "",
+      "methodId": "heronworldruapreview",
+      "displayTier": "primary",
+      "sourceClass": "paper-reported",
+      "settingId": "sr-robodojo",
+      "sourceColumn": "Average",
+      "rank": 1
     },
     {
       "id": "r-coap-v1-robodojo-sim-sr",
@@ -3370,7 +3945,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robodojo",
       "sourceColumn": "Average",
-      "rank": 1
+      "rank": 2
     },
     {
       "id": "r-physevo-v1-robodojo-sim-sr",
@@ -3399,7 +3974,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robodojo",
       "sourceColumn": "Average",
-      "rank": 2
+      "rank": 3
     },
     {
       "id": "r-pyrua-v2-robodojo-author-sr",
@@ -3428,7 +4003,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robodojo",
       "sourceColumn": "Average",
-      "rank": 3
+      "rank": 4
     },
     {
       "id": "r-native-rua-dojo-sr-1",
@@ -3457,7 +4032,36 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robodojo",
       "sourceColumn": "Average",
-      "rank": 4
+      "rank": 5
+    },
+    {
+      "id": "r-paper-p339-robodojo-1",
+      "paperId": "p339",
+      "method": "HoloAgent-1 + HWM-0",
+      "trackId": "paper-p339-robodojo",
+      "values": {
+        "SR": 51.18,
+        "Generalization": 47,
+        "Precision": 39.75,
+        "Long-Horizon": 50.5,
+        "Memory": 78.67,
+        "Open": 40
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-27",
+      "source": "https://arxiv.org/html/2612.35204v1#S6.T4",
+      "sourceVersion": "arXiv 2612.35204v1",
+      "locator": "Table 4 · HoloAgent-1 + HWM-0",
+      "attribution": "author-reported",
+      "trainingData": "作者 HWM-0 策略与 HoloAgent-1 组合，完整 Agent+WAM 轨道",
+      "evaluationNotes": "仿真五个维度等权平均，包含 Open。仅取完整 2100 回合 SR。",
+      "supersedes": "",
+      "methodId": "holoagent1hwm0",
+      "displayTier": "primary",
+      "sourceClass": "paper-reported",
+      "settingId": "sr-robodojo",
+      "sourceColumn": "Average",
+      "rank": 6
     },
     {
       "id": "r-agent-on-guard-main-9",
@@ -3486,7 +4090,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robodojo",
       "sourceColumn": "Average",
-      "rank": 5
+      "rank": 7
     },
     {
       "id": "r-paper-p308-robodojo-2",
@@ -3515,7 +4119,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robodojo",
       "sourceColumn": "Average",
-      "rank": 6
+      "rank": 8
     },
     {
       "id": "r-steer-s1-dojo-sr-3",
@@ -3544,7 +4148,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robodojo",
       "sourceColumn": "Average",
-      "rank": 7
+      "rank": 9
     },
     {
       "id": "r-sana-robot-dojo-sr-3",
@@ -3573,7 +4177,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robodojo",
       "sourceColumn": "Average",
-      "rank": 8
+      "rank": 10
     },
     {
       "id": "r-sagevla-a2-dojo-sr-3",
@@ -3602,7 +4206,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robodojo",
       "sourceColumn": "Average",
-      "rank": 9
+      "rank": 11
     },
     {
       "id": "r-origin0-robodojo",
@@ -3631,7 +4235,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robodojo",
       "sourceColumn": "Overall",
-      "rank": 10
+      "rank": 12
     },
     {
       "id": "r-paper-p302-robodojo-4",
@@ -3660,7 +4264,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robodojo",
       "sourceColumn": "Average",
-      "rank": 11
+      "rank": 13
     },
     {
       "id": "r-atom05-wam-dojo-8",
@@ -3689,7 +4293,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robodojo",
       "sourceColumn": "Average",
-      "rank": 12
+      "rank": 14
     },
     {
       "id": "r-paper-p227-robodojo-3",
@@ -3718,7 +4322,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robodojo",
       "sourceColumn": "Overall",
-      "rank": 13
+      "rank": 15
     },
     {
       "id": "r-sla-v1-robodojo-sim-sr-ours",
@@ -3747,7 +4351,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robodojo",
       "sourceColumn": "Average",
-      "rank": 14
+      "rank": 16
     },
     {
       "id": "r-lend-hands-dojo-7",
@@ -3776,7 +4380,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robodojo",
       "sourceColumn": "Overall",
-      "rank": 15
+      "rank": 17
     },
     {
       "id": "r-gowam-dojo-sr-2",
@@ -3805,7 +4409,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robodojo",
       "sourceColumn": "Average",
-      "rank": 16
+      "rank": 18
     },
     {
       "id": "r-cosmos-latent-dojo-sr-2",
@@ -3834,7 +4438,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robodojo",
       "sourceColumn": "Average",
-      "rank": 17
+      "rank": 19
     },
     {
       "id": "r-kairos32-casa-1",
@@ -4369,6 +4973,34 @@
       "rank": 8
     },
     {
+      "id": "r-paper-p363-simplerenv-1",
+      "paperId": "p363",
+      "method": "TAM",
+      "trackId": "paper-p363-simplerenv",
+      "values": {
+        "SR": 32.3,
+        "Spoon": 29.2,
+        "Carrot": 79.2,
+        "Cube": 4.2,
+        "Eggplant": 16.7
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-27",
+      "source": "https://arxiv.org/html/2612.22942v1#S4.T4",
+      "sourceVersion": "arXiv 2612.22942v1",
+      "locator": "Table 4 · TAM",
+      "attribution": "author-reported",
+      "trainingData": "Franka FR3 合成示范，WidowX 零样本迁移。",
+      "evaluationNotes": "附录 H，官方种子四项各 24 回合。改写为训练指令模板，标定 RGB-D，初始观测预测 22 个开环关键帧。Cube 对应 Stack，取 Succ.。",
+      "supersedes": "",
+      "methodId": "tam",
+      "displayTier": "primary",
+      "sourceClass": "paper-reported",
+      "settingId": "sr-simplerenv",
+      "sourceColumn": "Average",
+      "rank": 9
+    },
+    {
       "paperId": "p013",
       "trackId": "rlbench-18-bridgepp-table1",
       "evidence": "checked",
@@ -4652,6 +5284,68 @@
       "rank": 1
     },
     {
+      "id": "r-paper-p335-libero-plus-2",
+      "paperId": "p335",
+      "method": "4DTac · flex-π",
+      "trackId": "paper-p335-libero-plus",
+      "values": {
+        "SR": 92.3,
+        "Camera": 91.7,
+        "Robot": 75.0,
+        "Language": 96.7,
+        "Light": 99.8,
+        "Background": 99.0,
+        "Noise": 99.4,
+        "Layout": 88.3
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-27",
+      "source": "https://arxiv.org/html/2612.36281v1#S4.T2",
+      "sourceVersion": "arXiv 2612.36281v1",
+      "locator": "Table 2 · 4DTac · flex-π",
+      "attribution": "author-reported",
+      "trainingData": "沿用 flex-π 起点，在 LIBERO 训练接触分支。",
+      "evaluationNotes": "同一检查点，七类 10,030 项按任务数加权。Noise 影响策略图像，未进入渲染器的 MoGe-3 输入。",
+      "supersedes": "",
+      "methodId": "4dtacflexpi",
+      "displayTier": "primary",
+      "sourceClass": "paper-reported",
+      "settingId": "sr-libero-plus",
+      "sourceColumn": "Overall",
+      "rank": 2
+    },
+    {
+      "id": "r-paper-p338-libero-plus-2",
+      "paperId": "p338",
+      "method": "AsyncRUA (SPAR-9B)",
+      "trackId": "paper-p338-libero-plus",
+      "values": {
+        "SR": 90.5,
+        "Camera": null,
+        "Robot": null,
+        "Language": null,
+        "Light": null,
+        "Background": null,
+        "Noise": null,
+        "Layout": null
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-27",
+      "source": "https://arxiv.org/html/2612.35234v1#S4.T1",
+      "sourceVersion": "arXiv 2612.35234v1",
+      "locator": "Table 1 · AsyncRUA (SPAR-9B)",
+      "attribution": "author-reported",
+      "trainingData": "冻结已在 LIBERO 强化学习的 SPAR-9B 快速版，无额外训练",
+      "evaluationNotes": "异步配置，同步对照共享初始状态与时间预算。20 Hz 控制，最多 100 轮。附录表 6 核总回合与成功次数。",
+      "supersedes": "",
+      "methodId": "asyncruaspar9b",
+      "displayTier": "primary",
+      "sourceClass": "paper-reported",
+      "settingId": "sr-libero-plus",
+      "sourceColumn": "Overall",
+      "rank": 3
+    },
+    {
       "id": "r-paper-p298-libero-plus-1",
       "paperId": "p298",
       "method": "PLATO · Wall-OSS",
@@ -4680,7 +5374,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero-plus",
       "sourceColumn": "Overall",
-      "rank": 2
+      "rank": 4
     },
     {
       "id": "r-paper-p302-libero-plus-3",
@@ -4711,7 +5405,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero-plus",
       "sourceColumn": "Average",
-      "rank": 3
+      "rank": 5
     },
     {
       "id": "r-sla-v1-libero-plus-ours",
@@ -4742,7 +5436,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero-plus",
       "sourceColumn": "Overall",
-      "rank": 4
+      "rank": 6
     },
     {
       "id": "r-waim-plus-3",
@@ -4773,7 +5467,38 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero-plus",
       "sourceColumn": "Average",
-      "rank": 5
+      "rank": 7
+    },
+    {
+      "id": "r-paper-p329-libero-plus-2",
+      "paperId": "p329",
+      "method": "Roll-JEPA + Aug.",
+      "trackId": "paper-p329-libero-plus",
+      "values": {
+        "SR": 86.1,
+        "Camera": 100,
+        "Robot": 67.2,
+        "Language": 100,
+        "Light": 94.1,
+        "Background": 61.3,
+        "Noise": 100,
+        "Layout": 73.5
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-27",
+      "source": "https://arxiv.org/html/2612.37438v1#S4.T1",
+      "sourceVersion": "arXiv 2612.37438v1",
+      "locator": "Table 1 · Roll-JEPA + Aug.",
+      "attribution": "author-reported",
+      "trainingData": "LIBERO 同一增强版，无扰动微调",
+      "evaluationNotes": "汇总 10,030 次试验。模型不使用被改动的语言和外部相机，注意两项输入差异。",
+      "supersedes": "",
+      "methodId": "rolljepaaug",
+      "displayTier": "primary",
+      "sourceClass": "paper-reported",
+      "settingId": "sr-libero-plus",
+      "sourceColumn": "Overall",
+      "rank": 8
     },
     {
       "id": "r-paper-p255-libero-plus-3",
@@ -4804,7 +5529,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero-plus",
       "sourceColumn": "Overall",
-      "rank": 6
+      "rank": 9
     },
     {
       "id": "r-paper-p316-libero-plus-3",
@@ -4835,7 +5560,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero-plus",
       "sourceColumn": "Average",
-      "rank": 7
+      "rank": 10
     },
     {
       "id": "r-leanwam-libero-plus",
@@ -4866,7 +5591,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero-plus",
       "sourceColumn": "Total",
-      "rank": 8
+      "rank": 11
     },
     {
       "id": "r-native-rua-plus-2",
@@ -4897,7 +5622,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero-plus",
       "sourceColumn": "Average",
-      "rank": 9
+      "rank": 12
     },
     {
       "id": "r-paper-p235-libero-plus-2",
@@ -4928,7 +5653,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero-plus",
       "sourceColumn": "Overall",
-      "rank": 10
+      "rank": 13
     },
     {
       "id": "r-paper-p265-libero-plus-1",
@@ -4959,7 +5684,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero-plus",
       "sourceColumn": "Overall",
-      "rank": 11
+      "rank": 14
     },
     {
       "id": "r-paper-p256-libero-plus-2",
@@ -4990,7 +5715,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero-plus",
       "sourceColumn": "Overall",
-      "rank": 12
+      "rank": 15
     },
     {
       "id": "r-geact-v1-libero-plus-ours",
@@ -5021,7 +5746,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero-plus",
       "sourceColumn": "Overall",
-      "rank": 13
+      "rank": 16
     },
     {
       "id": "r-paper-p244-libero-plus-5",
@@ -5052,7 +5777,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero-plus",
       "sourceColumn": "Overall",
-      "rank": 14
+      "rank": 17
     },
     {
       "id": "r-paper-p244-libero-plus-2",
@@ -5083,7 +5808,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero-plus",
       "sourceColumn": "Overall",
-      "rank": 15
+      "rank": 18
     },
     {
       "id": "r-paper-p313-libero-plus-2",
@@ -5114,7 +5839,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero-plus",
       "sourceColumn": "Average",
-      "rank": 16
+      "rank": 19
     },
     {
       "id": "r-fastvla-v1-libero-plus",
@@ -5145,7 +5870,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero-plus",
       "sourceColumn": "Average",
-      "rank": 17
+      "rank": 20
     },
     {
       "id": "r-paper-p282-libero-plus-2",
@@ -5176,7 +5901,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero-plus",
       "sourceColumn": "Overall",
-      "rank": 18
+      "rank": 21
     },
     {
       "id": "r-origin0-plus",
@@ -5207,7 +5932,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero-plus",
       "sourceColumn": "Overall",
-      "rank": 19
+      "rank": 22
     },
     {
       "id": "r-paper-p296-libero-plus-3",
@@ -5238,7 +5963,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero-plus",
       "sourceColumn": "Overall",
-      "rank": 20
+      "rank": 23
     },
     {
       "id": "r-paper-p255-libero-plus-6",
@@ -5269,7 +5994,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero-plus",
       "sourceColumn": "Overall",
-      "rank": 21
+      "rank": 24
     },
     {
       "id": "r-w-wam-plus",
@@ -5300,7 +6025,38 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero-plus",
       "sourceColumn": "Overall",
-      "rank": 22
+      "rank": 25
+    },
+    {
+      "id": "r-paper-p355-libero-plus-3",
+      "paperId": "p355",
+      "method": "PEAR-Go",
+      "trackId": "paper-p355-libero-plus",
+      "values": {
+        "SR": 64.8,
+        "Camera": 69.8,
+        "Robot": 42.9,
+        "Language": 70.3,
+        "Light": 71.5,
+        "Background": 73.2,
+        "Noise": 63.0,
+        "Layout": 67.2
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-27",
+      "source": "https://arxiv.org/html/2612.29072v1#A4.T11",
+      "sourceVersion": "arXiv 2612.29072v1",
+      "locator": "Table 11 · PEAR-Go",
+      "attribution": "author-reported",
+      "trainingData": "Qwen3.8-27B 在 LIBERO 原子任务与完整任务上分三阶段强化学习，第三阶段第 101 步，保留完整历史。",
+      "evaluationNotes": "七类扰动 10,030 项，每项一次，按样例汇总。Instruction 对应 Language。",
+      "supersedes": "",
+      "methodId": "peargo",
+      "displayTier": "primary",
+      "sourceClass": "paper-reported",
+      "settingId": "sr-libero-plus",
+      "sourceColumn": "Overall",
+      "rank": 26
     },
     {
       "id": "r-q-vla-plus",
@@ -5331,7 +6087,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero-plus",
       "sourceColumn": "Overall",
-      "rank": 23
+      "rank": 27
     },
     {
       "id": "r-paper-p312-libero-plus-2",
@@ -5362,7 +6118,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero-plus",
       "sourceColumn": "Average",
-      "rank": 24
+      "rank": 28
     },
     {
       "id": "r-paper-p296-libero-plus-1",
@@ -5393,7 +6149,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero-plus",
       "sourceColumn": "Overall",
-      "rank": 25
+      "rank": 29
     },
     {
       "id": "r-paper-p227-libero-pro-2",
@@ -5424,6 +6180,34 @@
       "rank": 1
     },
     {
+      "id": "r-paper-p338-libero-pro-3",
+      "paperId": "p338",
+      "method": "AsyncRUA (SPAR-9B)",
+      "trackId": "paper-p338-libero-pro",
+      "values": {
+        "SR": 79.4,
+        "Object": null,
+        "Position": null,
+        "Semantic": null,
+        "Task": null
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-27",
+      "source": "https://arxiv.org/html/2612.35234v1#S4.T1",
+      "sourceVersion": "arXiv 2612.35234v1",
+      "locator": "Table 1 · AsyncRUA (SPAR-9B)",
+      "attribution": "author-reported",
+      "trainingData": "冻结已在 LIBERO 强化学习的 SPAR-9B 快速版，无额外训练",
+      "evaluationNotes": "异步配置，同步对照共享初始状态与时间预算。20 Hz 控制，最多 100 轮。附录表 6 核总回合与成功次数。",
+      "supersedes": "",
+      "methodId": "asyncruaspar9b",
+      "displayTier": "primary",
+      "sourceClass": "paper-reported",
+      "settingId": "sr-libero-pro",
+      "sourceColumn": "Overall",
+      "rank": 2
+    },
+    {
       "id": "r-sana-robot-pro-1",
       "paperId": "p169",
       "method": "SANA-Robot-AR",
@@ -5449,7 +6233,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero-pro",
       "sourceColumn": "Average",
-      "rank": 2
+      "rank": 3
     },
     {
       "id": "r-paper-p308-libero-pro-4",
@@ -5477,7 +6261,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero-pro",
       "sourceColumn": "Average",
-      "rank": 3
+      "rank": 4
     },
     {
       "id": "r-paper-p268-libero-pro-2",
@@ -5505,7 +6289,35 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero-pro",
       "sourceColumn": "Overall",
-      "rank": 4
+      "rank": 5
+    },
+    {
+      "id": "r-paper-p355-libero-pro-2",
+      "paperId": "p355",
+      "method": "PEAR-Go",
+      "trackId": "paper-p355-libero-pro",
+      "values": {
+        "SR": 63.3,
+        "Object": 59.7,
+        "Position": 56.7,
+        "Semantic": 73.7,
+        "Task": 63.0
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-27",
+      "source": "https://arxiv.org/html/2612.29072v1#A4.T11",
+      "sourceVersion": "arXiv 2612.29072v1",
+      "locator": "Table 11 · PEAR-Go",
+      "attribution": "author-reported",
+      "trainingData": "Qwen3.8-27B 在 LIBERO 原子任务与完整任务上分三阶段强化学习，第三阶段第 101 步，保留完整历史。",
+      "evaluationNotes": "四类扰动各 2,000 回。Instruction 对应 Semantic，Object 表示外观变化。",
+      "supersedes": "",
+      "methodId": "peargo",
+      "displayTier": "primary",
+      "sourceClass": "paper-reported",
+      "settingId": "sr-libero-pro",
+      "sourceColumn": "Overall",
+      "rank": 6
     },
     {
       "id": "r-gam-v1-libero-pro-ours",
@@ -5533,7 +6345,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero-pro",
       "sourceColumn": "Average",
-      "rank": 5
+      "rank": 7
     },
     {
       "id": "r-paper-p296-libero-pro-4",
@@ -5561,7 +6373,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero-pro",
       "sourceColumn": "Overall",
-      "rank": 6
+      "rank": 8
     },
     {
       "id": "r-lend-hands-pro-7",
@@ -5589,7 +6401,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero-pro",
       "sourceColumn": "Average",
-      "rank": 7
+      "rank": 9
     },
     {
       "id": "r-paper-p282-libero-pro-3",
@@ -5617,7 +6429,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero-pro",
       "sourceColumn": "Overall",
-      "rank": 8
+      "rank": 10
     },
     {
       "id": "r-cot-wam-pro-2",
@@ -5645,7 +6457,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero-pro",
       "sourceColumn": "Average",
-      "rank": 9
+      "rank": 11
     },
     {
       "id": "r-paper-p296-libero-pro-2",
@@ -5673,7 +6485,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero-pro",
       "sourceColumn": "Overall",
-      "rank": 10
+      "rank": 12
     }
   ]
 }

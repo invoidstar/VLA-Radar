@@ -64,6 +64,3532 @@
   ],
   "papers": [
     {
+      "id": "p317",
+      "name": "MWMs",
+      "title": "Motion World Models for Robot Control",
+      "team": "Xiang Li, Yichi Zhang, Kanchana Ranasinghe et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-24",
+      "dateNote": "首次公开日期按 arXiv v1 记录。",
+      "collectionMonth": "2026-12",
+      "versionNote": "核对 arXiv 2612.41448v1 的方法、实验和结果边界。",
+      "topics": [
+        "world",
+        "spatial",
+        "action"
+      ],
+      "tags": [
+        "运动预测",
+        "多视角",
+        "光流",
+        "相对深度",
+        "动作离散化"
+      ],
+      "priority": "deep",
+      "contribution": "把不同视角下的外观、运动和相对深度拼在同一视频帧中训练生成器，再用其单次前向的特征驱动机器人。",
+      "findings": "CALVIN 上增强版第 16,000 步的三个种子平均完成 4.692 项，最佳一次 4.743 项。真机装满五个水果的次数从 0/10 提高到 4/10。",
+      "limitations": "运动和深度是训练目标，未验证米制几何精度。真机每项十次，双臂放锅只成功三次。",
+      "insight": "把表 2 的序列长度对照、附表 S16 的逐种子结果与图 7 的离线可视化分开读，才能看清联合预测带来了什么。",
+      "readingFocus": "图 2、表 1–4、表 6–8、附表 S4 与 S16",
+      "evidence": "checked",
+      "evidenceNote": "原表数值来自作者报告，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.41448v1"
+        },
+        {
+          "label": "论文原文",
+          "url": "https://arxiv.org/html/2612.41448v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.41448v1",
+      "arxiv": "2612.41448",
+      "doi": "",
+      "detailUrl": "data/details/p317.json?v=0986810a774776a1",
+      "resultUrl": null,
+      "noteStatus": "expanded",
+      "resources": {
+        "project": "https://lostxine.github.io/MWMs/",
+        "code": "https://github.com/LostXine/MWMs"
+      },
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p317.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-24",
+        "latestArxivVersion": "v1",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-27"
+      },
+      "codeStatus": "available"
+    },
+    {
+      "id": "p318",
+      "name": "GroundedRUA",
+      "title": "GroundedRUA: Local Physical Grounding for Long-Horizon Robot-Use Agents",
+      "team": "Yuanshuai Li, Yuping Yan, Yunqi Zhao et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-24",
+      "dateNote": "首次公开日期按 arXiv v1 记录。",
+      "collectionMonth": "2026-12",
+      "versionNote": "核对 arXiv 2612.41331v1 的方法、实验和结果边界。",
+      "topics": [
+        "action",
+        "spatial",
+        "evaluation"
+      ],
+      "tags": [
+        "移动操作",
+        "物理反馈",
+        "长程恢复",
+        "双臂协同"
+      ],
+      "priority": "deep",
+      "contribution": "将局部运动学预演、执行后的原因诊断和保护已完成动作的低层控制结合起来，分析控制器到位与物体效果的错位。",
+      "findings": "BEHAVIOR-1K 2026 百任务三个公开实例单次尝试成功率 70.7%，允许失败后独立重试一次为 78.0%。",
+      "limitations": "百任务不同系统的实例和推理配置有差异。配对消融仅二十个任务，实物为跨平台案例。",
+      "insight": "进度判断要分别观察执行器、物体以及已完成的子目标。只按控制器回执重试可能毁掉已完成的动作。",
+      "readingFocus": "先读表 3 的双向误差，再用表 2 和决策探针区分控制保护与诊断信息的贡献。",
+      "evidence": "checked",
+      "evidenceNote": "原表数值来自作者报告，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.41331v1"
+        },
+        {
+          "label": "论文原文",
+          "url": "https://arxiv.org/html/2612.41331v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.41331v1",
+      "arxiv": "2612.41331",
+      "doi": "",
+      "detailUrl": "data/details/p318.json?v=3f5051e1f22243d3",
+      "resultUrl": null,
+      "noteStatus": "expanded",
+      "resources": {},
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p318.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-24",
+        "latestArxivVersion": "v1",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "p319",
+      "name": "RUA-Forget",
+      "title": "When Should Robot-Use Agents Forget?",
+      "team": "Yi Zhang, Linseng Zhang, Xiqiao Xiong et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-24",
+      "dateNote": "首次公开日期按 arXiv v1 记录。",
+      "collectionMonth": "2026-12",
+      "versionNote": "核对 arXiv 2612.41181v1 的方法、实验和结果边界。",
+      "topics": [
+        "memory",
+        "action",
+        "evaluation"
+      ],
+      "tags": [
+        "上下文记忆",
+        "滑落恢复",
+        "闭环干预",
+        "反事实评测"
+      ],
+      "priority": "deep",
+      "contribution": "在同一次确认抓取后分别安排滑落和正常搬运，并交叉保留或清空对话，检验物理状态改变会怎样改变记忆的作用。",
+      "findings": "Fast-RUA 4B-RL 在 140 条预定滑落轨迹上的完成率从 12.1% 提高到 64.3%，300 条对照轨迹从 79.7% 变为 79.3%。",
+      "limitations": "仅纳入满足抓取条件的轨迹前段，检查与推理期间仿真暂停。每回合最多清理一次，无法直接估计真机连续故障的处理能力。",
+      "insight": "用抓取成功时的同一物体作为参照，可以把是否需要打断当前动作与是否需要保存任务进度分开决定。",
+      "readingFocus": "表一先算条件效应，表八再看纠错窗口，最后对照表十的分母与正常任务代价。",
+      "evidence": "checked",
+      "evidenceNote": "原表数值来自作者报告，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.41181v1"
+        },
+        {
+          "label": "论文原文",
+          "url": "https://arxiv.org/html/2612.41181v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.41181v1",
+      "arxiv": "2612.41181",
+      "doi": "",
+      "detailUrl": "data/details/p319.json?v=d05f1e8c1d4fc191",
+      "resultUrl": null,
+      "noteStatus": "expanded",
+      "resources": {},
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p319.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-24",
+        "latestArxivVersion": "v1",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "p320",
+      "name": "EmbodiedPerf",
+      "title": "From Policies to Systems: Characterizing and Optimizing Embodied AI Execution with EmbodiedPerf",
+      "team": "Yichong Zhang, Jiayi Qian, Yanxiang Zhu et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-24",
+      "dateNote": "首次公开日期按 arXiv v1 记录。",
+      "collectionMonth": "2026-12",
+      "versionNote": "核对 arXiv 2612.40954v1 的方法、实验和结果边界。",
+      "topics": [
+        "efficiency",
+        "evaluation",
+        "action"
+      ],
+      "tags": [
+        "边缘部署",
+        "任务级延迟",
+        "共享计算",
+        "周期控制"
+      ],
+      "priority": "deep",
+      "contribution": "记录策略调用、执行回合和设备资源的时间边界，将单次推理成本、整项任务耗时与底层控制能否按时完成分别评估。",
+      "findings": "在 H100 的 RoboTwin 回放中，TurboVLA 单次请求为 29.7 毫秒，整任务仍需 60.74 秒。调整共享设备的调度后，受扰落地仿真从五十次中成功二十八次提高至四十七次。",
+      "limitations": "节奏回放不会让模型延迟改变后续观测。服务器和两种边缘板卡的能耗采样范围也不一致。",
+      "insight": "当动作执行占大部分时间时，缩短动作路径和控制等待可能比进一步缩短一次前向更重要。",
+      "readingFocus": "对照表 3 的调用次数、表 7 的尾延迟与表 8 的跳过次数，检查速度改进有没有牺牲工作量。",
+      "evidence": "checked",
+      "evidenceNote": "原表数值来自作者报告，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.40954v1"
+        },
+        {
+          "label": "论文原文",
+          "url": "https://arxiv.org/html/2612.40954v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.40954v1",
+      "arxiv": "2612.40954",
+      "doi": "",
+      "detailUrl": "data/details/p320.json?v=565b0177fcd77f12",
+      "resultUrl": null,
+      "noteStatus": "expanded",
+      "resources": {
+        "project": "https://wan-research-group.github.io/EmbodiedPerf/",
+        "code": "https://github.com/wan-research-group/EmbodiedPerf"
+      },
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p320.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-24",
+        "latestArxivVersion": "v1",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-27"
+      },
+      "codeStatus": "available"
+    },
+    {
+      "id": "p321",
+      "name": "JASPER",
+      "title": "JASPER: Joint Action-State Prediction with Embedding Regularization",
+      "team": "Akash Karnatak, Abhishek Parmar, Anurag Maurya",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-24",
+      "dateNote": "首次公开日期按 arXiv v1 记录。",
+      "collectionMonth": "2026-12",
+      "versionNote": "核对 arXiv 2612.40588v1 的方法、实验和结果边界。",
+      "topics": [
+        "world",
+        "action",
+        "pretraining"
+      ],
+      "tags": [
+        "单向注意力",
+        "联合去噪",
+        "特征退化",
+        "无动作标注"
+      ],
+      "priority": "deep",
+      "contribution": "未来特征仅从视觉历史中生成，动作在去噪过程中读取它。重设未来速度损失与输入梯度，保留端到端学习。",
+      "findings": "四十项任务平均成功率 36.1%，屏蔽未来为 35.1%。只有五十条动作标注时，挂工具任务加入无标注视频从 20.0% 升到 48.9%。",
+      "limitations": "总体均值受三十五项动态操作任务主导。少标注实验使用同任务完整示范中的画面，不能直接外推到网上任意视频。",
+      "insight": "用掩码对照区分未来作为训练目标与控制输入的作用，再看推理时打乱未来是否仍能完成操作。",
+      "readingFocus": "公式 2–5、表 1–4、§4.3",
+      "evidence": "checked",
+      "evidenceNote": "原表数值来自作者报告，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.40588v1"
+        },
+        {
+          "label": "论文原文",
+          "url": "https://arxiv.org/html/2612.40588v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.40588v1",
+      "arxiv": "2612.40588",
+      "doi": "",
+      "detailUrl": "data/details/p321.json?v=c127649394356ea4",
+      "resultUrl": null,
+      "noteStatus": "expanded",
+      "resources": {},
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p321.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-24",
+        "latestArxivVersion": "v1",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "p322",
+      "name": "L2WM",
+      "title": "The Geometry of Action-Induced Change in World Models",
+      "team": "Yupu Yao, Lu Cheng",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-23",
+      "dateNote": "首次公开日期按 arXiv v1 记录。",
+      "collectionMonth": "2026-12",
+      "versionNote": "核对 arXiv 2612.39633v1 的方法、实验和结果边界。",
+      "topics": [
+        "world",
+        "action",
+        "efficiency"
+      ],
+      "tags": [
+        "局部低秩",
+        "视觉规划",
+        "潜变量预测",
+        "状态转移"
+      ],
+      "priority": "deep",
+      "contribution": "用完整向量保留状态，让动作只在随历史变化的低维子空间内更新这个向量。",
+      "findings": "四任务闭环规划平均成功率 93.3%，从缓存表征开始每次搜索用时 59.3 毫秒。",
+      "limitations": "高维状态的收益集中于接触任务，求解计时排除了图像编码与仿真交互。",
+      "insight": "在相同权重下固定更新方向再恢复步长，可以观察方向变化对动作选择的贡献。",
+      "readingFocus": "表 1–4、表 6、公式 6、附录 F",
+      "evidence": "checked",
+      "evidenceNote": "原表数值来自作者报告，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.39633v1"
+        },
+        {
+          "label": "论文原文",
+          "url": "https://arxiv.org/html/2612.39633v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.39633v1",
+      "arxiv": "2612.39633",
+      "doi": "",
+      "detailUrl": "data/details/p322.json?v=c4f06c63d7f1b43b",
+      "resultUrl": null,
+      "noteStatus": "expanded",
+      "resources": {},
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p322.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-23",
+        "latestArxivVersion": "v1",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "p323",
+      "name": "MV-JEPA",
+      "title": "MV-JEPA: A World Model for Planning across Observation Conditions",
+      "team": "Kaibo Xiang, Qingfeng Liu",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-23",
+      "dateNote": "首次公开日期按 arXiv v1 记录。",
+      "collectionMonth": "2026-12",
+      "versionNote": "核对 arXiv 2612.39254v1 的方法、实验和结果边界。",
+      "topics": [
+        "world",
+        "spatial",
+        "evaluation"
+      ],
+      "tags": [
+        "跨视角监督",
+        "目标图像",
+        "潜空间规划",
+        "条件错配"
+      ],
+      "priority": "deep",
+      "contribution": "训练时让每个视角的状态转移预测同时匹配所有同步视角的下一时刻，测试时只需当前一张图与目标图。",
+      "findings": "跨条件规划的十八组配置中，相比同视角监督全部胜出，平均提高 28.00 个百分点；与显式对齐相比提高 7.44 个百分点。",
+      "limitations": "主要实验仅涉及训练见过的条件和精确同步仿真，三视角扩展只有一个训练种子。",
+      "insight": "将跨视角目标分解成共识预测与视角间对齐，可以理解为何增加相同视角的样本数无法提供等价监督。",
+      "readingFocus": "图 2、公式 1–3、表 1–4、§7",
+      "evidence": "checked",
+      "evidenceNote": "原表数值来自作者报告，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.39254v1"
+        },
+        {
+          "label": "论文原文",
+          "url": "https://arxiv.org/html/2612.39254v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.39254v1",
+      "arxiv": "2612.39254",
+      "doi": "",
+      "detailUrl": "data/details/p323.json?v=ed81d25c19b335e5",
+      "resultUrl": null,
+      "noteStatus": "expanded",
+      "resources": {
+        "code": "https://github.com/Qingfeng-Liu/MV-JEPA"
+      },
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p323.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-23",
+        "latestArxivVersion": "v1",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-27"
+      },
+      "codeStatus": "available"
+    },
+    {
+      "id": "p324",
+      "name": "DreamTamer",
+      "title": "DreamTamer: From Lucky Samples to Reliable Futures in Action Conditioned World Models",
+      "team": "Haobo Li, Yanhong Zeng, Zeyu Lou et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v2 预印本",
+      "firstPublished": "2026-12-23",
+      "dateNote": "首次公开日期按 arXiv v1 记录。",
+      "collectionMonth": "2026-12",
+      "versionNote": "笔记引用 arXiv 2612.39173v1，另核 12 月 24 日 v2 的主结果。",
+      "topics": [
+        "world",
+        "evaluation",
+        "pretraining"
+      ],
+      "tags": [
+        "动作条件生成",
+        "分支采样",
+        "运动奖励",
+        "可靠性"
+      ],
+      "priority": "deep",
+      "contribution": "在不同去噪步单独注入随机性，定位哪些步骤改变动作后果。用运动误差与组内低分惩罚训练更稳定的世界模型。",
+      "findings": "真实轨迹回放中，生成结果与真实结局的一致率为 83.2%，同一条件四次预测全对的比例为 78.9%。",
+      "limitations": "比较使用视觉语言裁判和有限的四次采样。真实轨迹的动作已给定，不能用结局预测精度替代新策略实机成功率。",
+      "insight": "同读表 2 的均值与最差样本、表 5 的一致率与全对率，注意稳定地生成错误结局同样会带来高一致性。",
+      "readingFocus": "图 2–4、图 7、公式 5–8、表 2–5",
+      "evidence": "checked",
+      "evidenceNote": "原表数值来自作者报告，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.39173v1"
+        },
+        {
+          "label": "论文原文",
+          "url": "https://arxiv.org/html/2612.39173v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.39173v1",
+      "arxiv": "2612.39173",
+      "doi": "",
+      "detailUrl": "data/details/p324.json?v=e74d55834feedefa",
+      "resultUrl": null,
+      "noteStatus": "expanded",
+      "resources": {
+        "project": "https://robbyant-research.github.io/DreamTamer-projpage/",
+        "code": "https://github.com/robbyant-research/DreamTamer"
+      },
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p324.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-23",
+        "latestArxivVersion": "v2",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-27"
+      },
+      "codeStatus": "available"
+    },
+    {
+      "id": "p325",
+      "name": "SunyaWM",
+      "title": "SunyaWM: Dissolving Platonic Forms into Co-Arising State-Action Flow",
+      "team": "Taekhyun Park, Minseop Kim, Sunghyun Sim et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-23",
+      "dateNote": "首次公开日期按 arXiv v1 记录。",
+      "collectionMonth": "2026-12",
+      "versionNote": "核对 arXiv 2612.38982v1 的方法、实验和结果边界。",
+      "topics": [
+        "world",
+        "action",
+        "evaluation"
+      ],
+      "tags": [
+        "联合补全",
+        "自验证规划",
+        "动作相位",
+        "表示诊断"
+      ],
+      "priority": "deep",
+      "contribution": "在同一序列内联合补全状态和动作，先从起点与目标采样轨迹，再固定候选动作预测后果。",
+      "findings": "无剩余时长提示时七组设置平均成功率为 90.8%，每个环境只保留一个设置后为 89.3%。",
+      "limitations": "抽屉清理的成功率为 47.3%，共享权重的验证器可能重复提案模型的误差。",
+      "insight": "测量状态坐标的线性可读性之外，还需要检验编码能否区分候选动作的后果。",
+      "readingFocus": "图 8、公式 5–6、表 5、11、17、20",
+      "evidence": "checked",
+      "evidenceNote": "原表数值来自作者报告，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.38982v1"
+        },
+        {
+          "label": "论文原文",
+          "url": "https://arxiv.org/html/2612.38982v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.38982v1",
+      "arxiv": "2612.38982",
+      "doi": "",
+      "detailUrl": "data/details/p325.json?v=26bb85b0c68f7631",
+      "resultUrl": null,
+      "noteStatus": "expanded",
+      "resources": {
+        "code": "https://github.com/Thrillcrazyer/SunyaWM"
+      },
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p325.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-23",
+        "latestArxivVersion": "v1",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-27"
+      },
+      "codeStatus": "available"
+    },
+    {
+      "id": "p326",
+      "name": "RoboWeave",
+      "title": "RoboWeave: A Probabilistic Neural Skill Graph for Continual Decoupled Manipulation",
+      "team": "Zihao Li, Xihe Shao, Zihan Liu et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-23",
+      "dateNote": "首次公开日期按 arXiv v1 记录。",
+      "collectionMonth": "2026-12",
+      "versionNote": "核对 arXiv 2612.38929v1 的方法、实验和结果边界。",
+      "topics": [
+        "memory",
+        "action"
+      ],
+      "tags": [
+        "技能图",
+        "持续学习",
+        "策略切换"
+      ],
+      "priority": "deep",
+      "contribution": "将冻结的控制技能封装成带条件的图节点，在自然结束点由本地模型选择后续动作，使用局部记忆及离线修图保护原有行为。",
+      "findings": "RoboCasa365 十五项任务的六十个配对起点上，按边界选择为 66.7%，只在开始选择为 58.3%，差异未达到显著。",
+      "limitations": "技能交接救回与损失各三例，归档决策不变无法保证所有新布局都成功。三项实机各记录一次完成轨迹。",
+      "insight": "应把继续执行当前策略、真正交给另一技能和起始选对策略分开统计，才能找到组合收益来自哪里。",
+      "readingFocus": "图 2 看信息流，表 I 看配对差异，表 II 分清记忆和留出集，表 III 区分完成时间与成功率。",
+      "evidence": "checked",
+      "evidenceNote": "原表数值来自作者报告，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.38929v1"
+        },
+        {
+          "label": "论文原文",
+          "url": "https://arxiv.org/html/2612.38929v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.38929v1",
+      "arxiv": "2612.38929",
+      "doi": "",
+      "detailUrl": "data/details/p326.json?v=92ca6d5be2c4ee18",
+      "resultUrl": null,
+      "noteStatus": "expanded",
+      "resources": {},
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p326.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-23",
+        "latestArxivVersion": "v1",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "p327",
+      "name": "JevBot",
+      "title": "JevBot: Embodied Decision Models as Efficient Robot-Use Agents",
+      "team": "Tianshan Zhang, Arsh Chawla, Akira Zhao et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-23",
+      "dateNote": "首次公开日期按 arXiv v1 记录。",
+      "collectionMonth": "2026-12",
+      "versionNote": "核对 arXiv 2612.38446v1 的方法、实验和结果边界。",
+      "topics": [
+        "action",
+        "efficiency",
+        "evaluation"
+      ],
+      "tags": [
+        "机器人工具调用",
+        "关键帧",
+        "决策模型",
+        "强化学习"
+      ],
+      "priority": "deep",
+      "contribution": "将每轮机械臂决策写成八个并行分类问题，外部规划器负责把绝对位姿转换为运动。",
+      "findings": "RLBench 十八项四次评测平均 59.1%，单张 A800 上一次决策中位耗时 0.331 秒。",
+      "limitations": "每任务用一千条示范，另有在线强化学习。真机测试前做过目标机器人数字孪生适配。",
+      "insight": "绝对目标可以缩短决策链，但粗网格会直接损失可达轨迹，离线分类准确率也可能与任务成功反向变化。",
+      "readingFocus": "把表 2 的决策次数、表 3 的回放上限与表 6 的单轮计时分开读。",
+      "evidence": "checked",
+      "evidenceNote": "原表数值来自作者报告，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.38446v1"
+        },
+        {
+          "label": "论文原文",
+          "url": "https://arxiv.org/html/2612.38446v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.38446v1",
+      "arxiv": "2612.38446",
+      "doi": "",
+      "detailUrl": "data/details/p327.json?v=e839c03787869f5e",
+      "resultUrl": null,
+      "noteStatus": "expanded",
+      "resources": {
+        "code": "https://github.com/AIGeeksGroup/JevBot"
+      },
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p327.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-23",
+        "latestArxivVersion": "v1",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-27"
+      },
+      "codeStatus": "available"
+    },
+    {
+      "id": "p328",
+      "name": "WorldRUA",
+      "title": "WorldRUA: Zero-Shot Robot-Use Agents with a Built-in World Model",
+      "team": "Guangyang Wu, Zhibin Qin, Wenting Luan et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-23",
+      "dateNote": "首次公开日期按 arXiv v1 记录。",
+      "collectionMonth": "2026-12",
+      "versionNote": "核对 arXiv 2612.38306v1 的方法、实验和结果边界。",
+      "topics": [
+        "world",
+        "spatial",
+        "memory",
+        "evaluation"
+      ],
+      "tags": [
+        "机器人智能体",
+        "主动感知",
+        "几何建模",
+        "场景记忆"
+      ],
+      "priority": "deep",
+      "contribution": "给语言智能体提供可预演程序的场景几何模型，由通行余量和观测误差决定何时需要移动相机。",
+      "findings": "原文表 2 的五十项双臂任务平均成功率 90.6%，清洁环境 96.4%，随机环境 84.8%。",
+      "limitations": "每任务每环境五次，允许单回合三十分钟。实物实验每类仅四次，模型配置与比较对象并不完全相同。",
+      "insight": "先约束运动必经区域的几何精度，可以把一部分试错转移到机器人实际运动之前。",
+      "readingFocus": "对比表 7 的程序与动作两种分母，再读表 10 的真实移动步数代价。",
+      "evidence": "checked",
+      "evidenceNote": "原表数值来自作者报告，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.38306v1"
+        },
+        {
+          "label": "论文原文",
+          "url": "https://arxiv.org/html/2612.38306v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.38306v1",
+      "arxiv": "2612.38306",
+      "doi": "",
+      "detailUrl": "data/details/p328.json?v=e4d58c52ae828f3c",
+      "resultUrl": "data/paper-results/p328.51c175636114a049.json",
+      "noteStatus": "expanded",
+      "resources": {
+        "project": "https://wuro-ai.github.io/WorldRUA/",
+        "code": "https://github.com/WURO-AI/WorldRUA"
+      },
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p328.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-23",
+        "latestArxivVersion": "v1",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-27"
+      },
+      "codeStatus": "available"
+    },
+    {
+      "id": "p329",
+      "name": "Roll-JEPA",
+      "title": "Roll-JEPA: Compressing the World Without Losing Control",
+      "team": "Fan Yang, Yuting Su, Yuncheng You et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v2 预印本",
+      "firstPublished": "2026-12-22",
+      "dateNote": "首次公开日期按 arXiv v1 记录。",
+      "collectionMonth": "2026-12",
+      "versionNote": "笔记与基准引用 arXiv 2612.37438v1。比对 12 月 23 日 v2，主表成绩相同。",
+      "topics": [
+        "world",
+        "efficiency",
+        "action"
+      ],
+      "tags": [
+        "潜变量预测",
+        "任务编号",
+        "梯度路径",
+        "表征压缩",
+        "动作分块"
+      ],
+      "priority": "deep",
+      "contribution": "用共享编码器处理当前和未来观察，以专家动作驱动递归预测，两端同时学习动作。推理时可移除未来预测器。",
+      "findings": "增强版在 LIBERO 为 97.3%，原权重直接测 LIBERO-Plus 为 86.1%。混合训练双臂任务在两类场景为 86.3% 和 83.7%。",
+      "limitations": "输入使用任务编号，LIBERO 只看腕部相机。改变外部视角或语言不会直接改变策略收到的输入。",
+      "insight": "读表 7 时先对比相同训练轮次下三种梯度路径，再用表 9 判断压缩后的表征是否真的被动作网络利用。",
+      "readingFocus": "公式 1–6，表 1、3、6–9 与附表 14",
+      "evidence": "checked",
+      "evidenceNote": "原表数值来自作者报告，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.37438v1"
+        },
+        {
+          "label": "论文原文",
+          "url": "https://arxiv.org/html/2612.37438v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.37438v1",
+      "arxiv": "2612.37438",
+      "doi": "",
+      "detailUrl": "data/details/p329.json?v=d06b0b1cb908fc39",
+      "resultUrl": "data/paper-results/p329.d609dfa451a6026f.json",
+      "noteStatus": "expanded",
+      "resources": {
+        "project": "https://teee000.github.io/Roll-JEPA/",
+        "code": "https://github.com/teee000/Roll-JEPA"
+      },
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p329.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-22",
+        "latestArxivVersion": "v2",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-27"
+      },
+      "codeStatus": "available"
+    },
+    {
+      "id": "p330",
+      "name": "InfoGainVLA",
+      "title": "InfoGainVLA: Maximizing Visual Information Gain through Action Guided Multi-View Sparsification",
+      "team": "Wei Yao, Jing Xia, Ziwei Wang et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-22",
+      "dateNote": "首次公开日期按 arXiv v1 记录。",
+      "collectionMonth": "2026-12",
+      "versionNote": "核对 arXiv 2612.37219v1 的方法、实验和结果边界。",
+      "topics": [
+        "efficiency",
+        "action",
+        "evaluation"
+      ],
+      "tags": [
+        "视觉词元剪枝",
+        "双视角",
+        "动作监督",
+        "边缘推理"
+      ],
+      "priority": "deep",
+      "contribution": "冻结已有动作策略，单独训练一个跨相机共享的评分器，让示范动作决定哪些视觉位置值得保留。",
+      "findings": "OpenVLA-OFT 在 LIBERO 从 512 个视觉词元减到 128 个，平均成功率 96.8% 至 97.0%，单次推理从 86.96 降至 48.73 毫秒。",
+      "limitations": "每档预算分别训练。32 个词元时长任务只有 70.2%，真机平均成功率也未追平完整策略。",
+      "insight": "在相同词元数下同时比较相机分配和门控位置，才能区分省下的计算与丢失的动作线索。",
+      "readingFocus": "先读表 I 的长任务列，再对照表 IV 的固定分配和表 V 的门控。",
+      "evidence": "checked",
+      "evidenceNote": "原表数值来自作者报告，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.37219v1"
+        },
+        {
+          "label": "论文原文",
+          "url": "https://arxiv.org/html/2612.37219v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.37219v1",
+      "arxiv": "2612.37219",
+      "doi": "",
+      "detailUrl": "data/details/p330.json?v=786a8d67c30c7d09",
+      "resultUrl": "data/paper-results/p330.8e1e67c64fe6e979.json",
+      "noteStatus": "expanded",
+      "resources": {},
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p330.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-22",
+        "latestArxivVersion": "v1",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "p331",
+      "name": "JEPA Dots 2",
+      "title": "JEPA Dots 2: Toward General Physical Intelligence",
+      "team": "Xianhao Pan, Hanchao Li, Yunxin Liu et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-22",
+      "dateNote": "首次公开日期按 arXiv v1 记录。",
+      "collectionMonth": "2026-12",
+      "versionNote": "核对 arXiv 2612.36972v1 的方法、实验和结果边界。",
+      "topics": [
+        "world",
+        "spatial",
+        "action"
+      ],
+      "tags": [
+        "目标查询",
+        "跨视角注意力",
+        "潜变量预测",
+        "区域监督"
+      ],
+      "priority": "deep",
+      "contribution": "把与指令无关的物理历史和指令决定的物体、目标分开编码，再用七个上下文向量控制动作预测。",
+      "findings": "LIBERO 四千次评测成功 3,690 次，长任务比前代多成功 215 次。固定场景改变指令的十次配对测试均放到了指定位置。",
+      "limitations": "只训练一次。视觉预训练、语言接口和区域监督同时改变，无法把全部增益归给某一个设计。真机为两个独立任务策略。",
+      "insight": "把目标变化与场景变化分开检验。先看同一场景改指令能否改变第一段动作，再看固定指令时策略能否响应环境变化。",
+      "readingFocus": "公式 1–3、图 1–4、表 1–3、§5.2",
+      "evidence": "checked",
+      "evidenceNote": "原表数值来自作者报告，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.36972v1"
+        },
+        {
+          "label": "论文原文",
+          "url": "https://arxiv.org/html/2612.36972v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.36972v1",
+      "arxiv": "2612.36972",
+      "doi": "",
+      "detailUrl": "data/details/p331.json?v=a4ecbb0623f8c1a2",
+      "resultUrl": "data/paper-results/p331.9c0dbfc7858dc3ae.json",
+      "noteStatus": "expanded",
+      "resources": {},
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p331.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-22",
+        "latestArxivVersion": "v1",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "p332",
+      "name": "VSAP",
+      "title": "VSAP: Visual Servoing as Policies -- Agentic Design for Real-Time Manipulation",
+      "team": "Tianqi Zhu, Jiangtong Wang, Cong Li et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-22",
+      "dateNote": "首次公开日期按 arXiv v1 记录。",
+      "collectionMonth": "2026-12",
+      "versionNote": "核对 arXiv 2612.36946v1 的方法、实验和结果边界。",
+      "topics": [
+        "action",
+        "spatial"
+      ],
+      "tags": [
+        "视觉伺服",
+        "扰动观测器",
+        "实时控制"
+      ],
+      "priority": "deep",
+      "contribution": "让智能体离线设计分阶段任务，在线由固定视觉伺服与预测控制器追踪变化的目标。",
+      "findings": "LIBERO-Dynamic 的 1800 个官方回合总体成功率 81.2%，相同任务脚本下关闭扰动补偿为 62.6%。",
+      "limitations": "采用零模拟时延，五分之一轨迹用于开发。每个任务仍需单独设计，阶段失效时缺少在线重规划能力。",
+      "insight": "对动态任务先问需要重新规划目标还是只需快速跟踪，能把高层推理时间与控制带宽分开。",
+      "readingFocus": "先看图 3 到图 5，再看表 1b 同控制器消融与表 1a 跨系统条件。",
+      "evidence": "checked",
+      "evidenceNote": "原表数值来自作者报告，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.36946v1"
+        },
+        {
+          "label": "论文原文",
+          "url": "https://arxiv.org/html/2612.36946v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.36946v1",
+      "arxiv": "2612.36946",
+      "doi": "",
+      "detailUrl": "data/details/p332.json?v=1500d3dd42c842ac",
+      "resultUrl": null,
+      "noteStatus": "expanded",
+      "resources": {
+        "project": "https://vsap-robot.github.io/"
+      },
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p332.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-22",
+        "latestArxivVersion": "v1",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "p333",
+      "name": "Mira-Action",
+      "title": "Mira-Action: Canonical Visual Action Maps for Robotic World Models",
+      "team": "Zeyuan He, Tianjia Liu, Yang-Tian Sun et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-22",
+      "dateNote": "首次公开日期按 arXiv v1 记录。",
+      "collectionMonth": "2026-12",
+      "versionNote": "核对 arXiv 2612.36781v1 的方法、实验和结果边界。",
+      "topics": [
+        "world",
+        "action",
+        "spatial"
+      ],
+      "tags": [
+        "规范坐标图",
+        "动作恢复",
+        "跨本体",
+        "视频策略"
+      ],
+      "priority": "deep",
+      "contribution": "把机器人表面的固定参考坐标投影到当前像素，让视频模型用同一表示处理给定动作推演、从视频反求动作和闭环控制。",
+      "findings": "八项 RoboTwin 随机场景中，额外预训练前神经解码器为 48.1%，几何求解器为 35.5%。预训练后两者分别为 60.75% 和 64.75%。",
+      "limitations": "依赖机器人几何、相机标定及各机型规范姿势。真机两个设置每项十次。",
+      "insight": "已知动作的回放精度、从视频恢复动作的成功率和自主决策必须分开评价。",
+      "readingFocus": "从表 1 和表 4 的顺序反转出发，结合表 6 分析图像误差怎样传到动作。",
+      "evidence": "checked",
+      "evidenceNote": "原表数值来自作者报告，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.36781v1"
+        },
+        {
+          "label": "论文原文",
+          "url": "https://arxiv.org/html/2612.36781v1"
+        },
+        {
+          "label": "arXiv v2",
+          "url": "https://arxiv.org/abs/2612.36781v2"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.36781v1",
+      "arxiv": "2612.36781",
+      "doi": "",
+      "detailUrl": "data/details/p333.json?v=22913f41f09b5799",
+      "resultUrl": null,
+      "noteStatus": "expanded",
+      "resources": {
+        "project": "https://vast-eden.ai/?p=mira-action"
+      },
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p333.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-22",
+        "latestArxivVersion": "v2",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "p334",
+      "name": "SLOVA",
+      "title": "SLOVA: Multi-Task Policy Learning via Visual-Action Alignment for Separating Look-Alike Observations Whose Actions Differ",
+      "team": "Yichen Wang, Yusei Shuto, Danilo Vasconcellos Vargas",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-22",
+      "dateNote": "首次公开日期按 arXiv v1 记录。",
+      "collectionMonth": "2026-12",
+      "versionNote": "核对 arXiv 2612.36421v1 的方法、实验和结果边界。",
+      "topics": [
+        "action",
+        "spatial"
+      ],
+      "tags": [
+        "视觉动作对齐",
+        "模仿学习",
+        "相机扰动"
+      ],
+      "priority": "deep",
+      "contribution": "让视觉特征在同一批次中辨认随后发生的动作块，直接训练编码器区分外观相近、动作要求不同的观测。",
+      "findings": "四个十任务套件合计 97.2%，五套件全部 130 项为 96.2%。移除对齐后 LIBERO-90 下降 6.35 个百分点。",
+      "limitations": "初始关节扰动下恢复能力更强，但改变视角会明显损害成功率，额外的重渲染数据有助于恢复。",
+      "insight": "动作监督强化了训练相机下的局部区别。更换机械臂起姿和更换相机应拆成两项评测。",
+      "readingFocus": "图 2 看梯度，表 II 配合 IV-A2 看分母，图 5 看分布外反转。",
+      "evidence": "checked",
+      "evidenceNote": "原表数值来自作者报告，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.36421v1"
+        },
+        {
+          "label": "论文原文",
+          "url": "https://arxiv.org/html/2612.36421v1"
+        },
+        {
+          "label": "IV-A2 · 四套件总分",
+          "url": "https://arxiv.org/html/2612.36421v1#S4.SS1.SSS2.p2.1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.36421v1",
+      "arxiv": "2612.36421",
+      "doi": "",
+      "detailUrl": "data/details/p334.json?v=fe3e64f6f377908d",
+      "resultUrl": "data/paper-results/p334.de487302a88b9b1c.json",
+      "noteStatus": "expanded",
+      "resources": {},
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p334.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-22",
+        "latestArxivVersion": "v1",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "p335",
+      "name": "4DTac",
+      "title": "4DTac: Imagining Touch from Visual Geometry for Contact-Rich Manipulation",
+      "team": "Haoming Li, Yezhou Yang, Taha Shaheen et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-22",
+      "dateNote": "首次公开日期按 arXiv v1 记录。",
+      "collectionMonth": "2026-12",
+      "versionNote": "核对 arXiv 2612.36281v1 的方法、实验和结果边界。",
+      "topics": [
+        "tactile",
+        "world",
+        "spatial"
+      ],
+      "tags": [
+        "视觉推断接触",
+        "仿真教师",
+        "触觉预测",
+        "跨域操控"
+      ],
+      "priority": "deep",
+      "contribution": "用仿真表面几何构造指腹接触图，再训练小型渲染器从相机和夹爪运动重建它。策略既看当前接触，也预测未来接触。",
+      "findings": "flex-π 加入接触分支后，LIBERO 从 98.5% 到 98.7%，LIBERO-Plus 从 88.6% 到 92.3%。真实机械臂三任务从 63.3% 到 73.3%。",
+      "limitations": "伪触觉无法直接测量力。Plus 的噪声没有进入渲染器的几何模型，真机测试依赖固定数字孪生和相机布置。",
+      "insight": "区分接触线索与硬件传感器，再用同一基座比较当前输入、未来目标和联合预测。",
+      "readingFocus": "读表 2 的噪声脚注、表 5 的配对检验和附表 12 的匹配对照。",
+      "evidence": "checked",
+      "evidenceNote": "原表数值来自作者报告，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.36281v1"
+        },
+        {
+          "label": "论文原文",
+          "url": "https://arxiv.org/html/2612.36281v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.36281v1",
+      "arxiv": "2612.36281",
+      "doi": "",
+      "detailUrl": "data/details/p335.json?v=e6296a4027e02408",
+      "resultUrl": "data/paper-results/p335.ff0ab55e1284f7b6.json",
+      "noteStatus": "expanded",
+      "resources": {
+        "project": "https://haoming99.github.io/4DTac/",
+        "code": "https://github.com/Haoming99/4DTac"
+      },
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p335.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-22",
+        "latestArxivVersion": "v1",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-27"
+      },
+      "codeStatus": "available"
+    },
+    {
+      "id": "p336",
+      "name": "CausalCache",
+      "title": "CausalCache: Aligning Computation with Action in Diffusion Policies",
+      "team": "Qiang Zhou, Han-Yi Lin, Jianing Deng et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-22",
+      "dateNote": "首次公开日期按 arXiv v1 记录。",
+      "collectionMonth": "2026-12",
+      "versionNote": "核对 arXiv 2612.36088v1 的方法、实验和结果边界。",
+      "topics": [
+        "efficiency",
+        "action"
+      ],
+      "tags": [
+        "扩散缓存",
+        "执行误差",
+        "末端位姿"
+      ],
+      "priority": "deep",
+      "contribution": "逐块替换去噪计算，重跑后续网络测量实际将执行的末端位姿变化，再将固定的复用预算分给风险较低的计算块。",
+      "findings": "RoboTwin 2.0 的代表配置复用 230 个块，策略耗时从 382.8 降至 135.5 毫秒，成功率从 92.1% 变为 91.9%。",
+      "limitations": "离线标定需要完整重算后缀及机器人运动学。高复用区间内仅改几层也可能显著降低成功率。",
+      "insight": "将局部近似误差向后传播到机器人真正执行的那段运动，再评估是否值得跳过计算。",
+      "readingFocus": "图 1、2，表 1 的 B230 行与附录 C 的同预算比较。",
+      "evidence": "checked",
+      "evidenceNote": "原表数值来自作者报告，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.36088v1"
+        },
+        {
+          "label": "论文原文",
+          "url": "https://arxiv.org/html/2612.36088v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.36088v1",
+      "arxiv": "2612.36088",
+      "doi": "",
+      "detailUrl": "data/details/p336.json?v=63717027b22191c0",
+      "resultUrl": "data/paper-results/p336.35f7052c770846cc.json",
+      "noteStatus": "expanded",
+      "resources": {},
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p336.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-22",
+        "latestArxivVersion": "v1",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "p337",
+      "name": "RoboNemesis",
+      "title": "RoboNemesis: Active Testing of Agentic Robotics",
+      "team": "Cunjun Yu, Yuyao Liu, Anxing Xiao et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-21",
+      "dateNote": "首次公开日期按 arXiv v1 记录。",
+      "collectionMonth": "2026-12",
+      "versionNote": "核对 arXiv 2612.35259v1 的方法、实验和结果边界。",
+      "topics": [
+        "evaluation",
+        "action"
+      ],
+      "tags": [
+        "主动测试",
+        "场景扰动",
+        "程序策略",
+        "可解性验证"
+      ],
+      "priority": "deep",
+      "contribution": "在合法场景内为固定机器人程序寻找失败初态，要求另一个求解器用同一机器人完成，检验失败是否来自可重复的物理假设。",
+      "findings": "490 个固定测试满分程序中，只有 124 个在两类测试器的重复搜索下均未发现有效失败。",
+      "limitations": "实验针对读取物体状态的仿真程序，视觉输入、固定成本比较及依据反馈改进程序仍在计划中。",
+      "insight": "同任务的不同满分程序可能以不同方式失败。要评估测试集能否复用，应直接测量失败跨程序迁移率。",
+      "readingFocus": "表一中的按程序计数、按搜索轮次求比和按任务配对是三种统计单位。",
+      "evidence": "checked",
+      "evidenceNote": "原表数值来自作者报告，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.35259v1"
+        },
+        {
+          "label": "论文原文",
+          "url": "https://arxiv.org/html/2612.35259v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.35259v1",
+      "arxiv": "2612.35259",
+      "doi": "",
+      "detailUrl": "data/details/p337.json?v=15f6eee57607ee6b",
+      "resultUrl": null,
+      "noteStatus": "expanded",
+      "resources": {
+        "project": "https://research.nvidia.com/labs/agentic-robot-intelligence-lab/projects/robneme/"
+      },
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p337.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-21",
+        "latestArxivVersion": "v1",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "p338",
+      "name": "AsyncRUA",
+      "title": "Keep Moving, Robot",
+      "team": "Shihua Zhang, Zhenxiong Tan, Shizun Wang et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-21",
+      "dateNote": "首次公开日期按 arXiv v1 记录。",
+      "collectionMonth": "2026-12",
+      "versionNote": "核对 arXiv 2612.35234v1 的方法、实验和结果边界。",
+      "topics": [
+        "efficiency",
+        "action",
+        "evaluation"
+      ],
+      "tags": [
+        "异步推理",
+        "机器人智能体",
+        "动作预报",
+        "在线纠偏"
+      ],
+      "priority": "deep",
+      "contribution": "复用同一个冻结策略提前生成下一条运动指令，新观测到达后逐字段校验，近似同向时提前切换目标。",
+      "findings": "同初态配对的三套任务中，全回合时间分别加速 1.45、1.36 和 1.28 倍，标准 LIBERO 成功率从 99.45% 变为 99.30%。",
+      "limitations": "仅验证仿真环境、指定快速策略及推理硬件。预测计划可能发生大幅修订，速度收益不能外推到真实接触任务。",
+      "insight": "提高机械臂利用率要同时减少等待模型的时间和中间路点的减速，两个问题可用不同消融测量。",
+      "readingFocus": "对照图二的预报与更新两条时间线，附录表七用配对结果解释速度和成功率的不确定性。",
+      "evidence": "checked",
+      "evidenceNote": "原表数值来自作者报告，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.35234v1"
+        },
+        {
+          "label": "论文原文",
+          "url": "https://arxiv.org/html/2612.35234v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.35234v1",
+      "arxiv": "2612.35234",
+      "doi": "",
+      "detailUrl": "data/details/p338.json?v=f13620e17dc60fcc",
+      "resultUrl": "data/paper-results/p338.28c20661c3e382ed.json",
+      "noteStatus": "expanded",
+      "resources": {
+        "project": "https://suhzhang.github.io/AsyncRUA/",
+        "code": "https://github.com/SuhZhang/AsyncRUA"
+      },
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p338.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-21",
+        "latestArxivVersion": "v1",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-27"
+      },
+      "codeStatus": "available"
+    },
+    {
+      "id": "p339",
+      "name": "HoloAgent-1",
+      "title": "HoloAgent-1 Technical Report",
+      "team": "Xiaolin Zhou, Tingyang Xiao, Pengna Li et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-21",
+      "dateNote": "首次公开日期按 arXiv v1 记录。",
+      "collectionMonth": "2026-12",
+      "versionNote": "核对 arXiv 2612.35204v1 的方法、实验和结果边界。",
+      "topics": [
+        "action",
+        "memory",
+        "evaluation"
+      ],
+      "tags": [
+        "工具调度",
+        "导航",
+        "机器人智能体",
+        "异构协作"
+      ],
+      "priority": "deep",
+      "contribution": "在统一的执行循环中安排导航策略、操纵策略和几何工具，通过结果检查决定继续、重试或调整任务依赖。",
+      "findings": "完整 RoboDojo 仿真 2100 回合按五个维度等权，HWM-0 单独使用为 41.72%，加入 HoloAgent-1 后为 51.18%。",
+      "limitations": "导航配置在同批路线反复优化。操纵实验的三种样本规模与模型设置不同，五机器人部署仅有定性举例。",
+      "insight": "检验一个智能体的执行能力时，要先固定被调用的策略，再核对观测、重试、工具范围与停止条件。",
+      "readingFocus": "图九给出两种调用模式，表四至七分别交代规模、分母和成本。",
+      "evidence": "checked",
+      "evidenceNote": "原表数值来自作者报告，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.35204v1"
+        },
+        {
+          "label": "论文原文",
+          "url": "https://arxiv.org/html/2612.35204v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.35204v1",
+      "arxiv": "2612.35204",
+      "doi": "",
+      "detailUrl": "data/details/p339.json?v=62af986d01597383",
+      "resultUrl": "data/paper-results/p339.27c2d83e98c61dc9.json",
+      "noteStatus": "expanded",
+      "resources": {
+        "project": "https://horizonrobotics.github.io/robot_lab/holoagent_1"
+      },
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p339.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-21",
+        "latestArxivVersion": "v1",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "p340",
+      "name": "SafeRobo",
+      "title": "SafeRobo: Real-World Data for Training Generalist Robots in Safe Manipulation",
+      "team": "Pengteng Li, Ruxue Wen, Xijie Wang et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-21",
+      "dateNote": "首次公开日期按 arXiv v1 记录。",
+      "collectionMonth": "2026-12",
+      "versionNote": "核对 arXiv 2612.35137v1 的方法、实验和结果边界。",
+      "topics": [
+        "pretraining",
+        "evaluation",
+        "action"
+      ],
+      "tags": [
+        "人机交互",
+        "持续预训练",
+        "风险响应",
+        "任务恢复"
+      ],
+      "priority": "deep",
+      "contribution": "整理 500 小时真实操作记录，在每只手臂的时间线上标注风险及应对方式，比较加入这批持续预训练数据后任务完成和干扰恢复的变化。",
+      "findings": "QSafe 在有干扰的真机任务上，符合全部响应条件且完成的比例从 0% 增至 26.67%，逐事件正确率从 32.62% 增至 72.50%。",
+      "limitations": "安全测试使用仿真手形道具。反应延迟含错误惩罚，恢复率也不要求此前的反应合规。",
+      "insight": "一条轨迹要同时处理多次干扰。即使大部分单次反应正确，严格检验整段过程时仍可能失败。",
+      "readingFocus": "将表 2 的严格成功率与表 3 的逐次反应、表 4 的跨平台结果对照。",
+      "evidence": "checked",
+      "evidenceNote": "原表数值来自作者报告，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.35137v1"
+        },
+        {
+          "label": "论文原文",
+          "url": "https://arxiv.org/html/2612.35137v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.35137v1",
+      "arxiv": "2612.35137",
+      "doi": "",
+      "detailUrl": "data/details/p340.json?v=905ab91958fee19d",
+      "resultUrl": null,
+      "noteStatus": "expanded",
+      "resources": {
+        "code": "https://github.com/inclusionAI/qsafe"
+      },
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p340.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-21",
+        "latestArxivVersion": "v1",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-27"
+      },
+      "codeStatus": "available"
+    },
+    {
+      "id": "p341",
+      "name": "SSB-WM",
+      "title": "Third-Person Imitation without Paired Data via Grounded Subtasks and a Stage-Level World Model",
+      "team": "Zihao Wang, Chuanyi Zhang, Wenxin Fang et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-21",
+      "dateNote": "首次公开日期按 arXiv v1 记录。",
+      "collectionMonth": "2026-12",
+      "versionNote": "核对 arXiv 2612.34746v1 的方法、实验和结果边界。",
+      "topics": [
+        "world",
+        "spatial",
+        "action"
+      ],
+      "tags": [
+        "第三人称模仿",
+        "阶段子目标",
+        "跨本体",
+        "视觉定位"
+      ],
+      "priority": "deep",
+      "contribution": "解析示范中的物体变化，映射到执行场景后预测每个阶段结束时的视觉特征，交给策略和完成判别器共享。",
+      "findings": "第三人称 LIBERO-10 模仿的成功率为 37.9%，WatchAct 人类视频的闭环成功率为 23.8%。",
+      "limitations": "场景中存在单阶段技能数据。桌面配准、遮挡处理与基准专用规则会影响跨场景迁移。",
+      "insight": "在移除目标位置等旁路线索以后再替换子目标来源，才能看清阶段世界模型的独立贡献。",
+      "readingFocus": "公式 1–4、图 2、表 2–5、第三节阶段切换",
+      "evidence": "checked",
+      "evidenceNote": "原表数值来自作者报告，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.34746v1"
+        },
+        {
+          "label": "论文原文",
+          "url": "https://arxiv.org/html/2612.34746v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.34746v1",
+      "arxiv": "2612.34746",
+      "doi": "",
+      "detailUrl": "data/details/p341.json?v=d550f09d254788e0",
+      "resultUrl": null,
+      "noteStatus": "expanded",
+      "resources": {},
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p341.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-21",
+        "latestArxivVersion": "v1",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "p342",
+      "name": "TreeHarness",
+      "title": "TreeHarness: Verified Task-Decomposed Search Trees for Experience Retrieval and a Causal Data Engine toward Recursive Self-Improvement",
+      "team": "Jinfan Liu, Pei Liu, Shikun Huang et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v2 预印本",
+      "firstPublished": "2026-12-21",
+      "dateNote": "首次公开日期按 arXiv v1 记录。",
+      "collectionMonth": "2026-12",
+      "versionNote": "按 v2 的表 1 至 4 核对试验条件、恢复权限和检索预算。",
+      "topics": [
+        "world",
+        "evaluation"
+      ],
+      "tags": [
+        "任务分解",
+        "验证搜索",
+        "长期操作"
+      ],
+      "priority": "deep",
+      "contribution": "在冻结策略上拆分任务树，逐步搜索并验证候选动作，同时检查已完成的子目标能否保持。",
+      "findings": "Awomo-0.5I 在预训练厨房由 63.3% 到 78.7%，未见厨房由 62.4% 到 75.6%，均不恢复模拟器状态。",
+      "limitations": "每个任务与种子组合允许搜索至多四十五分钟，恢复状态和读取模拟器真值会进一步改变上限。",
+      "insight": "同一操作的末端位置决定下一步是否可行。保留任务层次有助于把后续失败追溯到更早的选择。",
+      "readingFocus": "按图 3 区分两棵树，表 1 与 2 对齐厨房，表 3 与 4 分开读记忆和验证。",
+      "evidence": "checked",
+      "evidenceNote": "原表数值来自作者报告，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.34417v1"
+        },
+        {
+          "label": "论文原文",
+          "url": "https://arxiv.org/html/2612.34417v2"
+        },
+        {
+          "label": "arXiv v2",
+          "url": "https://arxiv.org/abs/2612.34417v2"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.34417v2",
+      "arxiv": "2612.34417",
+      "doi": "",
+      "detailUrl": "data/details/p342.json?v=dc412ef300b9b500",
+      "resultUrl": null,
+      "noteStatus": "expanded",
+      "resources": {},
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p342.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-21",
+        "latestArxivVersion": "v2",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "p343",
+      "name": "Rehearsal",
+      "title": "Rehearsal: Scalable World Model-Based Reinforcement Learning for Embodied Intelligence",
+      "team": "Haoxiang Ren, Yifei Sheng, Haonan Wang et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-21",
+      "dateNote": "首次公开日期按 arXiv v1 记录。",
+      "collectionMonth": "2026-12",
+      "versionNote": "核对 arXiv 2612.34257v1 的方法、实验和结果边界。",
+      "topics": [
+        "world",
+        "action",
+        "evaluation"
+      ],
+      "tags": [
+        "离线强化学习",
+        "分段奖励",
+        "世界模型",
+        "策略优化"
+      ],
+      "priority": "deep",
+      "contribution": "从真实执行记录中的关键状态出发，借助动作条件世界模型生成短分支，再按可观察的操作标准评分并更新策略。",
+      "findings": "同一起点下，RIMPO 在 RoboCasa 五十任务的成功率从 39.4% 到 59.7%，RoboDojo 三类任务从 9.3% 到 14.1%。",
+      "limitations": "关键帧选择含人工复核，评分依赖可见证据。两个仿真协议都与本站完整主榜不同。",
+      "insight": "先固定策略优化器比较世界模型，再固定监督起点比较后训练，能分清两层改进的证据。",
+      "readingFocus": "从图 5 的四次抓取看局部奖励如何产生，再比较表 3、表 5 和图 7 的目标。",
+      "evidence": "checked",
+      "evidenceNote": "原表数值来自作者报告，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.34257v1"
+        },
+        {
+          "label": "论文原文",
+          "url": "https://arxiv.org/html/2612.34257v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.34257v1",
+      "arxiv": "2612.34257",
+      "doi": "",
+      "detailUrl": "data/details/p343.json?v=3d0f1b31c4a7a2e1",
+      "resultUrl": null,
+      "noteStatus": "expanded",
+      "resources": {},
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p343.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-21",
+        "latestArxivVersion": "v1",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "p344",
+      "name": "KRUG",
+      "title": "Distilling World Understanding from Video Generators for Robot Control",
+      "team": "Zhijing Cheng, Xuancheng Zhang, Jizhe Wang et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-21",
+      "dateNote": "首次公开日期按 arXiv v1 记录。",
+      "collectionMonth": "2026-12",
+      "versionNote": "核对 arXiv 2612.34092v1 的方法、实验和结果边界。",
+      "topics": [
+        "world",
+        "action",
+        "spatial"
+      ],
+      "tags": [
+        "多模态预测",
+        "动作查询",
+        "特征蒸馏",
+        "几何监督"
+      ],
+      "priority": "deep",
+      "contribution": "让同一视频模型学习五种未来预测，再用动作查询决定哪些辅助信息需要传给只观察彩色图像的策略。",
+      "findings": "RoboTwin 2.0 混合训练后，在干净与随机场景的成功率分别为 92.76% 与 91.82%。只做彩色预训练的对照为 88.07% 与 87.19%。",
+      "limitations": "真实机器人采用逐任务彩色后训练，与仿真的配对蒸馏流程不同。部分标签来自外部估计器。",
+      "insight": "把查询对齐和全图匹配区分开。对照同一动作查询读取不同模态得到的特征，能直接检验操作相关信息是否被传递。",
+      "readingFocus": "图 2–3、公式 2–4、表 1 与表 4–6",
+      "evidence": "checked",
+      "evidenceNote": "原表数值来自作者报告，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.34092v1"
+        },
+        {
+          "label": "论文原文",
+          "url": "https://arxiv.org/html/2612.34092v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.34092v1",
+      "arxiv": "2612.34092",
+      "doi": "",
+      "detailUrl": "data/details/p344.json?v=8877c6bb6f9ed5cb",
+      "resultUrl": "data/paper-results/p344.cc2ba37ee90c0c13.json",
+      "noteStatus": "expanded",
+      "resources": {
+        "project": "https://mumucc01.github.io/KRUG",
+        "code": "https://github.com/mumucc01/KRUG"
+      },
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p344.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-21",
+        "latestArxivVersion": "v1",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-27"
+      },
+      "codeStatus": "available"
+    },
+    {
+      "id": "p345",
+      "name": "EmbodiGrade",
+      "title": "EmbodiGrade: Benchmarking Embodied Generalization from Lab Skills to Real-World Works",
+      "team": "Heqing Yang, Yang Yi, Zitong Bai et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-21",
+      "dateNote": "首次公开日期按 arXiv v1 记录。",
+      "collectionMonth": "2026-12",
+      "versionNote": "核对 arXiv 2612.34004v1 的方法、实验和结果边界。",
+      "topics": [
+        "evaluation",
+        "pretraining",
+        "action"
+      ],
+      "tags": [
+        "开闭环一致性",
+        "任务依赖图",
+        "动作泛化"
+      ],
+      "priority": "deep",
+      "contribution": "把职业技能拆成操控任务，以受控扰动测试泛化，并检验离线动作误差能否预测闭环排序。",
+      "findings": "十个模型中，惯性加权位移误差与仿真成功率排序相关性为 0.90，普通平均绝对误差为 0.81。",
+      "limitations": "排序验证只覆盖有示范的任务，八个模型参与真机检验，换动作仍须单独测试。",
+      "insight": "预算有限时以离线误差筛掉明显弱项，把闭环预算留给名次接近的模型和没示范过的新动作。",
+      "readingFocus": "先读图 2 的任务构建，再对照附录 B.4 的轨迹筛选、表 3 与表 6。",
+      "evidence": "checked",
+      "evidenceNote": "原表数值来自作者报告，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.34004v1"
+        },
+        {
+          "label": "论文原文",
+          "url": "https://arxiv.org/html/2612.34004v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.34004v1",
+      "arxiv": "2612.34004",
+      "doi": "",
+      "detailUrl": "data/details/p345.json?v=44a1b1978a9f2eda",
+      "resultUrl": null,
+      "noteStatus": "expanded",
+      "resources": {},
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p345.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-21",
+        "latestArxivVersion": "v1",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "p346",
+      "name": "EmbodiMind",
+      "title": "EmbodiMind: Advancing Physical Intelligence with Dense Learning through Bidirectional Self-Improvement",
+      "team": "Zhangye Lin, Hao Xu, Pengcheng Xu",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-21",
+      "dateNote": "首次公开日期按 arXiv v1 记录。",
+      "collectionMonth": "2026-12",
+      "versionNote": "核对 arXiv 2612.33875v1 的方法、实验和结果边界。",
+      "topics": [
+        "evaluation",
+        "action",
+        "memory"
+      ],
+      "tags": [
+        "过程监督",
+        "智能体",
+        "厨房操作",
+        "组合泛化"
+      ],
+      "priority": "deep",
+      "contribution": "结合示范中的修正动作与仿真试验，逐步修订动作的前提、完成条件与恢复策略。",
+      "findings": "RoboCasa365 智能体协议累计完成 2429 个回合，总成功率 97.16%，其中未见组合任务为 96.00%。",
+      "limitations": "论文未给出可拆分模块贡献的消融结果，官方智能体榜单本次核对未见同名条目。",
+      "insight": "把每个步骤需要维持到何时写入过程监督，可帮助区分短暂到位和足以支持下一步的实际完成。",
+      "readingFocus": "图 1–4、表 1、第三节执行接口与评测协议",
+      "evidence": "checked",
+      "evidenceNote": "原表数值来自作者报告，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.33875v1"
+        },
+        {
+          "label": "论文原文",
+          "url": "https://arxiv.org/html/2612.33875v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.33875v1",
+      "arxiv": "2612.33875",
+      "doi": "",
+      "detailUrl": "data/details/p346.json?v=68e73b108dd5ac9b",
+      "resultUrl": null,
+      "noteStatus": "expanded",
+      "resources": {},
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p346.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-21",
+        "latestArxivVersion": "v1",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "p347",
+      "name": "PRIME",
+      "title": "Scaling Robotic Problem Solving Agents through RL in Programmable Physical Worlds",
+      "team": "Xiaowen Qiu, Qinhong Zhou, Diyi Hu et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-21",
+      "dateNote": "首次公开日期按 arXiv v1 记录。",
+      "collectionMonth": "2026-12",
+      "versionNote": "核对 arXiv 2612.33800v1 的方法、实验和结果边界。",
+      "topics": [
+        "action",
+        "pretraining",
+        "evaluation"
+      ],
+      "tags": [
+        "程序化仿真",
+        "多轮强化学习",
+        "具身推理",
+        "零样本迁移"
+      ],
+      "priority": "deep",
+      "contribution": "通过程序生成物理任务和终局检查条件，让通用模型在持久的程序环境中练习观察、计算和调用动作。",
+      "findings": "固定更新步数，将训练环境从 32 类扩展到 512 类，LIBERO 零样本成功率由 30.7% 提升到 56.5%。",
+      "limitations": "三个公共套件延长了控制步预算，厨房任务另有指令补充。真机试验为五个任务各五次。",
+      "insight": "训练环境的多样性和动作接口都改变探索效率。台球诊断能把视觉定位、几何推理和碰撞时序分开。",
+      "readingFocus": "对应表 2、表 5 和 §4.1 的测试条件，留意是否额外启用了感知与运动规划工具。",
+      "evidence": "checked",
+      "evidenceNote": "原表数值来自作者报告，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.33800v1"
+        },
+        {
+          "label": "论文原文",
+          "url": "https://arxiv.org/html/2612.33800v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.33800v1",
+      "arxiv": "2612.33800",
+      "doi": "",
+      "detailUrl": "data/details/p347.json?v=402430c0e0c2365e",
+      "resultUrl": null,
+      "noteStatus": "expanded",
+      "resources": {
+        "project": "https://umass-embodied-agi.github.io/PRIME/",
+        "code": "https://github.com/UMass-Embodied-AGI/PRIME"
+      },
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p347.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-21",
+        "latestArxivVersion": "v1",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-27"
+      },
+      "codeStatus": "available"
+    },
+    {
+      "id": "p348",
+      "name": "CLEAR",
+      "title": "CLEAR: Combining Scene Changes and Action Trajectories for Robot Control",
+      "team": "Jingxin Wang, Mingya Liu, Zhihao Xie et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-20",
+      "dateNote": "首次公开日期按 arXiv v1 记录。",
+      "collectionMonth": "2026-12",
+      "versionNote": "核对 arXiv 2612.33052v1 的方法、实验和结果边界。",
+      "topics": [
+        "world",
+        "action"
+      ],
+      "tags": [
+        "场景变化",
+        "轨迹表示",
+        "流匹配"
+      ],
+      "priority": "deep",
+      "contribution": "用两个教师分别刻画场景变化和实现这种变化的动作轨迹，让策略在预测未来的同时保留不同执行路径。",
+      "findings": "同样额外训练 25,000 步时，LIBERO 主表中 CLEAR 为 99.1%，LaWAM 为 98.2%。真机三项平均成功率为 68.9%。",
+      "limitations": "动作轨迹多样性由示范设计引入。公开 RoboTwin 训练阶段记录和论文表 7 有差异，补充评测只改变环境种子。",
+      "insight": "把终点相近而中途绕行方向不同的示范放在一起，检查策略能否同时保留终点约束和运动轨迹。",
+      "readingFocus": "先看图 1、2 的信息流，再核表 4、图 4 的因果对照及附录 D、E.7。",
+      "evidence": "checked",
+      "evidenceNote": "原表数值来自作者报告，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.33052v1"
+        },
+        {
+          "label": "论文原文",
+          "url": "https://arxiv.org/html/2612.33052v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.33052v1",
+      "arxiv": "2612.33052",
+      "doi": "",
+      "detailUrl": "data/details/p348.json?v=f551cd6c8f24953c",
+      "resultUrl": "data/paper-results/p348.55885ef43638bca1.json",
+      "noteStatus": "expanded",
+      "resources": {
+        "code": "https://github.com/Jason2Wang07/CLEAR",
+        "project": "https://huggingface.co/Jason2Jason/CLEAR"
+      },
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p348.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-20",
+        "latestArxivVersion": "v1",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-27"
+      },
+      "codeStatus": "available"
+    },
+    {
+      "id": "p349",
+      "name": "CadenceKV",
+      "title": "CadenceKV: Efficient Long-Horizon Robotic World Modeling via Predictive KV Cache Offloading",
+      "team": "Yangming Zhang, Siyi Wu, Yuanbin Man et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-19",
+      "dateNote": "首次公开日期按 arXiv v1 记录。",
+      "collectionMonth": "2026-12",
+      "versionNote": "核对 arXiv 2612.31771v1 的方法、实验和结果边界。",
+      "topics": [
+        "efficiency",
+        "memory",
+        "world"
+      ],
+      "tags": [
+        "缓存卸载",
+        "分层预取",
+        "注意力选择",
+        "长时预测",
+        "推理调度"
+      ],
+      "priority": "deep",
+      "contribution": "先用上一段注意力预取旧历史，再从当前段的早期层修正选择。来不及传完的键值可在更晚的去噪步骤投入使用。",
+      "findings": "在四项 RoboTwin 任务中，历史键值显存峰值从 6.72 降至 2.44 GiB，每种设置一百次试验中原版成功 75 次，低预算版本成功 77 次。",
+      "limitations": "主机存储与键摘要仍随历史增长。四任务的配对差值区间较宽，不能证明全任务成功率得到提高。",
+      "insight": "同时看同等注意力预算、同等显存和同等延迟的比较，分别判断选择器、传输与模型预测带来的变化。",
+      "readingFocus": "图 2–4、公式 3 和 7、表 I–III",
+      "evidence": "checked",
+      "evidenceNote": "原表数值来自作者报告，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.31771v1"
+        },
+        {
+          "label": "论文原文",
+          "url": "https://arxiv.org/html/2612.31771v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.31771v1",
+      "arxiv": "2612.31771",
+      "doi": "",
+      "detailUrl": "data/details/p349.json?v=4bfc31b96b304d43",
+      "resultUrl": null,
+      "noteStatus": "expanded",
+      "resources": {},
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p349.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-19",
+        "latestArxivVersion": "v1",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "p350",
+      "name": "AuroRUA",
+      "title": "AuroRUA: Training VLMs into Open-Source Robot-Use Agents with Reflective Fine-Tuning",
+      "team": "Rui Li, Zexin He, Chengkai Jin et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-18",
+      "dateNote": "首次公开日期按 arXiv v1 记录。",
+      "collectionMonth": "2026-12",
+      "versionNote": "核对 arXiv 2612.31345v1 的方法、实验和结果边界。",
+      "topics": [
+        "action",
+        "evaluation",
+        "pretraining"
+      ],
+      "tags": [
+        "工具调用",
+        "失败重放",
+        "反思微调",
+        "跨模拟器"
+      ],
+      "priority": "deep",
+      "contribution": "为同一操作提供互补的感知和执行工具，用事后审查找出失败起点，恢复当时环境并收集成功改正的后续操作。",
+      "findings": "LIBERO-PRO 的任务及位置变化两组平均成功率为 80.9%。相同工具下直接监督训练为 77.1%，从失败点重试为 78.3%。",
+      "limitations": "训练依赖仿真状态恢复和外部审查。跨平台测试保留各方法自带的工具，单轮语言模型耗时不等于完成任务用时。",
+      "insight": "关键比较是给定相同工具和失败起点后，事后提示能否帮助获得更有价值的训练轨迹。",
+      "readingFocus": "依次读表 III 的逐项对照、表 I 的评测经验列和表 VI 的计时单位。",
+      "evidence": "checked",
+      "evidenceNote": "原表数值来自作者报告，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.31345v1"
+        },
+        {
+          "label": "论文原文",
+          "url": "https://arxiv.org/html/2612.31345v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.31345v1",
+      "arxiv": "2612.31345",
+      "doi": "",
+      "detailUrl": "data/details/p350.json?v=5a672cee4dfa7167",
+      "resultUrl": null,
+      "noteStatus": "expanded",
+      "resources": {
+        "project": "https://auro-rua.github.io/",
+        "code": "https://github.com/ruili3/auro-rua"
+      },
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p350.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-18",
+        "latestArxivVersion": "v1",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-27"
+      },
+      "codeStatus": "available"
+    },
+    {
+      "id": "p351",
+      "name": "ManiCycle",
+      "title": "ManiCycle: Closing the Loop on Policy Self-Improvement with Weight Editing",
+      "team": "Guangqi Jiang, Guanxing Qu, Ningyue Wang et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-18",
+      "dateNote": "首次公开日期按 arXiv v1 记录。",
+      "collectionMonth": "2026-12",
+      "versionNote": "核对 arXiv 2612.30834v1 的方法、实验和结果边界。",
+      "topics": [
+        "action",
+        "evaluation"
+      ],
+      "tags": [
+        "权重编辑",
+        "失败诊断",
+        "闭环更新"
+      ],
+      "priority": "deep",
+      "contribution": "让同一执行系统依据失败发生的位置，选择补收教师示范或直接修改策略权重，再把候选策略送回原任务验证。",
+      "findings": "在 17 个 LIBERO 任务的 372 个留出起点上，初始 ACT 与两轮更新后的成功率依次为 64.52%、79.57% 和 84.68%。",
+      "limitations": "程序编写、复位与成功判定均有工作站前提。硬币插入使用独立批次，与仿真逐起点配对的证据不同。",
+      "insight": "比较新旧策略时把救回的失败与新引入的失败分开，才能看见局部修补造成的回退。",
+      "readingFocus": "先读 III-D 的分支决策，再将表 II 与 V 节三项硬件任务分开看。",
+      "evidence": "checked",
+      "evidenceNote": "原表数值来自作者报告，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.30834v1"
+        },
+        {
+          "label": "论文原文",
+          "url": "https://arxiv.org/html/2612.30834v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.30834v1",
+      "arxiv": "2612.30834",
+      "doi": "",
+      "detailUrl": "data/details/p351.json?v=d30e5dfc42d245ac",
+      "resultUrl": null,
+      "noteStatus": "expanded",
+      "resources": {
+        "project": "https://manicycle.github.io/",
+        "code": "https://github.com/ManiCycle/manicycle"
+      },
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p351.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-18",
+        "latestArxivVersion": "v1",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-27"
+      },
+      "codeStatus": "available"
+    },
+    {
+      "id": "p352",
+      "name": "Solis",
+      "title": "Solis: Streaming Unified World Models for Robotic Interaction",
+      "team": "Chenming Zhang, Wenzhao Zheng, Ruiqi Song et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-18",
+      "dateNote": "首次公开日期按 arXiv v1 记录。",
+      "collectionMonth": "2026-12",
+      "versionNote": "核对 arXiv 2612.30630v1 的方法、实验和结果边界。",
+      "topics": [
+        "world",
+        "action",
+        "efficiency"
+      ],
+      "tags": [
+        "滚动扩散",
+        "动作生成",
+        "任务进度",
+        "闭环反馈"
+      ],
+      "priority": "deep",
+      "contribution": "一个扩散变换网络同时预测观察、动作与剩余任务进度。执行首段后用真实观察继续修正尚未完成的未来计划。",
+      "findings": "每次更新十次前向的主结果为 LIBERO 98.4%，降至一次前向为 98.3%。RoboTwin 主配置使用一次前向，两个环境分别为 88.94% 与 87.60%。",
+      "limitations": "进度标签假设示范随时间匀速推进，未检验陌生指令。实机算力与仿真频率也有明显差异。",
+      "insight": "看匹配反馈频率后的比较，区分“更常看到真实画面”和“沿用未完成计划”各自的影响。",
+      "readingFocus": "图 2、公式 7–11、表 1–4、表 9–11",
+      "evidence": "checked",
+      "evidenceNote": "原表数值来自作者报告，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.30630v1"
+        },
+        {
+          "label": "论文原文",
+          "url": "https://arxiv.org/html/2612.30630v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.30630v1",
+      "arxiv": "2612.30630",
+      "doi": "",
+      "detailUrl": "data/details/p352.json?v=26b2c201bbec5e5f",
+      "resultUrl": "data/paper-results/p352.5729422ae75241ad.json",
+      "noteStatus": "expanded",
+      "resources": {
+        "project": "https://solis-robotics.github.io/",
+        "code": "https://github.com/solis-robotics/Solis"
+      },
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p352.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-18",
+        "latestArxivVersion": "v1",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-27"
+      },
+      "codeStatus": "available"
+    },
+    {
+      "id": "p353",
+      "name": "The Evaluator Within",
+      "title": "The Evaluator Within: Uncovering Emergent Self-Evaluation in Embodied Models",
+      "team": "Yongkang Deng, Weijie Tu, Zhirui Fang et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-18",
+      "dateNote": "首次公开日期按 arXiv v1 记录。",
+      "collectionMonth": "2026-12",
+      "versionNote": "核对 arXiv 2612.30320v1 的方法、实验和结果边界。",
+      "topics": [
+        "evaluation",
+        "action",
+        "memory"
+      ],
+      "tags": [
+        "故障监测",
+        "动作块一致性",
+        "内在置信度",
+        "轨迹前缀"
+      ],
+      "priority": "deep",
+      "contribution": "直接从已有动作输出读取失败信号。离散策略只统计动作词表中的有效位置，分块策略则对齐两次预测覆盖的同一未来时刻。",
+      "findings": "LIBERO-Reflect 上 π0.5 的一致性评分区分整条轨迹成败的 AUROC 为 94.77%，固定只看前一百步时为 68.02%。",
+      "limitations": "离线成败排序、在线阈值判断和控制任务成功是不同指标。线上实验仍需从成功验证轨迹选择报警阈值。",
+      "insight": "越长的失败轨迹越容易提供识别线索，必须把时长基线与定长前缀一起报告。",
+      "readingFocus": "先检查动作比较的时间对齐，重点复核表 3、表 4 的正类变化和附表 10 的样本筛选。",
+      "evidence": "checked",
+      "evidenceNote": "原表数值来自作者报告，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.30320v1"
+        },
+        {
+          "label": "论文原文",
+          "url": "https://arxiv.org/html/2612.30320v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.30320v1",
+      "arxiv": "2612.30320",
+      "doi": "",
+      "detailUrl": "data/details/p353.json?v=8bd2c20e3daec85b",
+      "resultUrl": null,
+      "noteStatus": "expanded",
+      "resources": {},
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p353.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-18",
+        "latestArxivVersion": "v1",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "p354",
+      "name": "HERON-WorldRUA-Preview",
+      "title": "HERON-WorldRUA-Preview: Agentic Robots That Understand Their World Instead of Memorizing Tasks",
+      "team": "Baorui Ma, Qihao Sun, Jiahui Yang et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-17",
+      "dateNote": "首次公开日期按 arXiv v1 记录。",
+      "collectionMonth": "2026-12",
+      "versionNote": "核对 arXiv 2612.29099v1 的方法、实验和结果边界。",
+      "topics": [
+        "spatial",
+        "action",
+        "evaluation"
+      ],
+      "tags": [
+        "双臂操作",
+        "机器人智能体",
+        "碰撞预检",
+        "在线纠错"
+      ],
+      "priority": "deep",
+      "contribution": "用显式物理状态连接视觉测量、运动预检与执行中断，把抓空和滑落等局部错误的识别提前到下一轮推理之前。",
+      "findings": "RoboDojo 仿真完整 42 项任务的五维等权成功率为 74.44%，保留成功判据并撤下提示为 71.74%。",
+      "limitations": "本地官方容器测试采用成功判据文字和限量任务提示。几何近似难以刻画盲插接触，模型服务规模与训练细节未公开。",
+      "insight": "反馈频率决定哪些错误还能挽回。应先测量出错到停机经过多少步，再讨论增大推理模型的收益。",
+      "readingFocus": "联读图三和图五，按表三拆分装配与非装配任务，最后检查表一每行的文字输入。",
+      "evidence": "checked",
+      "evidenceNote": "原表数值来自作者报告，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.29099v1"
+        },
+        {
+          "label": "论文原文",
+          "url": "https://arxiv.org/html/2612.29099v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.29099v1",
+      "arxiv": "2612.29099",
+      "doi": "",
+      "detailUrl": "data/details/p354.json?v=b2b807bd3812be3f",
+      "resultUrl": "data/paper-results/p354.12a5782e56fef4ac.json",
+      "noteStatus": "expanded",
+      "resources": {},
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p354.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-17",
+        "latestArxivVersion": "v1",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "p355",
+      "name": "PEAR-Go",
+      "title": "PEAR-Go: Learning to Use Robots Efficiently",
+      "team": "Zigeng Chen, Zhenxiong Tan, Ruonan Yu et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-17",
+      "dateNote": "首次公开日期按 arXiv v1 记录。",
+      "collectionMonth": "2026-12",
+      "versionNote": "核对 arXiv 2612.29072v1 的方法、实验和结果边界。",
+      "topics": [
+        "action",
+        "efficiency",
+        "evaluation"
+      ],
+      "tags": [
+        "机器人智能体",
+        "强化学习",
+        "思考预算",
+        "上下文压缩"
+      ],
+      "priority": "deep",
+      "contribution": "从专家示范恢复中间状态来训练短任务，按轮奖励高效思考，再逐步过渡到完整操控。",
+      "findings": "LIBERO 从 PEAR 的 73.4% 提升到 76.5%，每回合生成词元由 58,800 降至 13,000。",
+      "limitations": "基础模型仍需偶尔完成短任务。单卡动作平均延迟约六秒，训练成本跨两代显卡比较。",
+      "insight": "先测同一起点下是否同时出现成败轨迹，再决定要缩短任务、改变起点还是压缩推理。",
+      "readingFocus": "从图 4 与表 5 看训练预算，结合表 2、表 3、附表 11 区分训练效果和推理时上下文裁剪。",
+      "evidence": "checked",
+      "evidenceNote": "原表数值来自作者报告，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.29072v1"
+        },
+        {
+          "label": "论文原文",
+          "url": "https://arxiv.org/html/2612.29072v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.29072v1",
+      "arxiv": "2612.29072",
+      "doi": "",
+      "detailUrl": "data/details/p355.json?v=33cc825d5055633a",
+      "resultUrl": "data/paper-results/p355.abe4462224f9b8ac.json",
+      "noteStatus": "expanded",
+      "resources": {
+        "project": "https://czg1225.github.io/PEAR-Go-Project-Page/",
+        "code": "https://github.com/czg1225/PEAR-Go"
+      },
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p355.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-17",
+        "latestArxivVersion": "v1",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-27"
+      },
+      "codeStatus": "available"
+    },
+    {
+      "id": "p356",
+      "name": "Pelican-Sim 2.0",
+      "title": "Pelican-Sim 2.0: A Unified World Model Simulator for Open-World Embodied Interaction",
+      "team": "Shilong Zou, Qinghua Xing, Guoze Sun et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v2 预印本",
+      "firstPublished": "2026-12-17",
+      "dateNote": "首次公开日期按 arXiv v1 记录。",
+      "collectionMonth": "2026-12",
+      "versionNote": "笔记引用 arXiv 2612.28983v1，另核 12 月 23 日 v2 的主结果。",
+      "topics": [
+        "world",
+        "memory",
+        "spatial"
+      ],
+      "tags": [
+        "移动操作",
+        "动作视频",
+        "关键帧检索",
+        "世界模拟器"
+      ],
+      "priority": "deep",
+      "contribution": "将底盘路径与机械臂关节分别渲染成视频，通过场景视频连接两类控制，并检索过去场景辅助多轮生成。",
+      "findings": "WorldOracle 的 AgiBot G2 策略轨迹获得 73.14 分，长程生成的 HTEWorld 综合得分为 64.50。",
+      "limitations": "评测对各数据集分别微调，跨来源运动跟随的优势尚未覆盖全部物理交互指标。",
+      "insight": "把没有触碰时物体是否静止作为单独测试，能揭示仅靠动作跟随分数无法看出的模拟偏差。",
+      "readingFocus": "图 2、表 1–6、第三节关键帧检索及几何组合",
+      "evidence": "checked",
+      "evidenceNote": "原表数值来自作者报告，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.28983v1"
+        },
+        {
+          "label": "论文原文",
+          "url": "https://arxiv.org/html/2612.28983v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.28983v1",
+      "arxiv": "2612.28983",
+      "doi": "",
+      "detailUrl": "data/details/p356.json?v=1b996b4935d60a41",
+      "resultUrl": null,
+      "noteStatus": "expanded",
+      "resources": {
+        "project": "https://zoushilong1024.github.io/Pelican-Sim2.0/"
+      },
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p356.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-17",
+        "latestArxivVersion": "v2",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "p357",
+      "name": "RoboForcing",
+      "title": "RoboForcing: Streaming Action-Conditioned World Models across Embodiments",
+      "team": "Runjia Qian, Yunhan Zhou, Fan Wu et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-17",
+      "dateNote": "首次公开日期按 arXiv v1 记录。",
+      "collectionMonth": "2026-12",
+      "versionNote": "核对 arXiv 2612.28590v1 的方法、实验和结果边界。",
+      "topics": [
+        "world",
+        "pretraining",
+        "efficiency"
+      ],
+      "tags": [
+        "跨本体",
+        "流式生成",
+        "分布匹配蒸馏",
+        "混合专家"
+      ],
+      "priority": "deep",
+      "contribution": "以投影关键点和相机几何统一人手与夹爪的动作条件，用双向模型监督流式生成器的自回归轨迹。",
+      "findings": "四步模型对因果教师的逐例全帧信噪比增益中位数为 0.45 分贝，三十个人手样本的关键点误差中位数为 0.075。",
+      "limitations": "减少前向计算次数没有直接给出端到端时延，二维动作对齐也没有覆盖抓取物理与控制成功率。",
+      "insight": "一致性蒸馏和分布匹配对手部外观与动作位置的贡献不同，选模时应分别考察。",
+      "readingFocus": "图 1–2、表 1–5、公式 11 及附录训练配置",
+      "evidence": "checked",
+      "evidenceNote": "原表数值来自作者报告，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.28590v1"
+        },
+        {
+          "label": "论文原文",
+          "url": "https://arxiv.org/html/2612.28590v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.28590v1",
+      "arxiv": "2612.28590",
+      "doi": "",
+      "detailUrl": "data/details/p357.json?v=ad6a865d52e8dc11",
+      "resultUrl": null,
+      "noteStatus": "expanded",
+      "resources": {
+        "project": "https://unia0735.github.io/roboforcing/",
+        "code": "https://github.com/UNIA0735/roboforcing-code"
+      },
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p357.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-17",
+        "latestArxivVersion": "v1",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-27"
+      },
+      "codeStatus": "available"
+    },
+    {
+      "id": "p358",
+      "name": "COHERE",
+      "title": "Scaling Unattended Evolution of Robot-Use Agents in the Real World",
+      "team": "Ting Mao, Bin Qiu, Kai Cheng et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v2 预印本",
+      "firstPublished": "2026-12-16",
+      "dateNote": "首次公开日期按 arXiv v1 记录。",
+      "collectionMonth": "2026-12",
+      "versionNote": "核对 arXiv 2612.27471v2 的方法、实验和结果边界。",
+      "topics": [
+        "memory",
+        "action",
+        "evaluation"
+      ],
+      "tags": [
+        "双臂操作",
+        "真机部署",
+        "跨本体复用",
+        "技能库"
+      ],
+      "priority": "deep",
+      "contribution": "让场景恢复和正式操作共用一名执行代理，再由独立角色从完整记录中提炼可跨工位使用的工具与技能。",
+      "findings": "五个双臂工位累计运行 200.6 机器人小时，记录 311 回合。新会话使用初始库完成 2 项，换用演化后的库完成同组 10 项。",
+      "limitations": "任务清单预设，三种机械臂均使用平行夹爪。工具被调用并不等于它提高了成功率，十项冻结快照测试也不能代表长期完成率。",
+      "insight": "连续工作中，失败的场景整理同样能留下可迁移的感知工具。独立评估共享库时，需要清空执行会话并固定库版本。",
+      "readingFocus": "按图二核对职责，沿图三看推理和执行重叠，再对照第四节与附图一的统计分母。",
+      "evidence": "checked",
+      "evidenceNote": "原表数值来自作者报告，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.27471v1"
+        },
+        {
+          "label": "论文原文",
+          "url": "https://arxiv.org/html/2612.27471v2"
+        },
+        {
+          "label": "arXiv v2",
+          "url": "https://arxiv.org/abs/2612.27471v2"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.27471v2",
+      "arxiv": "2612.27471",
+      "doi": "",
+      "detailUrl": "data/details/p358.json?v=77743873b32a68ee",
+      "resultUrl": null,
+      "noteStatus": "expanded",
+      "resources": {
+        "project": "https://hydrofoooil.github.io/COHERE/",
+        "code": "https://github.com/PhysicalRSI/COHERE"
+      },
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p358.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-16",
+        "latestArxivVersion": "v2",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-27"
+      },
+      "codeStatus": "available"
+    },
+    {
+      "id": "p359",
+      "name": "FourSight",
+      "title": "FourSight: Foreseeing and Fixing the Four Sources of Lost Success in Imitation Policies",
+      "team": "Yuefeng Shi, Han Dong, Ran Zhao et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-16",
+      "dateNote": "首次公开日期按 arXiv v1 记录。",
+      "collectionMonth": "2026-12",
+      "versionNote": "核对 arXiv 2612.25992v1 的方法、实验和结果边界。",
+      "topics": [
+        "evaluation",
+        "action",
+        "pretraining"
+      ],
+      "tags": [
+        "模拟器分支",
+        "模仿学习",
+        "预算分配",
+        "专家接管"
+      ],
+      "priority": "deep",
+      "contribution": "在同一学生访问的状态上，依次改变采样噪声、训练种子和专家接管机会，用留出续跑估计哪些改进值得投入额外仿真。",
+      "findings": "LIBERO-90 的十四个选定任务上从 44.0% 升至 66.5%。同预算比 Golden Ticket 高 1.5 个百分点，区间跨零。",
+      "limitations": "依赖恢复仿真状态与多次执行。侧向插销实验只做专家接管的多轮变体达到 88.9%，超过完整循环。",
+      "insight": "先判断已有策略能否提出好动作，再决定花预算找候选、融合模型还是请专家。",
+      "readingFocus": "结合表 1 的同预算比较、表 3 的专家调用次数和表 4 的可救援比例。",
+      "evidence": "checked",
+      "evidenceNote": "原表数值来自作者报告，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.25992v1"
+        },
+        {
+          "label": "论文原文",
+          "url": "https://arxiv.org/html/2612.25992v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.25992v1",
+      "arxiv": "2612.25992",
+      "doi": "",
+      "detailUrl": "data/details/p359.json?v=4e56306cc256b2e7",
+      "resultUrl": null,
+      "noteStatus": "expanded",
+      "resources": {},
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p359.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-16",
+        "latestArxivVersion": "v1",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "p360",
+      "name": "RUABench",
+      "title": "RUABench: A Real-Time Dynamic Manipulation Benchmark for Robot-Use Agents",
+      "team": "RUABench Team",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v2 预印本",
+      "firstPublished": "2026-12-15",
+      "dateNote": "首次公开日期按 arXiv v1 记录。",
+      "collectionMonth": "2026-12",
+      "versionNote": "核对 arXiv 2612.25287v2 的方法、实验和结果边界。",
+      "topics": [
+        "evaluation",
+        "action"
+      ],
+      "tags": [
+        "动态操作",
+        "实时评测",
+        "灵巧手",
+        "时间预算"
+      ],
+      "priority": "deep",
+      "contribution": "在四种机器人平台的动态任务中逐步收紧可用反应时间，让工具调用型代理与端到端策略面对同一套时钟和物理检查器。",
+      "findings": "第二版七种智能体在 73 个配置上的平均子任务得分从暂停时钟到实时下降 56.3% 至 81.5%。GPT-6.3 Astra 完整成功率由 28.86% 降到 1.64%。",
+      "limitations": "Claude 每配置只测一个布局，其他智能体通常为十五个。端到端策略有示范微调，不同体系的训练信息、覆盖本体与执行接口存在差异。",
+      "insight": "同一条规划在不同时间送达可能产生不同后果。可将剩余动作窗口、队列长度和图像年龄加入失败诊断。",
+      "readingFocus": "对照图六的三种时钟、表二的四档成绩和图九的耗时分解，分清完整成功与部分进度。",
+      "evidence": "checked",
+      "evidenceNote": "原表数值来自作者报告，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.25287v1"
+        },
+        {
+          "label": "论文原文",
+          "url": "https://arxiv.org/html/2612.25287v2"
+        },
+        {
+          "label": "arXiv v2",
+          "url": "https://arxiv.org/abs/2612.25287v2"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.25287v2",
+      "arxiv": "2612.25287",
+      "doi": "",
+      "detailUrl": "data/details/p360.json?v=44383c0f35a16d12",
+      "resultUrl": null,
+      "noteStatus": "expanded",
+      "resources": {
+        "project": "https://ruabench.github.io/",
+        "code": "https://github.com/RLinf/RUABench"
+      },
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p360.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-15",
+        "latestArxivVersion": "v2",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-27"
+      },
+      "codeStatus": "available"
+    },
+    {
+      "id": "p361",
+      "name": "SCALPEL",
+      "title": "SCALPEL: a SCoped Action-Level Patching and Evaluation Loop for Robot Code Policies",
+      "team": "Yihua Ren, Zhuoyuan Yu, Jinghan Tan et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-15",
+      "dateNote": "首次公开日期按 arXiv v1 记录。",
+      "collectionMonth": "2026-12",
+      "versionNote": "核对 arXiv 2612.23648v1 的方法、实验和结果边界。",
+      "topics": [
+        "evaluation",
+        "efficiency",
+        "action"
+      ],
+      "tags": [
+        "程序策略",
+        "局部修复",
+        "回归验证",
+        "技能复用"
+      ],
+      "priority": "deep",
+      "contribution": "沿机器人执行轨迹定位首个不满足的物理条件，限定动作修订的适用范围，通过局部交接检查和历史成功抽查缩短离线验证。",
+      "findings": "RoboDojo 十项消融中，完整方案总修订时间为 178.6 分钟，自由编辑且完整验证为 248.7 分钟。仅限制编辑范围反而变慢。",
+      "limitations": "局部验收不能保证下游任务完成，部分历史检查规则在正文与附录的实验间有差异。公开资料未给出可独立运行的完整实现。",
+      "insight": "编辑范围、候选验证长度和抽查哪些历史样例需要分别控制。只改一小段动作并不能自动降低回归成本。",
+      "readingFocus": "表一看单案例平均时长，表二看技能接收方适配，表三看局部通过却未能完成的比例。",
+      "evidence": "checked",
+      "evidenceNote": "原表数值来自作者报告，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.23648v1"
+        },
+        {
+          "label": "论文原文",
+          "url": "https://arxiv.org/html/2612.23648v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.23648v1",
+      "arxiv": "2612.23648",
+      "doi": "",
+      "detailUrl": "data/details/p361.json?v=254c362312366278",
+      "resultUrl": null,
+      "noteStatus": "expanded",
+      "resources": {},
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p361.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-15",
+        "latestArxivVersion": "v1",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "p362",
+      "name": "RoboPRM",
+      "title": "Knowing How Far Is Not Knowing Which Way: Robotics Progress Ranking Model for Test-Time Steering",
+      "team": "Wenqi Wang, Runze Li, Sergio Arnaud et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-15",
+      "dateNote": "首次公开日期按 arXiv v1 记录。",
+      "collectionMonth": "2026-12",
+      "versionNote": "核对 arXiv 2612.23627v1 的方法、实验和结果边界。",
+      "topics": [
+        "evaluation",
+        "action",
+        "world"
+      ],
+      "tags": [
+        "进度估计",
+        "候选排序",
+        "反事实轨迹",
+        "测试时选择"
+      ],
+      "priority": "deep",
+      "contribution": "从专家示范的中间状态生成多条可能的后续轨迹，让评分器同时学习任务完成到哪一步，以及同一决策点应该选哪一条。",
+      "findings": "在 LIBERO 留出分支上，局部配对准确率从最强已有模型的 75.0% 提高至 90.7%。π0 在受扰长任务上的成功率由 66.0% 提高至 73.2%。",
+      "limitations": "主要闭环实验要在当前仿真状态预演八条候选。真实机器人验证是离线录像配对。",
+      "insight": "高进度相关性不保证能在同一起点看出轻微抓取偏差，局部配对测试更接近筛选动作的实际问题。",
+      "readingFocus": "从表 7 的指标错位读到表 4 的损失消融，再用表 3 衡量想象轨迹替代真值模拟的代价。",
+      "evidence": "checked",
+      "evidenceNote": "原表数值来自作者报告，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.23627v1"
+        },
+        {
+          "label": "论文原文",
+          "url": "https://arxiv.org/html/2612.23627v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.23627v1",
+      "arxiv": "2612.23627",
+      "doi": "",
+      "detailUrl": "data/details/p362.json?v=4c51c7505c315a7c",
+      "resultUrl": null,
+      "noteStatus": "expanded",
+      "resources": {},
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p362.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-15",
+        "latestArxivVersion": "v1",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "p363",
+      "name": "TAM",
+      "title": "Track Action Model: Repurposing a 3D Point Tracker as a Generalizable Manipulation Policy",
+      "team": "Jini Yang, Chenglin Cui, Seungryong Kim et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-14",
+      "dateNote": "首次公开日期按 arXiv v1 记录。",
+      "collectionMonth": "2026-12",
+      "versionNote": "核对 arXiv 2612.22942v1 的方法、实验和结果边界。",
+      "topics": [
+        "world",
+        "spatial",
+        "action"
+      ],
+      "tags": [
+        "三维场景轨迹",
+        "联合监督",
+        "仿真到现实",
+        "开环动作"
+      ],
+      "priority": "deep",
+      "contribution": "把视频跟踪器的未来输入替换为可学习表示，利用初始彩色与深度图、指令和机器人状态，预测三维场景运动并直接读出机械臂动作。",
+      "findings": "联合训练在二十次颜色组合测试中完成十九次。仅在 FR3 仿真适配的策略直接迁移到 WidowX，抓取率 72.9%，完整成功率 32.3%。",
+      "limitations": "评测依赖深度与相机标定。WidowX 使用改写指令和开环执行，真实场景的部分成功计分不能等同完整成功率。",
+      "insight": "对照同一轨迹上的运动与动作损失，可以检验辅助预测在策略训练期间是否仍有作用。",
+      "readingFocus": "先比较表 3 的三种训练顺序，再读表 4 的抓取与任务完成差距。",
+      "evidence": "checked",
+      "evidenceNote": "原表数值来自作者报告，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.22942v1"
+        },
+        {
+          "label": "论文原文",
+          "url": "https://arxiv.org/html/2612.22942v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.22942v1",
+      "arxiv": "2612.22942",
+      "doi": "",
+      "detailUrl": "data/details/p363.json?v=94c4b247e5d0431f",
+      "resultUrl": "data/paper-results/p363.152358b0641ff778.json",
+      "noteStatus": "expanded",
+      "resources": {
+        "project": "https://cvlab-kaist.github.io/TAM/"
+      },
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p363.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-14",
+        "latestArxivVersion": "v1",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "p364",
+      "name": "Bayesian-RUA",
+      "title": "Bayesian-RUA: Posterior-Guided Epistemic Control Across Robot-Use Agents",
+      "team": "Xiaojun Wu, Cehao Yang, Chengjin Xu et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-14",
+      "dateNote": "首次公开日期按 arXiv v1 记录。",
+      "collectionMonth": "2026-12",
+      "versionNote": "核对 arXiv 2612.22791v1 的方法、实验和结果边界。",
+      "topics": [
+        "spatial",
+        "action",
+        "evaluation"
+      ],
+      "tags": [
+        "深度偏移",
+        "贝叶斯校准",
+        "主动观测",
+        "后训练"
+      ],
+      "priority": "deep",
+      "contribution": "以双视角估计系统深度偏移，按执行证据更新故障假设，并在值得付出额外动作时才触发探查。",
+      "findings": "在自设退化条件下，4B 模型的配对成功率从 38.9% 升至 69.4%，9B 的增益只有 2.8 个百分点。",
+      "limitations": "测试为自选任务和合成传感器退化。厨房八项在强漂移下总体成功率没有提高，几何校准与任务完成存在明显差距。",
+      "insight": "更准确的传感器读数无法替代缺少的操纵技能。额外测量也会挤占原策略已经能有效利用的控制预算。",
+      "readingFocus": "核对表一各模型的配对输赢、表二厨房任务整体与抓放子集，以及表三跨接口的适用范围。",
+      "evidence": "checked",
+      "evidenceNote": "原表数值来自作者报告，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.22791v1"
+        },
+        {
+          "label": "论文原文",
+          "url": "https://arxiv.org/html/2612.22791v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.22791v1",
+      "arxiv": "2612.22791",
+      "doi": "",
+      "detailUrl": "data/details/p364.json?v=437de4292996aac4",
+      "resultUrl": null,
+      "noteStatus": "expanded",
+      "resources": {
+        "code": "https://github.com/DataArcTech/Bayesian-RUA"
+      },
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p364.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-14",
+        "latestArxivVersion": "v1",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-27"
+      },
+      "codeStatus": "available"
+    },
+    {
+      "id": "p365",
+      "name": "Uni-MapX",
+      "title": "Uni-MapX: Metric Point Clouds as Shared State for Robot-Use Agents",
+      "team": "Zhaolin Sun, Fengyu Yang, Sifan Zhou et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v3 预印本",
+      "firstPublished": "2026-12-14",
+      "dateNote": "首次公开日期按 arXiv v1 记录。",
+      "collectionMonth": "2026-12",
+      "versionNote": "首版题名为 Uni-StereoX。沿用首发日期，笔记及两种规划器的结果对应更名后的 Uni-MapX v3。",
+      "topics": [
+        "spatial",
+        "memory"
+      ],
+      "tags": [
+        "点云地图",
+        "在线几何",
+        "双臂操作"
+      ],
+      "priority": "deep",
+      "contribution": "把腕部 RGB 相机运动产生的不同视角融合为有尺度的点云地图，规划器和控制器共同查询几何及其可信度。",
+      "findings": "在 RoboDojo Agent 的 46 项非开放任务中每项取前五个有效布局。Astra 成功 227/230，均分 98.58，Neon 成功率 86.1%，均分 92.36。",
+      "limitations": "两种规划器实际共享 229 个布局。任务和每项运行次数与完整主榜不同，几何预演也不模拟接触动力学。",
+      "insight": "让高层推理和底层控制共享可追溯的几何证据，可以同时检查观察时机、地图更新和决策错误。",
+      "readingFocus": "先看图 2 和 3，再以附录 A、C 校正表 1 的分母与成功定义。",
+      "evidence": "checked",
+      "evidenceNote": "原表数值来自作者报告，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.22483v1"
+        },
+        {
+          "label": "论文原文",
+          "url": "https://arxiv.org/html/2612.22483v3"
+        },
+        {
+          "label": "arXiv v3",
+          "url": "https://arxiv.org/abs/2612.22483v3"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.22483v3",
+      "arxiv": "2612.22483",
+      "doi": "",
+      "detailUrl": "data/details/p365.json?v=a8753f8e56e8d84a",
+      "resultUrl": null,
+      "noteStatus": "expanded",
+      "resources": {
+        "code": "https://github.com/zhaolin-Sun-AI/Uni-MapX"
+      },
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p365.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-14",
+        "latestArxivVersion": "v3",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-27"
+      },
+      "codeStatus": "available"
+    },
+    {
+      "id": "p366",
+      "name": "TurboRUA",
+      "title": "Think Faster, Act Better: Scaling Down Tool-Free Robot-Use Agents",
+      "team": "Dengming Zhang, Jun-Tao Tang, Kengyi Wang et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-14",
+      "dateNote": "首次公开日期按 arXiv v1 记录。",
+      "collectionMonth": "2026-12",
+      "versionNote": "核对 arXiv 2612.21840v1 的方法、实验和结果边界。",
+      "topics": [
+        "efficiency",
+        "action",
+        "pretraining"
+      ],
+      "tags": [
+        "无外部工具",
+        "轨迹蒸馏",
+        "过程奖励",
+        "推理压缩"
+      ],
+      "priority": "deep",
+      "contribution": "用教师、专家和学生三类轨迹补足小模型的训练覆盖，在线阶段把阶段进度、生成退化和推理效率分配到不同词元。",
+      "findings": "完整 LIBERO 两千回合成功率为 74.7%，单卡平均动作延迟 8.62 秒。监督到强化阶段最大的分项增益来自长程套件。",
+      "limitations": "额外扰动只测 280 例。训练过程奖励依赖仿真状态，计时还依赖混合精度与服务设置。",
+      "insight": "提高轨迹覆盖和学习遇错检查是两个问题。专家动作可以补缺口，学生亲自探索的成功轨迹则更接近部署时的推理分布。",
+      "readingFocus": "从表五的数据消融出发，对照表一主结果和表四的每动作词元量。",
+      "evidence": "checked",
+      "evidenceNote": "原表数值来自作者报告，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.21840v1"
+        },
+        {
+          "label": "论文原文",
+          "url": "https://arxiv.org/html/2612.21840v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.21840v1",
+      "arxiv": "2612.21840",
+      "doi": "",
+      "detailUrl": "data/details/p366.json?v=3470d4e1a581fb3f",
+      "resultUrl": "data/paper-results/p366.546f30650e09ac9e.json",
+      "noteStatus": "expanded",
+      "resources": {
+        "project": "https://littleor.github.io/TurboRUA",
+        "code": "https://github.com/Littleor/TurboRUA"
+      },
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p366.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-14",
+        "latestArxivVersion": "v1",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-27"
+      },
+      "codeStatus": "available"
+    },
+    {
+      "id": "p367",
+      "name": "BAFR",
+      "title": "When Fine-Tuning Drifts: Mitigating Policy Drift with Base Action-Field Regularization",
+      "team": "Wonjun Jo, Nam Hyeon-Woo, Yohan Park et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-13",
+      "dateNote": "首次公开日期按 arXiv v1 记录。",
+      "collectionMonth": "2026-12",
+      "versionNote": "核对 arXiv 2612.20995v1 的方法、实验和结果边界。",
+      "topics": [
+        "action",
+        "evaluation"
+      ],
+      "tags": [
+        "微调漂移",
+        "流匹配",
+        "动作场正则"
+      ],
+      "priority": "deep",
+      "contribution": "用冻结的基座策略约束微调时动作场的变化，在拟合新示范和保留动作先验之间选取检查点。",
+      "findings": "π0.5 上需要改变动作的两类扰动平均从 26.12% 提高到 42.12%，无需改动作的两类仍为 91.50%。",
+      "limitations": "真机位置偏移对比只测了两个普通微调时长。五列均值混合原任务与扰动，不能当作四项扰动均分。",
+      "insight": "先判断扰动是否会改变正确动作，再选择固定策略与允许策略改变的评测条件。",
+      "readingFocus": "图 2 的候选集，图 3 的冻结路径，表 1、4 与表 S1 的预算。",
+      "evidence": "checked",
+      "evidenceNote": "原表数值来自作者报告，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.20995v1"
+        },
+        {
+          "label": "论文原文",
+          "url": "https://arxiv.org/html/2612.20995v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.20995v1",
+      "arxiv": "2612.20995",
+      "doi": "",
+      "detailUrl": "data/details/p367.json?v=b78faa762784e720",
+      "resultUrl": "data/paper-results/p367.38877f46192de9e3.json",
+      "noteStatus": "expanded",
+      "resources": {
+        "project": "https://bafr-robot.github.io/"
+      },
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p367.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-13",
+        "latestArxivVersion": "v1",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "p368",
+      "name": "RoboClutter",
+      "title": "Beyond Task Success: Benchmarking and Improving Manipulation Safety in Cluttered Scenes",
+      "team": "Zhiyu Li, Pengfei Chen, Kaiwen Duan et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-13",
+      "dateNote": "首次公开日期按 arXiv v1 记录。",
+      "collectionMonth": "2026-12",
+      "versionNote": "核对 arXiv 2612.20880v1 的方法、实验和结果边界。",
+      "topics": [
+        "evaluation",
+        "spatial",
+        "world"
+      ],
+      "tags": [
+        "拥挤操作",
+        "接触诊断",
+        "占据预测",
+        "几何历史"
+      ],
+      "priority": "deep",
+      "contribution": "在原有操作任务周围加入可被扰动的物体和额外障碍，分阶段评价动作代价，并用过去的表面观测和未来占据监督改造世界动作模型。",
+      "findings": "在 432 个布局上，OCC-WAM 相对同数据微调的 DreamZero 把低扰动成功率从 57.48% 提至 64.38%，扰动率从 17.15% 降至 12.25%。",
+      "limitations": "仿真主要依据周边物体是否平移至少两厘米。额外障碍同时改变遮挡和通行空间，无法将效果单独归因给遮挡。",
+      "insight": "优先读任务和低扰动成功率同时变化的方向，再用阶段进入率解释失败策略为什么可能显得安静。",
+      "readingFocus": "检查表 2 的六物体条件、表 5 的阶段统计和表 7 的同权重干预。",
+      "evidence": "checked",
+      "evidenceNote": "原表数值来自作者报告，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.20880v1"
+        },
+        {
+          "label": "论文原文",
+          "url": "https://arxiv.org/html/2612.20880v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.20880v1",
+      "arxiv": "2612.20880",
+      "doi": "",
+      "detailUrl": "data/details/p368.json?v=56dca0cac800d41f",
+      "resultUrl": null,
+      "noteStatus": "expanded",
+      "resources": {
+        "project": "https://github.com/Linzeyin/RoboClutter"
+      },
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p368.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-13",
+        "latestArxivVersion": "v1",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "p369",
+      "name": "AVATAR",
+      "title": "AVATAR: Accelerating Flow-Based Action Policies via Adaptive Velocity Allocation across Trajectory and Refinement",
+      "team": "Xikang Guan, Yanqi Bao, Peiyang Wang et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-13",
+      "dateNote": "首次公开日期按 arXiv v1 记录。",
+      "collectionMonth": "2026-12",
+      "versionNote": "核对 arXiv 2612.20857v1 的方法、实验和结果边界。",
+      "topics": [
+        "efficiency",
+        "action"
+      ],
+      "tags": [
+        "流匹配",
+        "推理缓存",
+        "动作分块"
+      ],
+      "priority": "deep",
+      "contribution": "用第一步夹爪速度的变化分配后续积分预算，再沿动作块内部和相邻重规划的重叠位置复用向量场。",
+      "findings": "三种策略跨两套基准的动作部分加速 4.93 至 5.67 倍，端到端推理加速 2.05 至 2.18 倍。",
+      "limitations": "依赖策略校准与可预测的夹爪变化。真实机器人只验证一项搬放任务。",
+      "insight": "先估计当前动作块需要多少次全新计算，再判断哪些动作位置能共享，分别检验两种近似造成的误差。",
+      "readingFocus": "图 4 与附录 B 检查代理信号，表 1 读端到端列，表 3 区分组件。",
+      "evidence": "checked",
+      "evidenceNote": "原表数值来自作者报告，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.20857v1"
+        },
+        {
+          "label": "论文原文",
+          "url": "https://arxiv.org/html/2612.20857v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.20857v1",
+      "arxiv": "2612.20857",
+      "doi": "",
+      "detailUrl": "data/details/p369.json?v=ed07d00ca57eab71",
+      "resultUrl": "data/paper-results/p369.1b6fb833b97e3a48.json",
+      "noteStatus": "expanded",
+      "resources": {
+        "project": "https://xxkkxxx.github.io/AVATAR-Project/"
+      },
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p369.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-13",
+        "latestArxivVersion": "v1",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "p370",
+      "name": "APXInf-RACE",
+      "title": "APXInf-RACE: An Efficient Robot-Use Agent System via Cloud-Edge Collaboration from Routing Policy Search to Execution",
+      "team": "Jinhao Li, Xiaotian Qiu, Shan Huang et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-13",
+      "dateNote": "首次公开日期按 arXiv v1 记录。",
+      "collectionMonth": "2026-12",
+      "versionNote": "核对 arXiv 2612.20788v1 的方法、实验和结果边界。",
+      "topics": [
+        "efficiency",
+        "evaluation",
+        "action"
+      ],
+      "tags": [
+        "端云协作",
+        "工具调用",
+        "推理延迟"
+      ],
+      "priority": "deep",
+      "contribution": "在已知任务上搜索云端规划、定期干预与失败恢复规则，运行时按执行状态调用端侧或云端模型。",
+      "findings": "RoboTwin 每次成功回合的云端调用从 9.51 次减到 0.68 次，成功率从 57.5% 变为 57.0%。",
+      "limitations": "每个任务都要先做环境试验，端侧决策过多会延长失败轨迹，真机每种方法每项仅一次。",
+      "insight": "把失败回合也纳入平均费用和等待时间，再按每项任务的复用次数摊销离线搜索。",
+      "readingFocus": "先读表二与表三的统计分母，再看图八和表四，最后核对真机表九。",
+      "evidence": "checked",
+      "evidenceNote": "原表数值来自作者报告，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.20788v1"
+        },
+        {
+          "label": "论文原文",
+          "url": "https://arxiv.org/html/2612.20788v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.20788v1",
+      "arxiv": "2612.20788",
+      "doi": "",
+      "detailUrl": "data/details/p370.json?v=0f05d4bf0b7e35e3",
+      "resultUrl": null,
+      "noteStatus": "expanded",
+      "resources": {},
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p370.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-13",
+        "latestArxivVersion": "v1",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "p371",
+      "name": "MemoryDP",
+      "title": "MemoryDP: Memory-Augmented Causal Diffusion Policy for State-Ambiguous Manipulation",
+      "team": "Zhiwei Yang, Qingda Hu, Ke Wu et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-13",
+      "dateNote": "首次公开日期按 arXiv v1 记录。",
+      "collectionMonth": "2026-12",
+      "versionNote": "核对 arXiv 2612.20459v1 的方法、实验和结果边界。",
+      "topics": [
+        "memory",
+        "action",
+        "evaluation"
+      ],
+      "tags": [
+        "情景记忆",
+        "因果扩散",
+        "状态歧义",
+        "点云控制"
+      ],
+      "priority": "deep",
+      "contribution": "把初始参照、近期观察和远期摘要分开检索，再用过往动作约束扩散控制。",
+      "findings": "点云版在 SABench 固定布局达到 96.8%，移除情景记忆后为 32.5%，替换其他回合的记忆能改变放置目标。",
+      "limitations": "RMBench 只覆盖五个任务，仿真点云结果与双相机真机实验的输入和计分方式不同。",
+      "insight": "通过固定动作、画面和扩散噪声后交换记忆，能检验策略是否真的在决策时读取历史。",
+      "readingFocus": "图 3–4、表 I–VI、第五节记忆交换实验",
+      "evidence": "checked",
+      "evidenceNote": "原表数值来自作者报告，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.20459v1"
+        },
+        {
+          "label": "论文原文",
+          "url": "https://arxiv.org/html/2612.20459v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.20459v1",
+      "arxiv": "2612.20459",
+      "doi": "",
+      "detailUrl": "data/details/p371.json?v=369bd19b72afe5b9",
+      "resultUrl": null,
+      "noteStatus": "expanded",
+      "resources": {
+        "code": "https://github.com/MemoryDP/MemoryDP",
+        "project": "https://memorydp.github.io/"
+      },
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p371.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-13",
+        "latestArxivVersion": "v1",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-27"
+      },
+      "codeStatus": "available"
+    },
+    {
       "id": "p227",
       "name": "RUA-R1",
       "title": "RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for Robot-Use Agents",
@@ -7247,7 +10773,8 @@
       "resultUrl": "data/paper-results/p163.d115b7808cac2ad8.json",
       "noteStatus": "expanded",
       "resources": {
-        "project": "https://go-wam.github.io/"
+        "project": "https://go-wam.github.io/",
+        "code": "https://github.com/Go-WAM/GoWAM"
       },
       "relations": {
         "previous": [],
@@ -7260,7 +10787,8 @@
         "latestArxivVersion": "v1",
         "status": "preprint",
         "lastCheckedAt": "2026-12-22"
-      }
+      },
+      "codeStatus": "available"
     },
     {
       "id": "p205",
