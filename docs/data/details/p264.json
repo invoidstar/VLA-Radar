@@ -250,7 +250,7 @@
       {
         "id": "reading-12",
         "title": "如何阅读模型规模",
-        "body": "论文表 8 给出的 118.5M 仅对应预测轨迹的世界模型，排除了冻结文本编码器。按作者发布的标准选点器、轨迹生成器和动作策略文件分别核算张量元素，三部分约为 22.48M、118.53M、149.89M。合计约 291M，包含少量非参数缓冲，另需冻结的语言模块。因此参数规模是三段主要模块的近似值，不能用轨迹生成器单独的规模概括整条策略。",
+        "body": "论文表 8 的 118.5M 只对应预测轨迹的世界模型。按发布权重和加载代码重算，同一相机编码层在文件中的两次登记只计一次，三台相机各自学习的权重则分别保留。去掉坐标、掩码及统计缓冲后，选点器、轨迹生成器和动作策略分别约为 22.48M、118.53M 和 116.31M。指令特征可预先缓存时，这三项共约 257.32M。若要现场编码新指令，还要加上约 63.17M 的 CLIP 文本塔，整条路径约 320.49M。",
         "sources": [
           {
             "label": "arXiv 2612.36837v1 · A1.T7",
@@ -259,6 +259,18 @@
           {
             "label": "arXiv 2612.36837v1 · A1.T8",
             "url": "https://arxiv.org/html/2612.36837v1#A1.T8"
+          },
+          {
+            "label": "robomimic · 视觉层注册",
+            "url": "https://github.com/ARISE-Initiative/robomimic/blob/d309eaecc18acf4152a830a895a6984b8ac71b05/robomimic/models/obs_core.py#L106-L141"
+          },
+          {
+            "label": "CLIP · 文本配置",
+            "url": "https://huggingface.co/openai/clip-vit-base-patch32/blob/3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268/config.json"
+          },
+          {
+            "label": "RoboCasa · 动作策略权重",
+            "url": "https://huggingface.co/reachomk/wheremoves-models/blob/3652308600b233a4ee85dd2f605296a56b4e9838/robocasa/policy/model.safetensors"
           }
         ]
       },

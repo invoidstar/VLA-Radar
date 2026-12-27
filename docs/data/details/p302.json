@@ -7,11 +7,11 @@
     "team": "Zhiying Du, Junke Wang, Yaobo Liang et al.",
     "venue": "arXiv",
     "publicationType": "preprint",
-    "publicationStatus": "arXiv v1 预印本",
+    "publicationStatus": "arXiv v2 预印本",
     "firstPublished": "2026-12-20",
     "dateNote": "首次公开日期按 arXiv v1 记录。",
     "collectionMonth": "2026-12",
-    "versionNote": "核对 arXiv 2612.32937v1 的方法、实验和结果边界。",
+    "versionNote": "以 v1 记录方法和实验。对照 12 月 23 日 v2，14 张表的文字和数值均未变，§4.1 的参数量说明一致。",
     "topics": [
       "spatial",
       "action"
@@ -42,6 +42,10 @@
       {
         "label": "项目发布说明",
         "url": "https://github.com/ZhiyingDu/target-vla"
+      },
+      {
+        "label": "arXiv v2 · 版本记录",
+        "url": "https://arxiv.org/abs/2612.32937v2"
       }
     ],
     "paperUrl": "https://arxiv.org/abs/2612.32937v1",
@@ -51,8 +55,8 @@
   "publication": {
     "firstArxivAt": "2026-12-20",
     "firstArxivSource": "https://arxiv.org/abs/2612.32937v1",
-    "latestArxivVersion": "v1",
-    "latestArxivAt": "2026-12-20",
+    "latestArxivVersion": "v2",
+    "latestArxivAt": "2026-12-23",
     "status": "preprint",
     "venue": "arXiv",
     "doi": "",
@@ -67,6 +71,14 @@
         "venue": "arXiv",
         "source": "https://arxiv.org/abs/2612.32937v1",
         "note": "首版提交，未据此推断会议或期刊状态。"
+      },
+      {
+        "kind": "arxiv_version",
+        "date": "2026-12-23",
+        "observedAt": "2026-12-27",
+        "venue": "arXiv",
+        "source": "https://arxiv.org/abs/2612.32937v2",
+        "note": "复核 v2 实现细节与 14 张表，保留 v1 首发时间和榜单结果。"
       }
     ],
     "alerts": []
@@ -75,7 +87,7 @@
     "status": "expanded",
     "updatedAt": "2026-12-27",
     "verifiedAt": "2026-12-27",
-    "version": "arXiv 2612.32937v1 · 方法与实验",
+    "version": "arXiv 2612.32937v1 · 方法与实验，v2 · 规模与表格复核",
     "sections": [
       {
         "id": "reading-1",
@@ -140,7 +152,7 @@
       {
         "id": "reading-5",
         "title": "动作头到底学什么",
-        "body": "Florence-2-large 去掉语言解码器，保留编码器输出。24 层动作 Transformer 接收前述信息、机器人状态和加入不同强度噪声的动作序列，以预测干净动作块为目标。推理统一做十步去噪。LIBERO 和 WidowX 分别预测并一次执行 16 步和 10 步，RoboDojo 预测 30 步、执行 20 步后重规划。跨度越长，同样的视觉误差可能影响更多动作，横向读表要保留这些差异。",
+        "body": "Florence-2-large 去掉语言解码器，保留编码器输出。§4.1 给出的整模型规模约为 1.83B，其中 0.89B 参与训练。冻结的 SAM3 和 DA3-Base 在推理时仍要处理图像，所以评估部署成本时要把它们算进去。24 层动作 Transformer 接收前述信息、机器人状态和加入不同强度噪声的动作序列，以预测干净动作块为目标。推理统一做十步去噪。LIBERO 和 WidowX 分别预测并一次执行 16 步和 10 步，RoboDojo 预测 30 步、执行 20 步后重规划。跨度越长，同样的视觉误差可能影响更多动作，横向读表要保留这些差异。",
         "sources": [
           {
             "label": "arXiv 2612.32937v1 · S3.SS4",
@@ -153,6 +165,10 @@
           {
             "label": "arXiv 2612.32937v1 · A3.T10.fig1",
             "url": "https://arxiv.org/html/2612.32937v1#A3.T10.fig1"
+          },
+          {
+            "label": "arXiv 2612.32937v2 · §4.1",
+            "url": "https://arxiv.org/html/2612.32937v2#S4.SS1.SSS0.Px4.p1.1"
           }
         ]
       },

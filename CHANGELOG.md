@@ -1,9 +1,15 @@
+## 2026-12-27 — 模型规模与暂缓论文复核
+
+- [37 条榜单复核记录](maintenance/audits/benchmark/parameters-20261227.json)覆盖 17 篇论文。TARGET-VLA 的 4 项补入原文报告的整模型约 1.83B，可训练部分为 0.89B。InterQuant 和两项 OneFlow+ 按公开权重计数。16 项按配置复算、9 项按条件估算，图中均显示 ≈。AT-RoPE 的 StarVLA-π 两项及 Genius-Holo 三项仅保留组件说明。
+- 更新 TARGET-VLA 与 WhereMoves 笔记。图表缩短参数量标签，导出保留原记录精度。未改变成功率、主榜协议或论文首发日期。
+- [14 篇候选逐项记录](maintenance/audits/followup-20261227.json)中，12 篇仍只有题录。[Humanoid-VLA 补充材料](maintenance/audits/reading/humanoid-vla-supplement-20261227.md)可核对 40 项主研究，主文待核。[NullAlign 方法与评测](maintenance/audits/reading/nullalign-20261227.md)保留原文和官方任务划分的差异。两份专题笔记均独立于正式论文库，未新增论文或成绩。
+
 ## 2026-12-27 — 候选复核与八项主榜补录
 
 - [逐条审阅表](maintenance/audits/discovery/candidate-review-20261227.json)保留 364 条候选与原始检索的对应关系。235 条沿用 12 月 22 日的判断。新审 129 条，收录 90 篇、排除 25 条，13 条缺正文、1 条待核任务协议。未改动原始检索快照或检索截止日。
 - 论文库增至 316 篇。新增 939 节中文笔记、61 张数据表、53 处图示解读，20 篇提供可查的代码入口。新候选中核到正文 112 篇，另有 3 条摘要、1 份配套资源及 13 条题录。
 - 28 篇论文补入 65 条主榜成绩，覆盖 LIBERO 24 条、LIBERO-Plus 16 条、RoboTwin 10 条、LIBERO-PRO 6 条、RoboDojo 和 RoboCasa 各 3 条、SimplerEnv 2 条、RLBench 1 条。另有 4 条 RoboTwin 分项，仅在对应环境显示。新增相机外参、物体图像两种额外输入标记。
-- PAC 的设置与原表分母不一致，Auriga-Atom 只测 16 项 RoboDojo，均在笔记中解释。TARGET-VLA 未公开完整部署参数量，四条成绩都保留组件说明和论文链接。
+- PAC 的设置与原表分母不一致，Auriga-Atom 只测 16 项 RoboDojo，均在笔记中解释。该批次仅核到 TARGET-VLA 的组件说明，同日复核已据 §4.1 补齐四条总量。
 
 ## 2026-12-27 — 增量论文与检索校验
 

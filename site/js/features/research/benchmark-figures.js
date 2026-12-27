@@ -44,7 +44,12 @@
     '扩散策略':['#aa551c','#fff0df'],'模仿学习':['#706128','#f6f2de'],'智能体':['#875597','#f5eafa'],
     '多模态模型':['#5555a0','#eeeffc'],'大语言模型':['#835061','#fdeef3'],'':['#526b79','#edf2f3']};
   const family=r=>Object.hasOwn(colors,r.type)?r.type:'';
-  const sizeLabel=n=>!Number.isFinite(n)?'—':n<1?number(1000*n)+'M':number(n)+'B';
+  // Round labels only. Scatter radii and exports keep the source precision.
+  function sizeLabel(n){
+    if(!Number.isFinite(n))return '—';
+    const millions=Number((1000*n).toPrecision(4));
+    return millions<1000?millions+'M':Number(n.toFixed(2))+'B';
+  }
   const teamName=r=>r.team||r.entry?.contributor||'';
   function initials(r){
     const s=teamName(r)||r.method;

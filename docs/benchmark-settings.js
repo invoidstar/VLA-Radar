@@ -129,7 +129,7 @@
     const spec=official&&data.officialBoards[mode==='real'?'RoboDojo real':dataset];
     const ui={mode:mode!=='task'&&query.get('lbChart')==='scatter'?'scatter':'overview',expanded:false};
     const names=new Map(papers.map(p=>[p.id,p.name]));
-    const figures=g.RadarFigures?Promise.resolve():import(new URL('benchmark-figures.js?v=2352030ca15d',document.baseURI).href).catch(()=>null);
+    const figures=g.RadarFigures?Promise.resolve():import(new URL('benchmark-figures.js?v=a54cb92c26e7',document.baseURI).href).catch(()=>null);
     const [shard,profiles]=await Promise.all([official?loadJson(spec.resultUrl):loadSetting(setting,data),
       loadJson(data.modelIndexUrl),figures]);
     if(!isCurrent())return;

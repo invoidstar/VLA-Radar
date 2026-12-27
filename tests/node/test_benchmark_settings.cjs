@@ -55,6 +55,13 @@ ok('scatter retains ties without moving scores or hiding a point',()=>{
  a(chart.includes('stroke-dasharray="3 2"'));
  a(!chart.includes('<example>'));
 });
+ok('parameter labels stay short without changing source counts or the estimate flag',()=>{
+ const valid=raw.map((r,i)=>({...r,date:'2026-01-0'+(i+1),paramsB:[3.353433872,.32049,null][i],paramsEstimated:i===1}));
+ const chart=F.scatter(500,{valid,metric:'Time',unit:'seconds',setting:mixed});
+ a(chart.includes('3.35B')&&!chart.includes('3.353433872B'));
+ a(chart.includes('≈320.5M')&&chart.includes('stroke-dasharray="3 2"'));
+ a.equal(valid[0].paramsB,3.353433872);
+});
 ok('model attribution and reviewed scope survive the build',()=>{
  const {models,aliases,icons}=require('../../'+index.modelIndexUrl);
  for(const r of Object.values(models).flatMap(group=>Object.values(group))){

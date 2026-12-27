@@ -2414,14 +2414,18 @@
       "teamSource": "https://www.mdpi.com/2079-9292/16/1/84/pdf#page=1",
       "type": "VLA",
       "team": "NJU",
-      "paramsB": 3.3,
-      "paramsEstimated": true,
-      "paramsScope": "部署策略",
-      "paramsSource": "https://www.mdpi.com/2079-9292/16/1/84/pdf#page=8",
-      "note": "表 1 的动作权重约 6.2 GiB BF16，按每参数 2 字节估算约 3.3B。量化改变存储，未按位宽缩小参数个数。",
+      "paramsB": 3.353433872,
+      "paramsScope": "量化前逻辑参数",
+      "paramsSource": "https://huggingface.co/leoboy20/InterQuant-Pi05-LIBERO-3bit-Packed-Fused/blob/b6d676ff8bf1f8bde39af1502ffa52c1c8e2fbbc/bundle.json",
+      "note": "按公开 W3A16 包还原原始权重形状，共 3,353,433,872 个逻辑参数。共享嵌入只计一次，排除打包辅助量。模型卡评测为 97.65%，本站沿用论文表 1 的 97.80%。",
       "paramsReferences": [
-        "https://www.mdpi.com/2079-9292/16/1/84/pdf#page=8"
-      ]
+        "https://huggingface.co/leoboy20/InterQuant-Pi05-LIBERO-3bit-Packed-Fused/blob/b6d676ff8bf1f8bde39af1502ffa52c1c8e2fbbc/bundle.json",
+        "https://huggingface.co/leoboy20/InterQuant-Pi05-LIBERO-3bit-Packed-Fused/tree/b6d676ff8bf1f8bde39af1502ffa52c1c8e2fbbc",
+        "https://www.mdpi.com/2079-9292/16/1/84/pdf#page=8",
+        "https://storage.googleapis.com/openpi-assets/checkpoints/pi05_base/params/array_metadatas/process_0",
+        "https://github.com/Physical-Intelligence/openpi/blob/main/src/openpi/models/pi0.py"
+      ],
+      "paramsDetail": "455 个量化权重及 356 个保留张量"
     },
     "r-paper-p242-libero-1": {
       "source": "https://arxiv.org/html/2612.39328v1",
@@ -2641,16 +2645,16 @@
       "teamSource": "https://arxiv.org/pdf/2612.37738v1#page=1",
       "team": "University of Macau",
       "type": "VLA",
-      "paramsB": 5.46,
-      "paramsSource": "https://huggingface.co/StarVLA/StarVLA-Qwen3vl4b-PIv3-RoboDojo",
       "paramsReferences": [
-        "https://huggingface.co/StarVLA/StarVLA-Qwen3vl4b-PIv3-RoboDojo",
         "https://arxiv.org/html/2612.37738v1#S4.SS1",
-        "https://arxiv.org/html/2612.37738v1#A2.SS2"
+        "https://arxiv.org/html/2612.37738v1#A2.SS2",
+        "https://arxiv.org/html/2612.37738v1#A2.T8",
+        "https://github.com/starVLA/starVLA/blob/starVLA_dev/starVLA/model/framework/VLM4A/QwenPI_v3.py",
+        "https://huggingface.co/StarVLA/StarVLA-Qwen3vl4b-PIv3-RoboDojo/tree/288cfe9b5baf60ca2db29f9e0e96f6a9eb1f1fb0"
       ],
-      "note": "§4.1 明确 StarVLA-PIv3，参考同系列 Qwen3-VL-4B PIv3 公开权重。具体主干宽度和新增算子规模未单列。",
-      "paramsEstimated": true,
-      "paramsScope": "条件估算"
+      "note": "论文仅指定 StarVLA-PIv3。公开 RoboDojo 版使用 Qwen3-VL-4B、14 维动作，实测 5,460,064,808。本文未披露相同配置或新增算子总量，暂不填写本榜参数。",
+      "paramsScope": "已知组件",
+      "paramsDetail": "RoboDojo 参考版 PIv3 为 5.460B"
     },
     "r-paper-p255-robotwin-8": {
       "source": "https://arxiv.org/html/2612.37738v1",
@@ -2660,17 +2664,17 @@
       "teamSource": "https://arxiv.org/pdf/2612.37738v1#page=1",
       "team": "University of Macau",
       "type": "VLA",
-      "paramsB": 5.46,
-      "paramsSource": "https://huggingface.co/StarVLA/StarVLA-Qwen3vl4b-PIv3-RoboDojo",
       "paramsReferences": [
-        "https://huggingface.co/StarVLA/StarVLA-Qwen3vl4b-PIv3-RoboDojo",
         "https://arxiv.org/html/2612.37738v1#S4.SS1",
-        "https://arxiv.org/html/2612.37738v1#A2.SS2"
+        "https://arxiv.org/html/2612.37738v1#A2.SS2",
+        "https://arxiv.org/html/2612.37738v1#A2.T8",
+        "https://github.com/starVLA/starVLA/blob/starVLA_dev/starVLA/model/framework/VLM4A/QwenPI_v3.py",
+        "https://huggingface.co/StarVLA/StarVLA-Qwen3vl4b-PIv3-RoboDojo/tree/288cfe9b5baf60ca2db29f9e0e96f6a9eb1f1fb0"
       ],
-      "note": "§4.1 明确 StarVLA-PIv3，参考同系列 Qwen3-VL-4B PIv3 公开权重。具体主干宽度和新增算子规模未单列。",
-      "paramsEstimated": true,
+      "note": "论文仅指定 StarVLA-PIv3。公开 RoboDojo 版使用 Qwen3-VL-4B、14 维动作，实测 5,460,064,808。本文未披露相同配置或新增算子总量，暂不填写本榜参数。",
       "training": "C",
-      "paramsScope": "条件估算"
+      "paramsScope": "已知组件",
+      "paramsDetail": "RoboDojo 参考版 PIv3 为 5.460B"
     },
     "r-paper-p255-libero-9": {
       "source": "https://arxiv.org/html/2612.37738v1",
@@ -2680,16 +2684,19 @@
       "teamSource": "https://arxiv.org/pdf/2612.37738v1#page=1",
       "team": "University of Macau",
       "type": "WAM",
-      "paramsB": 6,
-      "paramsSource": "https://arxiv.org/html/2612.40796v1",
+      "paramsB": 12.407,
+      "paramsSource": "https://huggingface.co/OpenWAM/OpenWAM-Alpha-Sim-LIBERO/tree/110b07e4d5581c81520a77419cbb0e9371df231b",
       "paramsReferences": [
-        "https://arxiv.org/html/2612.40796v1",
+        "https://huggingface.co/OpenWAM/OpenWAM-Alpha-Sim-LIBERO/tree/110b07e4d5581c81520a77419cbb0e9371df231b",
         "https://arxiv.org/html/2612.37738v1#S4.SS1",
-        "https://arxiv.org/html/2612.37738v1#A2.SS2"
+        "https://arxiv.org/html/2612.37738v1#A2.SS2",
+        "https://arxiv.org/html/2612.37738v1#A2.T8",
+        "https://github.com/OpenWAM-Official/OpenWAM"
       ],
-      "note": "按 ORIGIN-0 表 9 的 OpenWAM-α 规模估计，未计本配置单独新增的小型算子。",
+      "note": "OpenWAM-α 的 LIBERO 权重共 12,406,754,092 个参数，含冻结文本编码器和 VAE。沿用此结构估算，AT-RoPE 未单列本分支增量。",
       "paramsEstimated": true,
-      "paramsScope": "条件估算"
+      "paramsScope": "含 UMT5 和 VAE",
+      "paramsDetail": "策略 6.021B，UMT5 5.681B，VAE 0.705B"
     },
     "r-paper-p255-robotwin-10": {
       "source": "https://arxiv.org/html/2612.37738v1",
@@ -2699,17 +2706,20 @@
       "teamSource": "https://arxiv.org/pdf/2612.37738v1#page=1",
       "team": "University of Macau",
       "type": "WAM",
-      "paramsB": 6,
-      "paramsSource": "https://arxiv.org/html/2612.40796v1",
+      "paramsB": 12.407,
+      "paramsSource": "https://huggingface.co/OpenWAM/OpenWAM-Alpha-Sim-RoboTwin-Clean2Random/tree/9bb966823547bc959800b45e9bb4005e9c2a3db3",
       "paramsReferences": [
-        "https://arxiv.org/html/2612.40796v1",
+        "https://huggingface.co/OpenWAM/OpenWAM-Alpha-Sim-RoboTwin-Clean2Random/tree/9bb966823547bc959800b45e9bb4005e9c2a3db3",
         "https://arxiv.org/html/2612.37738v1#S4.SS1",
-        "https://arxiv.org/html/2612.37738v1#A2.SS2"
+        "https://arxiv.org/html/2612.37738v1#A2.SS2",
+        "https://arxiv.org/html/2612.37738v1#A2.T8",
+        "https://github.com/OpenWAM-Official/OpenWAM"
       ],
-      "note": "按 ORIGIN-0 表 9 的 OpenWAM-α 规模估计，未计本配置单独新增的小型算子。",
+      "note": "OpenWAM-α 的 RoboTwin Clean2Random 权重共 12,406,754,092 个参数，含冻结文本编码器和 VAE。沿用此结构估算，AT-RoPE 未单列本分支增量。",
       "paramsEstimated": true,
       "training": "C",
-      "paramsScope": "条件估算"
+      "paramsScope": "含 UMT5 和 VAE",
+      "paramsDetail": "策略 6.021B，UMT5 5.681B，VAE 0.705B"
     },
     "r-paper-p256-libero-1": {
       "source": "https://arxiv.org/html/2612.37657v1",
@@ -2719,16 +2729,22 @@
       "teamSource": "https://arxiv.org/pdf/2612.37657v1#page=1",
       "team": "Southeast University",
       "type": "VLA",
-      "paramsB": 3.35,
+      "paramsB": 3.353433872,
       "paramsEstimated": true,
-      "paramsSource": "https://arxiv.org/html/2611.08156v2#A3.T17",
+      "paramsSource": "https://arxiv.org/html/2612.37657v1#S3.SS2",
       "paramsReferences": [
+        "https://arxiv.org/html/2612.37657v1#S3.SS2",
         "https://arxiv.org/html/2612.37657v1#S4.SS1",
-        "https://arxiv.org/html/2612.37657v1#S3.SS3",
-        "https://arxiv.org/html/2611.08156v2#A3.T17"
+        "https://arxiv.org/html/2612.37657v1#S4.SS3",
+        "https://wu-didi.github.io/PipeKV/",
+        "https://storage.googleapis.com/openpi-assets/checkpoints/pi05_base/params/array_metadatas/process_0",
+        "https://huggingface.co/lerobot/pi05_base/tree/22c30e5b34f9e7ab738b1b34fc2fc5ecfe2d28f0",
+        "https://github.com/Physical-Intelligence/openpi/blob/main/src/openpi/models/pi0.py",
+        "https://github.com/Physical-Intelligence/openpi/blob/main/src/openpi/models/gemma.py"
       ],
-      "note": "沿用 π0.5 原动作专家及编码器，改变逐层缓存时序。参考 La-JEPA 表 17 的同骨干规模，未单列权重计数。",
-      "paramsScope": "条件估算"
+      "note": "PipeKV 在 π0.5 上调整逐层缓存的更新时机，沿用原动作专家及投影层。按 18 层 OpenPI 配置复算 3,353,433,872 个动作策略参数。",
+      "paramsScope": "动作策略配置复算",
+      "paramsDetail": "π0.5 原结构及投影层"
     },
     "r-paper-p256-libero-plus-2": {
       "source": "https://arxiv.org/html/2612.37657v1",
@@ -2738,16 +2754,22 @@
       "teamSource": "https://arxiv.org/pdf/2612.37657v1#page=1",
       "team": "Southeast University",
       "type": "VLA",
-      "paramsB": 3.35,
+      "paramsB": 3.353433872,
       "paramsEstimated": true,
-      "paramsSource": "https://arxiv.org/html/2611.08156v2#A3.T17",
+      "paramsSource": "https://arxiv.org/html/2612.37657v1#S3.SS2",
       "paramsReferences": [
+        "https://arxiv.org/html/2612.37657v1#S3.SS2",
         "https://arxiv.org/html/2612.37657v1#S4.SS1",
-        "https://arxiv.org/html/2612.37657v1#S3.SS3",
-        "https://arxiv.org/html/2611.08156v2#A3.T17"
+        "https://arxiv.org/html/2612.37657v1#S4.SS3",
+        "https://wu-didi.github.io/PipeKV/",
+        "https://storage.googleapis.com/openpi-assets/checkpoints/pi05_base/params/array_metadatas/process_0",
+        "https://huggingface.co/lerobot/pi05_base/tree/22c30e5b34f9e7ab738b1b34fc2fc5ecfe2d28f0",
+        "https://github.com/Physical-Intelligence/openpi/blob/main/src/openpi/models/pi0.py",
+        "https://github.com/Physical-Intelligence/openpi/blob/main/src/openpi/models/gemma.py"
       ],
-      "note": "沿用 π0.5 原动作专家及编码器，改变逐层缓存时序。参考 La-JEPA 表 17 的同骨干规模，未单列权重计数。",
-      "paramsScope": "条件估算"
+      "note": "PipeKV 在 π0.5 上调整逐层缓存的更新时机，沿用原动作专家及投影层。按 18 层 OpenPI 配置复算 3,353,433,872 个动作策略参数。",
+      "paramsScope": "动作策略配置复算",
+      "paramsDetail": "π0.5 原结构及投影层"
     },
     "r-paper-p256-robotwin-3": {
       "source": "https://arxiv.org/html/2612.37657v1",
@@ -2757,17 +2779,21 @@
       "teamSource": "https://arxiv.org/pdf/2612.37657v1#page=1",
       "team": "Southeast University",
       "type": "WAM",
-      "paramsB": 6.02,
+      "paramsB": 12.406,
       "paramsEstimated": true,
-      "paramsSource": "https://arxiv.org/html/2611.08156v2#A3.T17",
+      "paramsSource": "https://huggingface.co/ZibinDong/fastwam_robotwin_uncond_3cam_384/tree/dae6e4501472acf57cdbee20f46c4c8aa2a74c70",
       "paramsReferences": [
-        "https://arxiv.org/html/2612.37657v1#S4.SS1",
-        "https://arxiv.org/html/2612.37657v1#S3.SS3",
-        "https://arxiv.org/html/2611.08156v2#A3.T17"
+        "https://huggingface.co/ZibinDong/fastwam_robotwin_uncond_3cam_384/tree/dae6e4501472acf57cdbee20f46c4c8aa2a74c70",
+        "https://huggingface.co/yuanty/fastwam",
+        "https://arxiv.org/html/2612.37657v1#S4.T2",
+        "https://arxiv.org/html/2612.37657v1#S3.SS2",
+        "https://github.com/yuantianyuan01/FastWAM/blob/main/configs/task/robotwin_uncond_3cam_384_1e-4.yaml",
+        "https://wu-didi.github.io/PipeKV/"
       ],
-      "note": "沿用 Fast-WAM 训练配置与层间接口。参考 La-JEPA 表 17 的视频及动作专家规模，未含冻结文本编码器和 VAE。",
+      "note": "按 Fast-WAM 的 RoboTwin 三相机公开配置估算，主策略为 6,020,749,518，整套含文本编码器与 VAE 为 12,406,348,522。未取得 PipeKV 微调权重。",
       "training": "C+R",
-      "paramsScope": "条件估算"
+      "paramsScope": "含 UMT5 和 VAE",
+      "paramsDetail": "策略 6.021B，UMT5 5.681B，VAE 0.705B"
     },
     "r-paper-p259-libero-1": {
       "source": "https://arxiv.org/html/2612.37227v1",
@@ -2777,19 +2803,26 @@
       "teamSource": "https://arxiv.org/pdf/2612.37227v1#page=1",
       "type": "VLA",
       "team": "BIT",
-      "paramsB": 4.357,
+      "paramsB": 4.36,
       "paramsEstimated": true,
-      "paramsScope": "含适配生成器",
+      "paramsScope": "含首帧适配模块",
       "paramsSource": "https://arxiv.org/html/2612.37227v1#A5.T22",
       "paramsReferences": [
-        "https://arxiv.org/html/2611.08156v2#A3.T17",
-        "https://arxiv.org/html/2612.37227v1#A5"
+        "https://arxiv.org/html/2612.37227v1#A5.T22",
+        "https://arxiv.org/html/2612.37227v1#A5.p5.1",
+        "https://arxiv.org/html/2612.37227v1#S3.SS3",
+        "https://floy4.github.io/comet/",
+        "https://storage.googleapis.com/openpi-assets/checkpoints/pi05_base/params/array_metadatas/process_0",
+        "https://huggingface.co/lerobot/pi05_base/tree/22c30e5b34f9e7ab738b1b34fc2fc5ecfe2d28f0",
+        "https://github.com/Physical-Intelligence/openpi/blob/main/src/openpi/models/pi0.py",
+        "https://github.com/Physical-Intelligence/openpi/blob/main/src/openpi/models/gemma.py"
       ],
       "inputs": [
         "相机外参"
       ],
       "inputSource": "https://arxiv.org/html/2612.37227v1#S3.SS3",
-      "note": "参考 La-JEPA 表 17 的 π0.5 约 3.35B，加附录表 22 超网络 704M 及冻结 DINOv3 303M。含首帧适配模块，动作预测时无需重复运行。"
+      "note": "按 π0.5 的 3,353,433,872 加表 22 的超网络 704M 及表外冻结 DINOv3 303M 估算。首帧生成的 458 组 LoRA 因子无须再计为独立模型权重。",
+      "paramsDetail": "π0.5 约 3.353B，超网络 704M，DINOv3 303M"
     },
     "r-paper-p261-robotwin-1": {
       "source": "https://arxiv.org/html/2612.37079v1",
@@ -2799,15 +2832,21 @@
       "teamSource": "https://arxiv.org/pdf/2612.37079v1#page=1",
       "team": "Tsinghua",
       "type": "WAM",
-      "paramsSource": "https://arxiv.org/html/2611.08156v2#A3.T17",
+      "paramsSource": "https://huggingface.co/yuanty/fastwam/blob/8eaceeb24c3cc92ff2a9c9a9d266a4941b836705/robotwin_uncond_3cam_384.pt",
       "paramsReferences": [
+        "https://huggingface.co/yuanty/fastwam/blob/8eaceeb24c3cc92ff2a9c9a9d266a4941b836705/robotwin_uncond_3cam_384.pt",
+        "https://arxiv.org/html/2612.37079v1#A1.SS1",
         "https://arxiv.org/html/2612.37079v1#S4.SS1",
-        "https://arxiv.org/html/2611.08156v2#A3.T17"
+        "https://github.com/ky-ji/OneFlow/blob/bcadfd13a6b05ab6c759e7295cf60a998a9d0fed/docs/models.md#L49-L56",
+        "https://github.com/yuantianyuan01/FastWAM/blob/7faa71108368fbb3b6885649f112af607427a2d4/configs/sim_robotwin.yaml",
+        "https://github.com/yuantianyuan01/FastWAM/blob/7faa71108368fbb3b6885649f112af607427a2d4/configs/model/fastwam.yaml",
+        "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B/blob/921dbaf3f1674a56f47e83fb80a34bac8a8f203e/models_t5_umt5-xxl-enc-bf16.pth",
+        "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B/blob/921dbaf3f1674a56f47e83fb80a34bac8a8f203e/Wan2.2_VAE.pth",
+        "https://huggingface.co/ZibinDong/fastwam_robotwin_uncond_3cam_384/tree/dae6e4501472acf57cdbee20f46c4c8aa2a74c70"
       ],
-      "note": "§4.1 使用预训练 Fast-WAM，无新增训练。按 LaJEPA 表 17 的部署测量值估算。",
-      "paramsB": 12.4,
-      "paramsScope": "主干规模",
-      "paramsEstimated": true
+      "note": "OneFlow+ 不改官方 RoboTwin 权重。Fast-WAM 主策略 6,020,749,518，另含 UMT5 编码器 5,680,910,336 和 Wan VAE 704,688,668，合计 12,406,348,522。",
+      "paramsB": 12.406348522,
+      "paramsScope": "完整模型（含 UMT5 与 VAE）"
     },
     "r-paper-p261-robotwin-2": {
       "source": "https://arxiv.org/html/2612.37079v1",
@@ -2817,15 +2856,18 @@
       "teamSource": "https://arxiv.org/pdf/2612.37079v1#page=1",
       "team": "Tsinghua",
       "type": "WAM",
-      "paramsSource": "https://arxiv.org/html/2611.31740v1#S5.T2",
+      "paramsSource": "https://huggingface.co/OpenWAM/robotwin_dual_system_joint_self_attention_isolated/blob/7e7397e7ec634cae787d394a29af8561d82c77f7/checkpoint_step_9890.safetensors",
       "paramsReferences": [
-        "https://arxiv.org/html/2612.37079v1#S4.SS1",
-        "https://arxiv.org/html/2611.31740v1#S5.T2"
+        "https://huggingface.co/OpenWAM/robotwin_dual_system_joint_self_attention_isolated/blob/7e7397e7ec634cae787d394a29af8561d82c77f7/checkpoint_step_9890.safetensors",
+        "https://arxiv.org/html/2612.37079v1#A1.SS1",
+        "https://github.com/ky-ji/OneFlow/blob/bcadfd13a6b05ab6c759e7295cf60a998a9d0fed/docs/models.md#L49-L56",
+        "https://github.com/ky-ji/OneFlow/blob/bcadfd13a6b05ab6c759e7295cf60a998a9d0fed/docs/execution-engine.md#L109-L111",
+        "https://github.com/ky-ji/OneFlow/blob/bcadfd13a6b05ab6c759e7295cf60a998a9d0fed/src/oneflow_policy/infer/openwam/isolated.py#L28-L39",
+        "https://huggingface.co/OpenWAM/robotwin_dual_system_joint_self_attention_isolated/tree/7e7397e7ec634cae787d394a29af8561d82c77f7"
       ],
-      "note": "§4.1 沿用 OpenWAM，未披露权重版本，参照 LeanWAM 表 2 所列同系列主干粗估。",
-      "paramsB": 6.0,
-      "paramsScope": "主干规模",
-      "paramsEstimated": true
+      "note": "OneFlow+ 使用 OpenWAM 的 isolated 模式。官方 9890 权重含视频、动作与状态编码共 6,020,786,388，另含 UMT5 5,680,910,336 与 VAE 704,688,668，总计 12,406,385,392。",
+      "paramsB": 12.406385392,
+      "paramsScope": "完整模型（含 UMT5 与 VAE）"
     },
     "r-paper-p263-robotwin-1": {
       "source": "https://arxiv.org/html/2612.36925v1",
@@ -2835,17 +2877,24 @@
       "teamSource": "https://arxiv.org/pdf/2612.36925v1#page=1",
       "team": "ZJU",
       "type": "WAM",
-      "paramsB": 5.3,
-      "paramsSource": "https://arxiv.org/html/2601.21998v2#S4.SS2.SSS0.Px1",
+      "paramsB": 11.474472,
+      "paramsSource": "https://github.com/feiyangfu/CoRe-WAM/blob/6758fd3e4126240f40d567d26d291fa561925969/corewam/modules/model.py#L688-L707",
       "paramsReferences": [
+        "https://github.com/feiyangfu/CoRe-WAM/blob/6758fd3e4126240f40d567d26d291fa561925969/corewam/modules/model.py#L688-L707",
         "https://arxiv.org/html/2612.36925v1#S4.SS1",
-        "https://arxiv.org/html/2601.21998v2#S4.SS2.SSS0.Px1",
-        "https://github.com/feiyangfu/CoRe-WAM"
+        "https://github.com/feiyangfu/CoRe-WAM/blob/6758fd3e4126240f40d567d26d291fa561925969/corewam/training/trainer.py#L59-L66",
+        "https://github.com/feiyangfu/CoRe-WAM/blob/6758fd3e4126240f40d567d26d291fa561925969/corewam/policy.py#L28-L52",
+        "https://github.com/feiyangfu/CoRe-WAM/blob/6758fd3e4126240f40d567d26d291fa561925969/README.md#L16-L25",
+        "https://huggingface.co/robbyant/lingbot-va-posttrain-robotwin/tree/8c9dea8abbc5c91cc9e18bc3264b8915083bbe70",
+        "https://huggingface.co/JunhaoWu7/lingbot-va-libero-spatial/tree/933ab666f8cd21ff71d8765dea9fdd110512034f",
+        "https://huggingface.co/JunhaoWu7/lingbot-va-libero-object/tree/489806feb4074eee71f97180948e8b85e33ebeda",
+        "https://huggingface.co/JunhaoWu7/lingbot-va-libero-goal/tree/42455fd87bc5b9c4613cc13b03be2f2d80605efe"
       ],
       "paramsEstimated": true,
-      "paramsScope": "视频与动作主干",
-      "note": "§4.1 沿用 LingBot-VA 的视频动作共享主干和动作表示，参考原论文双流 5.3B。仅估主干，外部编码器、训练期教师和辅助评分模型不计。",
-      "training": "C+R"
+      "paramsScope": "单个学生（含 UMT5 与 VAE）",
+      "note": "CoRe-WAM 学生沿用 LingBot-VA，按代码中的 5.089B 视频动作网络、5.681B 文本编码器与 0.705B VAE 复算。两路视频共用同一组 VAE 权重。",
+      "training": "C+R",
+      "paramsDetail": "按教师同构的单个学生复算，未取得单独发布的蒸馏检查点。"
     },
     "r-paper-p263-libero-2": {
       "source": "https://arxiv.org/html/2612.36925v1",
@@ -2855,16 +2904,23 @@
       "teamSource": "https://arxiv.org/pdf/2612.36925v1#page=1",
       "team": "ZJU",
       "type": "WAM",
-      "paramsB": 5.3,
-      "paramsSource": "https://arxiv.org/html/2601.21998v2#S4.SS2.SSS0.Px1",
+      "paramsB": 11.474472,
+      "paramsSource": "https://github.com/feiyangfu/CoRe-WAM/blob/6758fd3e4126240f40d567d26d291fa561925969/corewam/modules/model.py#L688-L707",
       "paramsReferences": [
+        "https://github.com/feiyangfu/CoRe-WAM/blob/6758fd3e4126240f40d567d26d291fa561925969/corewam/modules/model.py#L688-L707",
         "https://arxiv.org/html/2612.36925v1#S4.SS1",
-        "https://arxiv.org/html/2601.21998v2#S4.SS2.SSS0.Px1",
-        "https://github.com/feiyangfu/CoRe-WAM"
+        "https://github.com/feiyangfu/CoRe-WAM/blob/6758fd3e4126240f40d567d26d291fa561925969/corewam/training/trainer.py#L59-L66",
+        "https://github.com/feiyangfu/CoRe-WAM/blob/6758fd3e4126240f40d567d26d291fa561925969/corewam/policy.py#L28-L52",
+        "https://github.com/feiyangfu/CoRe-WAM/blob/6758fd3e4126240f40d567d26d291fa561925969/README.md#L16-L25",
+        "https://huggingface.co/robbyant/lingbot-va-posttrain-libero-long/tree/0e89d1e753019988aba484e8da2dc0810e264d9f",
+        "https://huggingface.co/JunhaoWu7/lingbot-va-libero-spatial/tree/933ab666f8cd21ff71d8765dea9fdd110512034f",
+        "https://huggingface.co/JunhaoWu7/lingbot-va-libero-object/tree/489806feb4074eee71f97180948e8b85e33ebeda",
+        "https://huggingface.co/JunhaoWu7/lingbot-va-libero-goal/tree/42455fd87bc5b9c4613cc13b03be2f2d80605efe"
       ],
       "paramsEstimated": true,
-      "paramsScope": "视频与动作主干",
-      "note": "§4.1 沿用 LingBot-VA 的视频动作共享主干和动作表示，参考原论文双流 5.3B。仅估主干，外部编码器、训练期教师和辅助评分模型不计。"
+      "paramsScope": "单个学生（含 UMT5 与 VAE）",
+      "note": "CoRe-WAM 学生沿用 LingBot-VA，按代码中的 5.089B 视频动作网络、5.681B 文本编码器与 0.705B VAE 复算。四套任务各用一个学生，按单套计。",
+      "paramsDetail": "按教师同构的单个学生复算，未取得单独发布的蒸馏检查点。"
     },
     "r-paper-p264-robocasa-1": {
       "source": "https://arxiv.org/html/2612.36837v1",
@@ -2877,18 +2933,24 @@
       "paramsSource": "https://arxiv.org/html/2612.36837v1#A1.T8",
       "paramsReferences": [
         "https://arxiv.org/html/2612.36837v1#A1.T8",
+        "https://github.com/UCDvision/wheremoves/blob/0b11e24e27a17e90227a1aea96e10e129e9efdd1/wheremoves/recorded_observation.py#L17-L27",
+        "https://github.com/UCDvision/wheremoves/blob/0b11e24e27a17e90227a1aea96e10e129e9efdd1/wheremoves/robocasa/rollout.py#L165-L166",
+        "https://github.com/UCDvision/wheremoves/blob/0b11e24e27a17e90227a1aea96e10e129e9efdd1/wheremoves/action_policy.py",
+        "https://github.com/ARISE-Initiative/robomimic/blob/d309eaecc18acf4152a830a895a6984b8ac71b05/robomimic/models/obs_core.py#L106-L141",
+        "https://huggingface.co/openai/clip-vit-base-patch32/blob/3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268/config.json",
         "https://huggingface.co/reachomk/wheremoves-models/blob/3652308600b233a4ee85dd2f605296a56b4e9838/standard/model.safetensors",
         "https://huggingface.co/reachomk/wheremoves-models/blob/3652308600b233a4ee85dd2f605296a56b4e9838/robocasa/trajectory-wam/model.safetensors",
         "https://huggingface.co/reachomk/wheremoves-models/blob/3652308600b233a4ee85dd2f605296a56b4e9838/robocasa/policy/model.safetensors"
       ],
-      "note": "作者公开权重形状合计，标准选点器 22.478M、RoboCasa 生成器 118.535M、策略 149.887M，含少量缓冲。因此估计约 0.291B，不含额外冻结 CLIP。",
-      "paramsB": 0.291,
-      "paramsScope": "主干规模",
+      "note": "标准选点器 22.478M、轨迹生成器 118.535M、动作策略约 116.307M。三路相机各有一套网络，剔除每套在检查点中的重复登记。冻结 CLIP 只用至文本末层归一化，计入 63.166M。",
+      "paramsB": 0.32049,
+      "paramsScope": "部署策略",
       "paramsEstimated": true,
       "inputs": [
         "点云"
       ],
-      "inputSource": "https://arxiv.org/html/2612.36837v1#A1.SS4.SSS3"
+      "inputSource": "https://arxiv.org/html/2612.36837v1#A1.SS4.SSS3",
+      "paramsDetail": "含 CLIP 文本塔 63.166M，预缓存指令后约 257.319M。"
     },
     "r-paper-p265-libero-plus-1": {
       "source": "https://arxiv.org/html/2612.36753v1",
@@ -2898,13 +2960,18 @@
       "teamSource": "https://arxiv.org/pdf/2612.36753v1#page=1",
       "type": "WAM",
       "team": "BYD",
-      "note": "表 5 给出 24 层、宽 1024 的预测器与 24 层、宽 512 的动作专家。按每层自注意力、交叉注意力与四倍前馈层约 16d² 估算，两者约 0.50B。再计视觉 ViT-L 约 0.30B 与 T5-XXL 编码器约 4.76B。词嵌入计入，未细分额外投影和归一化。训练教师与 T5 解码端排除。",
+      "note": "按表 5 和同配置 V-JEPA Policy 的 LIBERO 权重估算。预测器与动作专家约 0.602B，V-JEPA 2.1 编码器 0.305B，T5 编码器 4.762B。推理前若缓存文本，前两项约 0.907B。训练期教师与辅助头不计。",
       "paramsReferences": [
         "https://arxiv.org/html/2612.36753v1#A1.T5",
-        "https://huggingface.co/google/t5-v1_1-xxl/blob/main/config.json"
+        "https://arxiv.org/html/2612.36753v1#S3.SS1",
+        "https://github.com/breez3young/VJEPA-Policy/blob/d0e75c44463f85942f3580813fbcfe904cc0cf15/README.md#L101-L107",
+        "https://huggingface.co/breezeyoung/V-JEPA-Policy/blob/66cea1027013beeea1d4b1db74d8c24bc4e61657/checkpoints/libero/from_scratch/checkpoint_step021360.pt",
+        "https://huggingface.co/mnmly/vjepa2.1-vit-large-384/blob/2594eca8e13354b2ac4e8ed806561e4d6d8a98e8/model.safetensors",
+        "https://huggingface.co/apiantonio/vjepa2.1-vit-large-384/tree/d6cfdbdd818754f22eaa72e5320d97724765f099",
+        "https://huggingface.co/google/t5-v1_1-xxl/blob/3db67ab1af984cf10548a73467f0e5bca2aaaeb2/pytorch_model.bin"
       ],
-      "paramsScope": "含冻结文本编码器的架构估算",
-      "paramsB": 5.56,
+      "paramsScope": "含冻结视觉与 T5 编码器的估算",
+      "paramsB": 5.67,
       "paramsSource": "https://arxiv.org/html/2612.36753v1#A1.T5",
       "paramsEstimated": true
     },
@@ -2992,14 +3059,20 @@
       "teamSource": "https://arxiv.org/pdf/2612.35237v1#page=1",
       "type": "WAM",
       "team": "上海交通大学",
-      "note": "正文 4.1 采用 Wan2.2-5B 视频 DiT，动作解码器四层、宽度 768。以视频主干近似，不含动作头、VAE 与文本编码器。",
+      "note": "Wan2.2 的共享视频 DiT 约 5.000B，UMT5 约 5.681B，VAE 编码路径约 0.150B。附录 A.1 明报动作解码器共 43M。合计约 10.873B，不计视频解码器，未单列本体状态投影。",
       "paramsReferences": [
-        "https://arxiv.org/html/2612.35237v1#S4.SS1"
+        "https://arxiv.org/html/2612.35237v1#A1.SS1",
+        "https://arxiv.org/html/2612.35237v1#S4.SS1",
+        "https://github.com/Wan-Video/Wan2.2/blob/main/wan/configs/wan_ti2v_5B.py",
+        "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B/blob/921dbaf3f1674a56f47e83fb80a34bac8a8f203e/diffusion_pytorch_model.safetensors.index.json",
+        "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B-Diffusers/blob/b8fff7315c768468a5333511427288870b2e9635/text_encoder/model.safetensors.index.json",
+        "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B-Diffusers/blob/b8fff7315c768468a5333511427288870b2e9635/vae/diffusion_pytorch_model.safetensors"
       ],
-      "paramsScope": "视频主干近似",
-      "paramsB": 5,
-      "paramsSource": "https://arxiv.org/html/2612.35237v1#S4.SS1",
-      "paramsEstimated": true
+      "paramsScope": "部署策略",
+      "paramsB": 10.873,
+      "paramsSource": "https://arxiv.org/html/2612.35237v1#A1.SS1",
+      "paramsEstimated": true,
+      "paramsDetail": "含 UMT5 5.681B，预缓存指令时约 5.192B。"
     },
     "r-paper-p282-libero-plus-2": {
       "source": "https://arxiv.org/html/2612.35237v1",
@@ -3009,14 +3082,20 @@
       "teamSource": "https://arxiv.org/pdf/2612.35237v1#page=1",
       "type": "WAM",
       "team": "上海交通大学",
-      "note": "正文 4.1 采用 Wan2.2-5B 视频 DiT，动作解码器四层、宽度 768。以视频主干近似，不含动作头、VAE 与文本编码器。",
+      "note": "Wan2.2 的共享视频 DiT 约 5.000B，UMT5 约 5.681B，VAE 编码路径约 0.150B。附录 A.1 明报动作解码器共 43M。合计约 10.873B，不计视频解码器，未单列本体状态投影。",
       "paramsReferences": [
-        "https://arxiv.org/html/2612.35237v1#S4.SS1"
+        "https://arxiv.org/html/2612.35237v1#A1.SS1",
+        "https://arxiv.org/html/2612.35237v1#S4.SS1",
+        "https://github.com/Wan-Video/Wan2.2/blob/main/wan/configs/wan_ti2v_5B.py",
+        "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B/blob/921dbaf3f1674a56f47e83fb80a34bac8a8f203e/diffusion_pytorch_model.safetensors.index.json",
+        "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B-Diffusers/blob/b8fff7315c768468a5333511427288870b2e9635/text_encoder/model.safetensors.index.json",
+        "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B-Diffusers/blob/b8fff7315c768468a5333511427288870b2e9635/vae/diffusion_pytorch_model.safetensors"
       ],
-      "paramsScope": "视频主干近似",
-      "paramsB": 5,
-      "paramsSource": "https://arxiv.org/html/2612.35237v1#S4.SS1",
-      "paramsEstimated": true
+      "paramsScope": "部署策略",
+      "paramsB": 10.873,
+      "paramsSource": "https://arxiv.org/html/2612.35237v1#A1.SS1",
+      "paramsEstimated": true,
+      "paramsDetail": "含 UMT5 5.681B，预缓存指令时约 5.192B。"
     },
     "r-paper-p282-libero-pro-3": {
       "source": "https://arxiv.org/html/2612.35237v1",
@@ -3026,14 +3105,20 @@
       "teamSource": "https://arxiv.org/pdf/2612.35237v1#page=1",
       "type": "WAM",
       "team": "上海交通大学",
-      "note": "正文 4.1 采用 Wan2.2-5B 视频 DiT，动作解码器四层、宽度 768。以视频主干近似，不含动作头、VAE 与文本编码器。",
+      "note": "Wan2.2 的共享视频 DiT 约 5.000B，UMT5 约 5.681B，VAE 编码路径约 0.150B。附录 A.1 明报动作解码器共 43M。合计约 10.873B，不计视频解码器，未单列本体状态投影。",
       "paramsReferences": [
-        "https://arxiv.org/html/2612.35237v1#S4.SS1"
+        "https://arxiv.org/html/2612.35237v1#A1.SS1",
+        "https://arxiv.org/html/2612.35237v1#S4.SS1",
+        "https://github.com/Wan-Video/Wan2.2/blob/main/wan/configs/wan_ti2v_5B.py",
+        "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B/blob/921dbaf3f1674a56f47e83fb80a34bac8a8f203e/diffusion_pytorch_model.safetensors.index.json",
+        "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B-Diffusers/blob/b8fff7315c768468a5333511427288870b2e9635/text_encoder/model.safetensors.index.json",
+        "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B-Diffusers/blob/b8fff7315c768468a5333511427288870b2e9635/vae/diffusion_pytorch_model.safetensors"
       ],
-      "paramsScope": "视频主干近似",
-      "paramsB": 5,
-      "paramsSource": "https://arxiv.org/html/2612.35237v1#S4.SS1",
-      "paramsEstimated": true
+      "paramsScope": "部署策略",
+      "paramsB": 10.873,
+      "paramsSource": "https://arxiv.org/html/2612.35237v1#A1.SS1",
+      "paramsEstimated": true,
+      "paramsDetail": "含 UMT5 5.681B，预缓存指令时约 5.192B。"
     },
     "r-paper-p283-libero-1": {
       "source": "https://arxiv.org/html/2612.35193v1",
@@ -3067,15 +3152,22 @@
       "teamSource": "https://arxiv.org/pdf/2612.35065v1#page=1",
       "type": "VLA",
       "team": "华东理工大学",
-      "note": "DyFlow 复用 FLOWER-200h 并独立初始化两个流动作头。按 FLOWER 表 6 的 947M 加第二个 339M Flow Transformer 估算 1.286B，忽略选择器与投影等小模块。其余动作条件网络是否共享未明，冻结的运动教师只在训练时使用。",
+      "note": "DyFlow 只说明从 FLOWER-200h 初始化双头。按 FLOWER 的 LIBERO 配置，单策略约 947M，加一套独立 18 层动作 Transformer 约 340M。另一个公开预训练版本仅 12 层，初始化版本、条件层共享和选择器宽度尚未确认。",
       "paramsReferences": [
         "https://arxiv.org/html/2612.35065v1#Sx4.SSx1.SSSx3",
+        "https://arxiv.org/html/2612.35065v1#Sx3.SSx4",
+        "https://arxiv.org/html/2509.04996v1#A0.T6",
+        "https://github.com/intuitive-robots/flower_vla_calvin/blob/acb32ee85719e51aa94139b184c64b1b29f11d33/conf/model/flower.yaml",
+        "https://github.com/intuitive-robots/flower_vla_pret/blob/821185f1e16d9a09c3a9cf58b1caf0abac85afac/conf/trainer/agent/flower_vla.yaml",
+        "https://huggingface.co/mbreuss/flower_libero_spatial/blob/4bfc190ef2a21ff6996cd6b972663e473edbe9f0/model.safetensors",
+        "https://huggingface.co/mbreuss/flower_vla_pret/blob/ffd4134a2167a2be32bd7ad93455ed78dc2dcda2/360000_model_weights.pt",
         "https://arxiv.org/html/2509.04996v1"
       ],
-      "paramsScope": "双流头近似",
-      "paramsB": 1.286,
+      "paramsScope": "条件估算",
+      "paramsB": 1.287,
       "paramsSource": "https://arxiv.org/html/2612.35065v1#Sx4.SSx1.SSSx3",
-      "paramsEstimated": true
+      "paramsEstimated": true,
+      "paramsDetail": "按同任务 18 层估算。若采用公开预训练版 12 层，约 1.062B。"
     },
     "r-paper-p296-libero-plus-1": {
       "source": "https://arxiv.org/html/2612.34384v1",
@@ -3085,16 +3177,23 @@
       "teamSource": "https://arxiv.org/pdf/2612.34384v1#page=1",
       "type": "VLA",
       "team": "浙江大学",
-      "note": "附录 B 给出 CORA 增量 294,912，按 PaliGemma 3B 加 Gemma 动作专家约 0.3B 的 openpi 结构近似。新增参数小于 0.001B，未逐权重清点。",
+      "note": "按 AfterImage 配置，π0 动作策略 3,238,048,528，双专家 LoRA 增加 49,987,584，CORA 增加 294,912。合计 3,288,331,024，合并 LoRA 后为 3,238,343,440。",
       "paramsReferences": [
+        "https://github.com/CyanHaze/AfterImage/blob/d184ccf4be137917d2e32be0c0f225e49654acad/configs/_libero.py",
         "https://arxiv.org/html/2612.34384v1#A2.T8",
-        "https://github.com/Physical-Intelligence/openpi/blob/main/src/openpi/models/pi0_config.py",
-        "https://arxiv.org/abs/2410.24164"
+        "https://github.com/CyanHaze/AfterImage/blob/d184ccf4be137917d2e32be0c0f225e49654acad/configs/pi0.py",
+        "https://github.com/CyanHaze/AfterImage/blob/d184ccf4be137917d2e32be0c0f225e49654acad/src/openpi/models/gemma.py",
+        "https://github.com/CyanHaze/AfterImage/blob/d184ccf4be137917d2e32be0c0f225e49654acad/src/openpi/models/lora.py",
+        "https://github.com/CyanHaze/AfterImage/blob/d184ccf4be137917d2e32be0c0f225e49654acad/src/openpi/models/pi0.py",
+        "https://huggingface.co/lerobot/pi0_base/tree/6e245399ad403ccf02b8112b73cfdc2633068f38",
+        "https://storage.googleapis.com/openpi-assets/checkpoints/pi05_base/params/array_metadatas/process_0",
+        "https://github.com/CyanHaze/AfterImage/blob/d184ccf4be137917d2e32be0c0f225e49654acad/README.md"
       ],
-      "paramsScope": "主干与动作专家近似",
-      "paramsB": 3.3,
-      "paramsSource": "https://arxiv.org/html/2612.34384v1#A2.T8",
-      "paramsEstimated": true
+      "paramsScope": "未合并 LoRA 的配置复算",
+      "paramsB": 3.288331024,
+      "paramsSource": "https://github.com/CyanHaze/AfterImage/blob/d184ccf4be137917d2e32be0c0f225e49654acad/configs/_libero.py",
+      "paramsEstimated": true,
+      "paramsDetail": "LoRA 49.99M，CORA 0.295M，合并后约 3.2383B"
     },
     "r-paper-p296-libero-pro-2": {
       "source": "https://arxiv.org/html/2612.34384v1",
@@ -3104,16 +3203,23 @@
       "teamSource": "https://arxiv.org/pdf/2612.34384v1#page=1",
       "type": "VLA",
       "team": "浙江大学",
-      "note": "附录 B 给出 CORA 增量 294,912，按 PaliGemma 3B 加 Gemma 动作专家约 0.3B 的 openpi 结构近似。新增参数小于 0.001B，未逐权重清点。",
+      "note": "按 AfterImage 配置，π0 动作策略 3,238,048,528，双专家 LoRA 增加 49,987,584，CORA 增加 294,912。合计 3,288,331,024，合并 LoRA 后为 3,238,343,440。",
       "paramsReferences": [
+        "https://github.com/CyanHaze/AfterImage/blob/d184ccf4be137917d2e32be0c0f225e49654acad/configs/_libero.py",
         "https://arxiv.org/html/2612.34384v1#A2.T8",
-        "https://github.com/Physical-Intelligence/openpi/blob/main/src/openpi/models/pi0_config.py",
-        "https://arxiv.org/abs/2410.24164"
+        "https://github.com/CyanHaze/AfterImage/blob/d184ccf4be137917d2e32be0c0f225e49654acad/configs/pi0.py",
+        "https://github.com/CyanHaze/AfterImage/blob/d184ccf4be137917d2e32be0c0f225e49654acad/src/openpi/models/gemma.py",
+        "https://github.com/CyanHaze/AfterImage/blob/d184ccf4be137917d2e32be0c0f225e49654acad/src/openpi/models/lora.py",
+        "https://github.com/CyanHaze/AfterImage/blob/d184ccf4be137917d2e32be0c0f225e49654acad/src/openpi/models/pi0.py",
+        "https://huggingface.co/lerobot/pi0_base/tree/6e245399ad403ccf02b8112b73cfdc2633068f38",
+        "https://storage.googleapis.com/openpi-assets/checkpoints/pi05_base/params/array_metadatas/process_0",
+        "https://github.com/CyanHaze/AfterImage/blob/d184ccf4be137917d2e32be0c0f225e49654acad/README.md"
       ],
-      "paramsScope": "主干与动作专家近似",
-      "paramsB": 3.3,
-      "paramsSource": "https://arxiv.org/html/2612.34384v1#A2.T8",
-      "paramsEstimated": true
+      "paramsScope": "未合并 LoRA 的配置复算",
+      "paramsB": 3.288331024,
+      "paramsSource": "https://github.com/CyanHaze/AfterImage/blob/d184ccf4be137917d2e32be0c0f225e49654acad/configs/_libero.py",
+      "paramsEstimated": true,
+      "paramsDetail": "LoRA 49.99M，CORA 0.295M，合并后约 3.2383B"
     },
     "r-paper-p296-libero-plus-3": {
       "source": "https://arxiv.org/html/2612.34384v1",
@@ -3123,16 +3229,23 @@
       "teamSource": "https://arxiv.org/pdf/2612.34384v1#page=1",
       "type": "VLA",
       "team": "浙江大学",
-      "note": "附录 B 给出 CORA 增量 294,912，按 PaliGemma 3B 加 Gemma 动作专家约 0.3B 的 openpi 结构近似。新增参数小于 0.001B，未逐权重清点。",
+      "note": "按 AfterImage 配置，π0.5 动作策略 3,353,433,872，双专家 LoRA 增加 49,987,584，CORA 增加 294,912。合计 3,403,716,368，合并 LoRA 后为 3,353,728,784。",
       "paramsReferences": [
+        "https://github.com/CyanHaze/AfterImage/blob/d184ccf4be137917d2e32be0c0f225e49654acad/configs/_libero.py",
         "https://arxiv.org/html/2612.34384v1#A2.T8",
-        "https://github.com/Physical-Intelligence/openpi/blob/main/src/openpi/models/pi0_config.py",
-        "https://arxiv.org/abs/2410.24164"
+        "https://github.com/CyanHaze/AfterImage/blob/d184ccf4be137917d2e32be0c0f225e49654acad/configs/pi05.py",
+        "https://github.com/CyanHaze/AfterImage/blob/d184ccf4be137917d2e32be0c0f225e49654acad/src/openpi/models/gemma.py",
+        "https://github.com/CyanHaze/AfterImage/blob/d184ccf4be137917d2e32be0c0f225e49654acad/src/openpi/models/lora.py",
+        "https://github.com/CyanHaze/AfterImage/blob/d184ccf4be137917d2e32be0c0f225e49654acad/src/openpi/models/pi0.py",
+        "https://huggingface.co/lerobot/pi05_libero_base/tree/5fcf06fc42b6717e22ab885fd381a096574b12c7",
+        "https://storage.googleapis.com/openpi-assets/checkpoints/pi05_base/params/array_metadatas/process_0",
+        "https://github.com/CyanHaze/AfterImage/blob/d184ccf4be137917d2e32be0c0f225e49654acad/README.md"
       ],
-      "paramsScope": "主干与动作专家近似",
-      "paramsB": 3.3,
-      "paramsSource": "https://arxiv.org/html/2612.34384v1#A2.T8",
-      "paramsEstimated": true
+      "paramsScope": "未合并 LoRA 的配置复算",
+      "paramsB": 3.403716368,
+      "paramsSource": "https://github.com/CyanHaze/AfterImage/blob/d184ccf4be137917d2e32be0c0f225e49654acad/configs/_libero.py",
+      "paramsEstimated": true,
+      "paramsDetail": "LoRA 49.99M，CORA 0.295M，合并后约 3.3537B"
     },
     "r-paper-p296-libero-pro-4": {
       "source": "https://arxiv.org/html/2612.34384v1",
@@ -3142,16 +3255,23 @@
       "teamSource": "https://arxiv.org/pdf/2612.34384v1#page=1",
       "type": "VLA",
       "team": "浙江大学",
-      "note": "附录 B 给出 CORA 增量 294,912，按 PaliGemma 3B 加 Gemma 动作专家约 0.3B 的 openpi 结构近似。新增参数小于 0.001B，未逐权重清点。",
+      "note": "按 AfterImage 配置，π0.5 动作策略 3,353,433,872，双专家 LoRA 增加 49,987,584，CORA 增加 294,912。合计 3,403,716,368，合并 LoRA 后为 3,353,728,784。",
       "paramsReferences": [
+        "https://github.com/CyanHaze/AfterImage/blob/d184ccf4be137917d2e32be0c0f225e49654acad/configs/_libero.py",
         "https://arxiv.org/html/2612.34384v1#A2.T8",
-        "https://github.com/Physical-Intelligence/openpi/blob/main/src/openpi/models/pi0_config.py",
-        "https://arxiv.org/abs/2410.24164"
+        "https://github.com/CyanHaze/AfterImage/blob/d184ccf4be137917d2e32be0c0f225e49654acad/configs/pi05.py",
+        "https://github.com/CyanHaze/AfterImage/blob/d184ccf4be137917d2e32be0c0f225e49654acad/src/openpi/models/gemma.py",
+        "https://github.com/CyanHaze/AfterImage/blob/d184ccf4be137917d2e32be0c0f225e49654acad/src/openpi/models/lora.py",
+        "https://github.com/CyanHaze/AfterImage/blob/d184ccf4be137917d2e32be0c0f225e49654acad/src/openpi/models/pi0.py",
+        "https://huggingface.co/lerobot/pi05_libero_base/tree/5fcf06fc42b6717e22ab885fd381a096574b12c7",
+        "https://storage.googleapis.com/openpi-assets/checkpoints/pi05_base/params/array_metadatas/process_0",
+        "https://github.com/CyanHaze/AfterImage/blob/d184ccf4be137917d2e32be0c0f225e49654acad/README.md"
       ],
-      "paramsScope": "主干与动作专家近似",
-      "paramsB": 3.3,
-      "paramsSource": "https://arxiv.org/html/2612.34384v1#A2.T8",
-      "paramsEstimated": true
+      "paramsScope": "未合并 LoRA 的配置复算",
+      "paramsB": 3.403716368,
+      "paramsSource": "https://github.com/CyanHaze/AfterImage/blob/d184ccf4be137917d2e32be0c0f225e49654acad/configs/_libero.py",
+      "paramsEstimated": true,
+      "paramsDetail": "LoRA 49.99M，CORA 0.295M，合并后约 3.3537B"
     },
     "r-paper-p297-rlbench-1": {
       "source": "https://arxiv.org/html/2612.34336v1",
@@ -3161,18 +3281,25 @@
       "teamSource": "https://arxiv.org/pdf/2612.34336v1#page=1",
       "type": "VLA",
       "team": "山东大学",
-      "note": "附录 B 列出继承自 BridgeVLA 的 PaliGemma-3B、热图头和新增状态模块。以主干约 3B 估计推理规模，尚缺后两项精确计数。图 2 与附录 C 确认四路标定 RGB-D。",
+      "note": "RLBench 和 COLOSSEUM 共用模型配置。按后者公开检查点的 2.319B，补回冻结 SigLIP 与词嵌入 0.939B，剔除训练专用几何头 1.638M，估计约 3.256B。图 2 与附录 C 确认四路标定 RGB-D。",
       "paramsReferences": [
-        "https://arxiv.org/html/2612.34336v1#A2"
+        "https://arxiv.org/html/2612.34336v1#A2",
+        "https://github.com/peacelwh/StateVLA/blob/74c87a8db84b93d9fe213f37047b2d330e58fa2f/configs/rlbench.yaml",
+        "https://github.com/peacelwh/StateVLA/blob/74c87a8db84b93d9fe213f37047b2d330e58fa2f/configs/colosseum.yaml",
+        "https://github.com/peacelwh/StateVLA/blob/74c87a8db84b93d9fe213f37047b2d330e58fa2f/sim/train.py#L40-L44",
+        "https://github.com/peacelwh/StateVLA/blob/74c87a8db84b93d9fe213f37047b2d330e58fa2f/statevla/models/statevla.py#L341-L346",
+        "https://huggingface.co/Bluexxx/StateVLA-COLOSSEUM/blob/9c82ab229e43644974dd26ff34798bf9959c68f4/statevla_colosseum.pt",
+        "https://huggingface.co/google/paligemma-3b-pt-224/tree/35e4f46485b4d07967e7e9935bc3786aad50687c"
       ],
-      "paramsScope": "主干近似",
-      "paramsB": 3,
+      "paramsScope": "部署策略",
+      "paramsB": 3.256,
       "paramsSource": "https://arxiv.org/html/2612.34336v1#A2",
       "paramsEstimated": true,
       "inputs": [
         "深度"
       ],
-      "inputSource": "https://arxiv.org/html/2612.34336v1#A2"
+      "inputSource": "https://arxiv.org/html/2612.34336v1#A2",
+      "paramsDetail": "按同架构 COLOSSEUM 复算。含冻结视觉塔及共享词表，去除训练几何头。"
     },
     "r-paper-p298-libero-plus-1": {
       "source": "https://arxiv.org/html/2612.34276v1",
@@ -3182,15 +3309,25 @@
       "teamSource": "https://arxiv.org/pdf/2612.34276v1#page=1",
       "type": "VLA",
       "team": "复旦大学",
-      "note": "作者仓库的 PLATO-WallOSS-2B-LIBERO-Context 需要当前场景编码。按 2B 策略、仓库注明的 1B VGGT-Ω，加表 5 的 24+16 层宽 1024 编码路径以每层 12d² 估约 0.5B。交叉注意力、动作头和投影未单独清点，解码与动力学训练模块不计。",
+      "note": "LIBERO-Plus 的 Context 版本要在线编码当前场景。按发布分片计入策略和场景编码器，再按 VGGT-Ω 代码复算特征提取器。相机、深度和对齐头未参与该路径，训练用解码与动力学模块也排除。",
       "paramsReferences": [
+        "https://huggingface.co/yuyinyang3y/PLATO/blob/7139b0b5a3363b394c48adb01ddcc6c38d5a56cb/PLATO-WallOSS-2B-LIBERO-Context/model.safetensors.index.json",
+        "https://huggingface.co/yuyinyang3y/PLATO/blob/7139b0b5a3363b394c48adb01ddcc6c38d5a56cb/PLATO-Tokenizer/encoder.safetensors",
+        "https://arxiv.org/html/2612.34276v1#S4.T2",
+        "https://github.com/yuyinyang3y/PLATO/blob/758cc6df6269a2a665f4564849708e4af3ce569b/src/plato/policies/walloss/policy.py#L174-L206",
+        "https://github.com/yuyinyang3y/PLATO/blob/758cc6df6269a2a665f4564849708e4af3ce569b/docs/model_zoo.md",
+        "https://github.com/yuyinyang3y/PLATO/blob/758cc6df6269a2a665f4564849708e4af3ce569b/src/plato/tokenizer/modeling.py#L144-L181",
+        "https://github.com/yuyinyang3y/PLATO/blob/758cc6df6269a2a665f4564849708e4af3ce569b/src/plato/tokenizer/backbone.py#L182-L205",
+        "https://github.com/facebookresearch/vggt-omega/blob/48b23c8ce72c9a8fcf987f0d7f43d8e4870759f6/vggt_omega/models/aggregator.py",
+        "https://huggingface.co/facebook/VGGT-Omega",
         "https://arxiv.org/html/2612.34276v1#A1.T5",
         "https://github.com/yuyinyang3y/PLATO"
       ],
-      "paramsScope": "部署主路径近似",
-      "paramsB": 3.5,
-      "paramsSource": "https://arxiv.org/html/2612.34276v1#A1.T5",
-      "paramsEstimated": true
+      "paramsScope": "部署策略",
+      "paramsB": 4.17,
+      "paramsSource": "https://huggingface.co/yuyinyang3y/PLATO/blob/7139b0b5a3363b394c48adb01ddcc6c38d5a56cb/PLATO-WallOSS-2B-LIBERO-Context/model.safetensors.index.json",
+      "paramsEstimated": true,
+      "paramsDetail": "策略 2.602B + 场景编码约 0.660B + VGGT-Ω 特征提取约 0.908B。"
     },
     "r-paper-p298-robotwin-2": {
       "source": "https://arxiv.org/html/2612.34276v1",
@@ -3200,15 +3337,20 @@
       "teamSource": "https://arxiv.org/pdf/2612.34276v1#page=1",
       "type": "VLA",
       "team": "复旦大学",
-      "note": "仓库发布的 PLATO-WallOSS-2B 系列标称 2B，训练使用场景监督，执行不需要分词器。论文与发布权重属于同架构的不同训练运行，参数按系列标称近似。",
+      "note": "RoboTwin 的 Wall-OSS 仅在训练中接受场景监督，推理无需场景编码器。发布权重约 2.602B，另一次训练的结果仅用于核对结构，保留论文 Table 1(b) 成功率。",
       "paramsReferences": [
+        "https://huggingface.co/yuyinyang3y/PLATO/blob/7139b0b5a3363b394c48adb01ddcc6c38d5a56cb/PLATO-WallOSS-2B-RoboTwin/model.safetensors.index.json",
+        "https://arxiv.org/html/2612.34276v1#S4.T1",
+        "https://github.com/yuyinyang3y/PLATO/blob/758cc6df6269a2a665f4564849708e4af3ce569b/src/plato/policies/walloss/policy.py#L174-L206",
+        "https://github.com/yuyinyang3y/PLATO/blob/758cc6df6269a2a665f4564849708e4af3ce569b/docs/model_zoo.md",
         "https://arxiv.org/html/2612.34276v1#A1.T12",
         "https://github.com/yuyinyang3y/PLATO"
       ],
-      "paramsScope": "底座近似",
-      "paramsB": 2,
-      "paramsSource": "https://arxiv.org/html/2612.34276v1#A1.T12",
-      "paramsEstimated": true
+      "paramsScope": "同架构权重",
+      "paramsB": 2.602,
+      "paramsSource": "https://huggingface.co/yuyinyang3y/PLATO/blob/7139b0b5a3363b394c48adb01ddcc6c38d5a56cb/PLATO-WallOSS-2B-RoboTwin/model.safetensors.index.json",
+      "paramsEstimated": true,
+      "paramsDetail": "公开 RoboTwin 三分片合计约 2.602B，与原表为不同训练运行。"
     },
     "r-paper-p302-libero-1": {
       "source": "https://arxiv.org/html/2612.32937v1",
@@ -3219,12 +3361,19 @@
       "team": "Fudan",
       "type": "VLA",
       "paramsReferences": [
-        "https://arxiv.org/html/2612.32937v1#A3.SS1",
-        "https://github.com/ZhiyingDu/target-vla"
+        "https://arxiv.org/html/2612.32937v2#S4.SS1.SSS0.Px4.p1.1",
+        "https://arxiv.org/html/2612.32937v1#S4.SS1.SSS0.Px4.p1.1",
+        "https://arxiv.org/html/2612.32937v2#A3.SS1",
+        "https://github.com/ZhiyingDu/target-vla/tree/64e97b40be0b24ab01f916a85d9be06cb9264ae2",
+        "https://huggingface.co/florence-community/Florence-2-large/tree/4271c66b88cdbc05735372ec13b2360108de5317",
+        "https://huggingface.co/facebook/sam3/tree/3c879f39826c281e95690f02c7821c4de09afae7",
+        "https://huggingface.co/depth-anything/DA3-BASE/tree/f4a6c9b3c95e41c82048423d3493a81ec3fa810e"
       ],
-      "paramsScope": "已知组件",
-      "paramsDetail": "Florence-2-large 去语言解码器，冻结 SAM3、DA3-Base，动作 DiT 共 24 层、宽度 1024。",
-      "note": "附录 C.1 分列了删减和冻结模块，未给完整参数量。深度和分割均由主视角 RGB 推算。"
+      "paramsScope": "完整模型",
+      "paramsDetail": "论文 §4.1 报告整模型约 1.83B，其中可训练 0.89B，含冻结的 SAM3 与 DA3-Base。",
+      "note": "v1 与 v2 的规模说明一致。分割与深度来自主视角 RGB。",
+      "paramsB": 1.83,
+      "paramsSource": "https://arxiv.org/html/2612.32937v2#S4.SS1.SSS0.Px4.p1.1"
     },
     "r-paper-p302-simplerenv-2": {
       "source": "https://arxiv.org/html/2612.32937v1",
@@ -3235,12 +3384,19 @@
       "team": "Fudan",
       "type": "VLA",
       "paramsReferences": [
-        "https://arxiv.org/html/2612.32937v1#A3.SS1",
-        "https://github.com/ZhiyingDu/target-vla"
+        "https://arxiv.org/html/2612.32937v2#S4.SS1.SSS0.Px4.p1.1",
+        "https://arxiv.org/html/2612.32937v1#S4.SS1.SSS0.Px4.p1.1",
+        "https://arxiv.org/html/2612.32937v2#A3.SS1",
+        "https://github.com/ZhiyingDu/target-vla/tree/64e97b40be0b24ab01f916a85d9be06cb9264ae2",
+        "https://huggingface.co/florence-community/Florence-2-large/tree/4271c66b88cdbc05735372ec13b2360108de5317",
+        "https://huggingface.co/facebook/sam3/tree/3c879f39826c281e95690f02c7821c4de09afae7",
+        "https://huggingface.co/depth-anything/DA3-BASE/tree/f4a6c9b3c95e41c82048423d3493a81ec3fa810e"
       ],
-      "paramsScope": "已知组件",
-      "paramsDetail": "Florence-2-large 去语言解码器，冻结 SAM3、DA3-Base，动作 DiT 共 24 层、宽度 1024。",
-      "note": "附录 C.1 分列了删减和冻结模块，未给完整参数量。深度和分割均由主视角 RGB 推算。"
+      "paramsScope": "完整模型",
+      "paramsDetail": "论文 §4.1 报告整模型约 1.83B，其中可训练 0.89B，含冻结的 SAM3 与 DA3-Base。",
+      "note": "v1 与 v2 的规模说明一致。分割与深度来自主视角 RGB。",
+      "paramsB": 1.83,
+      "paramsSource": "https://arxiv.org/html/2612.32937v2#S4.SS1.SSS0.Px4.p1.1"
     },
     "r-paper-p302-libero-plus-3": {
       "source": "https://arxiv.org/html/2612.32937v1",
@@ -3251,12 +3407,19 @@
       "team": "Fudan",
       "type": "VLA",
       "paramsReferences": [
-        "https://arxiv.org/html/2612.32937v1#A3.SS1",
-        "https://github.com/ZhiyingDu/target-vla"
+        "https://arxiv.org/html/2612.32937v2#S4.SS1.SSS0.Px4.p1.1",
+        "https://arxiv.org/html/2612.32937v1#S4.SS1.SSS0.Px4.p1.1",
+        "https://arxiv.org/html/2612.32937v2#A3.SS1",
+        "https://github.com/ZhiyingDu/target-vla/tree/64e97b40be0b24ab01f916a85d9be06cb9264ae2",
+        "https://huggingface.co/florence-community/Florence-2-large/tree/4271c66b88cdbc05735372ec13b2360108de5317",
+        "https://huggingface.co/facebook/sam3/tree/3c879f39826c281e95690f02c7821c4de09afae7",
+        "https://huggingface.co/depth-anything/DA3-BASE/tree/f4a6c9b3c95e41c82048423d3493a81ec3fa810e"
       ],
-      "paramsScope": "已知组件",
-      "paramsDetail": "Florence-2-large 去语言解码器，冻结 SAM3、DA3-Base，动作 DiT 共 24 层、宽度 1024。",
-      "note": "附录 C.1 分列了删减和冻结模块，未给完整参数量。深度和分割均由主视角 RGB 推算。"
+      "paramsScope": "完整模型",
+      "paramsDetail": "论文 §4.1 报告整模型约 1.83B，其中可训练 0.89B，含冻结的 SAM3 与 DA3-Base。",
+      "note": "v1 与 v2 的规模说明一致。分割与深度来自主视角 RGB。",
+      "paramsB": 1.83,
+      "paramsSource": "https://arxiv.org/html/2612.32937v2#S4.SS1.SSS0.Px4.p1.1"
     },
     "r-paper-p302-robodojo-4": {
       "source": "https://arxiv.org/html/2612.32937v1",
@@ -3267,12 +3430,19 @@
       "team": "Fudan",
       "type": "VLA",
       "paramsReferences": [
-        "https://arxiv.org/html/2612.32937v1#A3.SS1",
-        "https://github.com/ZhiyingDu/target-vla"
+        "https://arxiv.org/html/2612.32937v2#S4.SS1.SSS0.Px4.p1.1",
+        "https://arxiv.org/html/2612.32937v1#S4.SS1.SSS0.Px4.p1.1",
+        "https://arxiv.org/html/2612.32937v2#A3.SS1",
+        "https://github.com/ZhiyingDu/target-vla/tree/64e97b40be0b24ab01f916a85d9be06cb9264ae2",
+        "https://huggingface.co/florence-community/Florence-2-large/tree/4271c66b88cdbc05735372ec13b2360108de5317",
+        "https://huggingface.co/facebook/sam3/tree/3c879f39826c281e95690f02c7821c4de09afae7",
+        "https://huggingface.co/depth-anything/DA3-BASE/tree/f4a6c9b3c95e41c82048423d3493a81ec3fa810e"
       ],
-      "paramsScope": "已知组件",
-      "paramsDetail": "Florence-2-large 去语言解码器，冻结 SAM3、DA3-Base，动作 DiT 共 24 层、宽度 1024。",
-      "note": "附录 C.1 分列了删减和冻结模块，未给完整参数量。深度和分割均由主视角 RGB 推算。"
+      "paramsScope": "完整模型",
+      "paramsDetail": "论文 §4.1 报告整模型约 1.83B，其中可训练 0.89B，含冻结的 SAM3 与 DA3-Base。",
+      "note": "RoboDojo 使用视觉记忆，沿用论文的整模型近似值，未单报该检查点大小。分割与深度来自主视角 RGB。",
+      "paramsB": 1.83,
+      "paramsSource": "https://arxiv.org/html/2612.32937v2#S4.SS1.SSS0.Px4.p1.1"
     },
     "r-paper-p308-robotwin-1": {
       "source": "https://arxiv.org/html/2612.24933v1",
@@ -3355,15 +3525,22 @@
       "teamSource": "https://arxiv.org/pdf/2612.18449v1#page=1",
       "team": "Tsinghua",
       "type": "WAM",
-      "paramsSource": "https://arxiv.org/html/2611.08156v2#A3.T17",
+      "paramsSource": "https://huggingface.co/yuanty/fastwam/blob/8eaceeb24c3cc92ff2a9c9a9d266a4941b836705/libero_uncond_2cam224.pt",
       "paramsReferences": [
+        "https://huggingface.co/yuanty/fastwam/blob/8eaceeb24c3cc92ff2a9c9a9d266a4941b836705/libero_uncond_2cam224.pt",
         "https://arxiv.org/html/2612.18449v1#A2.SS4",
-        "https://arxiv.org/html/2611.08156v2#A3.T17"
+        "https://arxiv.org/html/2612.18449v1#A3.SS5",
+        "https://github.com/yuantianyuan01/FastWAM/blob/7faa71108368fbb3b6885649f112af607427a2d4/configs/sim_libero.yaml",
+        "https://github.com/yuantianyuan01/FastWAM/blob/7faa71108368fbb3b6885649f112af607427a2d4/configs/model/fastwam.yaml",
+        "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B/blob/921dbaf3f1674a56f47e83fb80a34bac8a8f203e/models_t5_umt5-xxl-enc-bf16.pth",
+        "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B/blob/921dbaf3f1674a56f47e83fb80a34bac8a8f203e/Wan2.2_VAE.pth",
+        "https://huggingface.co/ZibinDong/fastwam_libero_uncond_2cam224/tree/a784645f9ce367ba6953dd20a7a7f0310c85747c"
       ],
-      "note": "附录 B.4 表明部署保持 Fast-WAM 不变，参考 LaJEPA 表 17 的 Fast-WAM 部署规模估算。分割工具仅用于训练。",
-      "paramsB": 12.4,
-      "paramsScope": "主干规模",
-      "paramsEstimated": true
+      "note": "RAS-WAM 只改变训练损失。按相同的双相机 LIBERO 推理结构复算，排除训练用分割工具。Fast-WAM 主策略 6,020,710,599，另含 UMT5 编码器 5,680,910,336 和 Wan VAE 704,688,668，合计 12,406,309,603。",
+      "paramsB": 12.40631,
+      "paramsScope": "完整模型（含 UMT5 与 VAE）",
+      "paramsEstimated": true,
+      "paramsDetail": "按同结构 Fast-WAM 权重复算，不计训练期分割。"
     },
     "r-paper-p312-libero-plus-2": {
       "source": "https://arxiv.org/html/2612.18449v1",
@@ -3373,15 +3550,22 @@
       "teamSource": "https://arxiv.org/pdf/2612.18449v1#page=1",
       "team": "Tsinghua",
       "type": "WAM",
-      "paramsSource": "https://arxiv.org/html/2611.08156v2#A3.T17",
+      "paramsSource": "https://huggingface.co/yuanty/fastwam/blob/8eaceeb24c3cc92ff2a9c9a9d266a4941b836705/libero_uncond_2cam224.pt",
       "paramsReferences": [
+        "https://huggingface.co/yuanty/fastwam/blob/8eaceeb24c3cc92ff2a9c9a9d266a4941b836705/libero_uncond_2cam224.pt",
         "https://arxiv.org/html/2612.18449v1#A2.SS4",
-        "https://arxiv.org/html/2611.08156v2#A3.T17"
+        "https://arxiv.org/html/2612.18449v1#A3.SS5",
+        "https://github.com/yuantianyuan01/FastWAM/blob/7faa71108368fbb3b6885649f112af607427a2d4/configs/sim_libero.yaml",
+        "https://github.com/yuantianyuan01/FastWAM/blob/7faa71108368fbb3b6885649f112af607427a2d4/configs/model/fastwam.yaml",
+        "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B/blob/921dbaf3f1674a56f47e83fb80a34bac8a8f203e/models_t5_umt5-xxl-enc-bf16.pth",
+        "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B/blob/921dbaf3f1674a56f47e83fb80a34bac8a8f203e/Wan2.2_VAE.pth",
+        "https://huggingface.co/ZibinDong/fastwam_libero_uncond_2cam224/tree/a784645f9ce367ba6953dd20a7a7f0310c85747c"
       ],
-      "note": "附录 B.4 表明部署保持 Fast-WAM 不变，参考 LaJEPA 表 17 的 Fast-WAM 部署规模估算。分割工具仅用于训练。",
-      "paramsB": 12.4,
-      "paramsScope": "主干规模",
-      "paramsEstimated": true
+      "note": "RAS-WAM 只改变训练损失。按相同的双相机 LIBERO 推理结构复算，排除训练用分割工具。Fast-WAM 主策略 6,020,710,599，另含 UMT5 编码器 5,680,910,336 和 Wan VAE 704,688,668，合计 12,406,309,603。",
+      "paramsB": 12.40631,
+      "paramsScope": "完整模型（含 UMT5 与 VAE）",
+      "paramsEstimated": true,
+      "paramsDetail": "按同结构 Fast-WAM 权重复算，不计训练期分割。"
     },
     "r-paper-p313-libero-1": {
       "source": "https://arxiv.org/html/2612.16972v1",
@@ -3391,13 +3575,18 @@
       "teamSource": "https://arxiv.org/pdf/2612.16972v1#page=1",
       "team": "HKBU",
       "type": "WAM",
-      "paramsSource": "https://arxiv.org/html/2612.16972v1#S3.SS2",
+      "paramsSource": "https://arxiv.org/html/2612.16972v1#A1.SS2",
       "paramsReferences": [
-        "https://arxiv.org/html/2612.16972v1#S3.SS2"
+        "https://arxiv.org/html/2612.16972v1#A1.SS2",
+        "https://arxiv.org/html/2612.16972v1#A1.SS1",
+        "https://arxiv.org/html/2612.16972v1#S3.SS3",
+        "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B-Diffusers/tree/b8fff7315c768468a5333511427288870b2e9635",
+        "https://github.com/yuantianyuan01/FastWAM/blob/7faa71108368fbb3b6885649f112af607427a2d4/configs/model/fastwam.yaml",
+        "https://huggingface.co/ZibinDong/fastwam_libero_uncond_2cam224/blob/a784645f9ce367ba6953dd20a7a7f0310c85747c/model.safetensors"
       ],
-      "note": "§3.2 明示 Wan2.2-TI2V-5B，按视频主干估计，另有潜动作模型、文本编码器和 30 层动作头。",
-      "paramsB": 5.0,
-      "paramsScope": "主干规模",
+      "note": "MIRAI 的 Wan2.2 视频网络为 5.000B，含 UMT5 和 VAE 后为 11.385B。按同层宽 Fast-WAM 动作头约 1.021B 和 12 层逆动力学模型约 0.085B 估算。额外条件投影与注意力细节未披露。",
+      "paramsB": 12.49,
+      "paramsScope": "含 UMT5、VAE、动作头和 IDM 的估算",
       "paramsEstimated": true
     },
     "r-paper-p313-libero-plus-2": {
@@ -3408,13 +3597,18 @@
       "teamSource": "https://arxiv.org/pdf/2612.16972v1#page=1",
       "team": "HKBU",
       "type": "WAM",
-      "paramsSource": "https://arxiv.org/html/2612.16972v1#S3.SS2",
+      "paramsSource": "https://arxiv.org/html/2612.16972v1#A1.SS2",
       "paramsReferences": [
-        "https://arxiv.org/html/2612.16972v1#S3.SS2"
+        "https://arxiv.org/html/2612.16972v1#A1.SS2",
+        "https://arxiv.org/html/2612.16972v1#A1.SS1",
+        "https://arxiv.org/html/2612.16972v1#S3.SS3",
+        "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B-Diffusers/tree/b8fff7315c768468a5333511427288870b2e9635",
+        "https://github.com/yuantianyuan01/FastWAM/blob/7faa71108368fbb3b6885649f112af607427a2d4/configs/model/fastwam.yaml",
+        "https://huggingface.co/ZibinDong/fastwam_libero_uncond_2cam224/blob/a784645f9ce367ba6953dd20a7a7f0310c85747c/model.safetensors"
       ],
-      "note": "§3.2 明示 Wan2.2-TI2V-5B，按视频主干估计，另有潜动作模型、文本编码器和 30 层动作头。",
-      "paramsB": 5.0,
-      "paramsScope": "主干规模",
+      "note": "MIRAI 的 Wan2.2 视频网络为 5.000B，含 UMT5 和 VAE 后为 11.385B。按同层宽 Fast-WAM 动作头约 1.021B 和 12 层逆动力学模型约 0.085B 估算。额外条件投影与注意力细节未披露。",
+      "paramsB": 12.49,
+      "paramsScope": "含 UMT5、VAE、动作头和 IDM 的估算",
       "paramsEstimated": true
     },
     "r-paper-p316-libero-1": {
@@ -3425,14 +3619,21 @@
       "teamSource": "https://arxiv.org/pdf/2612.15208v1#page=1",
       "team": "Jingshuo.ai",
       "type": "WAM",
-      "paramsSource": "https://arxiv.org/html/2612.15208v1#S3.SS4",
       "paramsReferences": [
-        "https://arxiv.org/html/2612.15208v1#S3.SS4"
+        "https://arxiv.org/html/2612.15208v1#S3.SS3",
+        "https://arxiv.org/html/2612.15208v1#S3.SS4",
+        "https://arxiv.org/html/2612.15208v1#S9.SS3",
+        "https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct/blob/89644892e4d85e24eaac8bacfd4f463576704203/model.safetensors",
+        "https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct/blob/89644892e4d85e24eaac8bacfd4f463576704203/config.json",
+        "https://huggingface.co/google/siglip2-so400m-patch16-naflex/blob/cc24074f717b612951c2dead130904ab9b65a81e/model.safetensors",
+        "https://arxiv.org/html/2612.15208v2#S3.SS3",
+        "https://arxiv.org/html/2612.15208v2#S6.SS1",
+        "https://arxiv.org/html/2612.15208v2#S6.SS2",
+        "https://arxiv.org/html/2612.15208v2#S9.SS4"
       ],
-      "note": "§3.4 理解塔与生成塔各由 Qwen3-VL-2B 初始化，合计约 4B 主干。未加冻结的 T-RAE 以及额外输入输出头。",
-      "paramsB": 4.0,
-      "paramsScope": "主干规模",
-      "paramsEstimated": true
+      "note": "按 Qwen3-VL-2B Instruct 参考结构拆分。v1 与 v2 都未明确各层噪声调制的投影宽度和权重共享方式，无法推定策略总量。动作推理不生成未来视频。",
+      "paramsScope": "已知组件",
+      "paramsDetail": "理解塔参考 2.128B，生成塔 Transformer 参考 1.409B。"
     },
     "r-paper-p316-robotwin-2": {
       "source": "https://arxiv.org/html/2612.15208v1",
@@ -3442,15 +3643,22 @@
       "teamSource": "https://arxiv.org/pdf/2612.15208v1#page=1",
       "team": "Jingshuo.ai",
       "type": "WAM",
-      "paramsSource": "https://arxiv.org/html/2612.15208v1#S3.SS4",
       "paramsReferences": [
-        "https://arxiv.org/html/2612.15208v1#S3.SS4"
+        "https://arxiv.org/html/2612.15208v1#S3.SS3",
+        "https://arxiv.org/html/2612.15208v1#S3.SS4",
+        "https://arxiv.org/html/2612.15208v1#S9.SS3",
+        "https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct/blob/89644892e4d85e24eaac8bacfd4f463576704203/model.safetensors",
+        "https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct/blob/89644892e4d85e24eaac8bacfd4f463576704203/config.json",
+        "https://huggingface.co/google/siglip2-so400m-patch16-naflex/blob/cc24074f717b612951c2dead130904ab9b65a81e/model.safetensors",
+        "https://arxiv.org/html/2612.15208v2#S3.SS3",
+        "https://arxiv.org/html/2612.15208v2#S6.SS1",
+        "https://arxiv.org/html/2612.15208v2#S6.SS2",
+        "https://arxiv.org/html/2612.15208v2#S9.SS4"
       ],
-      "note": "§3.4 理解塔与生成塔各由 Qwen3-VL-2B 初始化，合计约 4B 主干。未加冻结的 T-RAE 以及额外输入输出头。",
-      "paramsB": 4.0,
-      "paramsScope": "主干规模",
-      "paramsEstimated": true,
-      "training": "C+R"
+      "note": "按 Qwen3-VL-2B Instruct 参考结构拆分。v1 与 v2 都未明确各层噪声调制的投影宽度和权重共享方式，无法推定策略总量。动作推理不生成未来视频。",
+      "paramsScope": "已知组件",
+      "training": "C+R",
+      "paramsDetail": "理解塔参考 2.128B，生成塔 Transformer 参考 1.409B。"
     },
     "r-paper-p316-libero-plus-3": {
       "source": "https://arxiv.org/html/2612.15208v1",
@@ -3460,14 +3668,21 @@
       "teamSource": "https://arxiv.org/pdf/2612.15208v1#page=1",
       "team": "Jingshuo.ai",
       "type": "WAM",
-      "paramsSource": "https://arxiv.org/html/2612.15208v1#S3.SS4",
       "paramsReferences": [
-        "https://arxiv.org/html/2612.15208v1#S3.SS4"
+        "https://arxiv.org/html/2612.15208v1#S3.SS3",
+        "https://arxiv.org/html/2612.15208v1#S3.SS4",
+        "https://arxiv.org/html/2612.15208v1#S9.SS3",
+        "https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct/blob/89644892e4d85e24eaac8bacfd4f463576704203/model.safetensors",
+        "https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct/blob/89644892e4d85e24eaac8bacfd4f463576704203/config.json",
+        "https://huggingface.co/google/siglip2-so400m-patch16-naflex/blob/cc24074f717b612951c2dead130904ab9b65a81e/model.safetensors",
+        "https://arxiv.org/html/2612.15208v2#S3.SS3",
+        "https://arxiv.org/html/2612.15208v2#S6.SS1",
+        "https://arxiv.org/html/2612.15208v2#S6.SS2",
+        "https://arxiv.org/html/2612.15208v2#S9.SS4"
       ],
-      "note": "§3.4 理解塔与生成塔各由 Qwen3-VL-2B 初始化，合计约 4B 主干。未加冻结的 T-RAE 以及额外输入输出头。",
-      "paramsB": 4.0,
-      "paramsScope": "主干规模",
-      "paramsEstimated": true
+      "note": "按 Qwen3-VL-2B Instruct 参考结构拆分。v1 与 v2 都未明确各层噪声调制的投影宽度和权重共享方式，无法推定策略总量。动作推理不生成未来视频。",
+      "paramsScope": "已知组件",
+      "paramsDetail": "理解塔参考 2.128B，生成塔 Transformer 参考 1.409B。"
     }
   },
   "robotwin2": {
