@@ -208865,6 +208865,73 @@
           "after": "2026-12-27"
         }
       ]
+    },
+    {
+      "id": "change-5eeb5d473ae7c3410113",
+      "kind": "revision",
+      "paperId": "p302",
+      "title": "TARGET-VLA · 版本元数据变更",
+      "date": "2026-12-27",
+      "observedAt": "2026-12-27T11:10:48+00:00",
+      "mode": "change",
+      "summary": "本站内容变更；不是论文首次公开时间。",
+      "source": "https://github.com/invoidstar/VLA-Radar/blob/main/catalog/papers/p302.json",
+      "baseCommit": "919993feb724dd62927c5bc835fd2dc69b40ea04",
+      "changes": [
+        {
+          "field": "latestArxivAt",
+          "before": "2026-12-20",
+          "after": "2026-12-23"
+        },
+        {
+          "field": "latestArxivVersion",
+          "before": "v1",
+          "after": "v2"
+        }
+      ]
+    },
+    {
+      "id": "change-a3db277dab34532fd458",
+      "kind": "note",
+      "paperId": "p264",
+      "title": "WhereMoves · 笔记变更",
+      "date": "2026-12-27",
+      "observedAt": "2026-12-27T11:10:48+00:00",
+      "mode": "change",
+      "summary": "本站内容变更；不是论文首次公开时间。",
+      "source": "https://github.com/invoidstar/VLA-Radar/blob/main/catalog/papers/p264.json",
+      "baseCommit": "919993feb724dd62927c5bc835fd2dc69b40ea04",
+      "changes": [
+        {
+          "field": "section:reading-12",
+          "before": "{\"body\": \"论文表 8 给出的 118.5M 仅对应预测轨迹的世界模型，排除了冻结文本编码器。按作者发布的标准选点器、轨迹生成器和动作策略文件分别核算张量元素，三部分约为 22.48M、118.53M、149.89M。合计约 291M，包含少量非参数缓冲，另需冻结的语言模块。因此参数规模是三段主要模块的近似值，不能用轨迹生成器单独的规模概括整条策略。\", \"sources\": [{\"label\": \"arXiv 2612.36837v1 · A1.T7\", \"url\": \"https://arxiv.org/html/2612.36837v1#A1.T7\"}, {\"label\": \"arXiv 2612.36837v1 · A1.T8\", \"url\": \"https://arxiv.org/html/2612.36837v1#A1.T8\"}], \"title\": \"如何阅读模型规模\"}",
+          "after": "{\"body\": \"论文表 8 的 118.5M 只对应预测轨迹的世界模型。按发布权重和加载代码重算，同一相机编码层在文件中的两次登记只计一次，三台相机各自学习的权重则分别保留。去掉坐标、掩码及统计缓冲后，选点器、轨迹生成器和动作策略分别约为 22.48M、118.53M 和 116.31M。指令特征可预先缓存时，这三项共约 257.32M。若要现场编码新指令，还要加上约 63.17M 的 CLIP 文本塔，整条路径约 320.49M。\", \"sources\": [{\"label\": \"arXiv 2612.36837v1 · A1.T7\", \"url\": \"https://arxiv.org/html/2612.36837v1#A1.T7\"}, {\"label\": \"arXiv 2612.36837v1 · A1.T8\", \"url\": \"https://arxiv.org/html/2612.36837v1#A1.T8\"}, {\"label\": \"robomimic · 视觉层注册\", \"url\": \"https://github.com/ARISE-Initiative/robomimic/blob/d309eaecc18acf4152a830a895a6984b8ac71b05/robomimic/models/obs_core.py#L106-L141\"}, {\"label\": \"CLIP · 文本配置\", \"url\": \"https://huggingface.co/openai/clip-vit-base-patch32/blob/3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268/config.json\"}, {\"label\": \"RoboCasa · 动作策略权重\", \"url\": \"https://huggingface.co/reachomk/wheremoves-models/blob/3652308600b233a4ee85dd2f605296a56b4e9838/robocasa/policy/model.saf… [摘录；完整记录见来源]"
+        }
+      ]
+    },
+    {
+      "id": "change-c4398f74af643ac21012",
+      "kind": "note",
+      "paperId": "p302",
+      "title": "TARGET-VLA · 笔记变更",
+      "date": "2026-12-27",
+      "observedAt": "2026-12-27T11:10:48+00:00",
+      "mode": "change",
+      "summary": "本站内容变更；不是论文首次公开时间。",
+      "source": "https://github.com/invoidstar/VLA-Radar/blob/main/catalog/papers/p302.json",
+      "baseCommit": "919993feb724dd62927c5bc835fd2dc69b40ea04",
+      "changes": [
+        {
+          "field": "section:reading-5",
+          "before": "{\"body\": \"Florence-2-large 去掉语言解码器，保留编码器输出。24 层动作 Transformer 接收前述信息、机器人状态和加入不同强度噪声的动作序列，以预测干净动作块为目标。推理统一做十步去噪。LIBERO 和 WidowX 分别预测并一次执行 16 步和 10 步，RoboDojo 预测 30 步、执行 20 步后重规划。跨度越长，同样的视觉误差可能影响更多动作，横向读表要保留这些差异。\", \"sources\": [{\"label\": \"arXiv 2612.32937v1 · S3.SS4\", \"url\": \"https://arxiv.org/html/2612.32937v1#S3.SS4\"}, {\"label\": \"arXiv 2612.32937v1 · A3.SS1\", \"url\": \"https://arxiv.org/html/2612.32937v1#A3.SS1\"}, {\"label\": \"arXiv 2612.32937v1 · A3.T10.fig1\", \"url\": \"https://arxiv.org/html/2612.32937v1#A3.T10.fig1\"}], \"title\": \"动作头到底学什么\"}",
+          "after": "{\"body\": \"Florence-2-large 去掉语言解码器，保留编码器输出。§4.1 给出的整模型规模约为 1.83B，其中 0.89B 参与训练。冻结的 SAM3 和 DA3-Base 在推理时仍要处理图像，所以评估部署成本时要把它们算进去。24 层动作 Transformer 接收前述信息、机器人状态和加入不同强度噪声的动作序列，以预测干净动作块为目标。推理统一做十步去噪。LIBERO 和 WidowX 分别预测并一次执行 16 步和 10 步，RoboDojo 预测 30 步、执行 20 步后重规划。跨度越长，同样的视觉误差可能影响更多动作，横向读表要保留这些差异。\", \"sources\": [{\"label\": \"arXiv 2612.32937v1 · S3.SS4\", \"url\": \"https://arxiv.org/html/2612.32937v1#S3.SS4\"}, {\"label\": \"arXiv 2612.32937v1 · A3.SS1\", \"url\": \"https://arxiv.org/html/2612.32937v1#A3.SS1\"}, {\"label\": \"arXiv 2612.32937v1 · A3.T10.fig1\", \"url\": \"https://arxiv.org/html/2612.32937v1#A3.T10.fig1\"}, {\"label\": \"arXiv 2612.32937v2 · §4.1\", \"url\": \"https://arxiv.org/html/2612.32937v2#S4.SS1.SSS0.Px4.p1.1\"}], \"title\": \"动作头到底学什么\"}"
+        },
+        {
+          "field": "version",
+          "before": "arXiv 2612.32937v1 · 方法与实验",
+          "after": "arXiv 2612.32937v1 · 方法与实验，v2 · 规模与表格复核"
+        }
+      ]
     }
   ]
 }
