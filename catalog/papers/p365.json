@@ -1,0 +1,274 @@
+{
+  "schemaVersion": 2,
+  "paper": {
+    "id": "p365",
+    "name": "Uni-MapX",
+    "title": "Uni-MapX: Metric Point Clouds as Shared State for Robot-Use Agents",
+    "team": "Zhaolin Sun, Fengyu Yang, Sifan Zhou et al.",
+    "venue": "arXiv",
+    "publicationType": "preprint",
+    "publicationStatus": "arXiv v3 预印本",
+    "firstPublished": "2026-12-14",
+    "dateNote": "首次公开日期按 arXiv v1 记录。",
+    "collectionMonth": "2026-12",
+    "versionNote": "首版题名为 Uni-StereoX。沿用首发日期，笔记及两种规划器的结果对应更名后的 Uni-MapX v3。",
+    "topics": [
+      "spatial",
+      "memory"
+    ],
+    "tags": [
+      "点云地图",
+      "在线几何",
+      "双臂操作"
+    ],
+    "priority": "deep",
+    "contribution": "把腕部 RGB 相机运动产生的不同视角融合为有尺度的点云地图，规划器和控制器共同查询几何及其可信度。",
+    "findings": "在 RoboDojo Agent 的 46 项非开放任务中每项取前五个有效布局。Astra 成功 227/230，均分 98.58，Neon 成功率 86.1%，均分 92.36。",
+    "limitations": "两种规划器实际共享 229 个布局。任务和每项运行次数与完整主榜不同，几何预演也不模拟接触动力学。",
+    "insight": "让高层推理和底层控制共享可追溯的几何证据，可以同时检查观察时机、地图更新和决策错误。",
+    "readingFocus": "先看图 2 和 3，再以附录 A、C 校正表 1 的分母与成功定义。",
+    "evidence": "checked",
+    "evidenceNote": "原表数值来自作者报告，未独立复现。",
+    "hasCautionaryResult": true,
+    "sources": [
+      {
+        "label": "arXiv v1",
+        "url": "https://arxiv.org/abs/2612.22483v1"
+      },
+      {
+        "label": "论文原文",
+        "url": "https://arxiv.org/html/2612.22483v3"
+      },
+      {
+        "label": "arXiv v3",
+        "url": "https://arxiv.org/abs/2612.22483v3"
+      }
+    ],
+    "paperUrl": "https://arxiv.org/abs/2612.22483v3",
+    "arxiv": "2612.22483",
+    "doi": ""
+  },
+  "publication": {
+    "firstArxivAt": "2026-12-14",
+    "firstArxivSource": "https://arxiv.org/abs/2612.22483v1",
+    "latestArxivVersion": "v3",
+    "latestArxivAt": "2026-12-17",
+    "status": "preprint",
+    "venue": "arXiv",
+    "doi": "",
+    "acceptedAt": null,
+    "publishedAt": null,
+    "lastCheckedAt": "2026-12-27",
+    "history": [
+      {
+        "kind": "arxiv_first",
+        "date": "2026-12-14",
+        "observedAt": "2026-12-27",
+        "venue": "arXiv",
+        "source": "https://arxiv.org/abs/2612.22483v1",
+        "note": "首版提交，未据此推断会议或期刊状态。"
+      },
+      {
+        "kind": "arxiv_version",
+        "date": "2026-12-17",
+        "observedAt": "2026-12-27",
+        "venue": "arXiv",
+        "source": "https://arxiv.org/abs/2612.22483v3",
+        "note": "首版题名为 Uni-StereoX。沿用首发日期，笔记及两种规划器的结果对应更名后的 Uni-MapX v3。"
+      }
+    ],
+    "alerts": []
+  },
+  "note": {
+    "status": "expanded",
+    "updatedAt": "2026-12-27",
+    "verifiedAt": "2026-12-27",
+    "version": "arXiv 2612.22483v3 · 方法与实验",
+    "sections": [
+      {
+        "id": "reading-1",
+        "title": "规划器与控制器如何形成共同的空间判断",
+        "body": "双臂摆放物体时，规划器可能从图像判断空隙足够，执行层却要知道夹爪连同负载究竟有多宽、目标与桌面相差多少毫米。若两层每次各估一遍空间关系，失败之后很难判断是看错了、算错了，还是物体真的移动过。Uni-MapX 把同一份带尺度的地图交给两层使用。感知端维护测量和可信度，控制端从这些表面计算运动所需的几何，规划器则按需要索取局部证据。地图成为可以回查的中间结果。",
+        "sources": [
+          {
+            "label": "arXiv 2612.22483v3 · S1",
+            "url": "https://arxiv.org/html/2612.22483v3#S1"
+          },
+          {
+            "label": "arXiv 2612.22483v3 · S0.F1",
+            "url": "https://arxiv.org/html/2612.22483v3#S0.F1"
+          }
+        ]
+      },
+      {
+        "id": "reading-2",
+        "title": "一台移动相机也能形成基线",
+        "body": "腕部相机在接近与搬运过程中自然改变位置。相对上次移动超过四毫米或旋转超过一点五度时，系统把图像与位姿保存为关键帧。对每张参考图，最多选择三张光轴夹角在二十五度内、基线主要沿横向且与观察距离相称的伙伴图。几何约束在这里很具体，基线过短不利于从视差恢复深度，视角变化过大又容易让目标被遮住。两次拍摄之间若场景发生改变，计算出的点就会落在并不存在的位置。",
+        "sources": [
+          {
+            "label": "arXiv 2612.22483v3 · S3.SS1",
+            "url": "https://arxiv.org/html/2612.22483v3#S3.SS1"
+          },
+          {
+            "label": "arXiv 2612.22483v3 · S3.F2",
+            "url": "https://arxiv.org/html/2612.22483v3#S3.F2"
+          }
+        ]
+      },
+      {
+        "id": "reading-3",
+        "title": "把动作事件作为地图更新的边界",
+        "body": "夹爪抓起或放下物体时，工作区里哪些表面固定不动的假设会失效。作者在这些事件处给场景划段，限制可以配对的关键帧。即使没有夹爪事件，另一只机械臂也可能在两次曝光之间移动，因此地图还要记录一个表面得到多少次独立观测，以及单次观测发生时另一只手是否稳定。需要区分已经写入的点和足够可靠、能供规划使用的点。看到一次只表示有过候选测量，还要结合拍摄条件和后续重复观测决定是否相信。",
+        "sources": [
+          {
+            "label": "arXiv 2612.22483v3 · S3.SS1",
+            "url": "https://arxiv.org/html/2612.22483v3#S3.SS1"
+          },
+          {
+            "label": "arXiv 2612.22483v3 · S3.SS2",
+            "url": "https://arxiv.org/html/2612.22483v3#S3.SS2"
+          }
+        ]
+      },
+      {
+        "id": "reading-4",
+        "title": "地图怎样记录精度和新鲜度",
+        "body": "地图将空间分成两毫米的单元，表面元素的位置和颜色按测量方差的倒数加权，并保存累计权重、独立帧数、观察方向覆盖与最近观测时刻。融合能减小独立随机误差，反复使用相似视角并不会自动消除系统偏差。新图像若在同一射线上看到了更远的表面，就有理由怀疑近处旧点已经消失。处理这种冲突还要看采集时间，因为较早拍下的图像可能在较晚时刻才融合，不能让旧帧删除后来刚刚确认的表面。",
+        "sources": [
+          {
+            "label": "arXiv 2612.22483v3 · S3.SS2",
+            "url": "https://arxiv.org/html/2612.22483v3#S3.SS2"
+          }
+        ]
+      },
+      {
+        "id": "reading-5",
+        "title": "哪些运动由控制器直接检查",
+        "body": "自由移动前，控制器用至少两帧确认的表面构建高度场，检查机械臂、夹爪和被抓物体一起扫过的空间。若直线路径会穿过中途障碍，可以改为先抬高再平移。目标识别则从文字提示得到二维分割掩码，把它对应的三维视锥内的点聚类，沿相机射线优先保留较近的一簇，减少背景混入。这样同一份测量既能用于计算目标尺寸和方向，又能用于检查一次动作是否会碰到周围障碍，避免在两个环节使用彼此冲突的位置估计。",
+        "sources": [
+          {
+            "label": "arXiv 2612.22483v3 · S3.SS3",
+            "url": "https://arxiv.org/html/2612.22483v3#S3.SS3"
+          }
+        ]
+      },
+      {
+        "id": "reading-6",
+        "title": "负载必须跟着夹爪一起走",
+        "body": "当手指闭合，系统先把点云估计的负载宽度与测得的夹爪间距对比，再将抓住的物体绑定到夹爪坐标系。这样手臂移动后仍能计算物体最低点或尖端将出现在哪里。静态预演可检查开口是否够宽、手爪能否闭合等几何条件，却不能预测摩擦和落稳。若物体在搬运时滑动，原来的刚体变换已经失效，需要重新观测和绑定。图 4 的插接案例值得逐步看尖端位置如何从测量变成执行目标，再如何确认实际效果。",
+        "sources": [
+          {
+            "label": "arXiv 2612.22483v3 · S3.SS3",
+            "url": "https://arxiv.org/html/2612.22483v3#S3.SS3"
+          },
+          {
+            "label": "arXiv 2612.22483v3 · S4.F4",
+            "url": "https://arxiv.org/html/2612.22483v3#S4.F4"
+          }
+        ]
+      },
+      {
+        "id": "reading-7",
+        "title": "高层模型看到了什么",
+        "body": "每轮记录给规划器地图大小、融合帧数、平均不确定性和暂时不可信的点数。跟踪目标还会附上最近一次估计的步骤、深度来源和观察覆盖。需要检查狭窄区域时，高层可以索取可信表面的局部俯视、正视或侧视投影。整张稠密地图没有全部塞进模型上下文。这样做使高层能够针对当前疑问补看特定区域，也让分析者能回放它做决定时真正拿到的几何证据。地图空白只表示还没量到，不能由此认定路径畅通。",
+        "sources": [
+          {
+            "label": "arXiv 2612.22483v3 · S3.SS4",
+            "url": "https://arxiv.org/html/2612.22483v3#S3.SS4"
+          },
+          {
+            "label": "arXiv 2612.22483v3 · S3.F3",
+            "url": "https://arxiv.org/html/2612.22483v3#S3.F3"
+          }
+        ]
+      },
+      {
+        "id": "reading-8",
+        "title": "两种规划器如何配对",
+        "body": "实验保持感知服务、控制器和系统提示一致，分别使用 Astra 与 Neon。每个回合从空地图开始，不向下一回合传递信息。任务来自 RoboDojo Agent 中非开放部分，包含二十四项泛化任务及二十二项精密、长程和记忆任务。每项选前五个有效布局，每个规划器各运行二百三十次。模拟器筛除不稳定布局时，两种规划器有一处换用了不同编号，所以直接逐回合比较时要使用二百二十九个共同布局。两个总样本量相同并不能推出所有样本都配对。",
+        "sources": [
+          {
+            "label": "arXiv 2612.22483v3 · S4.SS1",
+            "url": "https://arxiv.org/html/2612.22483v3#S4.SS1"
+          },
+          {
+            "label": "arXiv 2612.22483v3 · A1",
+            "url": "https://arxiv.org/html/2612.22483v3#A1"
+          }
+        ]
+      },
+      {
+        "id": "reading-9",
+        "title": "为什么 98.58 与 98.7% 都对",
+        "body": "前者是 Astra 对应的连续评分，后者是二百三十次中二百二十七次成功得到的二元成功比例。Neon 的两项数字分别为 92.36 和 86.1%。部分完成可以为分数作贡献，因而两种指标的差距也会随规划器而变。在二百二十九个共同布局中，三十次仅 Astra 成功，一百九十七次两者都成功，两次都未成功。与官网条目比较还要检查开放任务是否计入、场景数量与规则差异。用文中评分直接宣称正式榜单第一会忽略这些条件。",
+        "sources": [
+          {
+            "label": "arXiv 2612.22483v3 · S4.T1",
+            "url": "https://arxiv.org/html/2612.22483v3#S4.T1"
+          },
+          {
+            "label": "arXiv 2612.22483v3 · A1.T3",
+            "url": "https://arxiv.org/html/2612.22483v3#A1.T3"
+          },
+          {
+            "label": "arXiv 2612.22483v3 · A3.T5",
+            "url": "https://arxiv.org/html/2612.22483v3#A3.T5"
+          }
+        ]
+      },
+      {
+        "id": "reading-10",
+        "title": "下一步值得怎样检验共享地图",
+        "body": "更能区分机制的复现方式是把地图分别从规划器与控制器中拿掉，同时保持相同的有效布局、规划预算和可用视角。记录每次错误之前的地图时间戳、对目标的可信点数、手中物体是否发生位移，以及规划器最后请求了哪个投影。这样可以把没看见、看见后已经过期和拥有正确几何仍选错动作分开。文中的双规划器实验说明同一套感知与控制服务能支持两种决策模型，仍不足以量化共享地图中每一个设计单独贡献了多少成功率。另一项应保留的对照是地图随观测持续更新与每步只保留最新帧。它能揭示重复利用旧点在遮挡时的价值，以及未能清除过期表面时的代价。两项结果最好再按精密操作、长程操作分别报告，检查几何误差究竟更容易破坏一次插接，还是在多个子任务间逐步累积并改变最终结果。还可以对照地图清理前后被误判为障碍的路径数量。",
+        "sources": [
+          {
+            "label": "arXiv 2612.22483v3 · S4.SS4",
+            "url": "https://arxiv.org/html/2612.22483v3#S4.SS4"
+          },
+          {
+            "label": "arXiv 2612.22483v3 · S5",
+            "url": "https://arxiv.org/html/2612.22483v3#S5"
+          }
+        ]
+      }
+    ],
+    "coverage": {
+      "level": "deep",
+      "scope": "primary-methods-experiments",
+      "source": "https://arxiv.org/html/2612.22483v3"
+    },
+    "tables": [
+      {
+        "title": "同一感知与控制链路的两种规划器",
+        "columns": [
+          "规划器",
+          "回合",
+          "成功率 %",
+          "平均分"
+        ],
+        "rows": [
+          [
+            "Astra",
+            "230",
+            "98.7",
+            "98.58"
+          ],
+          [
+            "Neon",
+            "230",
+            "86.1",
+            "92.36"
+          ]
+        ],
+        "locator": "附录 A 表 3",
+        "caption": "二元成功率与连续分数的分母和含义分开核对。"
+      }
+    ],
+    "figures": [],
+    "benchmarkReview": {
+      "status": "not-applicable",
+      "checkedAt": "2026-12-27",
+      "note": "RoboDojo Agent 非开放 46 项、每项五个有效布局，98.58 是分数，98.7% 是这批回合的成功率。不能混入五维主榜。"
+    }
+  }
+}

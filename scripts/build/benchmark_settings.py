@@ -110,7 +110,11 @@ def dataset_scope(track):
         return '5-composite'
     # Major benchmarks: normalize paper-specific wording into stable evaluation questions.
     if ds=='RoboTwin':
-        if {'clean','random'}<=set(cols):
+        # A joint SR can be published without either environment score.
+        # Use the explicit evaluation split, never the training description.
+        mixed_mean = (cols == ('average',) and count in (12, 50) and
+                      re.fullmatch(r'clean\s*(?:/|\+|&|and)\s*random(?:ized)?', norm(track.get('split'))))
+        if {'clean','random'}<=set(cols) or mixed_mean:
             scope='50-clean-random'
             subset=[x for x in ctx if x.startswith('subset-') or x.startswith('delay-')]
             if subset:scope+='-'+'-'.join(subset)
