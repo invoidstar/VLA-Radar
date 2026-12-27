@@ -1,0 +1,306 @@
+{
+  "schemaVersion": 2,
+  "paper": {
+    "id": "p235",
+    "name": "VoxWAM",
+    "title": "VoxWAM: 4D Semantic Occupancy Fields for World-Action Manipulation from Multi-View RGB",
+    "team": "Tianyi Yan, Zijun Wang, Dubing Chen et al.",
+    "venue": "arXiv",
+    "publicationType": "preprint",
+    "publicationStatus": "arXiv v1 预印本",
+    "firstPublished": "2026-12-24",
+    "dateNote": "首次公开日期按 arXiv v1 记录。",
+    "collectionMonth": "2026-12",
+    "versionNote": "核对 arXiv 2612.40194v1 的方法、实验和结果边界。",
+    "topics": [
+      "world",
+      "spatial",
+      "action"
+    ],
+    "tags": [
+      "语义占据",
+      "体素动力学",
+      "跨视角泛化",
+      "动作流匹配"
+    ],
+    "priority": "deep",
+    "contribution": "把机器人与物体统一投影到固定工作空间，联合学习被占据和被腾空的位置。动作专家仅访问决策时已有的三维记忆。",
+    "findings": "LIBERO 98.65%，完整 LIBERO-Plus 82.51%。RoboTwin 2.0 混合示范训练下，Clean 92.8%、Random 92.3%，原表平均 92.55%。",
+    "limitations": "依赖相机标定和训练时的仿真几何。离线预测得到未来的机器人扫掠体，闭环控制不提供这项信息。未验证真机迁移。",
+    "insight": "物体被推走后原位置是否腾空，和它最后移动到哪里，是两种不同的预测错误。分开审查这两点，能识别只记住背景的模型。",
+    "readingFocus": "表 1 与表 S12 核闭环成功率，表 3 看占据预测，表 S11 查训练窗口边界。",
+    "evidence": "checked",
+    "evidenceNote": "原表数值来自作者报告，未独立复现。",
+    "hasCautionaryResult": true,
+    "sources": [
+      {
+        "label": "arXiv v1",
+        "url": "https://arxiv.org/abs/2612.40194v1"
+      },
+      {
+        "label": "论文原文",
+        "url": "https://arxiv.org/html/2612.40194v1"
+      }
+    ],
+    "paperUrl": "https://arxiv.org/abs/2612.40194v1",
+    "arxiv": "2612.40194",
+    "doi": ""
+  },
+  "publication": {
+    "firstArxivAt": "2026-12-24",
+    "firstArxivSource": "https://arxiv.org/abs/2612.40194v1",
+    "latestArxivVersion": "v1",
+    "latestArxivAt": "2026-12-24",
+    "status": "preprint",
+    "venue": "arXiv",
+    "doi": "",
+    "acceptedAt": null,
+    "publishedAt": null,
+    "lastCheckedAt": "2026-12-27",
+    "history": [
+      {
+        "kind": "arxiv_first",
+        "date": "2026-12-24",
+        "observedAt": "2026-12-27",
+        "venue": "arXiv",
+        "source": "https://arxiv.org/abs/2612.40194v1",
+        "note": "首版提交，未据此推断会议或期刊状态。"
+      }
+    ],
+    "alerts": []
+  },
+  "note": {
+    "status": "expanded",
+    "updatedAt": "2026-12-27",
+    "verifiedAt": "2026-12-27",
+    "version": "arXiv 2612.40194v1 · 方法与实验",
+    "sections": [
+      {
+        "id": "reading-1",
+        "title": "用一个抽屉区分两种世界模型",
+        "body": "把抽屉向外拉时，原来被挡住的内壁会出现，旧的把手位置也该空出来。跟踪一批可见点能描述把手移到哪里，但初始点集里没有新露出的内壁。视频能画出这个过程，模型又必须处理相机视角和表面纹理。VoxWAM 在一次操作中固定参考坐标，让每个空间单元在每个时刻都有可监督的类别占据，再给起始位置附上三维位移。这样既能检查目标位置出现了什么，也能检查旧位置还残留了什么。",
+        "sources": [
+          {
+            "label": "arXiv 2612.40194v1 · S1",
+            "url": "https://arxiv.org/html/2612.40194v1#S1"
+          },
+          {
+            "label": "arXiv 2612.40194v1 · S3.SS1",
+            "url": "https://arxiv.org/html/2612.40194v1#S3.SS1"
+          }
+        ]
+      },
+      {
+        "id": "reading-2",
+        "title": "空位、未知类别与遮挡",
+        "body": "网格的细尺度是两厘米，语义用十九个通道表示。全零向量对应空位，类别零则用于已有几何却不能分出类别的位置。这处差别影响读表。统计物体 IoU 时作者将物体类别合并，语义指标还要求匹配正确类别。一个预测可以把物体的位置框对，却让机械臂找不到指令中的杯子。另一个容易混淆的情况是看不见的区域，当前系统没有单独表示遮挡不确定度。因此不能把估计为空的空间直接用于碰撞保证。",
+        "sources": [
+          {
+            "label": "arXiv 2612.40194v1 · S3.SS1",
+            "url": "https://arxiv.org/html/2612.40194v1#S3.SS1"
+          },
+          {
+            "label": "arXiv 2612.40194v1 · A2.SS6",
+            "url": "https://arxiv.org/html/2612.40194v1#A2.SS6"
+          }
+        ]
+      },
+      {
+        "id": "reading-3",
+        "title": "从彩色图恢复小物体",
+        "body": "相机提供同步的多视角彩色图与内外参。冻结的 DA3 估计深度和置信度，投影四厘米粗网格中心后，用深度一致性加权各视图。局部裁剪保留薄边缘，裁剪时同步调整相机参数，再把高分辨率特征放回同一体积。三维 U-Net 恢复两厘米特征与占据概率。训练时用共享类别原型对齐二维和三维表示，并提高困难负例的权重。补图 S3 中被挡的杯子从 179 个体素一个没找回，到多尺度恢复 111 个，再到对齐后恢复 141 个。这个例子显示错误发生在哪里，普遍性要看表 2 的跨场景统计。",
+        "sources": [
+          {
+            "label": "arXiv 2612.40194v1 · S3.SS2",
+            "url": "https://arxiv.org/html/2612.40194v1#S3.SS2"
+          },
+          {
+            "label": "arXiv 2612.40194v1 · A1.SS3",
+            "url": "https://arxiv.org/html/2612.40194v1#A1.SS3"
+          },
+          {
+            "label": "arXiv 2612.40194v1 · A2.F3",
+            "url": "https://arxiv.org/html/2612.40194v1#A2.F3"
+          }
+        ]
+      },
+      {
+        "id": "reading-4",
+        "title": "动作条件为何采用机器人的体积",
+        "body": "关节角在不同机械臂上对应不同姿态。把机器人本身也写成体素后，就可以按空间位置注入当前和未来的机械臂占据，物体演化与机械臂运动共享一套坐标。占据 VAE 将各空间轴压缩八倍，时间维保留，DiT 在压缩网格上学习未来相对当前的变化。额外的位移头约束运动方向。表 3 中去掉未来机器人条件后，三个域对新占据位置的识别都较弱。以 LIBERO 域为例，作者报告恢复这项条件使第八个时刻的新占据 F1 提高 24.50 个点。这里给的是记录下来的未来机器人轨迹，不能把这项离线提升直接等同于策略能自己选出好轨迹。",
+        "sources": [
+          {
+            "label": "arXiv 2612.40194v1 · S3.SS3",
+            "url": "https://arxiv.org/html/2612.40194v1#S3.SS3"
+          },
+          {
+            "label": "arXiv 2612.40194v1 · A1.SS4",
+            "url": "https://arxiv.org/html/2612.40194v1#A1.SS4"
+          },
+          {
+            "label": "arXiv 2612.40194v1 · S4.T3",
+            "url": "https://arxiv.org/html/2612.40194v1#S4.T3"
+          }
+        ]
+      },
+      {
+        "id": "reading-5",
+        "title": "训练时知道未来，执行时如何切断",
+        "body": "策略把图像与语言编码、当前占据、多尺度的三维特征以及已经执行过的历史放进共享主干。训练时，未来世界分支读入未来机器人条件，动作专家读取混入历史的观测记忆。掩码禁止未来信息写回这份记忆。主干在施加四维旋转位置编码前导出键和值，动作头把它们投影到较窄的通道，让动作的时间轴与体素的时空轴各用自身坐标。训练时动作梯度可回到共享主干。推理时只需预填一次观测，随后反复利用缓存去噪动作块，省去生成未来场景的步骤。",
+        "sources": [
+          {
+            "label": "arXiv 2612.40194v1 · S3.SS4",
+            "url": "https://arxiv.org/html/2612.40194v1#S3.SS4"
+          },
+          {
+            "label": "arXiv 2612.40194v1 · A1.SS5",
+            "url": "https://arxiv.org/html/2612.40194v1#A1.SS5"
+          },
+          {
+            "label": "arXiv 2612.40194v1 · A2.F7",
+            "url": "https://arxiv.org/html/2612.40194v1#A2.F7"
+          }
+        ]
+      },
+      {
+        "id": "reading-6",
+        "title": "三套实验用了哪些数据",
+        "body": "占据建模阶段共用 6,090 条轨迹，来自 RoboTwin 的 2,432 条、LIBERO 的 1,960 条及五种本体场景的 1,698 条。表 1 所列外部数据 4,130 条以 LIBERO 为参照计算。RoboTwin 闭环策略另在每任务 50 条干净与 500 条随机示范上联合训练，共 27,500 条。双臂执行用头部与腕部相机、语言和机器人状态，十步欧拉积分生成动作，每 28 步重规划。表 S12 明确列出环境平均值，未逐任务公布测试次数及多种子方差。跨论文对比还要核对对方的相机和示范预算。",
+        "sources": [
+          {
+            "label": "arXiv 2612.40194v1 · S4",
+            "url": "https://arxiv.org/html/2612.40194v1#S4"
+          },
+          {
+            "label": "arXiv 2612.40194v1 · S3.T1",
+            "url": "https://arxiv.org/html/2612.40194v1#S3.T1"
+          },
+          {
+            "label": "arXiv 2612.40194v1 · A2.T12",
+            "url": "https://arxiv.org/html/2612.40194v1#A2.T12"
+          }
+        ]
+      },
+      {
+        "id": "reading-7",
+        "title": "同一套策略最薄弱的扰动",
+        "body": "标准 LIBERO 的四套件合计 2,000 次测试，报告 98.65%。完整扰动测试为 8,276 次成功除以 10,030 个场景。摄像机移动一项是 1,369 除以 1,599，达到 85.62%，机器人初始状态只有 70.19%，比照明扰动低 22.54 个百分点。显式几何有利于减轻重新投影的难度，但机械臂初始姿态改变后，策略仍需恢复到有效接触轨迹。这里的总值按场景计数，各列样本量不同，不能对七项显示值简单平均。",
+        "sources": [
+          {
+            "label": "arXiv 2612.40194v1 · S3.T1",
+            "url": "https://arxiv.org/html/2612.40194v1#S3.T1"
+          },
+          {
+            "label": "arXiv 2612.40194v1 · A2.T11",
+            "url": "https://arxiv.org/html/2612.40194v1#A2.T11"
+          }
+        ]
+      },
+      {
+        "id": "reading-8",
+        "title": "逐个拆开控制收益",
+        "body": "在修正初态恢复逻辑的 1,506 例子集上，完整策略为 81.67%，把键值改成旋转编码后导出得到 80.68%。摄像机项下降 3.3 个百分点，噪声项反倒从 91.4% 到 92.2%。再看视觉分支，表 5 去掉细尺度池化特征后，标准 LIBERO 从 98.65% 到 94.9%，完整扰动集只下降 0.44 个百分点。不同数据切片对同一模块的评价会变化。子集消融与完整主表的评测条件不同，不能拿子集的摄像机分数替代主榜。",
+        "sources": [
+          {
+            "label": "arXiv 2612.40194v1 · S4.T4",
+            "url": "https://arxiv.org/html/2612.40194v1#S4.T4"
+          },
+          {
+            "label": "arXiv 2612.40194v1 · S4.T5",
+            "url": "https://arxiv.org/html/2612.40194v1#S4.T5"
+          },
+          {
+            "label": "arXiv 2612.40194v1 · A2.T10",
+            "url": "https://arxiv.org/html/2612.40194v1#A2.T10"
+          }
+        ]
+      },
+      {
+        "id": "reading-9",
+        "title": "训练窗口会漏掉最后一次松爪",
+        "body": "原流程要求每个策略起点都配齐未来八个世界目标，结果每段轨迹末尾 32 帧没有机会作为起点。开抽屉放碗的 49 次示范有 35 次最后松爪发生在这里。作者让动作窗口单独取样，只对越界的世界目标加掩码，并同步两个语言编码器收到的指令改写，继续训练后完整扰动成功率达到 87.34%。这项检查提醒读者，长程操作失败可能和取样规则有关。多处同时修改，现有结果不能把 4.83 个百分点的收益都归给末尾样本。",
+        "sources": [
+          {
+            "label": "arXiv 2612.40194v1 · A2.T11",
+            "url": "https://arxiv.org/html/2612.40194v1#A2.T11"
+          },
+          {
+            "label": "arXiv 2612.40194v1 · A2.SS4.SSS0.Px3",
+            "url": "https://arxiv.org/html/2612.40194v1#A2.SS4.SSS0.Px3"
+          }
+        ]
+      },
+      {
+        "id": "reading-10",
+        "title": "部署时的参数与延迟",
+        "body": "全上下文策略约八亿参数，计入冻结感知和 VAE 的常驻规模是 1,280.30M。作者在 RTX 5090 D v2 上测时的单流版本为 1,238.06M。表 S14 的即时执行中位数约 249 毫秒，包括预处理、占据估计与动作解码，十步动作 DiT 占约 96 毫秒。若只优化动作专家，深度估计和体素编码的时间仍然存在。该结果使用两路图像，不能据此推算双腕加外部相机的整套控制频率。仿真中可获得精确相机标定和训练几何，真机还需检验标定漂移与手指附近的小尺度滑移。",
+        "sources": [
+          {
+            "label": "arXiv 2612.40194v1 · A2.SS7",
+            "url": "https://arxiv.org/html/2612.40194v1#A2.SS7"
+          },
+          {
+            "label": "arXiv 2612.40194v1 · A2.SS8",
+            "url": "https://arxiv.org/html/2612.40194v1#A2.SS8"
+          }
+        ]
+      }
+    ],
+    "coverage": {
+      "level": "deep",
+      "scope": "primary-methods-experiments",
+      "source": "https://arxiv.org/html/2612.40194v1"
+    },
+    "tables": [
+      {
+        "title": "世界模型条件与控制成绩",
+        "columns": [
+          "机器人条件",
+          "世界上下文",
+          "旋转前键值",
+          "子集 SR（%）"
+        ],
+        "rows": [
+          [
+            "有",
+            "有",
+            "是",
+            "81.67"
+          ],
+          [
+            "有",
+            "有",
+            "否",
+            "80.68"
+          ],
+          [
+            "无",
+            "有",
+            "否",
+            "78.82"
+          ],
+          [
+            "有",
+            "无",
+            "否",
+            "78.35"
+          ]
+        ],
+        "locator": "Table 4",
+        "caption": "仅列修正评测器下的部分配置，1,506 例。"
+      }
+    ],
+    "figures": [
+      {
+        "title": "图 S7 · 动作专家读哪些信息",
+        "url": "https://arxiv.org/html/2612.40194v1#A2.F7",
+        "caption": "沿观测记忆到动作专家的连线看训练与执行的差异，未来机器人体积只供世界分支读取。"
+      }
+    ],
+    "benchmarkReview": {
+      "status": "extracted",
+      "checkedAt": "2026-12-27",
+      "note": "表 1、表 S12 登记三组主结果。表 4 为扰动子集，表 S11 同时改变监督和优化，只作分析。"
+    }
+  }
+}

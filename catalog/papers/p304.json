@@ -1,0 +1,327 @@
+{
+  "schemaVersion": 2,
+  "paper": {
+    "id": "p304",
+    "name": "Gram-Skewon",
+    "title": "Preserving Plasticity in Continual Robot Learning from Pixels with Stiefel-Constrained Optimization",
+    "team": "Saket Tiwari, Yao Qin",
+    "venue": "arXiv",
+    "publicationType": "preprint",
+    "publicationStatus": "arXiv v1 预印本",
+    "firstPublished": "2026-12-19",
+    "dateNote": "首次公开日期按 arXiv v1 记录。",
+    "collectionMonth": "2026-12",
+    "versionNote": "核对 arXiv 2612.31800v1 的方法、实验和结果边界。",
+    "topics": [
+      "action"
+    ],
+    "tags": [
+      "持续学习",
+      "可塑性",
+      "行为克隆",
+      "优化器"
+    ],
+    "priority": "deep",
+    "contribution": "微调 SmolVLA 时保留预训练权重各列之间的内积，检验连续换任务以后策略学习新动作的能力。",
+    "findings": "SO-101 最后一项按语言分拣，Gram-Skewon 成功 37/60，AdamW 为 22/60。回测第一项抓取时动作平均绝对误差分别为 7.88° 和 4.34°。",
+    "limitations": "五项成功率来自各阶段结束时不同的策略。后续任务更容易学会，先前任务的离线动作误差却增大，每项训练平均还需 2.03 倍时间。",
+    "insight": "连续更新动作专家需要同时追踪新任务成功率和旧任务保持度。每次另存当前模型，再回测所有已经训练过的任务。",
+    "readingFocus": "对读表 1 和表 7，区分顺序迁移与独立训练。随后按表 3 和表 8 对比真机分拣表现与早期技能遗忘。",
+    "evidence": "checked",
+    "evidenceNote": "原表数值来自作者报告，未独立复现。",
+    "hasCautionaryResult": true,
+    "sources": [
+      {
+        "label": "arXiv v1",
+        "url": "https://arxiv.org/abs/2612.31800v1"
+      },
+      {
+        "label": "论文原文",
+        "url": "https://arxiv.org/html/2612.31800v1"
+      }
+    ],
+    "paperUrl": "https://arxiv.org/abs/2612.31800v1",
+    "arxiv": "2612.31800",
+    "doi": ""
+  },
+  "publication": {
+    "firstArxivAt": "2026-12-19",
+    "firstArxivSource": "https://arxiv.org/abs/2612.31800v1",
+    "latestArxivVersion": "v1",
+    "latestArxivAt": "2026-12-19",
+    "status": "preprint",
+    "venue": "arXiv",
+    "doi": "",
+    "acceptedAt": null,
+    "publishedAt": null,
+    "lastCheckedAt": "2026-12-27",
+    "history": [
+      {
+        "kind": "arxiv_first",
+        "date": "2026-12-19",
+        "observedAt": "2026-12-27",
+        "venue": "arXiv",
+        "source": "https://arxiv.org/abs/2612.31800v1",
+        "note": "首版提交，未据此推断会议或期刊状态。"
+      }
+    ],
+    "alerts": []
+  },
+  "note": {
+    "status": "expanded",
+    "updatedAt": "2026-12-27",
+    "verifiedAt": "2026-12-27",
+    "version": "arXiv 2612.31800v1 · 方法与实验",
+    "sections": [
+      {
+        "id": "reading-1",
+        "title": "机器人学会分拣以后还会抓取吗",
+        "body": "一台机械臂依次学习抓方块、放到圆盘上、叠到另一块积木上、投进杯里，最后按照语言要求把不同颜色的方块送进指定杯子。若最后一项总学不好，可能是分拣太难，也可能是经过前四轮训练以后，模型对新示范已经很难做出有效改变。后一个问题叫可塑性损失。还有另一种情况，机械臂能很快学会分拣，原来熟练的抓取却生疏了。作者把两种现象拆开测量，结果显示能够持续接纳新技能的优化器，未必更能留住早期技能。",
+        "sources": [
+          {
+            "label": "arXiv 2612.31800v1 · S1",
+            "url": "https://arxiv.org/html/2612.31800v1#S1"
+          },
+          {
+            "label": "arXiv 2612.31800v1 · S6.SS2",
+            "url": "https://arxiv.org/html/2612.31800v1#S6.SS2"
+          }
+        ]
+      },
+      {
+        "id": "reading-2",
+        "title": "如何观察模型越来越难学",
+        "body": "作者先在八个光斑同时对准目标的控制问题中改变奖励或动作带来的位移。每个光斑有两个坐标，底层状态合计十六维，策略看到的图像维度高得多。任务换掉时，研究者测量从输入到输出的雅可比矩阵范数，观察画面里的小变化还能引起多大的策略响应，并跟踪接下来能获得的回报。当动作几乎不随输入变化时，策略难以通过试探不同状态下的反馈重新学习。范数和回报之间的关联提供了诊断线索，单凭它还不能确定具体哪一层造成性能下降。",
+        "sources": [
+          {
+            "label": "arXiv 2612.31800v1 · S3.SS1",
+            "url": "https://arxiv.org/html/2612.31800v1#S3.SS1"
+          },
+          {
+            "label": "arXiv 2612.31800v1 · S4.SS1",
+            "url": "https://arxiv.org/html/2612.31800v1#S4.SS1"
+          }
+        ]
+      },
+      {
+        "id": "reading-3",
+        "title": "训练每一步都限制矩阵形状",
+        "body": "把网络中一个线性层的权重想成若干列向量。可以在损失上附加惩罚，鼓励各列长度接近一且彼此垂直。若任务梯度很大，更新后仍可能偏离这个目标。Skewon 先在满足约束的方向上选择更新，再把结果带回满足条件的矩阵集合。图 2 用一条曲线展示了为什么需要第二步。即便起步方向沿着曲线，向前直走有限距离后仍会离开曲线。实验把这种更新与常规优化、软惩罚并列，观察约束在经历一串任务以后是否仍然有帮助。",
+        "sources": [
+          {
+            "label": "arXiv 2612.31800v1 · S3.SS2",
+            "url": "https://arxiv.org/html/2612.31800v1#S3.SS2"
+          },
+          {
+            "label": "arXiv 2612.31800v1 · S3.F2",
+            "url": "https://arxiv.org/html/2612.31800v1#S3.F2"
+          }
+        ]
+      },
+      {
+        "id": "reading-4",
+        "title": "从头学会和接着学会有何差别",
+        "body": "仿真 SO-100 上，AdamW 和 Skewon 从随机初始化单独学习把物体放进带围壁的容器，两者都能达到 81%。把相同任务放在抓取、放置和堆叠之后，前者只剩 3%，后者达到 92%。若只看序列的第一项抓取，AdamW 反而以 70% 高于 64%。表 7 的独立训练只跑了一个随机种子，表 1 的序列结果给出跨种子均值和标准误，因此适合据此定位差距出现在哪个阶段，独立训练的数字仍需增加重复次数再估计方差。",
+        "sources": [
+          {
+            "label": "arXiv 2612.31800v1 · S5.SS2",
+            "url": "https://arxiv.org/html/2612.31800v1#S5.SS2"
+          },
+          {
+            "label": "arXiv 2612.31800v1 · S5.T1",
+            "url": "https://arxiv.org/html/2612.31800v1#S5.T1"
+          },
+          {
+            "label": "arXiv 2612.31800v1 · A3.T7",
+            "url": "https://arxiv.org/html/2612.31800v1#A3.T7"
+          }
+        ]
+      },
+      {
+        "id": "reading-5",
+        "title": "换一个从未学过的任务再试",
+        "body": "相邻两项任务的技能有时刚好重叠。要排除这种巧合，表 2 从堆叠、投放和分拣结束时各取一个模型，转去学从未在序列里出现过的抓球任务。两条序列都改用 Adam 学抓球，Skewon 训练留下的模型依次达到 69%、65% 和 71%，AdamW 训练的模型只有 13%、13% 和 6%。尤其在分拣后，继续使用 Skewon 学抓球也有 56%。固定新任务优化器仍有明显差距，说明此前怎样训练改变了起始模型，收益至少部分来自此前保留下来的适应能力。",
+        "sources": [
+          {
+            "label": "arXiv 2612.31800v1 · S5.T2",
+            "url": "https://arxiv.org/html/2612.31800v1#S5.T2"
+          },
+          {
+            "label": "arXiv 2612.31800v1 · S5.SS2",
+            "url": "https://arxiv.org/html/2612.31800v1#S5.SS2"
+          }
+        ]
+      },
+      {
+        "id": "reading-6",
+        "title": "预训练矩阵的列原本就有关系",
+        "body": "把上述办法直接套在训练好的 SmolVLA 上有一个问题。原来的权重各列未必垂直，长度也不同，强行改成正交单位向量会立即改变模型。式 2 把约束改为保留初始的 Gram 矩阵，即所有列彼此的内积，包括每一列与自己的内积。于是各列的相对角度和长度保留，整个矩阵仍能转动。式 3 根据当前梯度选择有利的转动方向，并限制单次变化幅度。这个约束保留了矩阵的奇异值，但相邻网络层之间仍有非线性运算，整套策略对旧画面的输出完全可能变化。",
+        "sources": [
+          {
+            "label": "arXiv 2612.31800v1 · S6.SS1",
+            "url": "https://arxiv.org/html/2612.31800v1#S6.SS1"
+          },
+          {
+            "label": "arXiv 2612.31800v1 · S6.E2",
+            "url": "https://arxiv.org/html/2612.31800v1#S6.E2"
+          },
+          {
+            "label": "arXiv 2612.31800v1 · S6.E3",
+            "url": "https://arxiv.org/html/2612.31800v1#S6.E3"
+          }
+        ]
+      },
+      {
+        "id": "reading-7",
+        "title": "真机阶段到底更新了哪些参数",
+        "body": "SO-101 的实验改用遥操作示范做行为克隆。相机图像、关节状态与语言指令组成输入，策略每次预测五十步动作。参与更新的是动作专家约九千九百九十万参数。五项合计八百四十七段示范，每一阶段只在本阶段的数据上跑十轮，从上一阶段的最终模型继续，完全不回放旧数据。两套优化器都保持固定的步长设置，AdamW 的学习率描述参数位移，Gram-Skewon 则限制旋转角度。二者分别在第一阶段选择能稳定训练的最大值，不能按数值相差十倍推断更新强弱。",
+        "sources": [
+          {
+            "label": "arXiv 2612.31800v1 · S6.SS2",
+            "url": "https://arxiv.org/html/2612.31800v1#S6.SS2"
+          },
+          {
+            "label": "arXiv 2612.31800v1 · A5.SS4",
+            "url": "https://arxiv.org/html/2612.31800v1#A5.SS4"
+          },
+          {
+            "label": "arXiv 2612.31800v1 · A5.SS5",
+            "url": "https://arxiv.org/html/2612.31800v1#A5.SS5"
+          }
+        ]
+      },
+      {
+        "id": "reading-8",
+        "title": "从六十分拣试验读出语言条件",
+        "body": "只有第一项需要从空手开始抓起方块，后四项开始时夹爪已经握有方块。最后的分拣有六种颜色和目的地组合，相同画面下必须根据指令改变目标。这里 Gram-Skewon 六十次成功三十七次，AdamW 六十次成功二十二次，差二十五个百分点。叠放和投杯也出现提升，放到圆盘上则从三十九次成功降到三十六次，两边各试四十次。按任务看这些变化比一个总分更有用，尤其是后面的成功率并未包含从桌上重新拿起方块的步骤。",
+        "sources": [
+          {
+            "label": "arXiv 2612.31800v1 · S6.T3",
+            "url": "https://arxiv.org/html/2612.31800v1#S6.T3"
+          },
+          {
+            "label": "arXiv 2612.31800v1 · S6.SS2",
+            "url": "https://arxiv.org/html/2612.31800v1#S6.SS2"
+          }
+        ]
+      },
+      {
+        "id": "reading-9",
+        "title": "为何不能直接把总数当作最终能力",
+        "body": "表 3 合并所有试验，Gram-Skewon 成功一百五十一次，共两百三十次，约为 65.7%。AdamW 成功一百二十二次，共两百四十次，约为 50.8%。两者在叠放任务上的试验数相差十次，合并比率会给各项不同的权重。更重要的是，抓取一行用刚学完抓取的模型，分拣一行用学完五项的模型。若要回答一台最终部署的机器人能覆盖多少指令，需要把分拣后的同一份权重带回五个任务，按相同次数重新测量整段动作的完成率。",
+        "sources": [
+          {
+            "label": "arXiv 2612.31800v1 · S6.T3",
+            "url": "https://arxiv.org/html/2612.31800v1#S6.T3"
+          },
+          {
+            "label": "arXiv 2612.31800v1 · A5.SS5",
+            "url": "https://arxiv.org/html/2612.31800v1#A5.SS5"
+          }
+        ]
+      },
+      {
+        "id": "reading-10",
+        "title": "动作误差揭示另一种代价",
+        "body": "表 8 把每阶段的模型放回此前留出的示范上，比较动作角度的平均绝对误差。刚学完抓取时，Gram-Skewon 误差为 1.03°，AdamW 为 1.14°。学完分拣再回到抓取，分别增至 7.88° 和 4.34°。同一时刻，两者在当前分拣上的误差仅为 0.91° 和 0.88°，很接近，真机成功次数却相差十五次。连续控制中偶尔一次关键偏差就可能改变最后的结果，离线动作误差能提示遗忘风险，仍需闭环重测才能估计旧任务成功率损失。",
+        "sources": [
+          {
+            "label": "arXiv 2612.31800v1 · A5.T8",
+            "url": "https://arxiv.org/html/2612.31800v1#A5.T8"
+          },
+          {
+            "label": "arXiv 2612.31800v1 · S6.SS2",
+            "url": "https://arxiv.org/html/2612.31800v1#S6.SS2"
+          }
+        ]
+      },
+      {
+        "id": "reading-11",
+        "title": "同一训练预算下还要补什么对照",
+        "body": "Gram-Skewon 在真机数据上平均每项训练耗时是 AdamW 的 2.03 倍。若实际工作中每天只有固定时间更新机器人，可以给两种方法相同的训练时长，再比较能学会几项技能。另一项有价值的实验是在两条序列里都混入相同比例的旧任务示范，保持总更新步数和回放样本一致，观察分拣成功率的差距是否保留，以及早期抓取的退化能否减轻。若调换任务顺序后提升只出现在分拣上，方法对连续适应的普遍收益还要结合任务本身重新判断。",
+        "sources": [
+          {
+            "label": "arXiv 2612.31800v1 · S7",
+            "url": "https://arxiv.org/html/2612.31800v1#S7"
+          },
+          {
+            "label": "arXiv 2612.31800v1 · S6.SS2",
+            "url": "https://arxiv.org/html/2612.31800v1#S6.SS2"
+          },
+          {
+            "label": "arXiv 2612.31800v1 · A5.SS4",
+            "url": "https://arxiv.org/html/2612.31800v1#A5.SS4"
+          }
+        ]
+      }
+    ],
+    "coverage": {
+      "level": "deep",
+      "scope": "primary-methods-experiments",
+      "source": "https://arxiv.org/html/2612.31800v1"
+    },
+    "tables": [
+      {
+        "title": "真机各阶段结束后立即测试",
+        "columns": [
+          "任务",
+          "AdamW 成功次数",
+          "Gram-Skewon 成功次数",
+          "AdamW 成功率",
+          "Gram-Skewon 成功率"
+        ],
+        "rows": [
+          [
+            "抓取",
+            "23/50",
+            "25/50",
+            "46.0%",
+            "50.0%"
+          ],
+          [
+            "放置",
+            "39/40",
+            "36/40",
+            "97.5%",
+            "90.0%"
+          ],
+          [
+            "堆叠",
+            "6/50",
+            "15/40",
+            "12.0%",
+            "37.5%"
+          ],
+          [
+            "投杯",
+            "32/40",
+            "38/40",
+            "80.0%",
+            "95.0%"
+          ],
+          [
+            "分拣",
+            "22/60",
+            "37/60",
+            "36.7%",
+            "61.7%"
+          ]
+        ],
+        "locator": "Table 3",
+        "caption": "每行都用刚完成该项训练的模型，叠放试验数不同。"
+      }
+    ],
+    "figures": [
+      {
+        "title": "图 2 · 为什么还要把权重带回曲线",
+        "url": "https://arxiv.org/html/2612.31800v1#S3.F2",
+        "caption": "沿切线更新有限距离仍会离开约束集合，回缩操作让下一步重新从满足约束的权重开始。"
+      }
+    ],
+    "benchmarkReview": {
+      "status": "not-applicable",
+      "checkedAt": "2026-12-27",
+      "note": "真机自建五阶段任务使用各自阶段的模型。ManiSkill 两条序列也按顺序逐项学习，无法对应常规固定策略的全任务成功率。"
+    }
+  }
+}

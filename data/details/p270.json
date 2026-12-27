@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 2,
+  "paper": {
+    "id": "p270",
+    "name": "PIVOT",
+    "title": "PIVOT: Reference-Calibrated Progress from Vision-Language-Action Representations",
+    "team": "Anda He, Haojian Huang",
+    "venue": "arXiv",
+    "publicationType": "preprint",
+    "publicationStatus": "arXiv v1 预印本",
+    "firstPublished": "2026-12-22",
+    "dateNote": "首次公开日期按 arXiv v1 记录。",
+    "collectionMonth": "2026-12",
+    "versionNote": "核对 arXiv 2612.36440v1 的方法、实验和结果边界。",
+    "topics": [
+      "evaluation",
+      "action"
+    ],
+    "tags": [
+      "参考示范",
+      "进度估计",
+      "候选排序"
+    ],
+    "priority": "deep",
+    "contribution": "利用冻结策略表示，将当前画面最接近的示范阶段与匹配可信程度结合，再用同一条参考轨迹校准两项的相对尺度。",
+    "findings": "14 个 LIBERO 任务上的局部状态改善识别率为 87.4%，换错参考只剩 54.5%。离线加权模仿在六个长程任务从 24.6% 到 43.1%。",
+    "limitations": "需要阶段覆盖充分的成功示范。在线选择器能从保存的模拟器状态分叉执行，每次实际走五步前要预演八十步。",
+    "insight": "评估进度反馈要分开看整段排序、短时接触事件和闭环效用。能正确排列开始和结束不代表能区分抓牢与滑落。",
+    "readingFocus": "式 1、4、9、11，表 1、3 至 6，附录 9、11",
+    "evidence": "checked",
+    "evidenceNote": "原表数值来自作者报告，未独立复现。",
+    "hasCautionaryResult": true,
+    "sources": [
+      {
+        "label": "arXiv v1",
+        "url": "https://arxiv.org/abs/2612.36440v1"
+      },
+      {
+        "label": "论文原文",
+        "url": "https://arxiv.org/html/2612.36440v1"
+      }
+    ],
+    "paperUrl": "https://arxiv.org/abs/2612.36440v1",
+    "arxiv": "2612.36440",
+    "doi": ""
+  },
+  "publication": {
+    "firstArxivAt": "2026-12-22",
+    "firstArxivSource": "https://arxiv.org/abs/2612.36440v1",
+    "latestArxivVersion": "v1",
+    "latestArxivAt": "2026-12-22",
+    "status": "preprint",
+    "venue": "arXiv",
+    "doi": "",
+    "acceptedAt": null,
+    "publishedAt": null,
+    "lastCheckedAt": "2026-12-27",
+    "history": [
+      {
+        "kind": "arxiv_first",
+        "date": "2026-12-22",
+        "observedAt": "2026-12-27",
+        "venue": "arXiv",
+        "source": "https://arxiv.org/abs/2612.36440v1",
+        "note": "首版提交，未据此推断会议或期刊状态。"
+      }
+    ],
+    "alerts": []
+  },
+  "note": {
+    "status": "expanded",
+    "updatedAt": "2026-12-27",
+    "verifiedAt": "2026-12-27",
+    "version": "arXiv 2612.36440v1 · 方法与实验",
+    "sections": [
+      {
+        "id": "reading-1",
+        "title": "建立一把任务自己的进度尺",
+        "body": "成功示范里的起点与终点分别标为零和一，中间时刻按时间归一化。对 π₀.₅，同步的正面、腕部图像和指令进入冻结主干，从指定层读取最后一个有效指令标记的表示，再归一化。查询状态与参考各位置都用相同编码器。这样策略已经学到的夹具相对物体的几何信息可以用于评价动作。",
+        "sources": [
+          {
+            "label": "arXiv 2612.36440v1 · S3.SS1",
+            "url": "https://arxiv.org/html/2612.36440v1#S3.SS1"
+          },
+          {
+            "label": "arXiv 2612.36440v1 · S3.E1",
+            "url": "https://arxiv.org/html/2612.36440v1#S3.E1"
+          }
+        ]
+      },
+      {
+        "id": "reading-2",
+        "title": "为什么只看最相似阶段会误判",
+        "body": "假设杯子从夹具里滑落，当前画面可能和示范里快放下时最像，但与所有参考画面都明显不同。归一化匹配给出的阶段平均值会忽略整体相似度下降。式 9 在估计阶段上加一项平均匹配强度的对数，乘上参考轨迹自己标定出的系数。这样预测阶段和离开参考路径的程度都能产生进度信号。",
+        "sources": [
+          {
+            "label": "arXiv 2612.36440v1 · S3.E4",
+            "url": "https://arxiv.org/html/2612.36440v1#S3.E4"
+          },
+          {
+            "label": "arXiv 2612.36440v1 · S3.E9",
+            "url": "https://arxiv.org/html/2612.36440v1#S3.E9"
+          }
+        ]
+      },
+      {
+        "id": "reading-3",
+        "title": "怎样只用一条参考做标定",
+        "body": "依次留出参考里的一个时间点，让其他锚点预测它的位置，依据已知参考顺序调整核带宽与匹配强度的权重。逐锚点评估可以避免前后两个错误阶段在平均后相互抵消。仅让两项统计尺度相等时，真实轨迹顺序相关只有 0.741，局部准确率 60.0%。换成逐锚点的概率评分后两者同时提高。\n\n| 标定方法 | 顺序相关 | 局部准确率 |\n|---|---|---|\n| 尺度匹配 | 0.741 | 60.0 |\n| 逐锚点 | 0.892 | 87.4 |",
+        "sources": [
+          {
+            "label": "arXiv 2612.36440v1 · S3.SS3",
+            "url": "https://arxiv.org/html/2612.36440v1#S3.SS3"
+          },
+          {
+            "label": "arXiv 2612.36440v1 · S4.T6",
+            "url": "https://arxiv.org/html/2612.36440v1#S4.T6"
+          }
+        ]
+      },
+      {
+        "id": "reading-4",
+        "title": "先问能否复原示范顺序",
+        "body": "Open X-Embodiment 覆盖 45 个任务与场域组合，总计 360 条待评轨迹。先按组计算再等权平均，分数没有变化的轨迹按零相关处理。π₀.₅ 的结果在两种秩相关上都较高，换成 π₀ 或 OpenVLA 仍有一定优势。由于大多数示范按顺序完成，整段排序还不足以检验短暂倒退。\n\n| 评估器 | VOC₀ | Kendall 相关 |\n|---|---|---|\n| PROGRESSOR | 0.612 | 0.485 |\n| TOPReward | 0.798 | 0.656 |\n| Robometer | 0.840 | 0.720 |\n| PIVOT-π₀.₅ | 0.892 | 0.808 |\n| PIVOT-π₀ | 0.863 | 0.767 |\n| PIVOT-OpenVLA | 0.849 | 0.748 |",
+        "sources": [
+          {
+            "label": "arXiv 2612.36440v1 · S4.SS1",
+            "url": "https://arxiv.org/html/2612.36440v1#S4.SS1"
+          },
+          {
+            "label": "arXiv 2612.36440v1 · S4.E10",
+            "url": "https://arxiv.org/html/2612.36440v1#S4.E10"
+          }
+        ]
+      },
+      {
+        "id": "reading-5",
+        "title": "再看事件前后的局部变化",
+        "body": "在 14 个任务上收集 200 个状态获得事件，每个事件构造八组前后比较。π₀.₅ 特征在抓起物体时接近全对，堆放却只有 69.1%。换错参考后堆放跌至 28.7%。这表明参考选择直接决定哪些物体关系会被视为进展，同一条示范并不一定适合所有目标摆放方式。\n\n| 评估器 | 抓起 | 表面放置 | 进入容器 | 堆放 | 整体 |\n|---|---|---|---|---|---|\n| TOPReward | 73.7 | 63.8 | 48.4 | 63.4 | 64.6 |\n| Robometer | 73.8 | 57.5 | 69.1 | 54.1 | 65.6 |\n| SigLIP | 66.1 | 72.8 | 81.6 | 59.1 | 69.1 |\n| DINOv2 | 65.8 | 77.5 | 64.4 | 62.2 | 67.1 |\n| π₀.₅ | 99.4 | 84.4 | 85.0 | 69.1 | 87.4 |\n| 错配参考 | 72.1 | 43.6 | 56.1 | 28.7 | 54.5 |",
+        "sources": [
+          {
+            "label": "arXiv 2612.36440v1 · S4.T3",
+            "url": "https://arxiv.org/html/2612.36440v1#S4.T3"
+          },
+          {
+            "label": "arXiv 2612.36440v1 · S4.F5",
+            "url": "https://arxiv.org/html/2612.36440v1#S4.F5"
+          }
+        ]
+      },
+      {
+        "id": "reading-6",
+        "title": "预演结果与可部署策略的差距",
+        "body": "表 4 每组十任务，每任务使用初始化编号 5 至 34。基策略依据少量示范训练，评分器读取全量微调模型第 15 层。从同一个模拟器快照各运行 16 条候选五步，按终点评分选择一段。实际执行前已额外推进 80 次控制。PRO 项只取基策略非零的八个位置互换任务，增幅不应外推到所有位置变化。\n\n| 选择器 | 空间 | 物体 | 目标 | 长程 | LIBERO均值 | 位置互换八项 |\n|---|---|---|---|---|---|---|\n| S4.T4.8.3 Base policy | 77.0 | 89.0 | 87.3 | 31.3 | 71.2 | 49.0 |\n| S4.T4.8.4 Random | 78.3 | 89.0 | 88.7 | 29.3 | 71.3 | 49.3 |\n| S4.T4.8.5 TOPReward | 78.7 | 89.0 | 87.3 | 24.7 | 69.9 | 48.3 |\n| S4.T4.8.6 Robometer | 78.7 | 91.0 | 88.7 | 31.0 | 72.3 | 47.3 |\n| S4.T4.8.7 PIVOT | 80.7 | 94.3 | 88.0 | 34.3 | 74.3 | 64.8 |",
+        "sources": [
+          {
+            "label": "arXiv 2612.36440v1 · S4.T4",
+            "url": "https://arxiv.org/html/2612.36440v1#S4.T4"
+          },
+          {
+            "label": "arXiv 2612.36440v1 · S9.SS3",
+            "url": "https://arxiv.org/html/2612.36440v1#S9.SS3"
+          },
+          {
+            "label": "arXiv 2612.36440v1 · S11.SS1",
+            "url": "https://arxiv.org/html/2612.36440v1#S11.SS1"
+          }
+        ]
+      },
+      {
+        "id": "reading-7",
+        "title": "用离线加权绕开在线预演",
+        "body": "作者另取六项长程任务的 180 条离线轨迹。权重同时考虑局部进步与即将出现的阶段收益，让抓取前对齐等暂时没有完成事件的动作也能得到训练信号。每个十步片段内共享一个权重。书和收纳盒一项从 30.0% 升至 82.7%，两个杯子一项却略低于均匀训练。三种子均值提升明显，任务间差异仍大。\n\n| 任务 | 均匀权重 | TOPReward | PIVOT |\n|---|---|---|---|\n| 汤与酱 | 18.7 | 11.3 | 39.3 |\n| 炉灶与摩卡壶 | 23.3 | 24.7 | 45.3 |\n| 两个杯子 | 34.7 | 34.0 | 31.3 |\n| 书与收纳盒 | 30.0 | 33.3 | 82.7 |\n| 杯与布丁 | 23.3 | 26.0 | 28.0 |\n| 杯与微波炉 | 17.3 | 14.0 | 32.0 |\n| 均值 | 24.6 ± 3.7 | 23.9 ± 1.9 | 43.1 ± 7.6 |",
+        "sources": [
+          {
+            "label": "arXiv 2612.36440v1 · S4.E11",
+            "url": "https://arxiv.org/html/2612.36440v1#S4.E11"
+          },
+          {
+            "label": "arXiv 2612.36440v1 · S4.T5",
+            "url": "https://arxiv.org/html/2612.36440v1#S4.T5"
+          }
+        ]
+      },
+      {
+        "id": "reading-8",
+        "title": "参考选择要记录到实验配置",
+        "body": "同组另外七条参考的平均排序相关为 0.904，接近原参考的 0.892。对比局部任务中错配参考的下降，可以把下一步问题缩小到示范的阶段覆盖。建议在同一目标上准备不同抓取顺序和路径的成功录像，并分别测量物体滑落、重新抓取和绕开遮挡时的分数方向，避免单一路线把合理的替代动作误判成倒退。",
+        "sources": [
+          {
+            "label": "arXiv 2612.36440v1 · S4.F6",
+            "url": "https://arxiv.org/html/2612.36440v1#S4.F6"
+          },
+          {
+            "label": "arXiv 2612.36440v1 · S5",
+            "url": "https://arxiv.org/html/2612.36440v1#S5"
+          }
+        ]
+      }
+    ],
+    "coverage": {
+      "level": "deep",
+      "scope": "primary-methods-experiments",
+      "source": "https://arxiv.org/html/2612.36440v1"
+    },
+    "tables": [],
+    "figures": [
+      {
+        "title": "图 6 · 替换参考后的排序稳定性",
+        "url": "https://arxiv.org/html/2612.36440v1#S4.F6",
+        "caption": "分别查看同任务和跨任务参考的变化。"
+      }
+    ],
+    "benchmarkReview": {
+      "status": "not-applicable",
+      "checkedAt": "2026-12-27",
+      "note": "表 4 的 LIBERO 四组使用模拟器状态恢复预演，控制器获得真实未来观测，协议与常规在线策略不同。PRO 仅八项位置交换。表 5 只含六个长程任务。"
+    }
+  }
+}

@@ -1,0 +1,295 @@
+{
+  "schemaVersion": 2,
+  "paper": {
+    "id": "p242",
+    "name": "Beyond Representation Collapse",
+    "title": "Beyond Representation Collapse: How Action Learning Reshapes JEPA Features for Robot Manipulation",
+    "team": "Kunyi Tang, Shupei Gong, Haojie Zhang et al.",
+    "venue": "arXiv",
+    "publicationType": "preprint",
+    "publicationStatus": "arXiv v1 预印本",
+    "firstPublished": "2026-12-23",
+    "dateNote": "首次公开日期按 arXiv v1 记录。",
+    "collectionMonth": "2026-12",
+    "versionNote": "核对 arXiv 2612.39328v1 的方法、实验和结果边界。",
+    "topics": [
+      "pretraining",
+      "memory",
+      "action"
+    ],
+    "tags": [
+      "JEPA",
+      "特征坍塌",
+      "抓取时机",
+      "历史读出"
+    ],
+    "priority": "deep",
+    "contribution": "固定动作接口，分层开放 JEPA 视觉编码器，再通过强制张爪和替换历史检查额外收益。",
+    "findings": "保留 SIGReg 会改善高斯匹配，却使动作成功率从 86.82% 降到 81.38%。首段强制张爪就恢复了两个读出模块额外成功的 64%。",
+    "limitations": "使用任务编号，覆盖已知任务。换用同任务其他轨迹的历史影响较小，尚难认定策略高度依赖本回合记忆。",
+    "insight": "预训练阶段的防坍塌指标与控制目标有不同用途，读出模块也可能先学到简单的起始动作先验。",
+    "readingFocus": "对比表 I 和 II 的种子口径，再把表 III 的提升放回表 IV 的首动作干预中解释。",
+    "evidence": "checked",
+    "evidenceNote": "原表数值来自作者报告，未独立复现。",
+    "hasCautionaryResult": true,
+    "sources": [
+      {
+        "label": "arXiv v1",
+        "url": "https://arxiv.org/abs/2612.39328v1"
+      },
+      {
+        "label": "论文原文",
+        "url": "https://arxiv.org/html/2612.39328v1"
+      }
+    ],
+    "paperUrl": "https://arxiv.org/abs/2612.39328v1",
+    "arxiv": "2612.39328",
+    "doi": ""
+  },
+  "publication": {
+    "firstArxivAt": "2026-12-23",
+    "firstArxivSource": "https://arxiv.org/abs/2612.39328v1",
+    "latestArxivVersion": "v1",
+    "latestArxivAt": "2026-12-23",
+    "status": "preprint",
+    "venue": "arXiv",
+    "doi": "",
+    "acceptedAt": null,
+    "publishedAt": null,
+    "lastCheckedAt": "2026-12-27",
+    "history": [
+      {
+        "kind": "arxiv_first",
+        "date": "2026-12-23",
+        "observedAt": "2026-12-27",
+        "venue": "arXiv",
+        "source": "https://arxiv.org/abs/2612.39328v1",
+        "note": "首版提交，未据此推断会议或期刊状态。"
+      }
+    ],
+    "alerts": []
+  },
+  "note": {
+    "status": "expanded",
+    "updatedAt": "2026-12-27",
+    "verifiedAt": "2026-12-27",
+    "version": "arXiv 2612.39328v1 · 方法与实验",
+    "sections": [
+      {
+        "id": "reading-1",
+        "title": "高斯分布与动作信息",
+        "body": "JEPA 先让模型根据已有状态预测未来特征。若所有图像都映到相同向量，预测会变得很容易。SIGReg 用许多一维随机投影，测量编码结果偏离各向同性高斯分布的程度。它提供了预训练时防止坍塌的信号。但机器人需要辨认夹爪是否已经越过碗沿、手腕还差多少距离，这些与动作相关的细小差别未必要求每个方向都保留相同变化幅度。",
+        "sources": [
+          {
+            "label": "arXiv 2612.39328v1 · S3.SS1",
+            "url": "https://arxiv.org/html/2612.39328v1#S3.SS1"
+          },
+          {
+            "label": "arXiv 2612.39328v1 · S4.SS1",
+            "url": "https://arxiv.org/html/2612.39328v1#S4.SS1"
+          }
+        ]
+      },
+      {
+        "id": "reading-2",
+        "title": "把视觉适配与动作预测分开",
+        "body": "外部相机和腕部相机的画面横向拼接后进入 ViT-Tiny，输出紧凑的视觉向量。基础策略读取相邻观测、本体信息和任务编号，通过八个位置查询一次生成八步指令。所有适配方案共享视觉初始化和动作读出接口，改变的是模仿损失可以更新哪些视觉参数。这样能比较冻结编码器、只开放投影层、连同最后一块一起更新以及端到端微调的差异。",
+        "sources": [
+          {
+            "label": "arXiv 2612.39328v1 · S3.F2",
+            "url": "https://arxiv.org/html/2612.39328v1#S3.F2"
+          },
+          {
+            "label": "arXiv 2612.39328v1 · S3.SS2",
+            "url": "https://arxiv.org/html/2612.39328v1#S3.SS2"
+          }
+        ]
+      },
+      {
+        "id": "reading-3",
+        "title": "预测动作比保持特征形状更重要吗",
+        "body": "主评测种子下，四种适配方式在 LIBERO 的平均成功率依次为 55.22%、69.35%、74.37% 和 87.33%。全量微调后的有效秩为 74.17，仍低于冻结时的 92.56。最近邻对第一步动作的解释度却从 0.685 提到 0.713。表 I 固定测试种子并重复三次训练。不能直接把这里的 87.33% 与其他表中跨评测种子的结果相减。",
+        "sources": [
+          {
+            "label": "arXiv 2612.39328v1 · S3.T1",
+            "url": "https://arxiv.org/html/2612.39328v1#S3.T1"
+          },
+          {
+            "label": "arXiv 2612.39328v1 · S4.SS1",
+            "url": "https://arxiv.org/html/2612.39328v1#S4.SS1"
+          }
+        ]
+      },
+      {
+        "id": "reading-4",
+        "title": "主动让表示更像高斯",
+        "body": "作者在相同的三十轮行为克隆中保留权重为 0.09 的高斯正则。跨三组训练与三组评测种子，偏离分数从纯模仿的 2.448 降到 1.121，比冻结的 1.205 更接近目标。与此同时任务成功率从 86.82% 降至 81.38%。这里直接改变了适配阶段的训练损失，证据比观察相关性更强。预训练阶段仍然使用正则，这个对照没有检验完全移除预训练正则的影响。",
+        "sources": [
+          {
+            "label": "arXiv 2612.39328v1 · S4.T2",
+            "url": "https://arxiv.org/html/2612.39328v1#S4.T2"
+          },
+          {
+            "label": "arXiv 2612.39328v1 · S4.SS2.SSS2",
+            "url": "https://arxiv.org/html/2612.39328v1#S4.SS2.SSS2"
+          }
+        ]
+      },
+      {
+        "id": "reading-5",
+        "title": "换一个读出接口会怎样",
+        "body": "在相同的主评测种子下，单独放开投影层弥补了冻结到全量微调差距的 44.0%，再开放最后一个视觉模块后弥补了 59.6%。另一组实验完全固定视觉主干，让新训练的查询向量通过四个注意力头读取图像块。其有效秩为 72.24，接近全量适配的 74.17，平均成功率却只有 52.35%。这组实验同时改变了池化方式和训练参数，不能将失败简单归因于某一种标记。相似的整体特征统计可以对应很不相同的操作能力。全量适配在四套件中也各有取舍。物体套件只开放最后一块时达到 94.80%，比端到端微调高 4.53 个百分点。根据总体平均选出的更新范围不一定适合单一物体辨别任务。",
+        "sources": [
+          {
+            "label": "arXiv 2612.39328v1 · S4.SS2.SSS1",
+            "url": "https://arxiv.org/html/2612.39328v1#S4.SS2.SSS1"
+          },
+          {
+            "label": "arXiv 2612.39328v1 · S4.SS2.SSS2",
+            "url": "https://arxiv.org/html/2612.39328v1#S4.SS2.SSS2"
+          }
+        ]
+      },
+      {
+        "id": "reading-6",
+        "title": "能读出任务进度却碰不到碗",
+        "body": "冻住编码器时，炉灶和柜子两项任务的进度预测 R² 分别为 0.980 和 0.968，但在主评测种子的各 150 次试验中，只有 15 次和 28 次碰到目标。跨全部种子组合的成功率也只有 5.78% 和 7.56%。端到端微调后两项分别达到 95.11% 和 96.00%。与示范的时间顺序吻合，可能只需要读出手臂当前姿态。真正在新起点抓碗，还要在接触发生前给出能接近目标的动作。读者可从图 3 的首次接触和提起次数检查误差集中在哪个环节。",
+        "sources": [
+          {
+            "label": "arXiv 2612.39328v1 · S4.SS2.SSS4",
+            "url": "https://arxiv.org/html/2612.39328v1#S4.SS2.SSS4"
+          },
+          {
+            "label": "arXiv 2612.39328v1 · S4.F3",
+            "url": "https://arxiv.org/html/2612.39328v1#S4.F3"
+          }
+        ]
+      },
+      {
+        "id": "reading-7",
+        "title": "哪部分结论需要更多样本",
+        "body": "加回正则后九组训练和评测组合的成功率都下降，但三次独立训练的降幅差别很大，依次为 10.52、2.97、2.85 个百分点。配对差值的 95% 区间从 −16.36 延伸至 5.47 个百分点，仍包含零。另一个探针从接触前特征预测末端到碗的位置，微调后误差反而由 1.899 增至 2.145 厘米。最好的位置读数来自完全不看图像的探针，提示当前示范里的任务编号和本体状态本身就给出了强位置先验。",
+        "sources": [
+          {
+            "label": "arXiv 2612.39328v1 · S4.SS2.SSS2",
+            "url": "https://arxiv.org/html/2612.39328v1#S4.SS2.SSS2"
+          },
+          {
+            "label": "arXiv 2612.39328v1 · S4.SS2.SSS4",
+            "url": "https://arxiv.org/html/2612.39328v1#S4.SS2.SSS4"
+          }
+        ]
+      },
+      {
+        "id": "reading-8",
+        "title": "两个读出模块分别改变什么",
+        "body": "冻结已经适配的基础策略后，H 和 G 各自访问最近四个决策时刻的观测与此前动作。H 修改解码条件，G 只调整夹爪输出。两者各训练五轮，四套件平均从 86.82% 提到 91.54%，长程套件从 70.73% 到 80.69%，空间套件则略降。G 还有针对首段张爪的额外训练目标，因而最终得分同时包含历史检索与起始姿态先验的影响。",
+        "sources": [
+          {
+            "label": "arXiv 2612.39328v1 · S3.SS3",
+            "url": "https://arxiv.org/html/2612.39328v1#S3.SS3"
+          },
+          {
+            "label": "arXiv 2612.39328v1 · S4.T3",
+            "url": "https://arxiv.org/html/2612.39328v1#S4.T3"
+          }
+        ]
+      },
+      {
+        "id": "reading-9",
+        "title": "固定首段张爪就能解释大部分差距",
+        "body": "主实验转换出的 1,693 条示范中，最初八步全都要求张开夹爪。作者固定基础模型的权重、首帧观测与手臂动作，只把首个动作块的夹爪指令改为张开。在同一主评测种子的 6,000 次测试里，这条规则多完成 149 次，相当于完整版本多出的 233 次中的 64%。这提醒读者检查环境重置时的状态分布，尤其要先排除简单初始化错误。",
+        "sources": [
+          {
+            "label": "arXiv 2612.39328v1 · S4.T4",
+            "url": "https://arxiv.org/html/2612.39328v1#S4.T4"
+          },
+          {
+            "label": "arXiv 2612.39328v1 · S4.SS4.SSS2",
+            "url": "https://arxiv.org/html/2612.39328v1#S4.SS4.SSS2"
+          }
+        ]
+      },
+      {
+        "id": "reading-10",
+        "title": "需要这一个回合的记忆吗",
+        "body": "清空历史使完整策略的总成功率下降 1.50 个百分点，长程套件下降 4.80 个百分点。把历史换成同一任务其他示范里的片段，总体只下降 0.92 个百分点。来自其他回合的历史仍含有任务阶段先验。首个动作一旦改变，后面看到的图像也随之变化，所以张爪和历史的效果不能直接相加。另用 2,000 条完整示范重训、延长 H 的训练后达到 95.25%，这是另一套训练条件。",
+        "sources": [
+          {
+            "label": "arXiv 2612.39328v1 · S4.T4",
+            "url": "https://arxiv.org/html/2612.39328v1#S4.T4"
+          },
+          {
+            "label": "arXiv 2612.39328v1 · S4.SS4.SSS2",
+            "url": "https://arxiv.org/html/2612.39328v1#S4.SS4.SSS2"
+          }
+        ]
+      },
+      {
+        "id": "reading-11",
+        "title": "实机差距能否归因于夹爪",
+        "body": "Piper 上每项任务各用三十条示范，从头预训练并适配。完整策略取管、放圆柱和抽书分别成功 35、28、38 次，对照为 31、20、32 次，各有四十次机会。对照组八次抽书失败中有四次一开始就闭爪，完整策略没有观察到这类失败。不过两套系统还改变了多相机图像处理和动作解码器，实机总计多出的十八次成功不能全部归给历史读出。",
+        "sources": [
+          {
+            "label": "arXiv 2612.39328v1 · S4.F4",
+            "url": "https://arxiv.org/html/2612.39328v1#S4.F4"
+          },
+          {
+            "label": "arXiv 2612.39328v1 · S4.SS5",
+            "url": "https://arxiv.org/html/2612.39328v1#S4.SS5"
+          }
+        ]
+      }
+    ],
+    "coverage": {
+      "level": "deep",
+      "scope": "primary-methods-experiments",
+      "source": "https://arxiv.org/html/2612.39328v1"
+    },
+    "tables": [
+      {
+        "title": "高斯匹配与控制结果",
+        "columns": [
+          "适配",
+          "SIGReg 偏离",
+          "首动作 R²",
+          "成功率（%）"
+        ],
+        "rows": [
+          [
+            "冻结",
+            "1.205",
+            "0.685",
+            "54.77"
+          ],
+          [
+            "保留正则",
+            "1.121",
+            "0.709",
+            "81.38"
+          ],
+          [
+            "只用模仿损失",
+            "2.448",
+            "0.713",
+            "86.82"
+          ]
+        ],
+        "locator": "Table II",
+        "caption": "偏离越低表示越接近高斯参考，成功率越高表示通过的任务越多。"
+      }
+    ],
+    "figures": [
+      {
+        "title": "图 2 · 夹爪纠偏与动作历史",
+        "url": "https://arxiv.org/html/2612.39328v1#S3.F2",
+        "caption": "看哪些信息进入整个动作解码器，以及哪些输出只改变夹爪的开合。"
+      }
+    ],
+    "benchmarkReview": {
+      "status": "extracted",
+      "checkedAt": "2026-12-27",
+      "note": "表 III 完整 Base + H + G 用官方 40 任务起点和三组训练种子。表 IV 的开爪干预、窄版与全数据补充实验只写入笔记。"
+    }
+  }
+}

@@ -1,0 +1,213 @@
+{
+  "schemaVersion": 2,
+  "paper": {
+    "id": "p262",
+    "name": "TouchICL",
+    "title": "TouchICL: Efficient and Evolving Tactile In-Context Learning for Contact-Rich Robot Manipulation",
+    "team": "Jiawen Wen, Yichi Zhang, Xidong Zhang et al.",
+    "venue": "arXiv",
+    "publicationType": "preprint",
+    "publicationStatus": "arXiv v1 预印本",
+    "firstPublished": "2026-12-22",
+    "dateNote": "首次公开日期按 arXiv v1 记录。",
+    "collectionMonth": "2026-12",
+    "versionNote": "核对 arXiv 2612.37035v1 的方法、实验和结果边界。",
+    "topics": [
+      "tactile",
+      "action",
+      "memory"
+    ],
+    "tags": [
+      "触觉中断",
+      "上下文学习",
+      "技能库"
+    ],
+    "priority": "deep",
+    "contribution": "用触觉变化挑选示范片段，在接触阶段减小动作增量，并让本地监视器在动作块尚未结束时中断异常操作。",
+    "findings": "三个仿真基准等权均值为 85.92%。同状态分支中，中断将物体相对夹爪的峰值位移从 3.37 毫米降到 1.67 毫米。真机 17/20 次成功。",
+    "limitations": "技能库首次更新后测试成功率提升，继续更新却出现回落。真机每任务每方法仅有五次。",
+    "insight": "把预算分成示范上下文、慢速模型调用与本地触觉反应三部分。整体省下调用的系统可能在关键时刻主动花费更多调用。",
+    "readingFocus": "表 1 至 6、图 4 和 5、附录表 11",
+    "evidence": "checked",
+    "evidenceNote": "原表数值来自作者报告，未独立复现。",
+    "hasCautionaryResult": true,
+    "sources": [
+      {
+        "label": "arXiv v1",
+        "url": "https://arxiv.org/abs/2612.37035v1"
+      },
+      {
+        "label": "论文原文",
+        "url": "https://arxiv.org/html/2612.37035v1"
+      }
+    ],
+    "paperUrl": "https://arxiv.org/abs/2612.37035v1",
+    "arxiv": "2612.37035",
+    "doi": ""
+  },
+  "publication": {
+    "firstArxivAt": "2026-12-22",
+    "firstArxivSource": "https://arxiv.org/abs/2612.37035v1",
+    "latestArxivVersion": "v1",
+    "latestArxivAt": "2026-12-22",
+    "status": "preprint",
+    "venue": "arXiv",
+    "doi": "",
+    "acceptedAt": null,
+    "publishedAt": null,
+    "lastCheckedAt": "2026-12-27",
+    "history": [
+      {
+        "kind": "arxiv_first",
+        "date": "2026-12-22",
+        "observedAt": "2026-12-27",
+        "venue": "arXiv",
+        "source": "https://arxiv.org/abs/2612.37035v1",
+        "note": "首版提交，未据此推断会议或期刊状态。"
+      }
+    ],
+    "alerts": []
+  },
+  "note": {
+    "status": "expanded",
+    "updatedAt": "2026-12-27",
+    "verifiedAt": "2026-12-27",
+    "version": "arXiv 2612.37035v1 · 方法与实验",
+    "sections": [
+      {
+        "id": "reading-1",
+        "title": "哪些示范值得占用上下文",
+        "body": "在自由移动阶段，几十帧图像可能只有手腕位置略有变化。接触发生和失去接触的瞬间却可能决定下一步。作者按各模态权重与维度归一化特征，在候选区间中优先选择单位词元成本能增加更多覆盖的片段。内部重叠的片段互斥。每段保留首尾观察和中间完整动作序列，让压缩更少破坏接触附近的时序。",
+        "sources": [
+          {
+            "label": "arXiv 2612.37035v1 · S3.SS2",
+            "url": "https://arxiv.org/html/2612.37035v1#S3.SS2"
+          },
+          {
+            "label": "arXiv 2612.37035v1 · S3.E4",
+            "url": "https://arxiv.org/html/2612.37035v1#S3.E4"
+          }
+        ]
+      },
+      {
+        "id": "reading-2",
+        "title": "谁决定慢下来，谁负责刹停",
+        "body": "冻结模型结合筛选的示范与执行历史选择粗细模式。两者共享底层控制频率和数值限制，主要改变每步位姿增量和重规划节奏。局部监视器同时用 3、12、30 步窗口比较手指触觉与相近运动下的示范。细模式持有物体且仍有剩余动作时，同一窗口连续两步越过阈值才触发中断。",
+        "sources": [
+          {
+            "label": "arXiv 2612.37035v1 · S3.SS3",
+            "url": "https://arxiv.org/html/2612.37035v1#S3.SS3"
+          },
+          {
+            "label": "arXiv 2612.37035v1 · S3.E5",
+            "url": "https://arxiv.org/html/2612.37035v1#S3.E5"
+          }
+        ]
+      },
+      {
+        "id": "reading-3",
+        "title": "同一个总分有两种容易混淆的分母",
+        "body": "UniVTAC 含八项，TacMind 含 28 项，OpenViTac 含 13 项。用三个基准各自的均值 96.25、68.04、93.46 等权平均可还原 85.92%。OpenViTac 另有将三种形状合并的 11 项均值 94.09%。若把全部 49 项逐项等权，难度更高的 TacMind 所占比重就会上升。\n\n| TacMind 方法 | 动态11项 | 精密6项 | 识别11项 | 总体 |\n|---|---|---|---|---|\n| S4.T1.13.1.2 N0-VTLA | 3.6 | 6.7 | 22.7 | 11.8 |\n| S4.T1.13.1.3 ACT | 20.0 | 16.7 | 19.6 | 19.1 |\n| S4.T1.13.1.5 OpenDM | 16.4 | 10.8 | 48.2 | 27.7 |\n| S4.T1.13.1.6 TacMind-0 | 19.1 | 20.8 | 56.4 | 34.1 |\n| S4.T1.13.1.8 TacTalent | 43.18 | 29.17 | 92.27 | 59.46 |\n| S4.T1.13.1.9 TouchICL | 57.73 | 40.83 | 93.18 | 68.04 |\n\n| UniVTAC 方法 | 抓取分类 | HDMI | 孔 | 管 | 提瓶 | 提罐 | 拔钥匙 | 货架 | 均值 |\n|---|---|---|---|---|---|---|---|---|---|\n| S4.T1.12.9 Contact-WAM | 100 | 46 | 100 | 100 | 100 | 88 | 100 | 88 | 90.3 |\n| S4.T1.12.10 TouchWAM | 100 | 80 | 100 | 99 | 98 | 74 | 99 | 94 | 93.0 |\n| S4.T1.12.12 TacTalent | 100 | 90 | 100 | 75 | 100 | 100 | 90 | 100 | 94.38 |\n| S4.T1.12.13 TouchICL | 100 | 90 | 90 | 90 | 100 | 100 | 100 | 100 | 96.25 |",
+        "sources": [
+          {
+            "label": "arXiv 2612.37035v1 · S4.T1",
+            "url": "https://arxiv.org/html/2612.37035v1#S4.T1"
+          },
+          {
+            "label": "arXiv 2612.37035v1 · S4.SS2",
+            "url": "https://arxiv.org/html/2612.37035v1#S4.SS2"
+          }
+        ]
+      },
+      {
+        "id": "reading-4",
+        "title": "节省的主要是模型往返",
+        "body": "TacMind 的匹配场景中，控制步数从 TacTalent 的 172.29 降至 159.07，模型调用却从 36.82 降至 13.68。两项下降比例相差很大。固定 120 个场景的消融中，去掉动态粒度后每局调用升至 20.69，整套系统为 14.55。不同表的场景集合不同，不能跨表计算单一模块的节省率。\n\n| 方法 | 示范千词元 | 调用 | 控制步 | 秒 | 总千词元 | 美元 |\n|---|---|---|---|---|---|---|\n| GPT-GEAR | 73.84 | 16.51 | 330.62 | 469.94 | 1,380.83 | 2.05 |\n| TacTalent | 34.04 | 36.82 | 172.29 | 737.42 | 1,588.21 | 2.67 |\n| TouchICL | 26.59 | 13.68 | 159.07 | 316.75 | 624.84 | 1.06 |\n\n| 消融 | 成功率 | 示范千词元 | 调用 | 总千词元 |\n|---|---|---|---|---|\n| TacTalent | 64.17 | 31.15 | 36.13 | 1,530.83 |\n| 对照加筛选 | 68.33 | 27.68 | 33.77 | 1,263.83 |\n| 无筛选 | 79.17 | 31.13 | 14.68 | 744.37 |\n| 无动态粒度 | 75.00 | 27.66 | 20.69 | 1,192.47 |\n| 无技能库 | 76.67 | 27.66 | 13.55 | 690.60 |\n| 完整 | 83.33 | 27.66 | 14.55 | 715.41 |",
+        "sources": [
+          {
+            "label": "arXiv 2612.37035v1 · S4.T2",
+            "url": "https://arxiv.org/html/2612.37035v1#S4.T2"
+          },
+          {
+            "label": "arXiv 2612.37035v1 · S4.T3",
+            "url": "https://arxiv.org/html/2612.37035v1#S4.T3"
+          }
+        ]
+      },
+      {
+        "id": "reading-5",
+        "title": "触觉信息有没有比预算本身更有用",
+        "body": "把示范预算固定在约 27.5 千词元，使用相同的 TacTalent 控制器比较选择方法。加入触觉后，关键片段召回从不使用触觉的 39.02% 升到 53.66%，最终成功率却只多 1.66 个百分点。这说明上下文更完整与机器人能否有效利用这些信息之间仍有距离。\n\n| 选择器 | 示范千词元 | 召回率 | 成功率 |\n|---|---|---|---|\n| 原始 | 31.15 | 31.71 | 64.17 |\n| 均匀 | 27.55 | 39.02 | 61.67 |\n| 不用触觉 | 27.47 | 39.02 | 66.67 |\n| 触觉筛选 | 27.68 | 53.66 | 68.33 |",
+        "sources": [
+          {
+            "label": "arXiv 2612.37035v1 · S4.T4",
+            "url": "https://arxiv.org/html/2612.37035v1#S4.T4"
+          }
+        ]
+      },
+      {
+        "id": "reading-6",
+        "title": "中断本身会增加后续开销",
+        "body": "在首次触觉警报时从相同物理状态分叉，一支继续原有动作，另一支丢弃未执行部分。观察接下来 200 毫秒，物体相对夹爪的峰值平移和旋转都明显下降。后续调用多了约两次，说明快速中断和低频大模型之间可以分工。比较时应该把局部恢复额外消耗的推理成本也算进去。\n\n| 响应 | 成功率 | 峰值毫米 | 峰值角度 | 后续调用 | 后续千词元 |\n|---|---|---|---|---|---|\n| 继续 | 68.00 | 3.37 | 4.38 | 7.19 | 371.02 |\n| 中断 | 74.86 | 1.67 | 1.81 | 9.23 | 490.96 |",
+        "sources": [
+          {
+            "label": "arXiv 2612.37035v1 · S4.T5",
+            "url": "https://arxiv.org/html/2612.37035v1#S4.T5"
+          }
+        ]
+      },
+      {
+        "id": "reading-7",
+        "title": "第一次修订有效不代表持续进步",
+        "body": "用 120 个场景演化技能，再把各阶段快照冻结，在另外 120 个未参与修订的场景上测试。第一次从 74.17% 提高到 84.17%，净增 12 次，其中十次来自 TacMind。第三次回落至 75.83%，第四次回到 78.33%。例如移动 HDMI 插口受益于新的对齐技能，固定插口却可能陷入反复检查、试探和撤回。",
+        "sources": [
+          {
+            "label": "arXiv 2612.37035v1 · S4.F5",
+            "url": "https://arxiv.org/html/2612.37035v1#S4.F5"
+          },
+          {
+            "label": "arXiv 2612.37035v1 · S4.SS4",
+            "url": "https://arxiv.org/html/2612.37035v1#S4.SS4"
+          }
+        ]
+      },
+      {
+        "id": "reading-8",
+        "title": "真机失败类型发生了怎样的变化",
+        "body": "RealMan RM75 上每种条件只做五次，因此一条轨迹就占 20 个百分点。原方法在齿轮装配全部因碰撞保护终止，新方法成功四次。开锁则少成功一次，钥匙没有如期脱离。附录逐次列出终止原因，判断收益来自减少碰撞、避免夹爪触限还是改变停止时机时应先读这张表。\n\n| 任务 | TacTalent | TouchICL | 百分点变化 |\n|---|---|---|---|\n| 齿轮装配 | 0 | 80 | +80 |\n| 开锁 | 100 | 80 | -20 |\n| 擦板 | 20 | 100 | +80 |\n| 擦盘 | 60 | 80 | +20 |\n| 平均 | 45 | 85 | +40 |",
+        "sources": [
+          {
+            "label": "arXiv 2612.37035v1 · S4.T6",
+            "url": "https://arxiv.org/html/2612.37035v1#S4.T6"
+          },
+          {
+            "label": "arXiv 2612.37035v1 · A4.T11",
+            "url": "https://arxiv.org/html/2612.37035v1#A4.T11"
+          },
+          {
+            "label": "arXiv 2612.37035v1 · S4.F4",
+            "url": "https://arxiv.org/html/2612.37035v1#S4.F4"
+          }
+        ]
+      }
+    ],
+    "coverage": {
+      "level": "deep",
+      "scope": "primary-methods-experiments",
+      "source": "https://arxiv.org/html/2612.37035v1"
+    },
+    "tables": [],
+    "figures": [
+      {
+        "title": "图 5 · 技能更新的收益与回退",
+        "url": "https://arxiv.org/html/2612.37035v1#S4.F5",
+        "caption": "将演化集和独立测试集并排检查。"
+      }
+    ],
+    "benchmarkReview": {
+      "status": "not-applicable",
+      "checkedAt": "2026-12-27",
+      "note": "UniVTAC、TacMind、OpenViTac 采用各自触觉评测协议，RealMan 四个物理任务另计。没有当前主榜对应的完整任务集。"
+    }
+  }
+}

@@ -1,0 +1,228 @@
+{
+  "schemaVersion": 2,
+  "paper": {
+    "id": "p268",
+    "name": "FlashRobo",
+    "title": "FlashRobo: Your VLM is a Robot Policy via Real-Time Reasoning",
+    "team": "Xiyuan Yang, Lingjie Chen, Pinxin Liu et al.",
+    "venue": "arXiv",
+    "publicationType": "preprint",
+    "publicationStatus": "arXiv v1 预印本",
+    "firstPublished": "2026-12-22",
+    "dateNote": "首次公开日期按 arXiv v1 记录。",
+    "collectionMonth": "2026-12",
+    "versionNote": "核对 arXiv 2612.36461v1 的方法、实验和结果边界。",
+    "topics": [
+      "efficiency",
+      "action"
+    ],
+    "tags": [
+      "推测解码",
+      "推理预算",
+      "语言策略"
+    ],
+    "priority": "deep",
+    "contribution": "从缩短推理文本、提高草稿接受长度和压低解码开销三个环节加速逐位姿决策。",
+    "findings": "LIBERO 128k 预算成功率 74.3%。平均思考用时从未加速的 18.2 秒压至 1.3 秒，与已有加速版本比较则从 4.3 秒起算。",
+    "limitations": "两张 B300 的吞吐量与 BF16 任务评测来自不同设置。部分任务有物体卡片提示，长决策仍可能让机械臂等待。",
+    "insight": "应分别报告平均耗时、中位决策频率、机械臂执行周期，并说明改变上下文预算会淘汰多少长轨迹。",
+    "readingFocus": "图 1 至 6、表 1 至 4、附录 C",
+    "evidence": "checked",
+    "evidenceNote": "原表数值来自作者报告，未独立复现。",
+    "hasCautionaryResult": true,
+    "sources": [
+      {
+        "label": "arXiv v1",
+        "url": "https://arxiv.org/abs/2612.36461v1"
+      },
+      {
+        "label": "论文原文",
+        "url": "https://arxiv.org/html/2612.36461v1"
+      }
+    ],
+    "paperUrl": "https://arxiv.org/abs/2612.36461v1",
+    "arxiv": "2612.36461",
+    "doi": ""
+  },
+  "publication": {
+    "firstArxivAt": "2026-12-22",
+    "firstArxivSource": "https://arxiv.org/abs/2612.36461v1",
+    "latestArxivVersion": "v1",
+    "latestArxivAt": "2026-12-22",
+    "status": "preprint",
+    "venue": "arXiv",
+    "doi": "",
+    "acceptedAt": null,
+    "publishedAt": null,
+    "lastCheckedAt": "2026-12-27",
+    "history": [
+      {
+        "kind": "arxiv_first",
+        "date": "2026-12-22",
+        "observedAt": "2026-12-27",
+        "venue": "arXiv",
+        "source": "https://arxiv.org/abs/2612.36461v1",
+        "note": "首版提交，未据此推断会议或期刊状态。"
+      }
+    ],
+    "alerts": []
+  },
+  "note": {
+    "status": "expanded",
+    "updatedAt": "2026-12-27",
+    "verifiedAt": "2026-12-27",
+    "version": "arXiv 2612.36461v1 · 方法与实验",
+    "sections": [
+      {
+        "id": "reading-1",
+        "title": "每次思考到底控制什么",
+        "body": "相机画面和机械臂状态送给同一个视觉语言模型，生成推理文字并以一条 JSON 指令结束，内容是末端位姿和夹具命令。执行器再跟踪这一个位姿。论文把策略频率定义为中位决策延迟的倒数，不包含移动执行时间。即使下层控制器能以每秒几十次的频率更新，策略也没有在这些时刻重新观察和修订目标。",
+        "sources": [
+          {
+            "label": "arXiv 2612.36461v1 · S2",
+            "url": "https://arxiv.org/html/2612.36461v1#S2"
+          },
+          {
+            "label": "arXiv 2612.36461v1 · S1.F1",
+            "url": "https://arxiv.org/html/2612.36461v1#S1.F1"
+          }
+        ]
+      },
+      {
+        "id": "reading-2",
+        "title": "什么时候奖励更短的回答",
+        "body": "每个场景采样八条轨迹，成功率不超过一半时不扣长度分，稀有的长成功可以完整贡献奖励。超过一半后才线性提高惩罚，按组内最短成功和该轨迹的长度比计算。每次决策还计固定成本，防止把一轮推理拆成很多轮来避开惩罚。优化用组均值作基线，不除以组内标准差。低秩更新的秩为 64，训练 76 步。\n\n| 后训练设置 | 每次决策附加成本 | 成功奖励下限 |\n|---|---|---|\n| LIBERO | 900 词元 | 0.60 |\n| RoboDojo | 2500 词元 | 0.75 |",
+        "sources": [
+          {
+            "label": "arXiv 2612.36461v1 · S3.E2",
+            "url": "https://arxiv.org/html/2612.36461v1#S3.E2"
+          },
+          {
+            "label": "arXiv 2612.36461v1 · S3.SS1",
+            "url": "https://arxiv.org/html/2612.36461v1#S3.SS1"
+          }
+        ]
+      },
+      {
+        "id": "reading-3",
+        "title": "失败记录也可以训练草稿模型",
+        "body": "草稿模型需要复现主策略会写什么，失败的长段推理同样提供分布信息。作者先用 6,490 条 PEAR 在 LIBERO 上的轨迹，再用 296 条后训练策略的轨迹适配 DFlash2。每个位置学习主策略的词分布，目标对准每个块中预计能被接受的词数。平均接受长度从 3.2 提高至 4.06，意味着同样长度的回答需要更少的目标模型验证轮次。",
+        "sources": [
+          {
+            "label": "arXiv 2612.36461v1 · S3.SS2",
+            "url": "https://arxiv.org/html/2612.36461v1#S3.SS2"
+          },
+          {
+            "label": "arXiv 2612.36461v1 · S3.F3",
+            "url": "https://arxiv.org/html/2612.36461v1#S3.F3"
+          }
+        ]
+      },
+      {
+        "id": "reading-4",
+        "title": "长上下文会削弱两项加速",
+        "body": "在同一份 NVFP4 权重、草稿模型和双 B300 上比较，SGLang 每个解码步骤耗时 8.2 毫秒，其中 3.6 毫秒花在启动与同步。把计算融合后降到 4.6 毫秒。整条轨迹的历史没有截断，注意力上下文越长，单步越慢。平均接受长度也从不足 16k 上下文时的 4.63 降至超过 64k 时的 3.68，末段决策往往更贵。",
+        "sources": [
+          {
+            "label": "arXiv 2612.36461v1 · S3.F4",
+            "url": "https://arxiv.org/html/2612.36461v1#S3.F4"
+          },
+          {
+            "label": "arXiv 2612.36461v1 · S3.F5",
+            "url": "https://arxiv.org/html/2612.36461v1#S3.F5"
+          },
+          {
+            "label": "arXiv 2612.36461v1 · S6",
+            "url": "https://arxiv.org/html/2612.36461v1#S6"
+          }
+        ]
+      },
+      {
+        "id": "reading-5",
+        "title": "从 18 秒到 1 秒的比较基线",
+        "body": "未加速 PEAR 每次约写 3,230 个词元，以每秒 177 个计需要约 18 秒。已有加速版本达到每秒 747 个，在此起点上仅替换短推理策略就降到 1.8 秒。图 6 逐步叠加三个环节，最后一行对应约 15k 上下文。中位决策只有 454 个词元，计入首词延迟约 0.73 秒。不能用中位数去除平均思考时间后声称又获得一次加速。\n\n| 测试路径 | 平均词元数 | 思考秒数 |\n|---|---|---|\n| 原始逐词解码 | 3230 | 18.2 |\n| 已有加速部署 | 3230 | 4.3 |\n| 换短策略 | 1360 | 1.8 |\n| 再换草稿模型 | 1360 | 1.4 |\n| 再换融合内核 | 1360 | 1.3 |",
+        "sources": [
+          {
+            "label": "arXiv 2612.36461v1 · S4.F6",
+            "url": "https://arxiv.org/html/2612.36461v1#S4.F6"
+          },
+          {
+            "label": "arXiv 2612.36461v1 · S4",
+            "url": "https://arxiv.org/html/2612.36461v1#S4"
+          }
+        ]
+      },
+      {
+        "id": "reading-6",
+        "title": "哪些收益可能来自额外观察",
+        "body": "LIBERO 和 PRO 的首轮提示还会加入每个物体的名字及图卡。卡片一侧从固定相机裁剪，另一侧来自模拟器渲染的俯视图。PEAR 使用自己的提示模板。因此两种策略的差别还包括目标识别条件。RoboLab-120 没有这些物体卡片，双方提示更接近，同预算下提高 1.6 个百分点。表 3 的动作模型来自已发表结果，和同框架重测的 PEAR 应分开解释。\n\n| 128k 预算下的对照 | LIBERO | LIBERO-Pro | RoboLab-120 |\n|---|---|---|---|\n| π₀.₅ 文献值 | 96.9 | 53.3 | 28.0 |\n| PEAR 复测 | 71.6 | 62.6 | 31.7 |\n| FlashRobo | 74.3 | 63.6 | 33.3 |",
+        "sources": [
+          {
+            "label": "arXiv 2612.36461v1 · S5.T3",
+            "url": "https://arxiv.org/html/2612.36461v1#S5.T3"
+          },
+          {
+            "label": "arXiv 2612.36461v1 · A3.F8",
+            "url": "https://arxiv.org/html/2612.36461v1#A3.F8"
+          },
+          {
+            "label": "arXiv 2612.36461v1 · A3",
+            "url": "https://arxiv.org/html/2612.36461v1#A3"
+          }
+        ]
+      },
+      {
+        "id": "reading-7",
+        "title": "预算会改变排序",
+        "body": "预算包含初始提示之后的模型文本与后续观测，耗尽即判失败。表 4 在 RoboDojo 的 64k 条件下显示短推理多 14.1 个百分点，到 128k 反而少 1.8 个百分点。在 RoboLab-120 上，预算拉到 256k 后也由 PEAR 略高。研究短策略时最好报告三档预算和失败占比，便于辨认成功提升有多少来自少触发截断。\n\n| 环境和策略 | 64k 成功率 | 128k 成功率 | 256k 成功率 |\n|---|---|---|---|\n| LIBERO原始 | 68.3 | 71.6 | 72.5 |\n| LIBERO短策略 | 73.1 | 74.3 | 74.5 |\n| Dojo原始 | 52.1 | 71.3 | 72.6 |\n| Dojo短策略 | 66.2 | 69.5 | 69.5 |\n| PRO原始 | 57.9 | 62.6 | 63.4 |\n| PRO短策略 | 62.8 | 63.6 | 63.7 |\n| Lab原始 | 20.0 | 31.7 | 36.7 |\n| Lab短策略 | 27.9 | 33.3 | 35.4 |",
+        "sources": [
+          {
+            "label": "arXiv 2612.36461v1 · A1.T4",
+            "url": "https://arxiv.org/html/2612.36461v1#A1.T4"
+          },
+          {
+            "label": "arXiv 2612.36461v1 · S2.T1",
+            "url": "https://arxiv.org/html/2612.36461v1#S2.T1"
+          }
+        ]
+      },
+      {
+        "id": "reading-8",
+        "title": "部署前还缺哪一种测量",
+        "body": "把失败轨迹算入平均文本长度，同样 256k 上限下，LIBERO 每回合从 48.5 千词元降到 23.0 千，RoboLab 仍有 90 千。真实使用还应统计每次位姿执行结束到下一条指令可用之间的间隔，特别是高分位延迟下物体是否已经离开目标区域。作者公开后训练、草稿学习和部署代码，双卡吞吐与真实硬件闭环仍需分别验收。\n\n| 环境和策略 | 64k 平均千词元 | 128k 平均千词元 | 256k 平均千词元 |\n|---|---|---|---|\n| LIBERO原始 | 25.9 | 38.5 | 48.5 |\n| LIBERO短策略 | 17.3 | 22.2 | 23.0 |\n| Dojo原始 | 38.7 | 52.1 | 55.1 |\n| Dojo短策略 | 25.0 | 28.9 | 28.9 |\n| PRO原始 | 30.3 | 45.8 | 56.2 |\n| PRO短策略 | 20.9 | 26.3 | 26.8 |\n| Lab原始 | 49.2 | 89.0 | 143.0 |\n| Lab短策略 | 38.9 | 66.3 | 90.0 |",
+        "sources": [
+          {
+            "label": "arXiv 2612.36461v1 · A1.T4",
+            "url": "https://arxiv.org/html/2612.36461v1#A1.T4"
+          },
+          {
+            "label": "arXiv 2612.36461v1 · S6",
+            "url": "https://arxiv.org/html/2612.36461v1#S6"
+          },
+          {
+            "label": "arXiv 2612.36461v1 · S8",
+            "url": "https://arxiv.org/html/2612.36461v1#S8"
+          }
+        ]
+      }
+    ],
+    "coverage": {
+      "level": "deep",
+      "scope": "primary-methods-experiments",
+      "source": "https://arxiv.org/html/2612.36461v1"
+    },
+    "tables": [],
+    "figures": [
+      {
+        "title": "图 6 · 逐项增加加速组件",
+        "url": "https://arxiv.org/html/2612.36461v1#S4.F6",
+        "caption": "对比普通解码和既有加速版本两个起点。"
+      }
+    ],
+    "benchmarkReview": {
+      "status": "extracted",
+      "checkedAt": "2026-12-27",
+      "note": "表 3 登记 128k 预算下 LIBERO、PRO 总体，未给子项。RoboDojo 只评拾取与积木对齐，覆盖 328 个布局，未达完整榜条件。"
+    }
+  }
+}

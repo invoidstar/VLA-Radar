@@ -1,0 +1,319 @@
+{
+  "schemaVersion": 2,
+  "paper": {
+    "id": "p314",
+    "name": "ASRC",
+    "title": "Asynchronous Sim-Real Co-training for On-Policy Robot Learning with Limited Real Hardware",
+    "team": "Liangzhi Shi, Yinghan Wang, Yitao Wang et al.",
+    "venue": "arXiv",
+    "publicationType": "preprint",
+    "publicationStatus": "arXiv v1 预印本",
+    "firstPublished": "2026-12-10",
+    "dateNote": "首次公开日期按 arXiv v1 记录。",
+    "collectionMonth": "2026-12",
+    "versionNote": "核对 arXiv 2612.16584v1 的方法、实验和结果边界。",
+    "topics": [
+      "action",
+      "efficiency"
+    ],
+    "tags": [
+      "异步训练",
+      "仿真到真机",
+      "残差强化学习"
+    ],
+    "priority": "deep",
+    "contribution": "让并行仿真与单机真机各自采集轨迹，按可用数量调节每批真实片段比例，优先处理较新的轨迹，并校正策略版本差异。",
+    "findings": "在适配 π0.5 的单次训练终点评测里，抓放 34/36、插销 39/40、倒弹珠 33/36。默认比例下仿真并发为 32 时更新吞吐为同步流程的 2.13 倍。",
+    "limitations": "依赖任务初始化、布局相近的仿真器以及人工复位与结果标注。吞吐与成功率来自不同对照，不能逐项对应。",
+    "insight": "区分算法的真实数据预算、训练时间、任务执行耗时和最终检查点统计。",
+    "readingFocus": "式 2 至 8、图 2、6 和 7，表 I、II、VIII 至 X",
+    "evidence": "checked",
+    "evidenceNote": "原表数值来自作者报告，未独立复现。",
+    "hasCautionaryResult": true,
+    "sources": [
+      {
+        "label": "arXiv v1",
+        "url": "https://arxiv.org/abs/2612.16584v1"
+      },
+      {
+        "label": "论文原文",
+        "url": "https://arxiv.org/html/2612.16584v1"
+      }
+    ],
+    "paperUrl": "https://arxiv.org/abs/2612.16584v1",
+    "arxiv": "2612.16584",
+    "doi": ""
+  },
+  "publication": {
+    "firstArxivAt": "2026-12-10",
+    "firstArxivSource": "https://arxiv.org/abs/2612.16584v1",
+    "latestArxivVersion": "v1",
+    "latestArxivAt": "2026-12-10",
+    "status": "preprint",
+    "venue": "arXiv",
+    "doi": "",
+    "acceptedAt": null,
+    "publishedAt": null,
+    "lastCheckedAt": "2026-12-27",
+    "history": [
+      {
+        "kind": "arxiv_first",
+        "date": "2026-12-10",
+        "observedAt": "2026-12-27",
+        "venue": "arXiv",
+        "source": "https://arxiv.org/abs/2612.16584v1",
+        "note": "首版提交，未据此推断会议或期刊状态。"
+      }
+    ],
+    "alerts": []
+  },
+  "note": {
+    "status": "expanded",
+    "updatedAt": "2026-12-27",
+    "verifiedAt": "2026-12-27",
+    "version": "arXiv 2612.16584v1 · 方法与实验",
+    "sections": [
+      {
+        "id": "reading-1",
+        "title": "真机训练的瓶颈可能出现在复位",
+        "body": "仿真可以同时运行几十个环境，真实机械臂只有一台。一次插销失败后需要恢复物体位置，完成一段动作后还要等操作者判断结果。如果每个训练批次都要求两边在同一个策略版本上重新凑齐样本，较快的仿真器就会经常停下来。论文图 2 展示了十分钟的运行切片，其中真机因为操作者尚未就绪停了约五分钟，另一边仍能继续采集并推动一部分更新。",
+        "sources": [
+          {
+            "label": "arXiv 2612.16584v1 · S1",
+            "url": "https://arxiv.org/html/2612.16584v1#S1"
+          },
+          {
+            "label": "arXiv 2612.16584v1 · S3.SS1",
+            "url": "https://arxiv.org/html/2612.16584v1#S3.SS1"
+          }
+        ]
+      },
+      {
+        "id": "reading-2",
+        "title": "异步运行如何保留两个数据来源",
+        "body": "真实环境和仿真各自保有执行策略的副本，独立与环境交互，把相同长度的片段交给一个训练器。若只按到达顺序混合样本，仿真速度太快时真实接触几乎没有存在感。若严格规定每一批的数量，真实采集稍慢又会迫使学习停下来。作者给出一个期望比例和允许的上下界，每次更新时结合两边实际库存，在可接受的范围里尽量接近期望值。",
+        "sources": [
+          {
+            "label": "arXiv 2612.16584v1 · S3.SS1",
+            "url": "https://arxiv.org/html/2612.16584v1#S3.SS1"
+          },
+          {
+            "label": "arXiv 2612.16584v1 · S3.SS2",
+            "url": "https://arxiv.org/html/2612.16584v1#S3.SS2"
+          }
+        ]
+      },
+      {
+        "id": "reading-3",
+        "title": "把比例换成每批的片段数",
+        "body": "标准每批三十六段，每段一百二十个状态转移，目标真实比例为一成，允许 5% 到 15%。只考虑比例限制，真实片段至少两段、至多五段，最接近期望的是四段。若只有三段真实数据但仿真足够，就选三段。如果仿真库存只有三十段，为了凑够一批就至少需要六段真机，超过允许上限，训练器必须等待。这说明异步仍然受到数据供应约束。",
+        "sources": [
+          {
+            "label": "arXiv 2612.16584v1 · S3.SS2",
+            "url": "https://arxiv.org/html/2612.16584v1#S3.SS2"
+          },
+          {
+            "label": "arXiv 2612.16584v1 · S3.E2",
+            "url": "https://arxiv.org/html/2612.16584v1#S3.E2"
+          },
+          {
+            "label": "arXiv 2612.16584v1 · S3.E3",
+            "url": "https://arxiv.org/html/2612.16584v1#S3.E3"
+          }
+        ]
+      },
+      {
+        "id": "reading-4",
+        "title": "为什么不按排队顺序训练",
+        "body": "当真机恢复运行时，仿真端可能已有很多旧轨迹。先进先出每次优先使用最早的片段，即使设置缓存容量，批次里的动作仍可能来自几个策略版本之前。ASRC 在两个域分别选最新到达的片段，抽走后不再用于下一个批次，超过容量时淘汰积压记录。抓放任务的对照保持容量和混合限制相同，换回先进先出后，初期表现下降更明显，最后成功率也更低。",
+        "sources": [
+          {
+            "label": "arXiv 2612.16584v1 · S3.SS2",
+            "url": "https://arxiv.org/html/2612.16584v1#S3.SS2"
+          },
+          {
+            "label": "arXiv 2612.16584v1 · S4.F6",
+            "url": "https://arxiv.org/html/2612.16584v1#S4.F6"
+          }
+        ]
+      },
+      {
+        "id": "reading-5",
+        "title": "校正样本来源和限制新更新分成两步",
+        "body": "同一训练批次里的动作可能来自不同历史策略。式 5 使用两个比值，一项比较统一参考策略与当时采集该动作的行为策略，用来补偿旧样本的概率变化。另一项比较当前优化的策略和统一参考策略，用于限制单次优化能走多远。这样，数据采集到训练之间的时差与新一轮梯度更新的幅度可以分开处理。优先使用近期样本也有助于缩小需要校正的差距。",
+        "sources": [
+          {
+            "label": "arXiv 2612.16584v1 · S3.SS3",
+            "url": "https://arxiv.org/html/2612.16584v1#S3.SS3"
+          },
+          {
+            "label": "arXiv 2612.16584v1 · S3.E5",
+            "url": "https://arxiv.org/html/2612.16584v1#S3.E5"
+          }
+        ]
+      },
+      {
+        "id": "reading-6",
+        "title": "怎样接入已有视觉语言动作模型",
+        "body": "直接学习的版本从行为克隆得到的卷积策略开始优化。对于已经过任务适配的 π0.5，作者冻结基础网络，让它继续按块预测未来命令。每一控制步另一个轻量策略读取当前观测、缓存里尚未执行的基础动作和有效性掩码，输出小幅修正。修正按动作维度缩放，合成后的命令受到执行范围限制。优化时计算的是这次修正的概率，因此基础模型不用随每批在线数据一起更新。",
+        "sources": [
+          {
+            "label": "arXiv 2612.16584v1 · S3.SS3",
+            "url": "https://arxiv.org/html/2612.16584v1#S3.SS3"
+          },
+          {
+            "label": "arXiv 2612.16584v1 · S3.E7",
+            "url": "https://arxiv.org/html/2612.16584v1#S3.E7"
+          },
+          {
+            "label": "arXiv 2612.16584v1 · S3.E8",
+            "url": "https://arxiv.org/html/2612.16584v1#S3.E8"
+          }
+        ]
+      },
+      {
+        "id": "reading-7",
+        "title": "仿真到真机共享了哪些前提",
+        "body": "作者用 ManiSkill 与一台装 UMI 夹爪的 Franka Research 3，测试插销、抓放和倾倒弹珠。两域布局和相机大致对应，没有额外做系统辨识与域随机化。插销与倒弹珠的初始化来自仿真示范，抓放另有不同的初始化安排。所有在线策略从已经具备相关动作基础的检查点起步，测量的是如何用有限真实交互继续提升。仿真搭建和初始策略准备没有包括在在线训练的时钟里。",
+        "sources": [
+          {
+            "label": "arXiv 2612.16584v1 · S4.SS1",
+            "url": "https://arxiv.org/html/2612.16584v1#S4.SS1"
+          },
+          {
+            "label": "arXiv 2612.16584v1 · S3.F3",
+            "url": "https://arxiv.org/html/2612.16584v1#S3.F3"
+          }
+        ]
+      },
+      {
+        "id": "reading-8",
+        "title": "怎样读吞吐数字",
+        "body": "在插销任务的卷积策略对照中，目标真实比例为 0.1，仿真环境数为 32。同步训练每分钟更新 0.515 轮，异步为 1.095 轮。与此同时，实际真实比例从 8.73% 变为 5.56%，每秒消耗的真机转移数却从 3.23 提到 4.38。分母中仿真样本增长更快，真实占比下降并不意味着真机利用率下降。比较同一目标比例仍然需要列出实际比例。",
+        "sources": [
+          {
+            "label": "arXiv 2612.16584v1 · S4.T2",
+            "url": "https://arxiv.org/html/2612.16584v1#S4.T2"
+          },
+          {
+            "label": "arXiv 2612.16584v1 · S4.F7",
+            "url": "https://arxiv.org/html/2612.16584v1#S4.F7"
+          }
+        ]
+      },
+      {
+        "id": "reading-9",
+        "title": "更多真实数据未必更快学会",
+        "body": "保持可用真机交互总量不变，提高每批真实占比会减少可执行的训练更新次数。抓放实验中目标设成一半时，性能在接近初值的位置停住。目标太低又容易在后期失去真实环境约束，作者测试的几档中 0.1 最好。固定为每批四段真机，成功率仍低于动态调整的方案。这个最优比例来自特定仿真速度和反馈延迟，换设备后应重新匹配。",
+        "sources": [
+          {
+            "label": "arXiv 2612.16584v1 · S4.F6",
+            "url": "https://arxiv.org/html/2612.16584v1#S4.F6"
+          },
+          {
+            "label": "arXiv 2612.16584v1 · S4.SS4",
+            "url": "https://arxiv.org/html/2612.16584v1#S4.SS4"
+          }
+        ]
+      },
+      {
+        "id": "reading-10",
+        "title": "适配已有策略时的真实终点",
+        "body": "附录单次训练结果中，π0.5 残差版本在抓放、插销和倒弹珠上分别为 34/36、39/40 和 33/36。仅在真机做 PPO 的对应结果为 25/36、33/40 和 25/36。插销本身的 39 次成功看起来很接近完美，但原表 Wilson 区间仍为 87.1% 至 99.6%。这是有限评测回合的波动范围，不能代替多训练种子的稳定性估计。",
+        "sources": [
+          {
+            "label": "arXiv 2612.16584v1 · S6.T9",
+            "url": "https://arxiv.org/html/2612.16584v1#S6.T9"
+          },
+          {
+            "label": "arXiv 2612.16584v1 · S4.SS1",
+            "url": "https://arxiv.org/html/2612.16584v1#S4.SS1"
+          }
+        ]
+      },
+      {
+        "id": "reading-11",
+        "title": "成功以后动作也更快吗",
+        "body": "论文另从卷积策略的成功试验中，各取十五次测单次执行时间。抓放任务中，两域行为克隆平均 17.44 秒，ASRC 为 11.23 秒。倒弹珠从 14.11 秒降至 5.75 秒，后者标准差只有 0.22 秒。此处计时对象是已经成功的执行过程，与训练器每分钟能更新几次无关。要计算实际工位单位时间完成多少次，还需计入失败后的复位与人员等待。",
+        "sources": [
+          {
+            "label": "arXiv 2612.16584v1 · S4.T1",
+            "url": "https://arxiv.org/html/2612.16584v1#S4.T1"
+          },
+          {
+            "label": "arXiv 2612.16584v1 · S4.F5",
+            "url": "https://arxiv.org/html/2612.16584v1#S4.F5"
+          }
+        ]
+      },
+      {
+        "id": "reading-12",
+        "title": "部署到新工位前先量哪三个量",
+        "body": "附录中 ASRC 和 RLPD 每秒分别采集 5.19 与 5.18 条真实转移，说明仅凭真机吞吐无法解释两种学习方法的差异。更有价值的运行记录包括每批真实样本比例、数据被使用时距离采集的策略版本数、每一段复位期间实际继续完成的训练轮数。如果操作员延迟远超二域缓存能维持的时间，或者仿真接触反馈与真实完全不一致，异步调度本身无法解决这些问题。",
+        "sources": [
+          {
+            "label": "arXiv 2612.16584v1 · S6.T10",
+            "url": "https://arxiv.org/html/2612.16584v1#S6.T10"
+          },
+          {
+            "label": "arXiv 2612.16584v1 · S5",
+            "url": "https://arxiv.org/html/2612.16584v1#S5"
+          }
+        ]
+      },
+      {
+        "id": "reading-13",
+        "title": "两种底座各自的参照",
+        "body": "对直接训练卷积策略的方案，附录列出单次终点为抓放 34/36、插销 40/40、倒弹珠 36/36，数值并不低于残差适配的大模型。这个对照能提醒读者，任务适配后的轻量专用策略也有很强上限。两个底座的输入、基础动作表示和初始化途径并未完全相同，因此不应把三项末次成功率的差异当作参数规模的因果效应。",
+        "sources": [
+          {
+            "label": "arXiv 2612.16584v1 · S6.T8",
+            "url": "https://arxiv.org/html/2612.16584v1#S6.T8"
+          },
+          {
+            "label": "arXiv 2612.16584v1 · S6.T9",
+            "url": "https://arxiv.org/html/2612.16584v1#S6.T9"
+          }
+        ]
+      }
+    ],
+    "coverage": {
+      "level": "deep",
+      "scope": "primary-methods-experiments",
+      "source": "https://arxiv.org/html/2612.16584v1"
+    },
+    "tables": [
+      {
+        "title": "冻结 π0.5 基础模型后的强化学习对照",
+        "columns": [
+          "策略",
+          "抓放",
+          "插销",
+          "倒弹珠"
+        ],
+        "rows": [
+          [
+            "只用真机 PPO",
+            "25/36",
+            "33/40",
+            "25/36"
+          ],
+          [
+            "ASRC",
+            "34/36",
+            "39/40",
+            "33/36"
+          ]
+        ],
+        "locator": "Table IX",
+        "caption": "摘录单次训练检查点的真机成功数与总试验数。与论文中的多种子学习曲线分别阅读。"
+      }
+    ],
+    "figures": [],
+    "benchmarkReview": {
+      "status": "not-applicable",
+      "checkedAt": "2026-12-27",
+      "note": "三项配对仿真与单 Franka 真机任务，学习曲线使用固定真机预算，附录还列单次训练终点，不属于通用任务 SR。"
+    }
+  }
+}

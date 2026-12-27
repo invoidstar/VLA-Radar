@@ -1,0 +1,221 @@
+{
+  "schemaVersion": 2,
+  "paper": {
+    "id": "p285",
+    "name": "Rearview",
+    "title": "REARVIEW: A Memory-Augmented World-Action Model with Key-Moment Lookahead for Humanoid Whole-Body Manipulation",
+    "team": "Xinyuan Lv, Zhen Zhao, Bowei Zhang et al.",
+    "venue": "arXiv",
+    "publicationType": "preprint",
+    "publicationStatus": "arXiv v1 预印本",
+    "firstPublished": "2026-12-21",
+    "dateNote": "首次公开日期按 arXiv v1 记录。",
+    "collectionMonth": "2026-12",
+    "versionNote": "核对 arXiv 2612.35153v1 的方法、实验和结果边界。",
+    "topics": [
+      "memory",
+      "world",
+      "efficiency"
+    ],
+    "tags": [
+      "人形操作",
+      "槽记忆",
+      "异步执行"
+    ],
+    "priority": "deep",
+    "contribution": "用写入受限的长期记忆保存过去，再从世界模型的五个未来潜变量中挑一个，作为动作策略的当前参考。",
+    "findings": "五项真机阶段完成分达到 82.1，领先 MemoryVLA 24.3 分。异步回放中重规划等待从 1051.7 降至 369.8 毫秒，预测平均年龄却增加。",
+    "limitations": "每个任务训练独立策略。阶段评分给决策正确但执行失败半分，煮饭开盖失败还会人工续接，不能解释为整段自主成功率。",
+    "insight": "诊断长任务先区分线索离开视野、相同画面对应不同阶段和未来条件过期三类问题。",
+    "readingFocus": "表 1 至 5、图 4、附录 E",
+    "evidence": "checked",
+    "evidenceNote": "原表数值来自作者报告，未独立复现。",
+    "hasCautionaryResult": true,
+    "sources": [
+      {
+        "label": "arXiv v1",
+        "url": "https://arxiv.org/abs/2612.35153v1"
+      },
+      {
+        "label": "论文原文",
+        "url": "https://arxiv.org/html/2612.35153v1"
+      }
+    ],
+    "paperUrl": "https://arxiv.org/abs/2612.35153v1",
+    "arxiv": "2612.35153",
+    "doi": ""
+  },
+  "publication": {
+    "firstArxivAt": "2026-12-21",
+    "firstArxivSource": "https://arxiv.org/abs/2612.35153v1",
+    "latestArxivVersion": "v1",
+    "latestArxivAt": "2026-12-21",
+    "status": "preprint",
+    "venue": "arXiv",
+    "doi": "",
+    "acceptedAt": null,
+    "publishedAt": null,
+    "lastCheckedAt": "2026-12-27",
+    "history": [
+      {
+        "kind": "arxiv_first",
+        "date": "2026-12-21",
+        "observedAt": "2026-12-27",
+        "venue": "arXiv",
+        "source": "https://arxiv.org/abs/2612.35153v1",
+        "note": "首版提交，未据此推断会议或期刊状态。"
+      }
+    ],
+    "alerts": []
+  },
+  "note": {
+    "status": "expanded",
+    "updatedAt": "2026-12-27",
+    "verifiedAt": "2026-12-27",
+    "version": "arXiv 2612.35153v1 · 方法与实验",
+    "sections": [
+      {
+        "id": "reading-1",
+        "title": "两种记忆问题",
+        "body": "倒咖啡和放置开关需要记住曾经出现的手指提示，即使目标重新进入视野，当前画面也无法告诉机器人哪一个物体曾被点名。煮饭、收集开关和按序取开关则会多次出现相似的场景，正确动作取决于已经完成了几步。两类问题在感知上都可能很简单，区别在于应该把哪一种证据带过下一个动作块。\n\n| 任务 | 示范条数 |\n|---|---|\n| A5.T5.5.2 Cook Rice | 100 |\n| A5.T5.5.3 Collect Switches | 99 |\n| A5.T5.5.4 Retrieve Switches in Order | 100 |\n| A5.T5.5.5 Pour Coffee | 120 |\n| A5.T5.5.6 Place Switch | 200 |\n| A5.T5.5.7 Total | 619 |",
+        "sources": [
+          {
+            "label": "arXiv 2612.35153v1 · S4.SS2",
+            "url": "https://arxiv.org/html/2612.35153v1#S4.SS2"
+          },
+          {
+            "label": "arXiv 2612.35153v1 · A5.T5",
+            "url": "https://arxiv.org/html/2612.35153v1#A5.T5"
+          }
+        ]
+      },
+      {
+        "id": "reading-2",
+        "title": "新信息何时值得覆盖旧信息",
+        "body": "把每段历史压缩成少量标记，再按与槽的对应权重汇聚出候选内容。每个槽单独决定更新力度。式 5 以之前的占用程度乘当下写入门值，并截断占用统计的梯度。空槽写入没有这项成本，覆盖已用槽则必须以动作收益作为补偿。这样长期记忆容量固定，代价是关键线索能否保留取决于训练中后续动作的反馈。",
+        "sources": [
+          {
+            "label": "arXiv 2612.35153v1 · S3.SS2",
+            "url": "https://arxiv.org/html/2612.35153v1#S3.SS2"
+          },
+          {
+            "label": "arXiv 2612.35153v1 · S3.E5",
+            "url": "https://arxiv.org/html/2612.35153v1#S3.E5"
+          }
+        ]
+      },
+      {
+        "id": "reading-3",
+        "title": "未来视频只给策略看一帧",
+        "body": "从最近八帧和语言出发，使用 Cosmos-Predict2-2B 预测五个未来潜在帧。打分器同时读取每帧的汇总特征、相对起点的改变及相邻变化。前向严格选出一个时刻，反向通过直通 Gumbel 估计把动作损失传到选择器。每个时刻有 2,880 个空间标记，因此选择一个时刻可以显著减少动作端注意力的输入长度。\n\n| 环节 | 设置 |\n|---|---|\n| 记忆槽 | 32 |\n| 每段历史帧数 | 20 |\n| 每段压缩标记 | 8 |\n| 世界模型观察帧数 | 8 |\n| 未来候选 | 5 |\n| 单时刻空间网格 | 40×72 |\n| 动作块长度 | 100 |\n| 实际执行 | 40 |\n| 欧拉积分步数 | 4 |",
+        "sources": [
+          {
+            "label": "arXiv 2612.35153v1 · S3.SS3",
+            "url": "https://arxiv.org/html/2612.35153v1#S3.SS3"
+          },
+          {
+            "label": "arXiv 2612.35153v1 · S3.E6",
+            "url": "https://arxiv.org/html/2612.35153v1#S3.E6"
+          },
+          {
+            "label": "arXiv 2612.35153v1 · A3.T4",
+            "url": "https://arxiv.org/html/2612.35153v1#A3.T4"
+          }
+        ]
+      },
+      {
+        "id": "reading-4",
+        "title": "读分数前先看中断规则",
+        "body": "天工平台以 30 Hz 记录第一视角 RGB、指令和本体状态。动作维度为 22，状态维度为 32。每种方法每任务进行 12 次物理执行。阶段完成得一分，决策正确但操作失败得半分，决策错误或缺失为零。若煮饭开盖失败，该段记零，操作者开盖后允许后续阶段继续。这个设计有利于诊断下游步骤，却没有给出整条自主完成的概率。",
+        "sources": [
+          {
+            "label": "arXiv 2612.35153v1 · S4.SS1",
+            "url": "https://arxiv.org/html/2612.35153v1#S4.SS1"
+          },
+          {
+            "label": "arXiv 2612.35153v1 · A5",
+            "url": "https://arxiv.org/html/2612.35153v1#A5"
+          }
+        ]
+      },
+      {
+        "id": "reading-5",
+        "title": "两个分组里各自改善多少",
+        "body": "表 1 对每个任务等权平均。相对 MemoryVLA，早期线索组从 57.8 到 83.8，阶段混淆组从 57.8 到 81.0。最大的单任务差距来自煮饭，多 45.8 分。按序取开关只多 7 分。要判断学习到的是普遍的数量追踪能力还是某个流程的转换模式，值得增加操作次数和顺序变化的迁移测试。\n\n| 方法 | 倒咖啡 | 放开关 | 线索均值 | 煮饭 | 收集 | 顺序取 | 阶段均值 | 总体 |\n|---|---|---|---|---|---|---|---|---|\n| Ψ₀ | 61.1 | 56.3 | 58.7 | 45.8 | 62.5 | 61.1 | 56.5 | 57.4 |\n| GR00T-N1.7 | 42.3 | 57.1 | 49.7 | 26.7 | 41.7 | 54.2 | 40.9 | 44.4 |\n| Fast-WAM | 31.3 | 45.8 | 38.6 | 13.3 | 12.5 | 66.7 | 30.8 | 33.9 |\n| MemoryVLA | 53.1 | 62.5 | 57.8 | 36.7 | 64.6 | 72.2 | 57.8 | 57.8 |\n| Rearview | 84.3 | 83.3 | 83.8 | 82.5 | 81.3 | 79.2 | 81.0 | 82.1 |",
+        "sources": [
+          {
+            "label": "arXiv 2612.35153v1 · S3.T1",
+            "url": "https://arxiv.org/html/2612.35153v1#S3.T1"
+          }
+        ]
+      },
+      {
+        "id": "reading-6",
+        "title": "去掉记忆比换未来帧影响更大",
+        "body": "煮饭任务的每个变体都重新训练。固定使用最后一个预测时刻时损失 19.2 分，完全不传关键时刻时损失 20 分。两者接近，说明固定末帧未必提供当前操作需要的证据。去掉历史后下降 55.8 分，即使世界模型还能预测未来，也很难恢复之前已经做过几次操作的信息。此处的相对贡献只在这一个任务上做了配对设计。\n\n| 条件 | 阶段分 |\n|---|---|\n| 完整 | 82.5 |\n| 固定末帧 | 63.3 |\n| 无关键帧 | 62.5 |\n| 无记忆 | 26.7 |\n| 两者移除 | 23.3 |",
+        "sources": [
+          {
+            "label": "arXiv 2612.35153v1 · S4.T2",
+            "url": "https://arxiv.org/html/2612.35153v1#S4.T2"
+          },
+          {
+            "label": "arXiv 2612.35153v1 · S4.F4",
+            "url": "https://arxiv.org/html/2612.35153v1#S4.F4"
+          }
+        ]
+      },
+      {
+        "id": "reading-7",
+        "title": "异步执行换来了什么",
+        "body": "慢循环负责预测和选择，快循环继续读最近可用的潜变量并更新记忆。单张 RTX 5090 离线回放中，两个模块各自的运行时间都增加，真正减少的是动作端等待慢循环的时间。最新可用条件平均落后 1.89 秒，最长 2.25 秒。在阶段边界频繁的操作里，需要单独检查缓存中的未来是否仍属于当前阶段。\n\n| 指标 | 同步 | 异步 |\n|---|---|---|\n| 世界模型毫秒 | 935.6 | 1056.8 |\n| 策略毫秒 | 100.1 | 352.9 |\n| 阻塞重规划毫秒 | 1051.7 | 369.8 |\n| 年龄均值／最大秒 | 1.05/1.10 | 1.89/2.25 |",
+        "sources": [
+          {
+            "label": "arXiv 2612.35153v1 · S3.SS5",
+            "url": "https://arxiv.org/html/2612.35153v1#S3.SS5"
+          },
+          {
+            "label": "arXiv 2612.35153v1 · S4.T3",
+            "url": "https://arxiv.org/html/2612.35153v1#S4.T3"
+          }
+        ]
+      },
+      {
+        "id": "reading-8",
+        "title": "怎样区分记忆失误和过期预测",
+        "body": "每个任务独立训练八万步，不能把 619 条示范理解成同一多任务策略共享的数据量。复现可从煮饭入手，同时记录槽写入强度、入选未来时刻、缓存实际年龄和阶段切换时间。然后对同一执行记录交替固定旧记忆或旧预测。前者能检查计数是否更新，后者能检查过期画面是否阻碍从上一阶段切换回来。",
+        "sources": [
+          {
+            "label": "arXiv 2612.35153v1 · A5.T5",
+            "url": "https://arxiv.org/html/2612.35153v1#A5.T5"
+          },
+          {
+            "label": "arXiv 2612.35153v1 · A5.T6",
+            "url": "https://arxiv.org/html/2612.35153v1#A5.T6"
+          },
+          {
+            "label": "arXiv 2612.35153v1 · S4.F4",
+            "url": "https://arxiv.org/html/2612.35153v1#S4.F4"
+          }
+        ]
+      }
+    ],
+    "coverage": {
+      "level": "deep",
+      "scope": "primary-methods-experiments",
+      "source": "https://arxiv.org/html/2612.35153v1"
+    },
+    "tables": [],
+    "figures": [
+      {
+        "title": "图 4 · 煮饭时的写入与选帧",
+        "url": "https://arxiv.org/html/2612.35153v1#S4.F4",
+        "caption": "把记忆写入时刻和任务阶段边界对齐。"
+      }
+    ],
+    "benchmarkReview": {
+      "status": "not-applicable",
+      "checkedAt": "2026-12-27",
+      "note": "仅报告五项天工人形真机分阶段得分、模块消融与回放延迟，没有整套主榜任务成功率。"
+    }
+  }
+}

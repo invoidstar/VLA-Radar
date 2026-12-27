@@ -1,0 +1,216 @@
+{
+  "schemaVersion": 2,
+  "paper": {
+    "id": "p284",
+    "name": "Visual Signal Deficit",
+    "title": "When Visual Signals Fade: Detecting Failures in Vision-Language-Action Models",
+    "team": "Xutao Wen, Qianyu Ye, Jingxi Lin et al.",
+    "venue": "arXiv",
+    "publicationType": "preprint",
+    "publicationStatus": "arXiv v1 预印本",
+    "firstPublished": "2026-12-21",
+    "dateNote": "首次公开日期按 arXiv v1 记录。",
+    "collectionMonth": "2026-12",
+    "versionNote": "核对 arXiv 2612.35168v1 的方法、实验和结果边界。",
+    "topics": [
+      "evaluation",
+      "action"
+    ],
+    "tags": [
+      "失败检测",
+      "视觉投影",
+      "在线报警"
+    ],
+    "priority": "deep",
+    "contribution": "把视觉标记贡献沿整体动作更新方向投影，依据成功轨迹的参考分布累积异常程度，在线识别失败。",
+    "findings": "VLA-Arena 跨任务五折中，π₀ 与 GR00T 的失败检测平衡准确率分别为 89.78% 与 84.02%，真机开箱检测为 90.50%。",
+    "limitations": "需要访问注意力更新和成功轨迹。视觉贡献减弱不一定意味着动作失败，开放环执行和接触阶段可能本就不需要继续看图。",
+    "insight": "比较报警器要同时报告成功轨迹误报、失败召回与首次警报位置，避免以末端才发现失败换取表面高准确率。",
+    "readingFocus": "式 6 至 9、图 3 至 6、表 1 至 3、附录 B",
+    "evidence": "checked",
+    "evidenceNote": "原表数值来自作者报告，未独立复现。",
+    "hasCautionaryResult": true,
+    "sources": [
+      {
+        "label": "arXiv v1",
+        "url": "https://arxiv.org/abs/2612.35168v1"
+      },
+      {
+        "label": "论文原文",
+        "url": "https://arxiv.org/html/2612.35168v1"
+      }
+    ],
+    "paperUrl": "https://arxiv.org/abs/2612.35168v1",
+    "arxiv": "2612.35168",
+    "doi": ""
+  },
+  "publication": {
+    "firstArxivAt": "2026-12-21",
+    "firstArxivSource": "https://arxiv.org/abs/2612.35168v1",
+    "latestArxivVersion": "v1",
+    "latestArxivAt": "2026-12-21",
+    "status": "preprint",
+    "venue": "arXiv",
+    "doi": "",
+    "acceptedAt": null,
+    "publishedAt": null,
+    "lastCheckedAt": "2026-12-27",
+    "history": [
+      {
+        "kind": "arxiv_first",
+        "date": "2026-12-21",
+        "observedAt": "2026-12-27",
+        "venue": "arXiv",
+        "source": "https://arxiv.org/abs/2612.35168v1",
+        "note": "首版提交，未据此推断会议或期刊状态。"
+      }
+    ],
+    "alerts": []
+  },
+  "note": {
+    "status": "expanded",
+    "updatedAt": "2026-12-27",
+    "verifiedAt": "2026-12-27",
+    "version": "arXiv 2612.35168v1 · 方法与实验",
+    "sections": [
+      {
+        "id": "reading-1",
+        "title": "注意力大是否真的影响动作",
+        "body": "把动作查询读取某个标记的权重、值向量和输出投影组合起来，可以得到这个标记在注意力层输出中贡献的向量。再把图像位置贡献相加，投到全部标记共同形成的更新方向上。式 6 同时考虑视觉向量长度和夹角。即使图像得到了很大的注意力，如果它与实际更新方向接近垂直，投影值仍可能很小。",
+        "sources": [
+          {
+            "label": "arXiv 2612.35168v1 · S4.SS1",
+            "url": "https://arxiv.org/html/2612.35168v1#S4.SS1"
+          },
+          {
+            "label": "arXiv 2612.35168v1 · S4.E6",
+            "url": "https://arxiv.org/html/2612.35168v1#S4.E6"
+          }
+        ]
+      },
+      {
+        "id": "reading-2",
+        "title": "跨模型需要重建对应的计算路径",
+        "body": "π 系列的动作查询与视觉前缀在同一个注意力计算中交互。GR00T 先经交叉注意力引入编码器信息，再由自注意力混合状态和动作表示。直接照搬某一层的图像列可能遗漏这段传播。作者按各模型实际结构构造贡献，再对动作位置、去噪步骤和指定层平均，每个动作块只输出一个观察值。",
+        "sources": [
+          {
+            "label": "arXiv 2612.35168v1 · S4.SS2",
+            "url": "https://arxiv.org/html/2612.35168v1#S4.SS2"
+          },
+          {
+            "label": "arXiv 2612.35168v1 · S4.F3",
+            "url": "https://arxiv.org/html/2612.35168v1#S4.F3"
+          }
+        ]
+      },
+      {
+        "id": "reading-3",
+        "title": "怎样界定视觉信号不足",
+        "body": "每种策略和评测环境分别收集成功轨迹，把相关任务中的投影值合并。参考中心取中位数，尺度取中位绝对偏差乘以 1.4826，并用中心绝对值的 5% 和极小常数作下界。式 8 只累计低于参考中心的标准化偏差。因此一段非常强的视觉信号无法直接抵消此前一次严重缺失。",
+        "sources": [
+          {
+            "label": "arXiv 2612.35168v1 · S4.SS4",
+            "url": "https://arxiv.org/html/2612.35168v1#S4.SS4"
+          },
+          {
+            "label": "arXiv 2612.35168v1 · S4.E8",
+            "url": "https://arxiv.org/html/2612.35168v1#S4.E8"
+          }
+        ]
+      },
+      {
+        "id": "reading-4",
+        "title": "长时间积累与突然下降",
+        "body": "式 9 将从监测开始到当前的累计不足量和最近窗口内的平均不足量分别加一取对数，再加权组合。另留成功轨迹估计随时间变化的报警阈值，参考集、校准集和测试集应相互分离。时间加权准确率给较早报警更高贡献，漏报贡献为零，同时保留成功轨迹未误报的比例。",
+        "sources": [
+          {
+            "label": "arXiv 2612.35168v1 · S4.E9",
+            "url": "https://arxiv.org/html/2612.35168v1#S4.E9"
+          },
+          {
+            "label": "arXiv 2612.35168v1 · A2.SS4",
+            "url": "https://arxiv.org/html/2612.35168v1#A2.SS4"
+          }
+        ]
+      },
+      {
+        "id": "reading-5",
+        "title": "不能把检测表现当控制水平",
+        "body": "表 1 的分母取决于原策略成功次数。以 OpenVLA-OFT 的 RoboTwin 为例，底座成功率只有 18%，检测器却能取得 95.67% 的加权准确率。若部署的目标是或多或少同等重视成功和失败，应更关注平衡准确率。下表各行是报警指标，全部按失败为正类。\n\n| 环境与策略 | 平衡准确率 | 加权准确率 | 召回 | 时间加权 |\n|---|---|---|---|---|\n| RoboTwin π₀ | 94.91 | 92.67 | 100.00 | 77.50 |\n| RoboTwin GR00T | 83.21 | 83.67 | 88.89 | 67.63 |\n| RoboTwin OFT | 87.96 | 95.67 | 100.00 | 72.73 |\n| LIBERO-10 π₀ | 85.75 | 86.11 | 85.19 | 60.08 |\n| LIBERO-10 GR00T | 87.36 | 86.44 | 88.60 | 62.33 |\n| LIBERO-10 OFT | 79.68 | 76.44 | 83.84 | 59.68 |",
+        "sources": [
+          {
+            "label": "arXiv 2612.35168v1 · S4.T1",
+            "url": "https://arxiv.org/html/2612.35168v1#S4.T1"
+          },
+          {
+            "label": "arXiv 2612.35168v1 · A2.SS2",
+            "url": "https://arxiv.org/html/2612.35168v1#A2.SS2"
+          }
+        ]
+      },
+      {
+        "id": "reading-6",
+        "title": "警报可以提前多少",
+        "body": "GR00T 的长程评测固定显著性参数 0.20、窗口长三、局部权重 0.5。三种聚合方案各自校准报警阈值。归一化报警位置只统计三者都检测出的 32 条失败轨迹，单用短窗口报警最早，同时漏报更多。合并两项后，相对仅累计的方案提前约 0.032 个回合长度，保住相同召回。\n\n| 聚合 | 平衡准确率 | 召回 | 报警位置 |\n|---|---|---|---|\n| 累计 | 91.26 | 94.74 | 0.5803 |\n| 窗口 | 84.09 | 84.21 | 0.4938 |\n| 合并 | 90.69 | 94.74 | 0.5486 |",
+        "sources": [
+          {
+            "label": "arXiv 2612.35168v1 · S5.F6",
+            "url": "https://arxiv.org/html/2612.35168v1#S5.F6"
+          },
+          {
+            "label": "arXiv 2612.35168v1 · S5.SS2",
+            "url": "https://arxiv.org/html/2612.35168v1#S5.SS2"
+          }
+        ]
+      },
+      {
+        "id": "reading-7",
+        "title": "测试任务与参考任务分离后",
+        "body": "VLA-Arena 的 L0 覆盖 60 个任务。五种任务拆分中，VSD 对两个模型的平衡准确率均较高。GR00T 的失败召回并非所有方法中最高。跨任务的参考分布差异会让阈值漂移，最好保留不同拆分的波动，尤其是漏报成本很高的部署场景。\n\n| 报警器 | π₀平衡 | 召回 | 时间加权 | GR00T平衡 | 召回 | 时间加权 |\n|---|---|---|---|---|---|---|\n| Cluster Entropy | 85.36±3.55 | 94.22±3.07 | 68.99±1.88 | 67.29±3.83 | 57.23±7.62 | 57.17±0.76 |\n| EigenScore | 85.37±2.93 | 97.10±0.67 | 69.37±1.94 | 72.55±6.34 | 65.05±14.95 | 63.39±2.47 |\n| STAC | 51.42±4.20 | 22.87±7.72 | 47.44±2.55 | 53.36±0.82 | 30.51±7.04 | 50.36±0.64 |\n| Mahalanobis | 85.41±8.44 | 96.56±3.45 | 69.02±5.43 | 66.08±4.64 | 95.76±0.91 | 62.28±4.02 |\n| PCA-KMeans | 73.97±5.94 | 77.25±9.52 | 58.02±2.41 | 63.34±3.96 | 44.73±10.60 | 57.10±1.96 |\n| VSD (ours) | 89.78±3.84 | 98.46±1.29 | 69.76±1.06 | 84.02±4.08 | 90.75±2.77 | 66.11±2.94 |",
+        "sources": [
+          {
+            "label": "arXiv 2612.35168v1 · S5.T2",
+            "url": "https://arxiv.org/html/2612.35168v1#S5.T2"
+          },
+          {
+            "label": "arXiv 2612.35168v1 · S5.T3",
+            "url": "https://arxiv.org/html/2612.35168v1#S5.T3"
+          }
+        ]
+      },
+      {
+        "id": "reading-8",
+        "title": "真机还需要看误报方向",
+        "body": "AgileX 双臂和灵巧手的开箱操作需要依次完成打开封装、打开箱体、取出花束。PCA-KMeans 的失败召回高于 VSD，但平衡准确率低约 11 个百分点。即使在单个物理流程中，不同提示强度也会改变误停次数。要判断干预是否有用，后续还需统计报警后人工或策略能实际挽救多少失败。\n\n| 检测器 | 平衡准确率 | 加权准确率 | 召回 | 时间加权 |\n|---|---|---|---|---|\n| 马氏距离 | 53.31 | 69.05 | 9.26 | 52.46 |\n| PCA-KMeans | 79.24 | 73.81 | 94.44 | 66.96 |\n| VSD | 90.50 | 91.07 | 88.89 | 68.75 |\n| SAFE-MLP | 69.40 | 75.00 | 53.70 | 56.11 |\n| SAFE-LSTM | 77.34 | 79.17 | 72.22 | 61.71 |\n| RND | 75.10 | 70.83 | 87.04 | 66.19 |\n| LogpZO | 78.61 | 75.60 | 87.04 | 68.07 |",
+        "sources": [
+          {
+            "label": "arXiv 2612.35168v1 · S5.F4",
+            "url": "https://arxiv.org/html/2612.35168v1#S5.F4"
+          },
+          {
+            "label": "arXiv 2612.35168v1 · A2.SS2",
+            "url": "https://arxiv.org/html/2612.35168v1#A2.SS2"
+          }
+        ]
+      }
+    ],
+    "coverage": {
+      "level": "deep",
+      "scope": "primary-methods-experiments",
+      "source": "https://arxiv.org/html/2612.35168v1"
+    },
+    "tables": [],
+    "figures": [
+      {
+        "title": "图 6 · 报警时机与召回",
+        "url": "https://arxiv.org/html/2612.35168v1#S5.F6",
+        "caption": "核对共同检测到的失败子集和实际评估分母。"
+      }
+    ],
+    "benchmarkReview": {
+      "status": "not-applicable",
+      "checkedAt": "2026-12-27",
+      "note": "RoboTwin 为 adjust_bottle 的 Hard 设置，LIBERO 为长程套件。核心指标是失败检测准确率、召回率与报警时刻，不作策略成功率登记。"
+    }
+  }
+}
