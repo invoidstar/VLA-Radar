@@ -18,7 +18,7 @@ Use public papers, official reports and this public repository only. Never consu
 
 ## GPT maintenance on explicit request only
 
-As of 2026-12-22, the only routine work is (1) adding papers with source-linked notes, (2) adding explicitly requested close readings, (3) curating Benchmark results from those papers. No schedules, recurring discovery, automated content writes, weekly digest or timeline. Existing historical audits are provenance only. Use scripts for verification, build and delivery of a requested change. Do not initiate unrelated sweeps or cleanup. The current scope here and in MAINTENANCE.md supersedes earlier cadence instructions.
+As of 2026-12-22, the only routine work is (1) adding papers with source-linked notes, (2) adding explicitly requested close readings, (3) curating Benchmark results from those papers. Do not add in-repository schedules, autonomous ingestion, weekly digests or timelines. An explicit project update dispatched to GPT may cover one requested window. Check the worktree, current main, Git network access, runtime and browser separately before beginning. Use maintenance/docs/operations.md for recovery. Existing historical audits are provenance only. Use scripts for verification, build and delivery of a requested change. Do not initiate unrelated sweeps or cleanup. The current scope here and in MAINTENANCE.md supersedes earlier cadence instructions.
 
 ## Literature and results verification when applicable
 

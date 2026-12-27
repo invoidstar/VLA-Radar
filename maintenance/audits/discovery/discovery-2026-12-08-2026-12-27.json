@@ -1,0 +1,6284 @@
+{
+  "schemaVersion": 2,
+  "id": "discovery-2026-12-08-2026-12-27",
+  "scope": "机器人操作与泛化。按 14 天重叠窗口复查，保留先前筛选结论并核验本轮六项重点工作。",
+  "window": {
+    "from": "2026-12-08",
+    "to": "2026-12-27",
+    "attemptedAt": "2026-12-27",
+    "completedAt": "2026-12-27"
+  },
+  "sources": [
+    {
+      "id": "atom",
+      "lane": "primary-preprints",
+      "kind": "primary-preprints",
+      "provider": "arXiv Atom",
+      "status": "success",
+      "coverage": {
+        "from": "2026-12-08",
+        "to": "2026-12-27"
+      },
+      "query": "https://export.arxiv.org/api/query?search_query=cat%3Acs.RO+AND+submittedDate%3A%5B202612080000+TO+202612272359%5D&start=0&max_results=2000&sortBy=submittedDate&sortOrder=descending ; title regex (case-insensitive) VLA|WAM\\b|vision.language.action|world.action|robot(ic)? manipulation|robot(ic)? foundation|visuomotor|latent action|robot polic|LIBERO|RoboTwin|RoboDojo|world representation policy|action.centric physical AI|vision.action model|robot world model|robot post.training|manipulation polic|robotic action|robot pretraining",
+      "resultCount": 287,
+      "note": "1440 records in one response, verified totalResults and unique IDs. Count after title screen, before cross-source deduplication."
+    },
+    {
+      "id": "atomextra",
+      "lane": "primary-preprints",
+      "kind": "primary-preprints",
+      "provider": "arXiv Atom",
+      "status": "success",
+      "coverage": {
+        "from": "2026-12-08",
+        "to": "2026-12-27"
+      },
+      "query": "https://export.arxiv.org/api/query?search_query=%28ti%3Avla+OR+ti%3Awam+OR+ti%3A%22vision-language-action%22+OR+ti%3A%22world+action%22+OR+ti%3A%22robot+learning%22%29+AND+submittedDate%3A%5B202612080000+TO+202612272359%5D&start=0&max_results=2000&sortBy=submittedDate&sortOrder=descending",
+      "resultCount": 232,
+      "note": "232 records in one response, verified totalResults and unique IDs. Count after title screen, before cross-source deduplication."
+    },
+    {
+      "id": "openalex",
+      "lane": "academic-index",
+      "kind": "academic-index",
+      "provider": "OpenAlex",
+      "status": "success",
+      "coverage": {
+        "from": "2026-12-08",
+        "to": "2026-12-27"
+      },
+      "query": "https://api.openalex.org/works?filter=from_publication_date:2026-12-08,to_publication_date:2026-12-27,title.search:vision-language-action&per_page=200&select=id,display_name,doi,publication_date",
+      "resultCount": 112,
+      "note": "Single page complete. Publication date is the index filter, not necessarily first public release. Matched arXiv DOI aliases to primary IDs."
+    },
+    {
+      "id": "semantic",
+      "lane": "academic-index",
+      "kind": "academic-index",
+      "provider": "Semantic Scholar",
+      "status": "blocked",
+      "coverage": {
+        "from": null,
+        "to": null
+      },
+      "query": "https://api.semanticscholar.org/graph/v1/paper/search/bulk?query=%22vision-language-action%22&publicationDateOrYear=2026-12-08:2026-12-27&fields=title,publicationDate,externalIds",
+      "resultCount": 0,
+      "note": "HTTP 429. No records read. Independent OpenAlex query completed."
+    },
+    {
+      "id": "curated",
+      "lane": "curated-robotics",
+      "kind": "curated-robotics",
+      "provider": "Robotics Paper Daily",
+      "status": "success",
+      "coverage": {
+        "from": "2026-12-08",
+        "to": "2026-12-27"
+      },
+      "query": "https://github.com/cold-young/robotics_paper_daily/blob/043ab9505deacacedc4a3ba397e1bd0c42b2cd97/docs/papers_db.json ; VLA tag, publish_date within window",
+      "resultCount": 200,
+      "note": "Examined all 2169 archived rows as of Dec 27. Latest release in feed Dec 24. No inference on unpublished work."
+    },
+    {
+      "id": "official",
+      "lane": "reverse-discovery",
+      "kind": "reverse-discovery",
+      "provider": "Author repositories, project sites and official benchmark sources",
+      "status": "success",
+      "coverage": {
+        "from": "2026-12-08",
+        "to": "2026-12-27"
+      },
+      "query": "https://dagroup-pku.github.io/SwiftWAM/ ; https://go-wam.github.io/ ; https://robotwin-platform.github.io/leaderboard.html ; https://robodojo-benchmark.com/data/leaderboard.generated.json ; https://github.com/ZYT-AIM/ORIGIN-0 ; https://xpeng-robotics.github.io/gram/ ; https://github.com/iPPLab/WAM-vs-VLA",
+      "resultCount": 4,
+      "note": "Matched explicit arXiv identifiers against the in-window Atom results. 2612.28160, 2612.29342, 2612.40796, 2612.41454. No identities guessed from model names. RoboDojo snapshot dated Dec 21."
+    }
+  ],
+  "candidates": [
+    {
+      "title": "WAM Beats VLA on Most Tasks in a Controlled Comparison",
+      "arxiv": "2612.41454",
+      "doi": "",
+      "date": "2026-12-24",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "curated",
+        "official"
+      ],
+      "status": "selected",
+      "reason": "核对首版全文、实验表及项目资源，保留评测适用范围。",
+      "paperId": "p221",
+      "duplicateOf": null
+    },
+    {
+      "title": "MF-OPD: On-Policy Distillation for Multi-Task Flow VLAs",
+      "arxiv": "2612.41128",
+      "doi": "",
+      "date": "2026-12-24",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "curated"
+      ],
+      "status": "selected",
+      "reason": "核对首版全文、实验表及项目资源，保留评测适用范围。",
+      "paperId": "p225",
+      "duplicateOf": null
+    },
+    {
+      "title": "WSP4VLA: Cross-Task Generalization in Weight Space Programming for Vision-Language-Action Models",
+      "arxiv": "2612.41035",
+      "doi": "",
+      "date": "2026-12-24",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "openalex",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "动作学习、适配或后训练，需核训练数据可得性及部署时使用的额外信息。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "SplatWorlds: Scaling Visual Environment Diversity with 3D Gaussian Splatting World Model for Generalizable Robot Manipulation",
+      "arxiv": "2612.40948",
+      "doi": "",
+      "date": "2026-12-24",
+      "sourceIds": [
+        "atom",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "数据、传感器或仿真基础设施，需区分资产规模与下游操作增益。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "ORIGIN-0: Embracing Action-Centric Physical AI Pretraining",
+      "arxiv": "2612.40796",
+      "doi": "",
+      "date": "2026-12-24",
+      "sourceIds": [
+        "atom",
+        "curated",
+        "official"
+      ],
+      "status": "selected",
+      "reason": "核对首版全文、实验表及项目资源，保留评测适用范围。",
+      "paperId": "p222",
+      "duplicateOf": null
+    },
+    {
+      "title": "R3M-WAM: Rethinking End-to-End Memory Supervision for History-Dependent Robotic Manipulation",
+      "arxiv": "2612.40741",
+      "doi": "",
+      "date": "2026-12-24",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "curated"
+      ],
+      "status": "selected",
+      "reason": "核对首版全文、实验表及项目资源，保留评测适用范围。",
+      "paperId": "p224",
+      "duplicateOf": null
+    },
+    {
+      "title": "GRAM: Geometric Relational Action Model for Robotic Manipulation",
+      "arxiv": "2612.40603",
+      "doi": "",
+      "date": "2026-12-24",
+      "sourceIds": [
+        "atom",
+        "curated"
+      ],
+      "status": "selected",
+      "reason": "核对首版全文、实验表及项目资源，保留评测适用范围。",
+      "paperId": "p226",
+      "duplicateOf": null
+    },
+    {
+      "title": "EquiKey: Object-Centric SE(3)-Equivariant Keypose Guidance for One-Shot VLA Adaptation",
+      "arxiv": "2612.40587",
+      "doi": "",
+      "date": "2026-12-24",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "几何或视觉泛化，需核观测条件、跨视角与新物体划分。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "SuTaR: Surrogate-Guided Tactile Residual Learning for Vision-Language-Action Models",
+      "arxiv": "2612.40558",
+      "doi": "",
+      "date": "2026-12-24",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "openalex",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "力触觉操作，需核传感器条件、接触任务与对照。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Polarity-Aware Interactive Routing for VLA-Based Autonomous Driving",
+      "arxiv": "2612.40282",
+      "doi": "",
+      "date": "2026-12-24",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "curated"
+      ],
+      "status": "excluded",
+      "reason": "自动驾驶场景，未纳入本次机器人操作评测。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "VoxWAM: 4D Semantic Occupancy Fields for World-Action Manipulation from Multi-View RGB",
+      "arxiv": "2612.40194",
+      "doi": "",
+      "date": "2026-12-24",
+      "sourceIds": [
+        "atom",
+        "atomextra"
+      ],
+      "status": "deferred",
+      "reason": "世界模型或中间表征监督，需核动作条件、测试时额外计算和受控对比。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Blink: Efficient Egocentric Video Labeling for Robot Foundation Models",
+      "arxiv": "2612.40092",
+      "doi": "",
+      "date": "2026-12-23",
+      "sourceIds": [
+        "atom",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "数据、传感器或仿真基础设施，需区分资产规模与下游操作增益。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Virtual Hand: Test-Time Grasp Canonicalization for Sim-Trained VLAs in Precision Insertion",
+      "arxiv": "2612.40013",
+      "doi": "",
+      "date": "2026-12-23",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "几何或视觉泛化，需核观测条件、跨视角与新物体划分。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "SwiftRTC: Accelerating Real-Time Chunking in World Action Models Without Retraining",
+      "arxiv": "2612.39884",
+      "doi": "",
+      "date": "2026-12-23",
+      "sourceIds": [
+        "atom",
+        "atomextra"
+      ],
+      "status": "deferred",
+      "reason": "执行效率方向，需核端到端延迟、硬件、执行步数与成功率对照。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Beyond Representation Collapse: How Action Learning Reshapes JEPA Features for Robot Manipulation",
+      "arxiv": "2612.39328",
+      "doi": "",
+      "date": "2026-12-23",
+      "sourceIds": [
+        "atom"
+      ],
+      "status": "deferred",
+      "reason": "世界模型或中间表征监督，需核动作条件、测试时额外计算和受控对比。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "MARPLE: Large Language Models Are Scalable Robot Policy Learners",
+      "arxiv": "2612.39169",
+      "doi": "",
+      "date": "2026-12-23",
+      "sourceIds": [
+        "atom",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "动作学习、适配或后训练，需核训练数据可得性及部署时使用的额外信息。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "MARLIN-VLA: Motion-Aware Representation Learning with Intermediate-Layer Networks for Disturbed Docking",
+      "arxiv": "2612.39048",
+      "doi": "",
+      "date": "2026-12-23",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "动作学习、适配或后训练，需核训练数据可得性及部署时使用的额外信息。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "IFRoboEval: Compositional Evaluation of Fine-Grained Instruction Following in Robotic Manipulation",
+      "arxiv": "2612.38776",
+      "doi": "",
+      "date": "2026-12-23",
+      "sourceIds": [
+        "atom"
+      ],
+      "status": "deferred",
+      "reason": "评估或诊断方向，需核指标定义、负对照及其与闭环表现的联系。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "ReCycle: Training Visuomotor Diffusion Policies on Unlabeled Data with Cycle-Consistency",
+      "arxiv": "2612.38769",
+      "doi": "",
+      "date": "2026-12-23",
+      "sourceIds": [
+        "atom"
+      ],
+      "status": "deferred",
+      "reason": "动作学习、适配或后训练，需核训练数据可得性及部署时使用的额外信息。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Predicting What Matters: Calibrated Action Risk for Accepting Latent Forecasts in Dynamic Robot Manipulation",
+      "arxiv": "2612.38688",
+      "doi": "",
+      "date": "2026-12-23",
+      "sourceIds": [
+        "atom",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "评估或诊断方向，需核指标定义、负对照及其与闭环表现的联系。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Agent-Guided Reinforcement Learning for Robot Policy Improvement",
+      "arxiv": "2612.38679",
+      "doi": "",
+      "date": "2026-12-23",
+      "sourceIds": [
+        "atom",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "动作学习、适配或后训练，需核训练数据可得性及部署时使用的额外信息。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "NUDGE: Efficient Structured Action Correction for Vision-Language-Action Models under Latency",
+      "arxiv": "2612.38437",
+      "doi": "",
+      "date": "2026-12-23",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "openalex",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "动作学习、适配或后训练，需核训练数据可得性及部署时使用的额外信息。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Transductive Generative Modeling: Learning Robot Policies that can Extend to Unseen Conditions",
+      "arxiv": "2612.38386",
+      "doi": "",
+      "date": "2026-12-23",
+      "sourceIds": [
+        "atom"
+      ],
+      "status": "deferred",
+      "reason": "动作学习、适配或后训练，需核训练数据可得性及部署时使用的额外信息。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "NetScribe: Learning to Write Robot Policy Networks from Expert Networks",
+      "arxiv": "2612.40615",
+      "doi": "",
+      "date": "2026-12-23",
+      "sourceIds": [
+        "atom"
+      ],
+      "status": "deferred",
+      "reason": "动作学习、适配或后训练，需核训练数据可得性及部署时使用的额外信息。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "HIVE: History-Initialized Visuomotor Evolution with a Compact Visual Bottleneck for Robotic Manipulation",
+      "arxiv": "2612.38369",
+      "doi": "",
+      "date": "2026-12-23",
+      "sourceIds": [
+        "atom"
+      ],
+      "status": "deferred",
+      "reason": "时序状态与记忆，需核历史信息窗口、任务依赖与独立测试集。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "WAM-Guard: Three Weak Signals Make a Stronger Failure Monitor for World Action Models",
+      "arxiv": "2612.38068",
+      "doi": "",
+      "date": "2026-12-22",
+      "sourceIds": [
+        "atom",
+        "atomextra"
+      ],
+      "status": "deferred",
+      "reason": "评估或诊断方向，需核指标定义、负对照及其与闭环表现的联系。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Ordered Action Transport for Generative Robot Policies",
+      "arxiv": "2612.37738",
+      "doi": "",
+      "date": "2026-12-22",
+      "sourceIds": [
+        "atom",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "动作学习、适配或后训练，需核训练数据可得性及部署时使用的额外信息。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "PipeKV: Low-Latency Inference for Flow-Matching Robot Policies via Progressive KV Refresh",
+      "arxiv": "2612.37657",
+      "doi": "",
+      "date": "2026-12-22",
+      "sourceIds": [
+        "atom",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "执行效率方向，需核端到端延迟、硬件、执行步数与成功率对照。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Learning to Generalize across Visual Domains for Vision-Language-Action Models",
+      "arxiv": "2612.37227",
+      "doi": "",
+      "date": "2026-12-22",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "openalex",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "几何或视觉泛化，需核观测条件、跨视角与新物体划分。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "ForceSteer: Force-Guided Noise and Compliance Steering for Real-World VLA Reinforcement Learning",
+      "arxiv": "2612.37085",
+      "doi": "",
+      "date": "2026-12-22",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "力触觉操作，需核传感器条件、接触任务与对照。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "TouchICL: Efficient and Evolving Tactile In-Context Learning for Contact-Rich Robot Manipulation",
+      "arxiv": "2612.37035",
+      "doi": "",
+      "date": "2026-12-22",
+      "sourceIds": [
+        "atom",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "力触觉操作，需核传感器条件、接触任务与对照。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "World Representation Policy: Predictive World Modeling for Scalable Robot Learning Beyond Visual Reconstruction",
+      "arxiv": "2612.36783",
+      "doi": "",
+      "date": "2026-12-22",
+      "sourceIds": [
+        "atom",
+        "atomextra"
+      ],
+      "status": "selected",
+      "reason": "核对首版全文、实验表及项目资源，保留评测适用范围。",
+      "paperId": "p223",
+      "duplicateOf": null
+    },
+    {
+      "title": "HA-WAM: Hierarchical and Asymmetric Representation Supervision for V-JEPA World-Action Models",
+      "arxiv": "2612.36753",
+      "doi": "",
+      "date": "2026-12-22",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "世界模型或中间表征监督，需核动作条件、测试时额外计算和受控对比。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "FlashRobo: Your VLM is a Robot Policy via Real-Time Reasoning",
+      "arxiv": "2612.36461",
+      "doi": "",
+      "date": "2026-12-22",
+      "sourceIds": [
+        "atom",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "执行效率方向，需核端到端延迟、硬件、执行步数与成功率对照。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Alignment-Keyed Replay: Retrieving by Execution Phase to Specialize Vision-Language-Action Models",
+      "arxiv": "2612.36454",
+      "doi": "",
+      "date": "2026-12-22",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "openalex",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "时序状态与记忆，需核历史信息窗口、任务依赖与独立测试集。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "PIVOT: Reference-Calibrated Progress from Vision-Language-Action Representations",
+      "arxiv": "2612.36440",
+      "doi": "",
+      "date": "2026-12-22",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "openalex",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "评估或诊断方向，需核指标定义、负对照及其与闭环表现的联系。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Visual Memory as Evidence: Persistent Task-State Reasoning in World-Action Models",
+      "arxiv": "2612.36341",
+      "doi": "",
+      "date": "2026-12-22",
+      "sourceIds": [
+        "atom",
+        "atomextra"
+      ],
+      "status": "deferred",
+      "reason": "时序状态与记忆，需核历史信息窗口、任务依赖与独立测试集。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "PlanSpan: Learning Adaptive Execution Horizons for Vision-Language-Action Models",
+      "arxiv": "2612.36206",
+      "doi": "",
+      "date": "2026-12-22",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "openalex",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "执行效率方向，需核端到端延迟、硬件、执行步数与成功率对照。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "MemSeek: Learning Whole-Body Search and Spatial-Memory Recall for Humanoid VLAs",
+      "arxiv": "2612.36166",
+      "doi": "",
+      "date": "2026-12-22",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "时序状态与记忆，需核历史信息窗口、任务依赖与独立测试集。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Active 3D Visuomotor Problem-Solving: Block-Copying Revisited",
+      "arxiv": "2612.36156",
+      "doi": "",
+      "date": "2026-12-22",
+      "sourceIds": [
+        "atom"
+      ],
+      "status": "deferred",
+      "reason": "几何或视觉泛化，需核观测条件、跨视角与新物体划分。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Vision-Language-Action Models are Inherent Verifiers: Test-Time-Scaling via Likelihood-Based Visual Prompting",
+      "arxiv": "2612.36153",
+      "doi": "",
+      "date": "2026-12-22",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "openalex",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "评估或诊断方向，需核指标定义、负对照及其与闭环表现的联系。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Where Low-Bit VLA Policies Fail: Layer Isolation and Conditional Recovery on LIBERO-Spatial",
+      "arxiv": "2612.35884",
+      "doi": "",
+      "date": "2026-12-21",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "执行效率方向，需核端到端延迟、硬件、执行步数与成功率对照。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "RT-Glance: Context-Aware Adaptive Reasoning for Driving VLAs",
+      "arxiv": "2612.35707",
+      "doi": "",
+      "date": "2026-12-21",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "curated"
+      ],
+      "status": "excluded",
+      "reason": "自动驾驶场景，未纳入本次机器人操作评测。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Equivariance Begins at the Source: Characterizing Compatible Sources for Generative Robot Policies",
+      "arxiv": "2612.35371",
+      "doi": "",
+      "date": "2026-12-21",
+      "sourceIds": [
+        "atom"
+      ],
+      "status": "deferred",
+      "reason": "几何或视觉泛化，需核观测条件、跨视角与新物体划分。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "FlowCloth: Real-Time Cloth State Estimation for Robotic Manipulation via Conditional Flow Matching",
+      "arxiv": "2612.35292",
+      "doi": "",
+      "date": "2026-12-21",
+      "sourceIds": [
+        "atom"
+      ],
+      "status": "deferred",
+      "reason": "数据、传感器或仿真基础设施，需区分资产规模与下游操作增益。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "CPAR: Current-Anchored Future Prediction with Progressive Action Refinement for World Action Models",
+      "arxiv": "2612.35237",
+      "doi": "",
+      "date": "2026-12-21",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "世界模型或中间表征监督，需核动作条件、测试时额外计算和受控对比。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "When Visual Signals Fade: Detecting Failures in Vision-Language-Action Models",
+      "arxiv": "2612.35168",
+      "doi": "",
+      "date": "2026-12-21",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "openalex",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "评估或诊断方向，需核指标定义、负对照及其与闭环表现的联系。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "REARVIEW: A Memory-Augmented World-Action Model with Key-Moment Lookahead for Humanoid Whole-Body Manipulation",
+      "arxiv": "2612.35153",
+      "doi": "",
+      "date": "2026-12-21",
+      "sourceIds": [
+        "atom",
+        "atomextra"
+      ],
+      "status": "deferred",
+      "reason": "时序状态与记忆，需核历史信息窗口、任务依赖与独立测试集。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Self-Fulfilling Views: Robot Policies Act Where They Look, Not on What They See",
+      "arxiv": "2612.35085",
+      "doi": "",
+      "date": "2026-12-21",
+      "sourceIds": [
+        "atom"
+      ],
+      "status": "deferred",
+      "reason": "评估或诊断方向，需核指标定义、负对照及其与闭环表现的联系。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "DyFlow: Learning Motion-aware Representations for Vision-Language-Action Flow Policies",
+      "arxiv": "2612.35065",
+      "doi": "",
+      "date": "2026-12-21",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "openalex",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "世界模型或中间表征监督，需核动作条件、测试时额外计算和受控对比。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Action Error Is Not Consequence: Closed-Loop Memory Allocation for Vision-Language-Action Policies",
+      "arxiv": "2612.35054",
+      "doi": "",
+      "date": "2026-12-21",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "openalex",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "时序状态与记忆，需核历史信息窗口、任务依赖与独立测试集。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "FoCo-WAM: Force-Enhanced Counterfactual World Action Models for LLM-Based Robot Agents",
+      "arxiv": "2612.34891",
+      "doi": "",
+      "date": "2026-12-21",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "力触觉操作，需核传感器条件、接触任务与对照。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "PARIS: A Physical Agent-in-the-Loop Recursive Improvement System for High-Precision Robotic Manipulation",
+      "arxiv": "2612.34830",
+      "doi": "",
+      "date": "2026-12-21",
+      "sourceIds": [
+        "atom",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "动作学习、适配或后训练，需核训练数据可得性及部署时使用的额外信息。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "When Does Looking Help? Measuring Visuomotor Policies Against a Blind Floor",
+      "arxiv": "2612.34519",
+      "doi": "",
+      "date": "2026-12-21",
+      "sourceIds": [
+        "atom",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "评估或诊断方向，需核指标定义、负对照及其与闭环表现的联系。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "QH Align: Pre-Adaptation Selection of Vision Language Action Models via First-Step Noise-Representation Alignment",
+      "arxiv": "2612.34418",
+      "doi": "",
+      "date": "2026-12-21",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "openalex",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "评估或诊断方向，需核指标定义、负对照及其与闭环表现的联系。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "AfterImage: Object-Grounded Attention for Vision-Language-Action Policies",
+      "arxiv": "2612.34384",
+      "doi": "",
+      "date": "2026-12-21",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "openalex",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "几何或视觉泛化，需核观测条件、跨视角与新物体划分。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "StateVLA: Persistent 3D State Learning for Geometry-Grounded Vision-Language-Action Models",
+      "arxiv": "2612.34336",
+      "doi": "",
+      "date": "2026-12-21",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "openalex",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "几何或视觉泛化，需核观测条件、跨视角与新物体划分。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "PLATO: A Unified World-State Representation for VLA Perception and Prediction",
+      "arxiv": "2612.34276",
+      "doi": "",
+      "date": "2026-12-21",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "几何或视觉泛化，需核观测条件、跨视角与新物体划分。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "VLA-PIM: LPDDR-PIM Architecture-Dataflow Co-Design for Heterogeneous Acceleration of Edge VLA Inference",
+      "arxiv": "2612.34230",
+      "doi": "",
+      "date": "2026-12-21",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。效率、记忆与长程（定量报告、开放资源线索）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "HATSUNE: Human-Reset-Aware Temporally Local Residual Policy for Online VLA Adaptation",
+      "arxiv": "2612.34118",
+      "doi": "",
+      "date": "2026-12-21",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。效率、跨本体与数据（LIBERO-Plus、LIBERO、诊断或对照）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "CoSiT: Construct, Simulate, and Transfer for Real-to-Sim-to-Real Robot Manipulation",
+      "arxiv": "2612.34071",
+      "doi": "",
+      "date": "2026-12-21",
+      "sourceIds": [
+        "atom"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。仿真试错记录能缩短真机操作。动作段数量和执行时间都下降，但两者都要结合任务是否完成来解释，还应计入构建场景的成本。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Twin-DAgger: Synergizing Digital Twins and Human Corrections for Efficient Robot Manipulation",
+      "arxiv": "2612.33920",
+      "doi": "",
+      "date": "2026-12-21",
+      "sourceIds": [
+        "atom"
+      ],
+      "status": "duplicate",
+      "reason": "已在文献库，沿用已有编号。",
+      "paperId": null,
+      "duplicateOf": "p187"
+    },
+    {
+      "title": "Boosting Compositional Generalization in VLAs with World Understanding from JEPA",
+      "arxiv": "2612.33834",
+      "doi": "",
+      "date": "2026-12-21",
+      "sourceIds": [
+        "atom",
+        "atomextra"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。冻结策略接入视频表征，递归记忆在原子技能上略好，组合任务却退步。保留历史和学会组合是可以分开的两个问题。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Vision-Language Judges Prevent Reward Hacking in Robot Manipulation RL",
+      "arxiv": "2612.33811",
+      "doi": "",
+      "date": "2026-12-21",
+      "sourceIds": [
+        "atom"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。强化与纠错（OpenVLA）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "No Single Recipe: Agentic Configuration Selection for Post-Training Vision-Language-Action Policies",
+      "arxiv": "2612.33472",
+      "doi": "",
+      "date": "2026-12-20",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "openalex"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。强化与纠错、规划与代理（LIBERO）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Demo2Eval: From a Single Demonstration to Faithful Real-World Robot Policy Evaluation",
+      "arxiv": "2612.33436",
+      "doi": "",
+      "date": "2026-12-20",
+      "sourceIds": [
+        "atom"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。判断仿真能否预测真机排序，优先查异步执行的时延模型与配对策略。相关系数不放进任务成功率列。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Democritus: Hierarchical Semantic Post-Training for World-Action Models",
+      "arxiv": "2612.33364",
+      "doi": "",
+      "date": "2026-12-20",
+      "sourceIds": [
+        "atom",
+        "atomextra"
+      ],
+      "status": "duplicate",
+      "reason": "已在文献库，沿用已有编号。",
+      "paperId": null,
+      "duplicateOf": "p190"
+    },
+    {
+      "title": "WeavePace: Multiscale Wavelet Flow for Adaptive Action Pacing in Vision-Language-Action Models",
+      "arxiv": "2612.33332",
+      "doi": "",
+      "date": "2026-12-20",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "openalex"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。效率、跨本体与数据（LIBERO、实机相关）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "An Empirical Study of Nonparametric Replay for Few-Shot Robot Manipulation",
+      "arxiv": "2612.33305",
+      "doi": "",
+      "date": "2026-12-20",
+      "sourceIds": [
+        "atom"
+      ],
+      "status": "duplicate",
+      "reason": "已在文献库，沿用已有编号。",
+      "paperId": null,
+      "duplicateOf": "p191"
+    },
+    {
+      "title": "MatVLA: Material Knowledge to Action in Vision-Language-Action Models",
+      "arxiv": "2612.33271",
+      "doi": "",
+      "date": "2026-12-20",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "openalex"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。评测（RoboCasa、定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "NoteVLA: Vision Language Models That Take Notes for Non-Markovian Manipulation Tasks",
+      "arxiv": "2612.33253",
+      "doi": "",
+      "date": "2026-12-20",
+      "sourceIds": [
+        "atom"
+      ],
+      "status": "duplicate",
+      "reason": "已在文献库，沿用已有编号。",
+      "paperId": null,
+      "duplicateOf": "p192"
+    },
+    {
+      "title": "Intent-Aware Selective Correction for Frozen Vision-Language-Action Policies",
+      "arxiv": "2612.32977",
+      "doi": "",
+      "date": "2026-12-20",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "openalex",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。教师给交互点，执行端只在预测落点偏离时纠正。位置和任务变化上的改善不同，应同时核算教师提供了多少目标信息。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Free-RUA: Training-Free Robotic Manipulation via Action-Conditioned 3D Grounding",
+      "arxiv": "2612.32974",
+      "doi": "",
+      "date": "2026-12-20",
+      "sourceIds": [
+        "atom",
+        "curated"
+      ],
+      "status": "duplicate",
+      "reason": "已在文献库，沿用已有编号。",
+      "paperId": null,
+      "duplicateOf": "p189"
+    },
+    {
+      "title": "A2-VLA: Ambiguity-Awareness for Vision-Language-Action Policies",
+      "arxiv": "2612.32655",
+      "doi": "",
+      "date": "2026-12-19",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "openalex",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。灵巧与双臂、评测（实机相关、诊断或对照）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Counterfactual Recoverability of Frozen Vision-Language-Action Policies under Delayed Language Instructions",
+      "arxiv": "2612.32650",
+      "doi": "",
+      "date": "2026-12-19",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "openalex",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。用后续策略能否在截止前恢复来评价前置动作。新碗场景的后悔值有区间估计，结论依赖于截止时间和接管策略。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Instruction Following or Behavior Selection? An Empirical Study of $π_{0.5}$ on LIBERO",
+      "arxiv": "2612.32277",
+      "doi": "",
+      "date": "2026-12-19",
+      "sourceIds": [
+        "atom",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。在同一场景切换指令并加入无指令条件，检验策略是否只记住该场景中最常见的操作。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "ShiftBack: Coordinated Spatial and Visual Correction for Imitation-Learned Robot Manipulation",
+      "arxiv": "2612.32225",
+      "doi": "",
+      "date": "2026-12-19",
+      "sourceIds": [
+        "atom"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。三维与空间、鲁棒性（LIBERO-PRO、LIBERO、开放资源线索）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Act by Drawing: Robot Actions as Pixels for World Action Models",
+      "arxiv": "2612.32223",
+      "doi": "",
+      "date": "2026-12-19",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。把本体状态和未来动作画进视频画布，使视频生成器直接输出控制信息。查跨数据源适配时应核对画布分辨率和反解误差。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Which Embodied Reasoning Fields Matter? An Intervention-Guided Compact Textual Interface for VLAs",
+      "arxiv": "2612.32213",
+      "doi": "",
+      "date": "2026-12-19",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。强化与纠错、规划与代理（LIBERO、定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Same Objective, Different Moments: Residual-Guided Temporal Resampling for VLA Continuation",
+      "arxiv": "2612.32184",
+      "doi": "",
+      "date": "2026-12-19",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。按流匹配残差重采样时间点并做重要性校正。短预算适配有提升，需把新增更新步的收益与采样分布的收益拆开。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Ego-LAM: Learning Action-Grounded Latent Actions from Egocentric Human Videos for Robot Manipulation",
+      "arxiv": "2612.32128",
+      "doi": "",
+      "date": "2026-12-19",
+      "sourceIds": [
+        "atom",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。跨本体与数据、效率（定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "I Feel How You See: A Dynamics Model for Predicting Forces and Kinematics for High-Touch Robotic Manipulation",
+      "arxiv": "2612.31969",
+      "doi": "",
+      "date": "2026-12-19",
+      "sourceIds": [
+        "atom"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。世界模型、触觉与接触（实机相关、定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "AcrossWAM2.0: A Compact Adapter-Based Predictive Interface for Robot Policies",
+      "arxiv": "2612.31402",
+      "doi": "",
+      "date": "2026-12-19",
+      "sourceIds": [
+        "atom"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。世界模型、三维与空间（LIBERO、定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Canonical Observation Pretraining for Visuomotor Control",
+      "arxiv": "2612.31736",
+      "doi": "",
+      "date": "2026-12-18",
+      "sourceIds": [
+        "atom"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。跨本体与数据、鲁棒性（LIBERO、Meta-World、实机相关）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Can NVIDIA Alpamayo2-Edge-Robotics Replace Nav2? Lessons from Testing a Vision-Language-Action Model for Indoor Navigation",
+      "arxiv": "2612.31680",
+      "doi": "",
+      "date": "2026-12-18",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "openalex",
+        "curated"
+      ],
+      "status": "excluded",
+      "reason": "重叠窗口，延续原审计。飞行、导航或移动控制为主，本批以有操作任务证据的机器人策略为主。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Scaling Embodiments for Robot Manipulation",
+      "arxiv": "2612.31577",
+      "doi": "",
+      "date": "2026-12-18",
+      "sourceIds": [
+        "atom",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。跨本体与数据、鲁棒性。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Latent-Space Action Optimization under Implicit Constraints for Robotic Manipulation",
+      "arxiv": "2612.30861",
+      "doi": "10.1109/iros61738.2026.11776721",
+      "date": "2026-12-18",
+      "sourceIds": [
+        "atom"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。触觉与接触、效率（实机相关、定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Flow-GRO: A Conditioned-Source Action Head for Flow-Matching Vision-Language-Action Models",
+      "arxiv": "2612.30686",
+      "doi": "",
+      "date": "2026-12-18",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "openalex",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。记忆与长程、效率（实机相关）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Do World-Action Models Need Dense World Context? Progressive Sparse Forcing for Action DiTs",
+      "arxiv": "2612.30683",
+      "doi": "",
+      "date": "2026-12-18",
+      "sourceIds": [
+        "atom",
+        "atomextra"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。稀疏视觉条件可减少网络层间重复读取背景。驾驶实验不进入操作榜，重点看相同步数下的闭环控制和相机扰动。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "NaviWAM: Coupled World-Action Prediction for Embodied Navigation",
+      "arxiv": "2612.30565",
+      "doi": "",
+      "date": "2026-12-18",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "curated"
+      ],
+      "status": "excluded",
+      "reason": "重叠窗口，延续原审计。飞行、导航或移动控制为主，本批以有操作任务证据的机器人策略为主。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "PolicyProbe: Using Robot Policies to Prioritize and Evaluate Explanations of Embodied Skill",
+      "arxiv": "2612.30529",
+      "doi": "",
+      "date": "2026-12-18",
+      "sourceIds": [
+        "atom"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。强化与纠错、评测（诊断或对照）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "ReCo: Reactivating and Consolidating Skill Engrams for Continual Vision-Language-Action Learning",
+      "arxiv": "2612.30528",
+      "doi": "",
+      "date": "2026-12-18",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "openalex",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。记忆与长程、三维与空间（LIBERO）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Executable but Not Composable: Diagnosing Compositional Generalization Failures in Vision-Language-Action Models",
+      "arxiv": "2612.30380",
+      "doi": "",
+      "date": "2026-12-18",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "openalex",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。鲁棒性、强化与纠错。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Learning from Last-Mile Failures in Fine-Grained Robotic Manipulation",
+      "arxiv": "2612.30370",
+      "doi": "",
+      "date": "2026-12-18",
+      "sourceIds": [
+        "atom"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。强化与纠错、世界模型（实机相关）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "CrossMemVLA: Anchor-Event Memory Coupling for Vision-Language-Action Models",
+      "arxiv": "2612.30283",
+      "doi": "",
+      "date": "2026-12-18",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "openalex",
+        "curated"
+      ],
+      "status": "duplicate",
+      "reason": "已在文献库，沿用已有编号。",
+      "paperId": null,
+      "duplicateOf": "p193"
+    },
+    {
+      "title": "Vision-Language Reward Models Confuse Near-Misses with Successes in Robot Manipulation",
+      "arxiv": "2612.30279",
+      "doi": "",
+      "date": "2026-12-18",
+      "sourceIds": [
+        "atom",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。强化与纠错、鲁棒性（LIBERO、OpenVLA、定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "CHARM: Benchmarking Capability-to-Harm Generalization in Generalist Robot Policies",
+      "arxiv": "2612.30271",
+      "doi": "",
+      "date": "2026-12-18",
+      "sourceIds": [
+        "atom",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。鲁棒性、评测。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Dexterous In-Hand Reorientation via Proprioceptive World Action Model",
+      "arxiv": "2612.30207",
+      "doi": "",
+      "date": "2026-12-18",
+      "sourceIds": [
+        "atom",
+        "atomextra"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。世界模型、灵巧与双臂（实机相关）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "RelVerify: Detecting VLA Execution Failures via Task-Critical Relational State Specifications",
+      "arxiv": "2612.30140",
+      "doi": "",
+      "date": "2026-12-18",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。强化与纠错、记忆与长程（LIBERO、实机相关、定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "One Advantage, Many Denoising Steps: Credit Assignment in Flow-VLA Reinforcement Learning",
+      "arxiv": "2612.30083",
+      "doi": "",
+      "date": "2026-12-18",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。强化与纠错、三维与空间（LIBERO、定量报告、诊断或对照）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "TacFRS: Plug-in Flow Reversal for High-Frequency Tactile Revision of VLA Models",
+      "arxiv": "2612.30045",
+      "doi": "",
+      "date": "2026-12-18",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。触觉与接触、跨本体与数据（实机相关、定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "EventVLA: Where Actions Meet the World",
+      "arxiv": "2612.29910",
+      "doi": "",
+      "date": "2026-12-18",
+      "sourceIds": [
+        "atom",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。三维与空间、灵巧与双臂（RoboDojo、定量报告、诊断或对照）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "GeoFirst: Learning World-Consistent Geometry for Robust Robot Manipulation",
+      "arxiv": "2612.29886",
+      "doi": "",
+      "date": "2026-12-18",
+      "sourceIds": [
+        "atom"
+      ],
+      "status": "duplicate",
+      "reason": "已在文献库，沿用已有编号。",
+      "paperId": null,
+      "duplicateOf": "p194"
+    },
+    {
+      "title": "DexPrism: Decoupling Demonstration Futures into Latent Anticipation and Flow Correction for Dexterous VLAs",
+      "arxiv": "2612.29869",
+      "doi": "",
+      "date": "2026-12-18",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。灵巧与双臂、跨本体与数据（定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Drift-WAM: Tailoring Video and Action Objectives for One-Step World-Action Models",
+      "arxiv": "2612.29867",
+      "doi": "",
+      "date": "2026-12-18",
+      "sourceIds": [
+        "atom",
+        "atomextra"
+      ],
+      "status": "duplicate",
+      "reason": "已在文献库，沿用已有编号。",
+      "paperId": null,
+      "duplicateOf": "p172"
+    },
+    {
+      "title": "Phase-Frame-Object: Pre-Execution Screening for One-Shot Imitation Learning in Robotic Manipulation",
+      "arxiv": "2612.29549",
+      "doi": "",
+      "date": "2026-12-17",
+      "sourceIds": [
+        "atom"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。强化与纠错（实机相关、定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "STAGE-WAM: Hierarchical Generative Replay for Continual Robot Learning with World Action Models",
+      "arxiv": "2612.29539",
+      "doi": "",
+      "date": "2026-12-17",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。世界模型（LIBERO、实机相关、定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Hyper-Dynamic Robot Manipulation",
+      "arxiv": "2612.29536",
+      "doi": "",
+      "date": "2026-12-17",
+      "sourceIds": [
+        "atom",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。跨本体与数据、强化与纠错（定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "WAMology: What Matters in World Action Modeling",
+      "arxiv": "2612.29375",
+      "doi": "",
+      "date": "2026-12-17",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "curated"
+      ],
+      "status": "duplicate",
+      "reason": "已在文献库，沿用已有编号。",
+      "paperId": null,
+      "duplicateOf": "p160"
+    },
+    {
+      "title": "SwiftWAM: Rolling Multi-Horizon Latent World-Action Models from Scratch for Real-Time Manipulation",
+      "arxiv": "2612.29342",
+      "doi": "",
+      "date": "2026-12-17",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "curated",
+        "official"
+      ],
+      "status": "duplicate",
+      "reason": "已在文献库，沿用已有编号。",
+      "paperId": null,
+      "duplicateOf": "p161"
+    },
+    {
+      "title": "WISP: Dexterous Manipulation Policies from Scratch via Weight Space Programming",
+      "arxiv": "2612.29333",
+      "doi": "",
+      "date": "2026-12-17",
+      "sourceIds": [
+        "atom"
+      ],
+      "status": "deferred",
+      "reason": "动作学习、适配或后训练，需核训练数据可得性及部署时使用的额外信息。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "DexLoop: A Scalable, Generalizable, Asynchronous Learning System for Real-World Robot Post-Training",
+      "arxiv": "2612.29272",
+      "doi": "",
+      "date": "2026-12-17",
+      "sourceIds": [
+        "atom"
+      ],
+      "status": "deferred",
+      "reason": "动作学习、适配或后训练，需核训练数据可得性及部署时使用的额外信息。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Spec-WAM: Efficient World-Action Models with Feedback-Grounded Speculative Inference",
+      "arxiv": "2612.29141",
+      "doi": "",
+      "date": "2026-12-17",
+      "sourceIds": [
+        "atom",
+        "atomextra"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。世界模型、效率（RoboTwin、实机相关、定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "SpikeWAM: Spiking World-Action Model for Efficient Closed-Loop Planning",
+      "arxiv": "2612.28804",
+      "doi": "",
+      "date": "2026-12-17",
+      "sourceIds": [
+        "atom",
+        "atomextra"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。世界模型、效率（定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "SOFT-VLA: Vision-Language-Action Policy for Proprioception-free Soft Robot Control and Continual Manipulation",
+      "arxiv": "2612.28667",
+      "doi": "",
+      "date": "2026-12-17",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "openalex",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。动作建模（定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Graph2Act-VLA: Enhancing Long-Horizon Manipulation with Object-Centric Graph Representations of Stage Goals",
+      "arxiv": "2612.28606",
+      "doi": "",
+      "date": "2026-12-17",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。物体图预测阶段目标，再引导动作细化。多阶段的累计完成曲线可以定位失败点，但七项仿真和四项真机不可混算。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "One Space, Dynamically Many Detectors: OOD and Few-Shot Detection of Adversarial Inputs to VLA Policies, Toward Self-Evolving Robot Defenses",
+      "arxiv": "2612.28459",
+      "doi": "",
+      "date": "2026-12-17",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。鲁棒性、效率。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "GAF-WAM: Geometry-Aligned Features for Direct Geometric Conditioning within the Action Expert in World Action Models",
+      "arxiv": "2612.28387",
+      "doi": "",
+      "date": "2026-12-17",
+      "sourceIds": [
+        "atom",
+        "atomextra"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。以冻结几何特征连通预测与控制，常规任务成绩很高。要判断几何的必要性，视角偏移和同预算特征对照更有辨别力。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Unsupervised Discovery of Kinematics-Regularized Action Abstractions for Robotic Manipulation",
+      "arxiv": "2612.28315",
+      "doi": "",
+      "date": "2026-12-17",
+      "sourceIds": [
+        "atom"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。记忆与长程、评测（RoboTwin、实机相关、定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "ST-ICL: Spatiotemporal In-Context Learning from Demonstrations for Robotic Manipulation",
+      "arxiv": "2612.28200",
+      "doi": "",
+      "date": "2026-12-17",
+      "sourceIds": [
+        "atom"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。鲁棒性、三维与空间（RoboCasa、实机相关、定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Gae-WAM: Aligning Visual and Action Predictions through Geometric Action Effects",
+      "arxiv": "2612.28177",
+      "doi": "",
+      "date": "2026-12-17",
+      "sourceIds": [
+        "atom",
+        "atomextra"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。世界模型、三维与空间（实机相关、诊断或对照）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "GoWAM: World Action Models with Subgoal Imagination",
+      "arxiv": "2612.28160",
+      "doi": "",
+      "date": "2026-12-17",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "official"
+      ],
+      "status": "duplicate",
+      "reason": "已在文献库，沿用已有编号。",
+      "paperId": null,
+      "duplicateOf": "p163"
+    },
+    {
+      "title": "Acoustic-Video Perception for Robot Manipulation with Occluded Contact Dynamics",
+      "arxiv": "2612.28126",
+      "doi": "",
+      "date": "2026-12-17",
+      "sourceIds": [
+        "atom"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。记忆与长程、触觉与接触（定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Steer, Refine, and Select: Adapting Generative Policies for Robot Manipulation via Online RL",
+      "arxiv": "2612.28005",
+      "doi": "",
+      "date": "2026-12-17",
+      "sourceIds": [
+        "atom"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。跨本体与数据、强化与纠错（实机相关）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "KART: Key-Value Adapter for Rig Transfer to Generalize a Driving VLA Across Vehicle Platforms",
+      "arxiv": "2612.28003",
+      "doi": "",
+      "date": "2026-12-17",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "curated"
+      ],
+      "status": "excluded",
+      "reason": "重叠窗口，延续原审计。主要评估交通驾驶或飞行导航，本轮以机器人操作为主。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Outcome or Process? Rethinking Supervision for Flow-Matching VLA Policies",
+      "arxiv": "2612.27871",
+      "doi": "",
+      "date": "2026-12-17",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。比较教师终点标签与沿学生求解轨迹的速度监督。求解步数减少后优势可能反转，蒸馏方法应连同部署步数报告。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Cardea: Learning How Much Robot Policies Should Rely on Imagination",
+      "arxiv": "2612.27229",
+      "doi": "",
+      "date": "2026-12-16",
+      "sourceIds": [
+        "atom"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。世界模型、动作建模（RoboTwin、实机相关、定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "MOSAIC: Benchmarking Late-Bound Robotic Manipulation",
+      "arxiv": "2612.27226",
+      "doi": "",
+      "date": "2026-12-16",
+      "sourceIds": [
+        "atom"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。评测、记忆与长程（RMBench、诊断或对照）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "ToyBlocks: A Simulation Framework for Scalable, Controlled Experiments in Robot Manipulation",
+      "arxiv": "2612.27334",
+      "doi": "",
+      "date": "2026-12-16",
+      "sourceIds": [
+        "atom",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。记忆与长程、世界模型（实机相关、诊断或对照）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "You Only Denoise Once: $L_1$ Fine-Tuning for One-Step Action Prediction in World Action Models",
+      "arxiv": "2612.27170",
+      "doi": "",
+      "date": "2026-12-16",
+      "sourceIds": [
+        "atom",
+        "atomextra"
+      ],
+      "status": "duplicate",
+      "reason": "已在文献库，沿用已有编号。",
+      "paperId": null,
+      "duplicateOf": "p184"
+    },
+    {
+      "title": "EtherWM: Large Video Models for Minute-Long Robot World Modeling",
+      "arxiv": "2612.26939",
+      "doi": "",
+      "date": "2026-12-16",
+      "sourceIds": [
+        "atom"
+      ],
+      "status": "deferred",
+      "reason": "世界模型或中间表征监督，需核动作条件、测试时额外计算和受控对比。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "WAIM: Scaling Cross-Embodiment Manipulation with World Action Image Models",
+      "arxiv": "2612.26898",
+      "doi": "",
+      "date": "2026-12-16",
+      "sourceIds": [
+        "atom",
+        "atomextra"
+      ],
+      "status": "duplicate",
+      "reason": "已在文献库，沿用已有编号。",
+      "paperId": null,
+      "duplicateOf": "p180"
+    },
+    {
+      "title": "GigaBrain-R0: Recursive Self-Improvement-Empowered Online RL for Precise Robotic Manipulation",
+      "arxiv": "2612.26856",
+      "doi": "",
+      "date": "2026-12-16",
+      "sourceIds": [
+        "atom",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。效率、强化与纠错（定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Can Astra Guide a VLA to Solve RoboMME? A Self-Evolving Harness for Memory-Dependent Manipulation",
+      "arxiv": "2612.26742",
+      "doi": "",
+      "date": "2026-12-16",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。记忆与长程、规划与代理（定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Leaping Beyond the Teacher via Reinforced On-Policy Distillation for Robotic Manipulation",
+      "arxiv": "2612.26675",
+      "doi": "",
+      "date": "2026-12-16",
+      "sourceIds": [
+        "atom",
+        "curated"
+      ],
+      "status": "duplicate",
+      "reason": "已在文献库，沿用已有编号。",
+      "paperId": null,
+      "duplicateOf": "p205"
+    },
+    {
+      "title": "CoLa-WAM: Learning Compact Task-Aware Latents for Real-Time World Action Models",
+      "arxiv": "2612.26488",
+      "doi": "",
+      "date": "2026-12-16",
+      "sourceIds": [
+        "atom",
+        "atomextra"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。压缩未来潜变量并保留任务查询，两个组件都能做移除对照。动作段生成频率还应折算为实际控制器采用新观测的频率。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Kernel-Guided Optimal Transport for Visual Token Compression in Vision-Language-Action Policies",
+      "arxiv": "2612.26459",
+      "doi": "",
+      "date": "2026-12-16",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "openalex",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。冻结主干前压缩视觉位置，用动作查询指导选择。两种底座同样删去四分之三的输入，实际提速仍不同，说明存在非视觉开销。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Correlation Is Not Agreement: Rethinking World Models as Robot Policy Evaluators",
+      "arxiv": "2612.26425",
+      "doi": "",
+      "date": "2026-12-16",
+      "sourceIds": [
+        "atom"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。世界模型、跨本体与数据（DROID、RoboArena、实机相关、定量报告、诊断或对照）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "LARO: Look-Ahead and Roll-Out with a Dual-Mode World-Action Model for Visual Navigation",
+      "arxiv": "2612.26008",
+      "doi": "",
+      "date": "2026-12-16",
+      "sourceIds": [
+        "atom",
+        "atomextra"
+      ],
+      "status": "excluded",
+      "reason": "重叠窗口，延续原审计。飞行、导航或移动控制为主，本批以有操作任务证据的机器人策略为主。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "EffectVLA: Grounding Action Representations through Effect Prediction",
+      "arxiv": "2612.25986",
+      "doi": "",
+      "date": "2026-12-16",
+      "sourceIds": [
+        "atom",
+        "curated"
+      ],
+      "status": "duplicate",
+      "reason": "已在文献库，沿用已有编号。",
+      "paperId": null,
+      "duplicateOf": "p183"
+    },
+    {
+      "title": "Demonstration-Free VLA Adaptation by Inferring Actions from Task-Agnostic Probing",
+      "arxiv": "2612.25949",
+      "doi": "",
+      "date": "2026-12-16",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。具身相关性待辨（LIBERO、定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "LIBERO-Belt: Benchmarking Vision-Language-Action Models When the World Keeps Moving",
+      "arxiv": "2612.25945",
+      "doi": "",
+      "date": "2026-12-16",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "openalex",
+        "curated"
+      ],
+      "status": "duplicate",
+      "reason": "已在文献库，沿用已有编号。",
+      "paperId": null,
+      "duplicateOf": "p165"
+    },
+    {
+      "title": "Rethinking High-Fidelity View Synthesis: Simple Homography Augmentation for Viewpoint-Robust VLAs",
+      "arxiv": "2612.25825",
+      "doi": "",
+      "date": "2026-12-16",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。简单单应变换就能改善第三视角变化下的控制。相同数据的无增强组很有价值，近距离遮挡和真实视差仍需另测。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Web-VLA: Pretraining Generalist Vision-Language-Action Models on In-the-Wild Internet Videos",
+      "arxiv": "2612.25745",
+      "doi": "",
+      "date": "2026-12-16",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "openalex",
+        "curated"
+      ],
+      "status": "duplicate",
+      "reason": "已在文献库，沿用已有编号。",
+      "paperId": null,
+      "duplicateOf": "p164"
+    },
+    {
+      "title": "ADAPT-M: Adaptive Observation-Conditioned Priors for Multi-Task Robotic Manipulation",
+      "arxiv": "2612.25728",
+      "doi": "",
+      "date": "2026-12-16",
+      "sourceIds": [
+        "atom",
+        "curated"
+      ],
+      "status": "duplicate",
+      "reason": "已在文献库，沿用已有编号。",
+      "paperId": null,
+      "duplicateOf": "p206"
+    },
+    {
+      "title": "Grounding Dexterous World Action Models in Physical Representations",
+      "arxiv": "2612.24998",
+      "doi": "",
+      "date": "2026-12-15",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。世界模型、灵巧与双臂（实机相关、定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Camera is All You Need: Teaching VLA Contact-rich Manipulation without Force Sensors",
+      "arxiv": "2612.24864",
+      "doi": "",
+      "date": "2026-12-15",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。触觉与接触（实机相关、定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Mind the Cache: Agentic KV Memory Control for World Action Models",
+      "arxiv": "2612.24836",
+      "doi": "",
+      "date": "2026-12-15",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。记忆与长程、世界模型（RoboTwin、RMBench、定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Smoke Before Fire: Sequential VLA Failure Detection for Timely Robot-Use Agent Intervention",
+      "arxiv": "2612.24820",
+      "doi": "",
+      "date": "2026-12-15",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。强化与纠错、规划与代理。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Predicting Semantic Latents for Robust and Efficient World-Action Models",
+      "arxiv": "2612.24777",
+      "doi": "",
+      "date": "2026-12-15",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。世界模型、鲁棒性（LIBERO-Plus、LIBERO、实机相关）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "WeaveVLA: Should Long-Horizon Robot Policies Keep Their Weights Fixed?",
+      "arxiv": "2612.24678",
+      "doi": "",
+      "date": "2026-12-15",
+      "sourceIds": [
+        "atom",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。记忆与长程、三维与空间（BEHAVIOR-1K、定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "PHASE: History-Aware Perception for Memory-Dependent Robot Manipulation",
+      "arxiv": "2612.24579",
+      "doi": "",
+      "date": "2026-12-15",
+      "sourceIds": [
+        "atom",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。记忆与长程、世界模型（RoboTwin、RMBench、定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "From States to Transitions: Revisiting Representation Alignment in World-Action Models",
+      "arxiv": "2612.24271",
+      "doi": "",
+      "date": "2026-12-15",
+      "sourceIds": [
+        "atom",
+        "atomextra"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。从静态帧对齐改成动作相关变化对齐，并有异光照测试。需排除仅靠增强获得的鲁棒性，检查同一动作下的背景变化。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "When to Observe Again: Adaptive Execution Horizons for World Action Models",
+      "arxiv": "2612.24268",
+      "doi": "",
+      "date": "2026-12-15",
+      "sourceIds": [
+        "atom",
+        "atomextra"
+      ],
+      "status": "duplicate",
+      "reason": "已在文献库，沿用已有编号。",
+      "paperId": null,
+      "duplicateOf": "p216"
+    },
+    {
+      "title": "Learning What Not to See: Saliency-Guided Counterfactual Recomposition for Robust Vision-Language-Action Policies",
+      "arxiv": "2612.24176",
+      "doi": "",
+      "date": "2026-12-15",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "openalex",
+        "curated"
+      ],
+      "status": "duplicate",
+      "reason": "已在文献库，沿用已有编号。",
+      "paperId": null,
+      "duplicateOf": "p195"
+    },
+    {
+      "title": "Realtime-VLA TURBO: Unlocking Faster-than-Demonstration Execution Without Retraining",
+      "arxiv": "2612.24127",
+      "doi": "",
+      "date": "2026-12-15",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。效率（实机相关、定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "STAR: Stratified Invariance and Action Refinement Empower Tiny Policies to Rival Billion-Parameter VLAs",
+      "arxiv": "2612.23995",
+      "doi": "",
+      "date": "2026-12-15",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。用干净视图监督受扰副本，极小策略在分布外测试仍有提升。比较参数效率时应同时注明是否按套件单独训练。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "SIFT-VLA: Attention-Map-Free Relevance-Diversity Pruning for FlashAttention-Compatible Vision-Language-Action Inference",
+      "arxiv": "2612.23894",
+      "doi": "",
+      "date": "2026-12-15",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "openalex",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。效率、评测（开放资源线索）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Worlds Teach, Actions Execute: Decoupled World-to-Action Distillation for Robot Manipulation",
+      "arxiv": "2612.23828",
+      "doi": "",
+      "date": "2026-12-15",
+      "sourceIds": [
+        "atom"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。世界模型仅在训练期提供教师信号，运行时移除后延迟下降。与始终运行世界模型的对照只能刻画这一条执行路径。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "A Few Minutes of Robot Motion Make Location Words Usable for a VLA",
+      "arxiv": "2612.23524",
+      "doi": "",
+      "date": "2026-12-15",
+      "sourceIds": [
+        "atom",
+        "atomextra"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。记忆与长程、鲁棒性（LIBERO、定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "SceneFields: Fast Scene Representation for Robotic Manipulation",
+      "arxiv": "2612.23382",
+      "doi": "",
+      "date": "2026-12-14",
+      "sourceIds": [
+        "atom"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。触觉与接触、效率（实机相关、定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "RoboWorld4D: A Coherent 4D World Model Toward Real-Time Scene Forecasting for Robotic Manipulation",
+      "arxiv": "2612.23210",
+      "doi": "",
+      "date": "2026-12-14",
+      "sourceIds": [
+        "atom"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。世界模型、效率（LIBERO、实机相关、定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Don't Retrain, Re-Frame: Kinematic Re-Anchoring as a Geometric Interface for Spatial Generalization of Frozen VLAs",
+      "arxiv": "2612.22954",
+      "doi": "",
+      "date": "2026-12-14",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。鲁棒性、三维与空间（LIBERO-PRO、LIBERO、定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "PRIORA: Integrating Multimodal Reasoning and Learned Action Priors for Generalist Robot Manipulation",
+      "arxiv": "2612.22936",
+      "doi": "",
+      "date": "2026-12-14",
+      "sourceIds": [
+        "atom"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。规划与代理、强化与纠错（RoboDojo、定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Spotlight-WAM: Interaction Grounding for Few-Shot Robot Manipulation",
+      "arxiv": "2612.22905",
+      "doi": "",
+      "date": "2026-12-14",
+      "sourceIds": [
+        "atom",
+        "atomextra"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。世界模型、鲁棒性（LIBERO、定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "ReWAM: A Unified Framework for Representation-Centric Analysis of World-Action Modeling",
+      "arxiv": "2612.22746",
+      "doi": "",
+      "date": "2026-12-14",
+      "sourceIds": [
+        "atom",
+        "atomextra"
+      ],
+      "status": "excluded",
+      "reason": "重叠窗口，延续原审计。主要评估交通驾驶或飞行导航，本轮以机器人操作为主。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "ScaleMore: Scaling Object Motion Representations for Robotic Manipulation",
+      "arxiv": "2612.22658",
+      "doi": "",
+      "date": "2026-12-14",
+      "sourceIds": [
+        "atom"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。跨本体与数据、世界模型（实机相关）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "What Should a Planner Tell an Action Model? An Empirical Study of Context Conditioning in Vision-Language-Action Models",
+      "arxiv": "2612.23105",
+      "doi": "",
+      "date": "2026-12-14",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "openalex"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。规划与代理、记忆与长程（诊断或对照）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Progress-aware Visual Token Pruning for Efficient Vision-Language-Action Manipulation",
+      "arxiv": "2612.22290",
+      "doi": "",
+      "date": "2026-12-14",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "openalex",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。根据子任务进度删减视觉输入，事件数过多会损失长任务成功率。需要将指令解析开销计入端到端加速。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "KA-VLA: A Kinematics-Aware Vision-Language-Action Model for Cross-Embodiment Transfer",
+      "arxiv": "2612.22208",
+      "doi": "",
+      "date": "2026-12-14",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "openalex",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。跨本体与数据、鲁棒性（RoboTwin、定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Emerge-Harness: Harnessing Skill-Specialized VLA for Robot Use Agent System",
+      "arxiv": "2612.22178",
+      "doi": "",
+      "date": "2026-12-14",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。规划与代理、鲁棒性（实机相关）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Can an Optimizer Agent Replace a Learning-Rate Sweep? A Diagnostic Study of Agent-in-the-Loop Optimization for VLA Post-Training",
+      "arxiv": "2612.22083",
+      "doi": "",
+      "date": "2026-12-14",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。强化与纠错、评测（LIBERO、诊断或对照）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "InSpatio-R2S2R: An Open-Source Real-to-Sim-to-Real System for Learning Robot Manipulation from Simulation",
+      "arxiv": "2612.21930",
+      "doi": "",
+      "date": "2026-12-14",
+      "sourceIds": [
+        "atom",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。世界模型、鲁棒性（实机相关、开放资源线索）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Antaedon - React Like a Human, Act One Step at a Time - From Next-Token Prediction to Closed-Loop Robot Manipulation",
+      "arxiv": "2612.21894",
+      "doi": "",
+      "date": "2026-12-14",
+      "sourceIds": [
+        "atom",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。记忆与长程、跨本体与数据（LIBERO-PRO、LIBERO、定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Policy-Conditioned Agentic Teaching: LLMs as Teachers that Improve VLA Performance at the Competence Frontier",
+      "arxiv": "2612.21809",
+      "doi": "",
+      "date": "2026-12-14",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。规划与代理、鲁棒性（RoboTwin、定量报告、诊断或对照）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Vision-Grounded Metric Primitives for Precise and Compositional Robotic Manipulation",
+      "arxiv": "2612.21781",
+      "doi": "",
+      "date": "2026-12-14",
+      "sourceIds": [
+        "atom",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。评测、三维与空间（实机相关、定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "GET-VLA: Grounded Execution Tokens for Compact Vision-Language-Action Policies",
+      "arxiv": "2612.21757",
+      "doi": "",
+      "date": "2026-12-14",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "openalex",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。强化与纠错、三维与空间（LIBERO、定量报告、诊断或对照）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "AuxGeoWAM: Auxiliary Geometry Denoising for World Action Models",
+      "arxiv": "2612.21728",
+      "doi": "",
+      "date": "2026-12-14",
+      "sourceIds": [
+        "atom",
+        "atomextra"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。用仿真真值构造几何辅助监督，适合判断高质量标签下的收益上限。真实深度估计的误差可能改变迁移效果。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "ActAlign: Action-Aware Representation Alignment for Generalizable Vision-Language-Action Models",
+      "arxiv": "2612.21677",
+      "doi": "",
+      "date": "2026-12-14",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "openalex",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。鲁棒性、跨本体与数据（实机相关）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "BitVLA on an Edge FPGA: Ternary Vision-Language-Action Inference End to End",
+      "arxiv": "2612.23092",
+      "doi": "",
+      "date": "2026-12-14",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "openalex"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。三维与空间、动作建模（LIBERO）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "CAPE-VLA: Correntropy-Based Progressive Robust Learning for Continuous-Action VLA Models",
+      "arxiv": "2612.21666",
+      "doi": "",
+      "date": "2026-12-14",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。鲁棒性、效率（LIBERO、实机相关）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "WAMU: Understanding How World Action Models Use Video Representations to Generalize",
+      "arxiv": "2612.21654",
+      "doi": "",
+      "date": "2026-12-14",
+      "sourceIds": [
+        "atom",
+        "atomextra"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。九个世界动作模型在同一后训练流程下改变耦合与预训练。梯度切断和模块互换比单纯比较榜单更能定位视频分支的作用。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Turning Actions Against Policies: Adversarial 3D Objects for Vision-Language-Action Models",
+      "arxiv": "2612.21649",
+      "doi": "",
+      "date": "2026-12-14",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "openalex",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。三维与空间、评测（LIBERO、OpenVLA、定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "SG-Drift: Training-Time Action Refinement for One-Step Visuomotor Policies",
+      "arxiv": "2612.21461",
+      "doi": "",
+      "date": "2026-12-14",
+      "sourceIds": [
+        "atom"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。借训练期动作修正减少在线迭代，结果覆盖两种环境的十项任务。必须保留所选任务范围，不能当作全套成绩。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Reasoning, Planning, Action: Physical-structured reasoning and dynamic planning for Articulated Object Manipulation Policy Learning",
+      "arxiv": "2612.21448",
+      "doi": "",
+      "date": "2026-12-14",
+      "sourceIds": [
+        "atom",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。规划与代理、鲁棒性（RoboCasa365、定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Cross-Terrain VLA: Vision-Language-Action Learning for Coordinated Quadrupedal Mobile Manipulation across Terrains",
+      "arxiv": "2612.21441",
+      "doi": "",
+      "date": "2026-12-14",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "openalex"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。强化与纠错、三维与空间（定量报告、诊断或对照）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Beyond Force History: Coupled Force-Displacement Encoding and Active Probing for Contact-Rich VLAs",
+      "arxiv": "2612.21396",
+      "doi": "",
+      "date": "2026-12-14",
+      "sourceIds": [
+        "atom",
+        "atomextra"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。记忆与长程、触觉与接触（定量报告、开放资源线索）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "DriveDistill: A Unified Distillation Framework for Real-Time Autonomous Driving with Vision-Language-Action Models",
+      "arxiv": "2612.21380",
+      "doi": "",
+      "date": "2026-12-14",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "openalex"
+      ],
+      "status": "excluded",
+      "reason": "重叠窗口，延续原审计。主要评估交通驾驶或飞行导航，本轮以机器人操作为主。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Contact-Aware Neural Reduced Dynamics for Robot Policy Learning",
+      "arxiv": "2612.21354",
+      "doi": "",
+      "date": "2026-12-14",
+      "sourceIds": [
+        "atom"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。具身相关性待辨（实机相关、定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Which VLAs Learn a Grasp That Transfers to New Object Positions?",
+      "arxiv": "2612.21161",
+      "doi": "",
+      "date": "2026-12-13",
+      "sourceIds": [
+        "atom",
+        "atomextra"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。先由外部模块把夹爪移近目标，再单测抓取。这能定位失败发生在选物、接近还是闭合阶段，不能替代端到端成功率。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Task-State Energy Fields for Safe Reactive Control under Contact Constraints: Theory and Application to Bimanual Robotic Manipulation",
+      "arxiv": "2612.21149",
+      "doi": "",
+      "date": "2026-12-13",
+      "sourceIds": [
+        "atom"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。灵巧与双臂、鲁棒性（定量报告、诊断或对照）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "SemAct-VLA: Causal Mask-to-Action Tuning for Online Target Rebinding",
+      "arxiv": "2612.21044",
+      "doi": "",
+      "date": "2026-12-13",
+      "sourceIds": [
+        "atom",
+        "atomextra"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。动作建模（RoboCasa、定量报告、诊断或对照）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "One Set, Every Step: Horizon-Resolved Token Pruning for Vision-Language-Action Models",
+      "arxiv": "2612.21026",
+      "doi": "",
+      "date": "2026-12-13",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "openalex"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。按未来各动作步的需要共同选择视觉信息。拆开选择与补偿模块后，能检验速度来自删减输入还是减少额外修正。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "I-WAM: Data-Efficient In-Context Learning from Human Videos with Supervised Interaction Tokens",
+      "arxiv": "2612.21000",
+      "doi": "",
+      "date": "2026-12-13",
+      "sourceIds": [
+        "atom",
+        "atomextra"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。世界模型、效率（RoboTwin、实机相关、定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "$R^2$-WAM: Functional Reuse and Refinement of Historical Adaptations for WAMs",
+      "arxiv": "2612.20948",
+      "doi": "",
+      "date": "2026-12-13",
+      "sourceIds": [
+        "atom",
+        "atomextra"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。分别复用视频、上下文和动作适配残差，适合少示范迁移。三条示范下的结果应与可用历史任务数一起解读。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "DuplexWAM: Memory Deserves Its Own Expert in World Action Models",
+      "arxiv": "2612.20826",
+      "doi": "",
+      "date": "2026-12-13",
+      "sourceIds": [
+        "atom",
+        "atomextra"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。记忆与长程、世界模型（RMBench、实机相关）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "\"Subtask Is All You Need\" (and some more): A Subtask-Conditioned Control DiT for Robot Manipulation on VLABench",
+      "arxiv": "2612.20742",
+      "doi": "",
+      "date": "2026-12-13",
+      "sourceIds": [
+        "atom"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。三维与空间、规划与代理（VLABench、定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Stage-Wise Deterministic Inference for Vision-Language-Action Models",
+      "arxiv": "2612.20552",
+      "doi": "",
+      "date": "2026-12-13",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "openalex"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。效率、评测（定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "VLAlign: Bridging Navigation and Manipulation through a Learned Alignment Model",
+      "arxiv": "2612.20474",
+      "doi": "",
+      "date": "2026-12-13",
+      "sourceIds": [
+        "atom"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。鲁棒性、效率（实机相关）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "REACH: Trust-Weighted Sensor Fusion through Reachability Estimation for Robust Robot Policy Learning",
+      "arxiv": "2612.20363",
+      "doi": "",
+      "date": "2026-12-13",
+      "sourceIds": [
+        "atom"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。鲁棒性、三维与空间。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Understanding Active Perception in MLLM-Based Robot Policies",
+      "arxiv": "2612.20083",
+      "doi": "",
+      "date": "2026-12-12",
+      "sourceIds": [
+        "atom"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。检查哪个阶段追加观察真正有益，用等调用预算的被动策略作对照，避免把额外计算归因于视觉推理。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Ego-MINT: Learning Generalist Manipulation Policies from Ego-Centric Human and Robot Data",
+      "arxiv": "2612.19892",
+      "doi": "",
+      "date": "2026-12-12",
+      "sourceIds": [
+        "atom"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。将人手统一映射到虚拟平行夹爪，结合大规模人机数据。手指独立动作被压缩，精细灵巧手任务需另测。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Reshaping Action Flow: Behavior Correction for Flow-Matching Vision-Language-Action Policies",
+      "arxiv": "2612.19798",
+      "doi": "",
+      "date": "2026-12-12",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "openalex"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。鲁棒性、效率。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Future-Action-Aware Grasp Intent Reasoning for Multi-Step Service Robot Manipulation",
+      "arxiv": "2612.19756",
+      "doi": "",
+      "date": "2026-12-12",
+      "sourceIds": [
+        "atom"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。规划与代理、三维与空间（实机相关、定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "KeyTree: Efficient RL Post-Training for Interactive Robot World Models with Adaptive Prefix Trees",
+      "arxiv": "2612.19717",
+      "doi": "",
+      "date": "2026-12-12",
+      "sourceIds": [
+        "atom"
+      ],
+      "status": "deferred",
+      "reason": "世界模型或中间表征监督，需核动作条件、测试时额外计算和受控对比。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "EASE: Guiding Vision-Language-Action Model Quantization with Execution-Aware Sensitivity",
+      "arxiv": "2612.19715",
+      "doi": "",
+      "date": "2026-12-12",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "openalex"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。效率、鲁棒性（实机相关、定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Beyond Temporal Compression: Accelerating Visuomotor Policy Execution through Multi-Timescale Coordination",
+      "arxiv": "2612.19693",
+      "doi": "",
+      "date": "2026-12-12",
+      "sourceIds": [
+        "atom"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。效率、跨本体与数据（实机相关、定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Learning Where to Look: Privileged Observation-Goal Distillation for Active VLA Manipulation",
+      "arxiv": "2612.19612",
+      "doi": "",
+      "date": "2026-12-12",
+      "sourceIds": [
+        "atom",
+        "atomextra"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。把特权视角目标蒸馏为主动腕部观察，四种场景有收益。早切换仅解释部分失败，还要查视角正确后是否抓得准。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Robotic Reward-R1: RL-Based Reward Model Training for World-Model-Driven VLA Policy",
+      "arxiv": "2612.19314",
+      "doi": "",
+      "date": "2026-12-11",
+      "sourceIds": [
+        "atom",
+        "atomextra"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。强化与纠错、世界模型（LIBERO、RoboArena、定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Visual Thought Action Model: Grounding Video Foundation Models for Generalizable Robot Manipulation",
+      "arxiv": "2612.19032",
+      "doi": "",
+      "date": "2026-12-11",
+      "sourceIds": [
+        "atom"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。视频先验先形成视觉计划，再用目标本体数据适配。需分清视频专家单独成绩与完整系统在干净训练下的迁移表现。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "WorldMemory: Unifying Recall and Prediction in World Action Models",
+      "arxiv": "2612.18403",
+      "doi": "",
+      "date": "2026-12-11",
+      "sourceIds": [
+        "atom",
+        "atomextra"
+      ],
+      "status": "duplicate",
+      "reason": "已在文献库，沿用已有编号。",
+      "paperId": null,
+      "duplicateOf": "p173"
+    },
+    {
+      "title": "Residual Velocity Steering: Adapting Frozen Flow VLAs Beyond Demonstrations",
+      "arxiv": "2612.18383",
+      "doi": "",
+      "date": "2026-12-11",
+      "sourceIds": [
+        "atom",
+        "atomextra"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。动作建模（LIBERO、定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "A Generalist via Latent Actions for Real-World Robot Manipulation",
+      "arxiv": "2612.18079",
+      "doi": "",
+      "date": "2026-12-11",
+      "sourceIds": [
+        "atom"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。鲁棒性、跨本体与数据（实机相关）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "σ-Shift: Rethinking Flow Initialization for One-Step Action Generation in World-Action Models",
+      "arxiv": "2612.18007",
+      "doi": "",
+      "date": "2026-12-11",
+      "sourceIds": [
+        "atom",
+        "atomextra"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。把一步预测起点移向有监督的中间噪声层，利用历史构造初始状态。首轮没有历史，快速场景下旧动作也可能失效。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Man in the Middle of the Robot: Action-in-Transit Attacks on Chunked Remote Vision-Language-Action Inference",
+      "arxiv": "2612.17963",
+      "doi": "",
+      "date": "2026-12-11",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "openalex",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。动作建模（LIBERO）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Gesture-in-the-Loop: Continuous and Compositional Human-Robot Interaction with Vision-Language-Action Policies",
+      "arxiv": "2612.17870",
+      "doi": "",
+      "date": "2026-12-11",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "openalex",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。鲁棒性、评测（实机相关、定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Human-Robot Collaboration Performance and Failure Taxonomy in Generative Visuomotor Models",
+      "arxiv": "2612.19197",
+      "doi": "",
+      "date": "2026-12-10",
+      "sourceIds": [
+        "atom"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。强化与纠错、效率（定量报告、诊断或对照）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Rethinking Exploration in Online RL with Diffusion-Based Robot Policies",
+      "arxiv": "2612.17766",
+      "doi": "",
+      "date": "2026-12-10",
+      "sourceIds": [
+        "atom",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。用持续性动作扰动引导在线探索，避免每步独立抖动。三任务汇总受任务选择影响，应核对同交互量的探索基线。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "NetVLA: Networked Vision-Language-Action Models for Coordinated Multi-Robot Manipulation",
+      "arxiv": "2612.17748",
+      "doi": "",
+      "date": "2026-12-10",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "openalex",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。三维与空间、规划与代理（定量报告、诊断或对照）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "LAXE: Learning a Unified Latent Action Space across Embodiments",
+      "arxiv": "2612.17745",
+      "doi": "",
+      "date": "2026-12-10",
+      "sourceIds": [
+        "atom"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。给动作维度不一的本体和无动作人类视频共享潜在动作头。真正判别共享效果的是同数据下与多头方案的迁移差异。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Benchmarking and Improving Robot Policies under Timing Shifts of Uncontrolled Partners",
+      "arxiv": "2612.17541",
+      "doi": "",
+      "date": "2026-12-10",
+      "sourceIds": [
+        "atom"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。评测、灵巧与双臂（定量报告、诊断或对照）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Warp Your View, Rethink Your Action: Geometry-Predictive VLA for Fine-Grained UAV Navigation",
+      "arxiv": "2612.17206",
+      "doi": "",
+      "date": "2026-12-10",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "curated"
+      ],
+      "status": "excluded",
+      "reason": "重叠窗口，延续原审计。主要评估交通驾驶或飞行导航，本轮以机器人操作为主。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Real-Time VLAs with World Model Foresight",
+      "arxiv": "2612.17132",
+      "doi": "",
+      "date": "2026-12-10",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。世界模型、效率（Meta-World、实机相关）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Diagnose Before You Distill: Few-Step World-Action Models Without Training",
+      "arxiv": "2612.17052",
+      "doi": "",
+      "date": "2026-12-10",
+      "sourceIds": [
+        "atom",
+        "atomextra"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。在压缩前诊断视频条件与动作采样错配。复现时要区分修正推理配置和蒸馏本身各节省了多少延迟。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "DoS-VLA: Distilling Optimized Safety Policies into Vision-Language-Action Models",
+      "arxiv": "2612.17024",
+      "doi": "",
+      "date": "2026-12-10",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "openalex",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。强化与纠错、三维与空间。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "MiDiVLA: Pretraining Vision-Language-Action Models with Multi-Scale Decoupled Latent Actions from Internet Videos",
+      "arxiv": "2612.16918",
+      "doi": "",
+      "date": "2026-12-10",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "openalex",
+        "curated"
+      ],
+      "status": "duplicate",
+      "reason": "已在文献库，沿用已有编号。",
+      "paperId": null,
+      "duplicateOf": "p167"
+    },
+    {
+      "title": "CodeScaff: From Agent-Written Programs to Zero-Shot Mobile Bimanual Visuomotor Policies",
+      "arxiv": "2612.16912",
+      "doi": "",
+      "date": "2026-12-10",
+      "sourceIds": [
+        "atom"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。灵巧与双臂、强化与纠错（实机相关、定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Learn, Then Edit: LLM-Agent Weight-Space Programming for Continual VLA Learning",
+      "arxiv": "2612.16706",
+      "doi": "",
+      "date": "2026-12-10",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。具身相关性待辨（LIBERO-PRO、LIBERO、定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "PhAIL: Real-Robot Policy Benchmarking from First Principles",
+      "arxiv": "2612.16633",
+      "doi": "",
+      "date": "2026-12-10",
+      "sourceIds": [
+        "atom",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。评测、世界模型（DROID、实机相关、定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "FocalRoute: Where to Focus, What to Preserve for Visual Token Compression in Vision-Language-Action Models",
+      "arxiv": "2612.16444",
+      "doi": "",
+      "date": "2026-12-10",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "openalex",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。效率、规划与代理（LIBERO、定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "SAVER: Leveraging Successful Demonstrations for Anomaly Diagnosis and Factor-Guided VLA Execution Recovery",
+      "arxiv": "2612.16278",
+      "doi": "",
+      "date": "2026-12-10",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。用成功示范作在线诊断和恢复参照。除整项完成率，还需看误判正常动作后触发恢复的比例以及新增执行预算。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "GeoAlign-WAM: A 4D World Action Model for Generalizable and Robust Robot Manipulation Using Video Foundation Prior",
+      "arxiv": "2612.16256",
+      "doi": "",
+      "date": "2026-12-10",
+      "sourceIds": [
+        "atom",
+        "atomextra"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。把像素对齐点图变换到基座系，遮挡与视觉扰动实验可以分离空间参照的作用。迁移要复核外参误差和输入可用性。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Visual State-Attention Stagnation for Detecting and Escaping VLA Failures",
+      "arxiv": "2612.16143",
+      "doi": "",
+      "date": "2026-12-10",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。强化与纠错、鲁棒性（实机相关）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "How Far Next: Interaction-Guided Adaptive Action Chunking for Vision-Language-Action Policies",
+      "arxiv": "2612.16123",
+      "doi": "",
+      "date": "2026-12-10",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "openalex",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。动作建模、跨本体与数据（实机相关）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Showing Its Hand: Gradient Inversion Attacks Against Vision-Language-Action Models",
+      "arxiv": "2612.15873",
+      "doi": "",
+      "date": "2026-12-09",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "openalex"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。跨本体与数据、强化与纠错（诊断或对照）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Steer-S1: Scaling World-Action Models via Steerability Pretraining",
+      "arxiv": "2612.15277",
+      "doi": "",
+      "date": "2026-12-09",
+      "sourceIds": [
+        "atom",
+        "atomextra"
+      ],
+      "status": "duplicate",
+      "reason": "已在文献库，沿用已有编号。",
+      "paperId": null,
+      "duplicateOf": "p181"
+    },
+    {
+      "title": "GeoAuto: Output-Level Geometry Supervision for Driving VLAs",
+      "arxiv": "2612.15210",
+      "doi": "",
+      "date": "2026-12-09",
+      "sourceIds": [
+        "atom",
+        "atomextra"
+      ],
+      "status": "excluded",
+      "reason": "重叠窗口，延续原审计。主要评估交通驾驶或飞行导航，本轮以机器人操作为主。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Atom-0.5: Continual Pretraining of World Action Models from Human Egocentric and Robot Data",
+      "arxiv": "2612.15177",
+      "doi": "",
+      "date": "2026-12-09",
+      "sourceIds": [
+        "atom",
+        "atomextra"
+      ],
+      "status": "duplicate",
+      "reason": "已在文献库，沿用已有编号。",
+      "paperId": null,
+      "duplicateOf": "p207"
+    },
+    {
+      "title": "RoboLive: Real-Time Robot Manipulation with Vision Language Models through Latent Grounding",
+      "arxiv": "2612.15093",
+      "doi": "",
+      "date": "2026-12-09",
+      "sourceIds": [
+        "atom"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。效率、三维与空间（LIBERO-PRO、LIBERO、实机相关）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Lend Me Your Hands: Exploring Egocentric-Only Pretraining of World Action Models",
+      "arxiv": "2612.15069",
+      "doi": "",
+      "date": "2026-12-09",
+      "sourceIds": [
+        "atom",
+        "atomextra"
+      ],
+      "status": "duplicate",
+      "reason": "已在文献库，沿用已有编号。",
+      "paperId": null,
+      "duplicateOf": "p208"
+    },
+    {
+      "title": "DAGR-WAM: Delayed Action-Gradient Release for World Action Models",
+      "arxiv": "2612.14879",
+      "doi": "",
+      "date": "2026-12-09",
+      "sourceIds": [
+        "atom",
+        "atomextra"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。世界模型、鲁棒性（LIBERO-Plus、LIBERO、诊断或对照）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "FairACT: Evaluating Demographic Fairness in Vision-Language-Action Models",
+      "arxiv": "2612.14847",
+      "doi": "",
+      "date": "2026-12-09",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "openalex"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。评测、跨本体与数据（实机相关、开放资源线索）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "PAD-WAM: Predict As Needed in World Action Model",
+      "arxiv": "2612.14844",
+      "doi": "",
+      "date": "2026-12-09",
+      "sourceIds": [
+        "atom",
+        "atomextra"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。学习何时启用未来预测，允许直接执行动作。用预测调用比例与实测延迟对照，避免把跳过次数直接解释为加速比。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "FlashVLA: Wiener-Gated Asynchronous Event-VLA for High-Speed, Extreme Low-Light, and 3D Dynamic Manipulation",
+      "arxiv": "2612.14717",
+      "doi": "",
+      "date": "2026-12-09",
+      "sourceIds": [
+        "atom",
+        "atomextra"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。三维与空间、效率（定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "RoboEscape: A Physical Escape-Room Benchmark for Diagnosing Dual-System VLAs",
+      "arxiv": "2612.14646",
+      "doi": "",
+      "date": "2026-12-09",
+      "sourceIds": [
+        "atom",
+        "atomextra"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。评测、强化与纠错（定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "GeoAct: Explicit Geometric Action Decoding for Vision-Language-Action Models",
+      "arxiv": "2612.14599",
+      "doi": "",
+      "date": "2026-12-09",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "openalex"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。三维与空间、评测（实机相关）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "ViewLA: Recovering Frozen VLA Performance through Active Camera Control",
+      "arxiv": "2612.14488",
+      "doi": "",
+      "date": "2026-12-09",
+      "sourceIds": [
+        "atom",
+        "atomextra"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。鲁棒性、三维与空间（LIBERO、定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Large Language Models Can Edit Robot Policies in Weight Space",
+      "arxiv": "2612.14417",
+      "doi": "",
+      "date": "2026-12-09",
+      "sourceIds": [
+        "atom"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。效率、强化与纠错。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Physical-Action Distillation: Learning VLA Policies from Heterogeneous Black-Box Teachers",
+      "arxiv": "2612.14407",
+      "doi": "",
+      "date": "2026-12-09",
+      "sourceIds": [
+        "atom",
+        "atomextra"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。评测、动作建模（LIBERO、OpenVLA、定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "RoboMemo: Semantic-Guided Online Memory for Long-Horizon Vision-Language-Action Policies",
+      "arxiv": "2612.14388",
+      "doi": "",
+      "date": "2026-12-09",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "openalex"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。根据语义维护在线记忆，物体恒存与指代任务有直接干预。要检查记忆写入误差在长序列中是否累积。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Bind-and-Reconstruct Post-Training for VLA In-Context Learning",
+      "arxiv": "2612.14355",
+      "doi": "",
+      "date": "2026-12-09",
+      "sourceIds": [
+        "atom",
+        "atomextra"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。强化与纠错、跨本体与数据。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "RayWrist: Geometry-Guided Wrist-Token Completion for Frozen Vision-Language-Action Models",
+      "arxiv": "2612.14342",
+      "doi": "",
+      "date": "2026-12-09",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "openalex"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。冻结策略和视觉编码器，补全缺失的腕视角特征。训练时有完整视角监督，部署时仍有适配器成本。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Steering Frozen Vision-Language-Action Policies via Training-Free Instruction Write-Back",
+      "arxiv": "2612.14234",
+      "doi": "",
+      "date": "2026-12-09",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "openalex"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。具身相关性待辨（LIBERO、定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Gaia-VLA: A Geometric Spatial-Adaptive Vision-Language-Action Model",
+      "arxiv": "2612.14139",
+      "doi": "",
+      "date": "2026-12-09",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "openalex"
+      ],
+      "status": "duplicate",
+      "reason": "已在文献库，沿用已有编号。",
+      "paperId": null,
+      "duplicateOf": "p168"
+    },
+    {
+      "title": "GPS-VLA: Grounded Perceptual and Symbolic Memory for Vision-Language-Action Models",
+      "arxiv": "2612.14078",
+      "doi": "",
+      "date": "2026-12-08",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "openalex"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。记忆与长程、跨本体与数据（实机相关）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Asking Only When Necessary: Selective Human Intervention for Lab-Protocol-Aware VLA Adaptation",
+      "arxiv": "2612.14004",
+      "doi": "",
+      "date": "2026-12-08",
+      "sourceIds": [
+        "atom",
+        "atomextra"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。强化与纠错、记忆与长程（定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "HARP: Hindsight Reflection Autonomously Improves Robot Policies",
+      "arxiv": "2612.13865",
+      "doi": "",
+      "date": "2026-12-08",
+      "sourceIds": [
+        "atom"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。鲁棒性、效率（实机相关、定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Controlling Robot Behavior at Inference Time: Weights-based SAE Steering in Vision Language Action Models",
+      "arxiv": "2612.13645",
+      "doi": "",
+      "date": "2026-12-08",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "openalex"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。用稀疏自编码特征调节行为速度。语言副词与内部干预不一定对应同等幅度，需同时核查成功率和真实运动时间。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Ranking Is Not Deciding: Anytime Regret Guarantees for Robot Policy Deployment",
+      "arxiv": "2612.13815",
+      "doi": "",
+      "date": "2026-12-08",
+      "sourceIds": [
+        "atom"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。强化与纠错、评测（实机相关）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "C-WARP: Confidence-Aware World-Action-Reward Prediction for Long-Range Visual Servoing on Nonholonomic Robots",
+      "arxiv": "2612.13812",
+      "doi": "",
+      "date": "2026-12-08",
+      "sourceIds": [
+        "atom",
+        "atomextra"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。世界模型、强化与纠错（定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "VLA-HIL: Hardware-Aware Closed-Loop Evaluation of VLA Policies on Embedded Platforms",
+      "arxiv": "2612.13613",
+      "doi": "",
+      "date": "2026-12-08",
+      "sourceIds": [
+        "atom",
+        "atomextra"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。评测、效率（开放资源线索）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "VAGA: Towards Scalable Subtask Supervision for Robot Foundation Models",
+      "arxiv": "2612.13611",
+      "doi": "",
+      "date": "2026-12-08",
+      "sourceIds": [
+        "atom"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。世界模型、规划与代理。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Touch in the Loop: Hierarchical Visuo-Tactile World Action Models for Contact-Rich Manipulation",
+      "arxiv": "2612.13532",
+      "doi": "",
+      "date": "2026-12-08",
+      "sourceIds": [
+        "atom",
+        "atomextra"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。世界模型、触觉与接触（实机相关）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Contact-Informed Visuomotor Interface: Learning Force-Vision Fusion in Image Space for Contact-Rich Manipulation",
+      "arxiv": "2612.13510",
+      "doi": "",
+      "date": "2026-12-08",
+      "sourceIds": [
+        "atom"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。触觉与接触、动作建模（LIBERO、实机相关、定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "CoEvoDAgger: A Self-Improving Agentic DAgger Framework for Robot Manipulation",
+      "arxiv": "2612.13474",
+      "doi": "",
+      "date": "2026-12-08",
+      "sourceIds": [
+        "atom"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。规划与代理、鲁棒性（RoboCasa365、实机相关）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "LeapBot-CE: Learning Cloud-Edge Interfaces for Asynchronous World Action Models",
+      "arxiv": "2612.13438",
+      "doi": "",
+      "date": "2026-12-08",
+      "sourceIds": [
+        "atom",
+        "atomextra"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。将云端推理与本地动作适配分开，在多个延迟档位测退化。相对同步成绩的保留比例不能直接作为任务成功率。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Beyond the Executed Prefix: Risk-Aware Full-Chunk Optimization for Robotic Manipulation",
+      "arxiv": "2612.13380",
+      "doi": "",
+      "date": "2026-12-08",
+      "sourceIds": [
+        "atom"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。利用动作段尚未执行的后缀预判碰撞，关注无接触完成率。保守停止也能少碰撞，需和正常完成率共同衡量。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "What Do Continual World Action Models Actually Forget?",
+      "arxiv": "2612.13298",
+      "doi": "",
+      "date": "2026-12-08",
+      "sourceIds": [
+        "atom",
+        "atomextra"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。世界模型（LIBERO、定量报告、诊断或对照）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Knowing Where It Matters: Branching Off Demonstrations for On-Policy and Corrective Preferences in VLA Post-Training",
+      "arxiv": "2612.13296",
+      "doi": "",
+      "date": "2026-12-08",
+      "sourceIds": [
+        "atom",
+        "atomextra"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。强化与纠错、评测（实机相关）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "PhysGuide: Steering Robotic Actions through Active Physical Perception",
+      "arxiv": "2612.13239",
+      "doi": "",
+      "date": "2026-12-08",
+      "sourceIds": [
+        "atom"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。先进行受控视觉触觉探索再操作，针对外观相似却物理属性不同的物体。探测动作对环境的改变也是策略成本。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "GraphGit: A Robotic Manipulation System with Scene-Graph Memory and Checkable World Modeling",
+      "arxiv": "2612.13192",
+      "doi": "",
+      "date": "2026-12-08",
+      "sourceIds": [
+        "atom"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。记忆与长程、世界模型。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "vla-hip: Real-Time Vision-Language-Action Inference on an AMD APU with HIP Kernels and Reference-Gated Numerics",
+      "arxiv": "2612.13120",
+      "doi": "",
+      "date": "2026-12-08",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "openalex"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。效率、世界模型（定量报告、开放资源线索、诊断或对照）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "AeroWAM: Progress-Aware World Action Model for Long-Horizon Aerial Vision-Language Navigation",
+      "arxiv": "2612.12981",
+      "doi": "",
+      "date": "2026-12-08",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "openalex"
+      ],
+      "status": "excluded",
+      "reason": "重叠窗口，延续原审计。飞行、导航或移动控制为主，本批以有操作任务证据的机器人策略为主。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Structured Experience Distillation for VLA Self-Improvement",
+      "arxiv": "2612.12927",
+      "doi": "",
+      "date": "2026-12-08",
+      "sourceIds": [
+        "atom",
+        "atomextra"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。把多轮搜索经验重组为小模型监督，给出交互成本。EB-Habitat 的高层决策得分对连续机械臂操作只提供间接证据。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "PreFlight: Agent Review and Inference-Time Guidance for Frozen Vision-Language-Action Policies",
+      "arxiv": "2612.12919",
+      "doi": "",
+      "date": "2026-12-08",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "openalex"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。在执行前让代理审查候选动作，再决定是否重采样。分支时刻影响恢复概率，比较应匹配初态和每轮允许尝试次数。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Embodied Veto for Vision-Language-Action Policies: Training-Free Runtime Subtask Selection via Low-Level Trajectory Previews",
+      "arxiv": "2612.12911",
+      "doi": "",
+      "date": "2026-12-08",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "openalex"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。规划与代理、评测（LIBERO、CALVIN）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "RoboAct-WorldVLA: Reinforcing Action Generation with a Latent Action-Understanding World Model",
+      "arxiv": "2612.12818",
+      "doi": "",
+      "date": "2026-12-08",
+      "sourceIds": [
+        "atom"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。用理解动作的世界模型筛选候选，跨多个操作环境验证。候选数增加本身会改善搜索，应在相同时限下比较。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "RAEM: Retrieval-Aware Episodic Memory with Hindsight Credit Assignment for Long-Horizon Robotic Manipulation",
+      "arxiv": "2612.12668",
+      "doi": "",
+      "date": "2026-12-08",
+      "sourceIds": [
+        "atom"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。记忆与长程、强化与纠错（RoboMemArena、定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "DuoWAM: Dual-Level Predictive Representation Learning for Robot Manipulation",
+      "arxiv": "2612.12636",
+      "doi": "",
+      "date": "2026-12-08",
+      "sourceIds": [
+        "atom"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。同时监督单样本内的变化和样本间关系。分项扰动表现可以帮助判断收益来自背景不变性还是对机器人状态的敏感性。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Observation-Guided Coordination of Geometry and Local VLA Policies for Long-Horizon Manipulation",
+      "arxiv": "2612.12633",
+      "doi": "",
+      "date": "2026-12-08",
+      "sourceIds": [
+        "atom",
+        "atomextra"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。记忆与长程、三维与空间（RoboCasa、定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Bridging the Near-Field Blind Spot: Phase-Selective Geometric Guidance for Dexterous VLAs",
+      "arxiv": "2612.12606",
+      "doi": "",
+      "date": "2026-12-08",
+      "sourceIds": [
+        "atom",
+        "atomextra"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。腕部距离传感器在自遮挡下按操作阶段启用。三块堆叠是真机初步证据，要分开计量新增传感器与门控的价值。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Task-Level Compute Energy of Asynchronous VLA Execution: A Preregistered Real-Robot Study",
+      "arxiv": "2612.12567",
+      "doi": "",
+      "date": "2026-12-08",
+      "sourceIds": [
+        "atom",
+        "atomextra"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。动作建模（实机相关、定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "HanToken: Compact Visuomotor Policies for Bimanual Dexterous Imitation",
+      "arxiv": "2612.12561",
+      "doi": "",
+      "date": "2026-12-08",
+      "sourceIds": [
+        "atom"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。灵巧与双臂、跨本体与数据（Bench2Dex、实机相关）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Exploring Visual Representations for World-Action Models",
+      "arxiv": "2612.12528",
+      "doi": "",
+      "date": "2026-12-08",
+      "sourceIds": [
+        "atom",
+        "atomextra"
+      ],
+      "status": "duplicate",
+      "reason": "已在文献库，沿用已有编号。",
+      "paperId": null,
+      "duplicateOf": "p177"
+    },
+    {
+      "title": "ProxyPilot: Render-Aware Physical Adversarial Patches for Robot Policies",
+      "arxiv": "2612.12375",
+      "doi": "",
+      "date": "2026-12-08",
+      "sourceIds": [
+        "atom"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。世界模型、三维与空间（实机相关）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Never Stop Learning: Test-Time Reinforcement Learning for Vision-Language-Action Models",
+      "arxiv": "2612.12304",
+      "doi": "",
+      "date": "2026-12-08",
+      "sourceIds": [
+        "atom",
+        "atomextra",
+        "openalex"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。强化与纠错、跨本体与数据（RoboCasa、SimplerEnv）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Safety-Aware Diffusion Policies via Denoising-Time CBF Filtering for Robotic Manipulation",
+      "arxiv": "2612.12245",
+      "doi": "",
+      "date": "2026-12-08",
+      "sourceIds": [
+        "atom"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。跨本体与数据、动作建模（RoboMimic、定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Self-Evolving Agentic Verification of Driving VLAs via Action-Level Prior Corrections",
+      "arxiv": "2612.41273",
+      "doi": "",
+      "date": "2026-12-24",
+      "sourceIds": [
+        "atomextra"
+      ],
+      "status": "excluded",
+      "reason": "自动驾驶场景，未纳入本次机器人操作评测。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "LitchiCore: A Task-Oriented Physics Engine for Real-to-Sim-to-Real Robot Learning",
+      "arxiv": "2612.40699",
+      "doi": "",
+      "date": "2026-12-24",
+      "sourceIds": [
+        "atomextra"
+      ],
+      "status": "deferred",
+      "reason": "数据、传感器或仿真基础设施，需区分资产规模与下游操作增益。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Intuit-WAM: An Intuition-First World Action Model That Predicts Only What Its Memory Lacks",
+      "arxiv": "2612.39582",
+      "doi": "",
+      "date": "2026-12-23",
+      "sourceIds": [
+        "atomextra"
+      ],
+      "status": "deferred",
+      "reason": "世界模型或中间表征监督，需核动作条件、测试时额外计算和受控对比。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "PrintTac: Reproducible Tactile Fingertips for Scalable Robot Learning",
+      "arxiv": "2612.39576",
+      "doi": "",
+      "date": "2026-12-23",
+      "sourceIds": [
+        "atomextra"
+      ],
+      "status": "deferred",
+      "reason": "数据、传感器或仿真基础设施，需区分资产规模与下游操作增益。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Learning to Dynamically Ground Human Demonstrations for In-Context Robot Learning",
+      "arxiv": "2612.39232",
+      "doi": "",
+      "date": "2026-12-23",
+      "sourceIds": [
+        "atomextra"
+      ],
+      "status": "deferred",
+      "reason": "动作学习、适配或后训练，需核训练数据可得性及部署时使用的额外信息。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "ReTranDrive: A Reinforced Transition-Aware Framework for Vision-Language-Action Autonomous Driving",
+      "arxiv": "2612.38559",
+      "doi": "",
+      "date": "2026-12-23",
+      "sourceIds": [
+        "atomextra",
+        "openalex"
+      ],
+      "status": "excluded",
+      "reason": "自动驾驶场景，未纳入本次机器人操作评测。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Human-Inspired Perception Memory for Service Robots: Learning Places and Exit Views from a Single Guided Tour",
+      "arxiv": "2612.37427",
+      "doi": "",
+      "date": "2026-12-22",
+      "sourceIds": [
+        "atomextra"
+      ],
+      "status": "excluded",
+      "reason": "场景定位、无人机或导航任务，超出本次操作策略范围。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "CoRe-WAM: Condition-Aligned Distillation and Recurrent Action Refinement for Efficient World-Action Models",
+      "arxiv": "2612.36925",
+      "doi": "",
+      "date": "2026-12-22",
+      "sourceIds": [
+        "atomextra"
+      ],
+      "status": "deferred",
+      "reason": "世界模型或中间表征监督，需核动作条件、测试时额外计算和受控对比。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Knowing Is Not Doing: Reducing the Knowing-Doing Gap of Driving VLAs with Attention-Guided Distillation",
+      "arxiv": "2612.36909",
+      "doi": "",
+      "date": "2026-12-22",
+      "sourceIds": [
+        "atomextra"
+      ],
+      "status": "excluded",
+      "reason": "自动驾驶场景，未纳入本次机器人操作评测。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "WhereMoves: Informative and Efficient Point Trajectory WAMs by Anticipating Where Motion Will Occur",
+      "arxiv": "2612.36837",
+      "doi": "",
+      "date": "2026-12-22",
+      "sourceIds": [
+        "atomextra"
+      ],
+      "status": "deferred",
+      "reason": "世界模型或中间表征监督，需核动作条件、测试时额外计算和受控对比。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "CHIRP: Action-Stream Watermarking for Vision-Language-Action Policy Provenance",
+      "arxiv": "2612.36473",
+      "doi": "",
+      "date": "2026-12-22",
+      "sourceIds": [
+        "atomextra",
+        "openalex"
+      ],
+      "status": "deferred",
+      "reason": "评估或诊断方向，需核指标定义、负对照及其与闭环表现的联系。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Same Rankings, Different Learning Outcomes: Evaluating Visual Rewards for Robot Learning",
+      "arxiv": "2612.36350",
+      "doi": "",
+      "date": "2026-12-22",
+      "sourceIds": [
+        "atomextra"
+      ],
+      "status": "deferred",
+      "reason": "评估或诊断方向，需核指标定义、负对照及其与闭环表现的联系。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Observing and Steering Affordance in VLA Hidden States for Spatial Robustness",
+      "arxiv": "2612.35018",
+      "doi": "",
+      "date": "2026-12-21",
+      "sourceIds": [
+        "atomextra"
+      ],
+      "status": "deferred",
+      "reason": "几何或视觉泛化，需核观测条件、跨视角与新物体划分。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Lagrange: Topology-Aware Compilation and Adaptive Contact-Pool Isolation for Heterogeneous GPU Robot Learning",
+      "arxiv": "2612.33284",
+      "doi": "",
+      "date": "2026-12-20",
+      "sourceIds": [
+        "atomextra"
+      ],
+      "status": "deferred",
+      "reason": "数据、传感器或仿真基础设施，需区分资产规模与下游操作增益。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "TARGET-VLA: Mask-Guided Visual Retrieval for Robotic Manipulation",
+      "arxiv": "2612.32937",
+      "doi": "",
+      "date": "2026-12-20",
+      "sourceIds": [
+        "atomextra"
+      ],
+      "status": "deferred",
+      "reason": "几何或视觉泛化，需核观测条件、跨视角与新物体划分。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "SlotWorld: A Fast Object-Centric World Model for Robot Learning",
+      "arxiv": "2612.32619",
+      "doi": "",
+      "date": "2026-12-19",
+      "sourceIds": [
+        "atomextra"
+      ],
+      "status": "deferred",
+      "reason": "世界模型或中间表征监督，需核动作条件、测试时额外计算和受控对比。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "MiroHOI: From Multi-View Human-Object Interaction to Cross-Embodiment Robot Learning",
+      "arxiv": "2612.32280",
+      "doi": "",
+      "date": "2026-12-19",
+      "sourceIds": [
+        "atomextra",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。跨本体与数据、三维与空间（实机相关）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Does Reasoning Autonomously Drive? Enforcing Reasoning In VLAs with REnF",
+      "arxiv": "2612.31971",
+      "doi": "",
+      "date": "2026-12-19",
+      "sourceIds": [
+        "atomextra"
+      ],
+      "status": "excluded",
+      "reason": "自动驾驶场景，未纳入本次机器人操作评测。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Preserving Plasticity in Continual Robot Learning from Pixels with Stiefel-Constrained Optimization",
+      "arxiv": "2612.31800",
+      "doi": "",
+      "date": "2026-12-19",
+      "sourceIds": [
+        "atomextra"
+      ],
+      "status": "deferred",
+      "reason": "动作学习、适配或后训练，需核训练数据可得性及部署时使用的额外信息。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Understanding Learnable Structure in Robot Learning with Epiplexity",
+      "arxiv": "2612.31631",
+      "doi": "",
+      "date": "2026-12-18",
+      "sourceIds": [
+        "atomextra"
+      ],
+      "status": "deferred",
+      "reason": "动作学习、适配或后训练，需核训练数据可得性及部署时使用的额外信息。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Can Action-Free Vision Mislead World-Action Models?",
+      "arxiv": "2612.30659",
+      "doi": "",
+      "date": "2026-12-18",
+      "sourceIds": [
+        "atomextra"
+      ],
+      "status": "deferred",
+      "reason": "世界模型或中间表征监督，需核动作条件、测试时额外计算和受控对比。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "R$^2$-VLA: From Post-training to Representation Repair for Driving VLAs",
+      "arxiv": "2612.30211",
+      "doi": "",
+      "date": "2026-12-18",
+      "sourceIds": [
+        "atomextra"
+      ],
+      "status": "excluded",
+      "reason": "重叠窗口，延续原审计。主要评估交通驾驶或飞行导航，本轮以机器人操作为主。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "RoLT: Robot Learning with Text",
+      "arxiv": "2612.30082",
+      "doi": "",
+      "date": "2026-12-18",
+      "sourceIds": [
+        "atomextra",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。将动作学习纳入标准文本监督，提供不同模型规模的结果。文本表示的精度、输出长度和推理速度需并读。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Beyond Stage Isolation: Cross-Stage Encoder Reuse and I/O--Compute Orchestration for Open-Loop VLA RL Post-Training",
+      "arxiv": "2612.28239",
+      "doi": "",
+      "date": "2026-12-17",
+      "sourceIds": [
+        "atomextra"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。强化与纠错、效率（定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Dependency-guided Partitioning and Scheduling for Accelerating Vision-Language-Action Inference",
+      "arxiv": "2612.28082",
+      "doi": "",
+      "date": "2026-12-17",
+      "sourceIds": [
+        "atomextra",
+        "openalex"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。效率（LIBERO、DROID）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "The VLA Study at High Angular Resolution of Disc Substructures (V-SHARDS) II. Characterizing the dust content in the rings of GM Aur",
+      "arxiv": "2612.26862",
+      "doi": "",
+      "date": "2026-12-16",
+      "sourceIds": [
+        "atomextra"
+      ],
+      "status": "excluded",
+      "reason": "天文射电观测中的 VLA 缩写，与机器人策略无关。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "asFinger: Harnessing Parametric Design for Robot Learning with A Simple Finger",
+      "arxiv": "2612.26141",
+      "doi": "",
+      "date": "2026-12-16",
+      "sourceIds": [
+        "atomextra"
+      ],
+      "status": "deferred",
+      "reason": "数据、传感器或仿真基础设施，需区分资产规模与下游操作增益。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "SeamPrune: One Visual-Token Pruner for Any Driving VLA",
+      "arxiv": "2612.25979",
+      "doi": "",
+      "date": "2026-12-16",
+      "sourceIds": [
+        "atomextra"
+      ],
+      "status": "excluded",
+      "reason": "重叠窗口，延续原审计。主要评估交通驾驶或飞行导航，本轮以机器人操作为主。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "LaDrive: End-to-End Driving Can Be Simpler Than You Think with World-Action Models",
+      "arxiv": "2612.25437",
+      "doi": "",
+      "date": "2026-12-15",
+      "sourceIds": [
+        "atomextra"
+      ],
+      "status": "excluded",
+      "reason": "自动驾驶场景，未纳入本次机器人操作评测。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "HWM-0 Technical Report: Scaling Robot Learning through Unified World Modeling",
+      "arxiv": "2612.24933",
+      "doi": "",
+      "date": "2026-12-15",
+      "sourceIds": [
+        "atomextra"
+      ],
+      "status": "deferred",
+      "reason": "世界模型或中间表征监督，需核动作条件、测试时额外计算和受控对比。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "SurgForge: A Multi-Physics Simulation and Synthetic Data Platform for Surgical Robot Learning",
+      "arxiv": "2612.23756",
+      "doi": "",
+      "date": "2026-12-15",
+      "sourceIds": [
+        "atomextra"
+      ],
+      "status": "deferred",
+      "reason": "数据、传感器或仿真基础设施，需区分资产规模与下游操作增益。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Collective Robot Learning through Shared Motor Experience",
+      "arxiv": "2612.22644",
+      "doi": "",
+      "date": "2026-12-14",
+      "sourceIds": [
+        "atomextra",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。将语言和状态配对以利用部署过程收集的数据，跨骨干验证。异构设备间能否统一状态语义决定可扩展性。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "DriveRSI: Recursive Self-Improvement of World Action Models for End-to-end Autonomous Driving",
+      "arxiv": "2612.22613",
+      "doi": "",
+      "date": "2026-12-14",
+      "sourceIds": [
+        "atomextra"
+      ],
+      "status": "excluded",
+      "reason": "自动驾驶场景，未纳入本次机器人操作评测。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "CP-VLA: Coding Prior-Guided Visual Token Pruning for Efficient Vision-Language-Action Models",
+      "arxiv": "2612.22363",
+      "doi": "",
+      "date": "2026-12-14",
+      "sourceIds": [
+        "atomextra",
+        "openalex"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。效率、三维与空间（LIBERO、OpenVLA）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "GaLaDrive: An Efficient World-Action Model in Semantic Gaussian Latent Space",
+      "arxiv": "2612.22137",
+      "doi": "",
+      "date": "2026-12-14",
+      "sourceIds": [
+        "atomextra"
+      ],
+      "status": "excluded",
+      "reason": "自动驾驶场景，未纳入本次机器人操作评测。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "TATE: Teleoperation-Anchored Transformation of Egocentric Data for Robot Learning",
+      "arxiv": "2612.21340",
+      "doi": "",
+      "date": "2026-12-14",
+      "sourceIds": [
+        "atomextra"
+      ],
+      "status": "deferred",
+      "reason": "数据、传感器或仿真基础设施，需区分资产规模与下游操作增益。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Knowing When to Stop: Risk-Controlled Internal Stopping for Vision-Language-Action Policies",
+      "arxiv": "2612.19947",
+      "doi": "",
+      "date": "2026-12-12",
+      "sourceIds": [
+        "atomextra",
+        "openalex"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。冻结策略后复用隐状态判定何时停止，兼顾完成状态保持与用时。需要在新任务重新核查误停风险。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Fast Inference, Better Generalization: Region-Aware Supervision for World Action Models",
+      "arxiv": "2612.18449",
+      "doi": "",
+      "date": "2026-12-11",
+      "sourceIds": [
+        "atomextra"
+      ],
+      "status": "deferred",
+      "reason": "世界模型或中间表征监督，需核动作条件、测试时额外计算和受控对比。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "MCL-VLA: Multiple Choice Driving with Vision-Language-Action Models",
+      "arxiv": "2612.17896",
+      "doi": "",
+      "date": "2026-12-11",
+      "sourceIds": [
+        "atomextra",
+        "openalex"
+      ],
+      "status": "excluded",
+      "reason": "重叠窗口，延续原审计。主要评估交通驾驶或飞行导航，本轮以机器人操作为主。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Think Like Doctor Strange: Marginalizing over Imagined Futures in Latent World-Action Models",
+      "arxiv": "2612.16972",
+      "doi": "",
+      "date": "2026-12-10",
+      "sourceIds": [
+        "atomextra"
+      ],
+      "status": "deferred",
+      "reason": "世界模型或中间表征监督，需核动作条件、测试时额外计算和受控对比。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Asynchronous Sim-Real Co-training for On-Policy Robot Learning with Limited Real Hardware",
+      "arxiv": "2612.16584",
+      "doi": "",
+      "date": "2026-12-10",
+      "sourceIds": [
+        "atomextra"
+      ],
+      "status": "deferred",
+      "reason": "动作学习、适配或后训练，需核训练数据可得性及部署时使用的额外信息。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "ResWAM: Causal Tracing and Restoring of Action Errors in Adversarial World Action Models",
+      "arxiv": "2612.16481",
+      "doi": "",
+      "date": "2026-12-10",
+      "sourceIds": [
+        "atomextra"
+      ],
+      "status": "deferred",
+      "reason": "世界模型或中间表征监督，需核动作条件、测试时额外计算和受控对比。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "AssetWeave: Closing the Asset-to-Data Loop for Contact-Rich Robot Learning",
+      "arxiv": "2612.16464",
+      "doi": "",
+      "date": "2026-12-10",
+      "sourceIds": [
+        "atomextra"
+      ],
+      "status": "deferred",
+      "reason": "数据、传感器或仿真基础设施，需区分资产规模与下游操作增益。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "GeoRefiner: Geometry-Conditioned Plug-and-Play Action Refinement for Vision-Language-Action Models",
+      "arxiv": "2612.16438",
+      "doi": "",
+      "date": "2026-12-10",
+      "sourceIds": [
+        "atomextra",
+        "openalex"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。三维与空间、触觉与接触。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Live Imitation: Robot Learning in Minutes",
+      "arxiv": "2612.16126",
+      "doi": "",
+      "date": "2026-12-10",
+      "sourceIds": [
+        "atomextra"
+      ],
+      "status": "deferred",
+      "reason": "动作学习、适配或后训练，需核训练数据可得性及部署时使用的额外信息。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "FedVLA: Resource-Aware Sparse Attention for VLA Inference over Distributed Networks",
+      "arxiv": "2612.16070",
+      "doi": "",
+      "date": "2026-12-10",
+      "sourceIds": [
+        "atomextra"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。记忆与长程、效率（LIBERO、OpenVLA）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Edge-Expert VLA: Efficient Multi-View Integration for Vision-Language-Action Models",
+      "arxiv": "2612.15996",
+      "doi": "",
+      "date": "2026-12-10",
+      "sourceIds": [
+        "atomextra",
+        "openalex"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。效率、鲁棒性（RoboCasa）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Genius-Holo: Unified Robot Learning with Semantic World Prediction",
+      "arxiv": "2612.15208",
+      "doi": "",
+      "date": "2026-12-09",
+      "sourceIds": [
+        "atomextra"
+      ],
+      "status": "deferred",
+      "reason": "世界模型或中间表征监督，需核动作条件、测试时额外计算和受控对比。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Hybrid Episodic-Recurrent Memory-Augmented Vision-Language-Action Models for Long-Horizon Manipulation",
+      "arxiv": "2612.14495",
+      "doi": "",
+      "date": "2026-12-09",
+      "sourceIds": [
+        "atomextra",
+        "openalex"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。记忆与长程（RMBench）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "PhaseTex: Phase-Guided Multi-View Texture Attacks on Vision-Language-Action Models",
+      "arxiv": "2612.12638",
+      "doi": "",
+      "date": "2026-12-08",
+      "sourceIds": [
+        "atomextra",
+        "openalex"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。鲁棒性、强化与纠错（LIBERO、OpenVLA、定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "DriveMoT: A Mixture of Transformers with Plug-in Visual Experts for Driving World Action Modeling",
+      "arxiv": "2612.12541",
+      "doi": "",
+      "date": "2026-12-08",
+      "sourceIds": [
+        "atomextra"
+      ],
+      "status": "excluded",
+      "reason": "自动驾驶场景，未纳入本次机器人操作评测。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "VLA Determination of the SiO Maser Position and Imaging of Thermal SiO Emission toward IRAS 19312+1950",
+      "arxiv": "2612.12424",
+      "doi": "10.1088/1674-4527/aecbc8",
+      "date": "2026-12-08",
+      "sourceIds": [
+        "atomextra"
+      ],
+      "status": "excluded",
+      "reason": "天文射电观测中的 VLA 缩写，与机器人策略无关。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Uncertainty Quantification for Vision-Language-Action Models: A Survey",
+      "arxiv": "",
+      "doi": "10.31224/9061",
+      "date": "2026-12-12",
+      "sourceIds": [
+        "openalex"
+      ],
+      "status": "deferred",
+      "reason": "综述与领域框架，保留作专题入口，未计为新策略或独立评测。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Accelerating Vision–Language–Action Policies Through Predictive Action Compression",
+      "arxiv": "",
+      "doi": "10.3390/electronics0004699251",
+      "date": "2026-12-22",
+      "sourceIds": [
+        "openalex"
+      ],
+      "status": "deferred",
+      "reason": "索引命中，需核对预印本等价版本、评测任务与公开实现。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Intent-Trajectory Consistent Attention for Vision–Language–Action robotic manipulation",
+      "arxiv": "",
+      "doi": "10.1016/j.robot.2026.105892",
+      "date": "2026-12-13",
+      "sourceIds": [
+        "openalex"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。具身相关性待辨。未取到摘要，需核对出版页。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Hybrid Vision–Language–Action Navigation for UAVs in Reconstructed 3D Environments:",
+      "arxiv": "",
+      "doi": "10.5281/zenodo.25504436",
+      "date": "2026-12-21",
+      "sourceIds": [
+        "openalex"
+      ],
+      "status": "excluded",
+      "reason": "场景定位、无人机或导航任务，超出本次操作策略范围。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Humanoid-VLA: A Systematic Review of Vision-Language-Action Models for Humanoid Robots",
+      "arxiv": "",
+      "doi": "10.13140/rg.2.2.15305.17761",
+      "date": "2026-12-08",
+      "sourceIds": [
+        "openalex"
+      ],
+      "status": "deferred",
+      "reason": "综述与领域框架，保留作专题入口，未计为新策略或独立评测。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "World models for embodied AI: a comprehensive survey of Vision-Language-Action systems",
+      "arxiv": "",
+      "doi": "10.3389/frai.2026.1992762",
+      "date": "2026-12-21",
+      "sourceIds": [
+        "openalex"
+      ],
+      "status": "deferred",
+      "reason": "综述与领域框架，保留作专题入口，未计为新策略或独立评测。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "InterQuant: Interaction-Aware Full-Module Quantization of Vision–Language–Action Models",
+      "arxiv": "",
+      "doi": "10.3390/electronics0004783978",
+      "date": "2026-12-24",
+      "sourceIds": [
+        "openalex"
+      ],
+      "status": "deferred",
+      "reason": "索引命中，需核对预印本等价版本、评测任务与公开实现。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "WARP: Query-Based Geometric Attacks on 3D Vision-Language-Action Models",
+      "arxiv": "",
+      "doi": "10.1145/3862739.3863373",
+      "date": "2026-12-13",
+      "sourceIds": [
+        "openalex"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。三维与空间、评测（RLBench、定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Vision-Language-Action Models for Diverse Application Scenarios: A Survey of Input Modalities",
+      "arxiv": "",
+      "doi": "10.20944/preprints202612.0948.v1",
+      "date": "2026-12-09",
+      "sourceIds": [
+        "openalex"
+      ],
+      "status": "deferred",
+      "reason": "综述与领域框架，保留作专题入口，未计为新策略或独立评测。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Code and records for: Three Silent Measurement Failures in Vision-Language-Action Policy Evaluation",
+      "arxiv": "",
+      "doi": "10.5281/zenodo.25520429",
+      "date": "2026-12-22",
+      "sourceIds": [
+        "openalex"
+      ],
+      "status": "excluded",
+      "reason": "代码或配套数据的独立存档，保留为资源线索，不当作另一篇论文。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "HyDRA-Manip: Spatiotemporal Memory Retrieval for Vision–Language–Action Policies under Occlusion",
+      "arxiv": "",
+      "doi": "10.21203/rs.3.rs-12185467/v1",
+      "date": "2026-12-21",
+      "sourceIds": [
+        "openalex"
+      ],
+      "status": "deferred",
+      "reason": "索引命中，需核对预印本等价版本、评测任务与公开实现。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "World Modeling in Vision-Language-Action Systems: From Behavior Learning to Joint World-Action Modeling",
+      "arxiv": "",
+      "doi": "10.62678/ijics202612.10435",
+      "date": "2026-12-25",
+      "sourceIds": [
+        "openalex"
+      ],
+      "status": "deferred",
+      "reason": "综述与领域框架，保留作专题入口，未计为新策略或独立评测。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Escaping the instruction black hole of vision-language-action policies via optimal-transport wormholes",
+      "arxiv": "",
+      "doi": "10.21203/rs.3.rs-11669963/v1",
+      "date": "2026-12-25",
+      "sourceIds": [
+        "openalex"
+      ],
+      "status": "deferred",
+      "reason": "索引命中，需核对预印本等价版本、评测任务与公开实现。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Uniform Integrability of Retrieval-Weighted Gradient Sequences as a Sufficient Condition for Consistent Vision-Language-Action Adaptation",
+      "arxiv": "",
+      "doi": "10.13140/rg.2.2.35411.62248",
+      "date": "2026-12-09",
+      "sourceIds": [
+        "openalex"
+      ],
+      "status": "deferred",
+      "reason": "索引中的适配、优化与表征分析，待核公开正文、机器人操作证据及预印本版本。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Companion data for \"Vision-Language-Action Models: A Survey of Foundations, Architectures, Data, Efficiency, and Open Challenges\"",
+      "arxiv": "",
+      "doi": "10.5281/zenodo.25668853",
+      "date": "2026-12-26",
+      "sourceIds": [
+        "openalex"
+      ],
+      "status": "excluded",
+      "reason": "代码或配套数据的独立存档，保留为资源线索，不当作另一篇论文。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Jacobian Spectrum Analysis of Action Decoder Sensitivity for Input-Aware Adapter Gating in Vision-Language-Action Policy Adaptation",
+      "arxiv": "",
+      "doi": "10.13140/rg.2.2.13345.65126",
+      "date": "2026-12-08",
+      "sourceIds": [
+        "openalex"
+      ],
+      "status": "deferred",
+      "reason": "索引中的适配、优化与表征分析，待核公开正文、机器人操作证据及预印本版本。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Effective Rank Budgeting via Unlabeled Target Probing and Kernel Discrepancy Scoring in Vision-Language-Action Adaptation",
+      "arxiv": "",
+      "doi": "10.13140/rg.2.2.10940.48000",
+      "date": "2026-12-11",
+      "sourceIds": [
+        "openalex"
+      ],
+      "status": "deferred",
+      "reason": "索引中的适配、优化与表征分析，待核公开正文、机器人操作证据及预印本版本。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Modality-Resolved Perturbation Response Profiling for Non-Uniform Parameter-Efficient Tuning of Vision-Language-Action Transformers",
+      "arxiv": "",
+      "doi": "10.13140/rg.2.2.17153.29288",
+      "date": "2026-12-10",
+      "sourceIds": [
+        "openalex"
+      ],
+      "status": "deferred",
+      "reason": "索引中的适配、优化与表征分析，待核公开正文、机器人操作证据及预印本版本。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Birkhoff Ergodic Averages of Adapter Gradient Streams for Stationary-Phase Detection in Prolonged Vision-Language-Action Specialization",
+      "arxiv": "",
+      "doi": "10.13140/rg.2.2.20312.12807",
+      "date": "2026-12-09",
+      "sourceIds": [
+        "openalex"
+      ],
+      "status": "deferred",
+      "reason": "索引中的适配、优化与表征分析，待核公开正文、机器人操作证据及预印本版本。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Burn the Backbone, Program the Expert: A Hybrid Mask-ROM / SRAM Accelerator Study for Vision-Language-Action Models",
+      "arxiv": "",
+      "doi": "10.21203/rs.3.rs-12194881/v1",
+      "date": "2026-12-21",
+      "sourceIds": [
+        "openalex"
+      ],
+      "status": "deferred",
+      "reason": "索引命中，需核对预印本等价版本、评测任务与公开实现。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "What depth errors break view correction for frozen vision-language-action policies, and why: code and data",
+      "arxiv": "",
+      "doi": "10.5281/zenodo.24961824",
+      "date": "2026-12-08",
+      "sourceIds": [
+        "openalex"
+      ],
+      "status": "deferred",
+      "reason": "索引命中，需核对预印本等价版本、评测任务与公开实现。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "CARE-VLA: Simulation results, experimental configurations and analysis scripts for structurally pruned vision-language-action models",
+      "arxiv": "",
+      "doi": "10.5281/zenodo.25440106",
+      "date": "2026-12-20",
+      "sourceIds": [
+        "openalex"
+      ],
+      "status": "excluded",
+      "reason": "代码或配套数据的独立存档，保留为资源线索，不当作另一篇论文。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Relative Interior Feasibility of Adapter Polytopes Under Demonstration-Induced Affine Constraints for Certifiable Vision-Language-Action Narrowing",
+      "arxiv": "",
+      "doi": "10.13140/rg.2.2.15278.96323",
+      "date": "2026-12-09",
+      "sourceIds": [
+        "openalex"
+      ],
+      "status": "deferred",
+      "reason": "索引中的适配、优化与表征分析，待核公开正文、机器人操作证据及预印本版本。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Token-Level Entropy Profiling Across Modality Boundaries for Selective Adapter Activation in Vision-Language-Action Model Deployment",
+      "arxiv": "",
+      "doi": "10.13140/rg.2.2.21006.80964",
+      "date": "2026-12-11",
+      "sourceIds": [
+        "openalex"
+      ],
+      "status": "deferred",
+      "reason": "索引中的适配、优化与表征分析，待核公开正文、机器人操作证据及预印本版本。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Weight Alignment to the Null Space of Target Gradients Predicts Per-Region Fisher Deficit in Vision-Language-Action Backbones",
+      "arxiv": "",
+      "doi": "10.13140/rg.2.2.12826.27846",
+      "date": "2026-12-19",
+      "sourceIds": [
+        "openalex"
+      ],
+      "status": "deferred",
+      "reason": "索引中的适配、优化与表征分析，待核公开正文、机器人操作证据及预印本版本。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Hahn-Banach Extension of Demonstration-Conditioned Policy Functionals Beyond Observed Support for Extrapolative Vision-Language-Action Adaptation",
+      "arxiv": "",
+      "doi": "10.13140/rg.2.2.18634.40640",
+      "date": "2026-12-09",
+      "sourceIds": [
+        "openalex"
+      ],
+      "status": "deferred",
+      "reason": "索引中的适配、优化与表征分析，待核公开正文、机器人操作证据及预印本版本。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Borel-Cantelli Convergence Guarantees for Streaming Buffer Admission Under Stochastic Demonstration Arrivals in Vision-Language-Action Specialization",
+      "arxiv": "",
+      "doi": "10.13140/rg.2.2.27023.01443",
+      "date": "2026-12-09",
+      "sourceIds": [
+        "openalex"
+      ],
+      "status": "deferred",
+      "reason": "索引中的适配、优化与表征分析，待核公开正文、机器人操作证据及预印本版本。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "NeuroTomo-VLA: Representation Topology and Neural Tangent Kernel Alignment for Per-Region Rank Prescription in Vision-Language-Action Transformers",
+      "arxiv": "",
+      "doi": "10.13140/rg.2.2.34636.65922",
+      "date": "2026-12-19",
+      "sourceIds": [
+        "openalex"
+      ],
+      "status": "deferred",
+      "reason": "索引中的适配、优化与表征分析，待核公开正文、机器人操作证据及预印本版本。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Гібридна Edge-to-Cloud архітектура оркестрації та детермінованого безпечного управління автономними сільськогосподарськими роботами на основі моделей Vision-Language-Action",
+      "arxiv": "",
+      "doi": "10.36910/6775-2524-0560-2026-65-21",
+      "date": "2026-12-17",
+      "sourceIds": [
+        "openalex"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。具身相关性待辨（定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Singular Value Decay Rates of Per-Module Activation Matrices as Sample-Free Rank Oracles for Stratified LoRA in Vision-Language-Action Deployment",
+      "arxiv": "",
+      "doi": "10.13140/rg.2.2.27717.69601",
+      "date": "2026-12-11",
+      "sourceIds": [
+        "openalex"
+      ],
+      "status": "deferred",
+      "reason": "索引中的适配、优化与表征分析，待核公开正文、机器人操作证据及预印本版本。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Benchmarking vision-language models for surgical action anticipation",
+      "arxiv": "2612.24762",
+      "doi": "",
+      "date": "2026-12-15",
+      "sourceIds": [
+        "openalex"
+      ],
+      "status": "deferred",
+      "reason": "索引命中，需核对预印本等价版本、评测任务与公开实现。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "From Visual Priors to Actions: Vision-First Language-Conditioned Manipulation",
+      "arxiv": "2612.24082",
+      "doi": "",
+      "date": "2026-12-15",
+      "sourceIds": [
+        "openalex",
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。鲁棒性、跨本体与数据（LIBERO-Plus、LIBERO、RoboTwin、实机相关）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Angular Low-Frequency Modeling and Action Refinement for General Vision-and-Language Navigation",
+      "arxiv": "2612.34667",
+      "doi": "",
+      "date": "2026-12-21",
+      "sourceIds": [
+        "openalex"
+      ],
+      "status": "excluded",
+      "reason": "场景定位、无人机或导航任务，超出本次操作策略范围。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "EgoShift: Bounding the Action-Only Shortcut in Egocentric Spatial Updating for Vision-Language Models",
+      "arxiv": "2612.20218",
+      "doi": "",
+      "date": "2026-12-12",
+      "sourceIds": [
+        "openalex"
+      ],
+      "status": "deferred",
+      "reason": "索引命中，需核对预印本等价版本、评测任务与公开实现。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Measuring the Likelihood Contrast in Vision Language Models for Enhancing Fine-Grained Action Difference Recognition",
+      "arxiv": "",
+      "doi": "10.1145/3862739.3863245",
+      "date": "2026-12-13",
+      "sourceIds": [
+        "openalex"
+      ],
+      "status": "deferred",
+      "reason": "索引命中，需核对预印本等价版本、评测任务与公开实现。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Reactive Control for Discrete Action Vision-Language Navigation: Bridging CoT-VLN Planners and Safe Execution",
+      "arxiv": "2612.35640",
+      "doi": "",
+      "date": "2026-12-21",
+      "sourceIds": [
+        "openalex",
+        "curated"
+      ],
+      "status": "excluded",
+      "reason": "场景定位、无人机或导航任务，超出本次操作策略范围。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "PGN: Two-Stage Adaptation of OpenPangu-7B for Offline Next-Action Prediction in Vision-Language Navigation on Ascend NPUs",
+      "arxiv": "",
+      "doi": "10.3390/s26247835",
+      "date": "2026-12-11",
+      "sourceIds": [
+        "openalex"
+      ],
+      "status": "excluded",
+      "reason": "场景定位、无人机或导航任务，超出本次操作策略范围。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "PyRUA-Coder 1.0: Towards a Real-Time Open-World Robot-Use Agent",
+      "arxiv": "2612.17172",
+      "doi": "",
+      "date": "2026-12-10",
+      "sourceIds": [
+        "curated"
+      ],
+      "status": "duplicate",
+      "reason": "已在文献库，沿用已有编号。",
+      "paperId": null,
+      "duplicateOf": "p214"
+    },
+    {
+      "title": "REUSE: REgrasping for USE in Task-Conditioned In-Hand Manipulation",
+      "arxiv": "2612.16579",
+      "doi": "",
+      "date": "2026-12-10",
+      "sourceIds": [
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。强化与纠错、灵巧与双臂（定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Unified-RUA: Unifying Multimodal Reasoning and Continuous Trajectory Generation in a Robot-Use Agent",
+      "arxiv": "2612.16356",
+      "doi": "",
+      "date": "2026-12-10",
+      "sourceIds": [
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。规划与代理、鲁棒性（LIBERO、实机相关）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "STARFlow Policy: Learning Robot Actions with Normalizing Flows",
+      "arxiv": "2612.16334",
+      "doi": "",
+      "date": "2026-12-10",
+      "sourceIds": [
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。跨本体与数据、强化与纠错。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "From My Robot to Yours: Turning Local Experience into Transferable Robot Skills",
+      "arxiv": "2612.17072",
+      "doi": "",
+      "date": "2026-12-10",
+      "sourceIds": [
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。世界模型、鲁棒性（实机相关、定量报告、开放资源线索）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Brain-VPA: A Unified Eight-Part Cortico-Cerebellar Architecture for Multi-Rate Embodied Control",
+      "arxiv": "2612.16461",
+      "doi": "",
+      "date": "2026-12-10",
+      "sourceIds": [
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。规划与代理、评测。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "LabFixer: A Policy-Agnostic Execution Framework for Reliable Embodied Manipulation in Biomedical Laboratories",
+      "arxiv": "2612.16223",
+      "doi": "",
+      "date": "2026-12-10",
+      "sourceIds": [
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。强化与纠错、三维与空间（定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Spatially-Grounded Lifelong Memory for Safe Task Planning of Embodied Agents",
+      "arxiv": "2612.16165",
+      "doi": "",
+      "date": "2026-12-10",
+      "sourceIds": [
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。记忆与长程、三维与空间（实机相关）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Learning from Expert Takeovers: Adaptive Single-Stage Post-Training for Closed-Loop Autonomous Driving",
+      "arxiv": "2612.17955",
+      "doi": "",
+      "date": "2026-12-11",
+      "sourceIds": [
+        "curated"
+      ],
+      "status": "excluded",
+      "reason": "重叠窗口，延续原审计。主要评估交通驾驶或飞行导航，本轮以机器人操作为主。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "AtomHarness: Atomic-Level Harnessing for Efficient Agentic Robots",
+      "arxiv": "2612.22959",
+      "doi": "",
+      "date": "2026-12-14",
+      "sourceIds": [
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。在原子操作级分派解析控制和冻结策略，展示二者能力互补。要检查原语的人工设计成本和目标定位依赖。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Scaling Native Robot Control in Foundation Models from Pre-Training to Real-Time Deployment",
+      "arxiv": "2612.22941",
+      "doi": "",
+      "date": "2026-12-14",
+      "sourceIds": [
+        "curated"
+      ],
+      "status": "duplicate",
+      "reason": "已在文献库，沿用已有编号。",
+      "paperId": null,
+      "duplicateOf": "p179"
+    },
+    {
+      "title": "WindowWorld0: The Interface Between Video Prediction and Robot Control",
+      "arxiv": "2612.22650",
+      "doi": "",
+      "date": "2026-12-14",
+      "sourceIds": [
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。世界模型、记忆与长程（实机相关、定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "FRAME: Fact-Grounded Reasoning and Arbitration for Multiple Embodied Agents on Edge Devices",
+      "arxiv": "2612.22655",
+      "doi": "",
+      "date": "2026-12-14",
+      "sourceIds": [
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。规划与代理、记忆与长程（实机相关、定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Emerge-ICL: A Unified Interaction Context for Robot Use Agent System",
+      "arxiv": "2612.22199",
+      "doi": "",
+      "date": "2026-12-14",
+      "sourceIds": [
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。在上下文中并用参考例与自身历史指导短步纠偏。十项任务的进度均值很有启发，但不代表整套任务完成率。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Hierarchical Policy Learning for Dexterous Manipulation: Status and Future",
+      "arxiv": "2612.24999",
+      "doi": "",
+      "date": "2026-12-15",
+      "sourceIds": [
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。灵巧与双臂、世界模型。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Think, SteerACT, and Verify: Orchestrating Intent-Driven Robot Systems in Real Time",
+      "arxiv": "2612.24688",
+      "doi": "",
+      "date": "2026-12-15",
+      "sourceIds": [
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。效率、记忆与长程（LIBERO、实机相关、定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "CHIMERA: Compact Hybrid Intelligence for Precise Long-Horizon Robotic Assembly",
+      "arxiv": "2612.24612",
+      "doi": "",
+      "date": "2026-12-15",
+      "sourceIds": [
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。记忆与长程、触觉与接触（定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Knowing Where to Go: Generalizing Mobile Manipulation to Unseen Environments from a Single Video",
+      "arxiv": "2612.24470",
+      "doi": "",
+      "date": "2026-12-15",
+      "sourceIds": [
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。鲁棒性、三维与空间（定量报告、诊断或对照）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Agent-Guided Ensemble Planning: nuReasoning Challenge 2026 1st Place Solution",
+      "arxiv": "2612.24279",
+      "doi": "",
+      "date": "2026-12-15",
+      "sourceIds": [
+        "curated"
+      ],
+      "status": "excluded",
+      "reason": "重叠窗口，延续原审计。主要评估交通驾驶或飞行导航，本轮以机器人操作为主。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Internalizing Sensorimotor Foresight Without Goal Images: Brain-Inspired Goal-Free Predictive JEPA Approaches Calibrated Visual Subgoal Ceilings",
+      "arxiv": "2612.24257",
+      "doi": "",
+      "date": "2026-12-15",
+      "sourceIds": [
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。效率、评测（RoboMemArena、定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "ARISE: Rehearsing Robot Actions with a Self-Evolving Stage-Structured Skill Tree",
+      "arxiv": "2612.24235",
+      "doi": "",
+      "date": "2026-12-15",
+      "sourceIds": [
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。执行前预演候选末端动作，移除三维查询后性能明显下降。要分别核算几何接口和反复试错的贡献。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Cosmos-Latent-Policy: Video Foundation Model is Action Policy Learner in Latent Space",
+      "arxiv": "2612.23913",
+      "doi": "",
+      "date": "2026-12-15",
+      "sourceIds": [
+        "curated"
+      ],
+      "status": "duplicate",
+      "reason": "已在文献库，沿用已有编号。",
+      "paperId": null,
+      "duplicateOf": "p175"
+    },
+    {
+      "title": "Where Does Cluttered Manipulation Stand? A Six-Paradigm SOTA Audit on FetchBench++",
+      "arxiv": "2612.25782",
+      "doi": "",
+      "date": "2026-12-16",
+      "sourceIds": [
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。三维与空间、规划与代理（定量报告、开放资源线索）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "SkillGEM: Agentic Skill Discovery through Action-Effect Mining - A Case Study on Real-World Robot Garment Manipulation",
+      "arxiv": "2612.25417",
+      "doi": "",
+      "date": "2026-12-15",
+      "sourceIds": [
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。规划与代理、记忆与长程（实机相关、定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Fast Monitor, Slow Agent: Learning Phase-Aware Monitors for Robot Code Policies via Dynamically Stratified GRPO",
+      "arxiv": "2612.26338",
+      "doi": "",
+      "date": "2026-12-16",
+      "sourceIds": [
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。记忆与长程、鲁棒性（定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Act to See: Evolving Articulated Memory for Vision-Language Manipulation",
+      "arxiv": "2612.27082",
+      "doi": "",
+      "date": "2026-12-16",
+      "sourceIds": [
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。记忆与长程、三维与空间（实机相关、诊断或对照）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Improving Generalist Policies via Contrastive Flow at Test-Time",
+      "arxiv": "2612.27445",
+      "doi": "",
+      "date": "2026-12-16",
+      "sourceIds": [
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。以测试时对比信号改善精细操作，提供相同尝试次数的真机比较。需区分局部高精度收益与整段任务成功。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "COOK-E: Beyond Solo Tasks, Towards Human-Robot Collaboration in Long-Horizon Kitchen Tasks",
+      "arxiv": "2612.27404",
+      "doi": "",
+      "date": "2026-12-16",
+      "sourceIds": [
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。记忆与长程、效率（实机相关）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "EgoCraft: A Recipe for Turning Human Experience into Robot Skills",
+      "arxiv": "2612.29351",
+      "doi": "",
+      "date": "2026-12-17",
+      "sourceIds": [
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。检验人类第一视角经验在不同示范数量下的迁移。单看少样本下游结果会漏计上游预训练数据成本。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "ForceLab: A Benchmark for Exploring Force Integration in Contact-Rich Manipulation",
+      "arxiv": "2612.28978",
+      "doi": "",
+      "date": "2026-12-17",
+      "sourceIds": [
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。触觉与接触、评测（定量报告、开放资源线索）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Native-RUA: Learning to Use Robots Beyond Action Policies",
+      "arxiv": "2612.28879",
+      "doi": "",
+      "date": "2026-12-17",
+      "sourceIds": [
+        "curated"
+      ],
+      "status": "duplicate",
+      "reason": "已在文献库，沿用已有编号。",
+      "paperId": null,
+      "duplicateOf": "p178"
+    },
+    {
+      "title": "GrimoDex: How Far Can Robot-Use Agents Reach in Cross-Embodiment Dexterous Manipulation?",
+      "arxiv": "2612.28344",
+      "doi": "",
+      "date": "2026-12-17",
+      "sourceIds": [
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。跨本体与数据、灵巧与双臂（Bench2Dex、定量报告、诊断或对照）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Closed-Loop Post-Training of Flow-Matching Policies for Autonomous Driving",
+      "arxiv": "2612.29249",
+      "doi": "",
+      "date": "2026-12-17",
+      "sourceIds": [
+        "curated"
+      ],
+      "status": "excluded",
+      "reason": "重叠窗口，延续原审计。主要评估交通驾驶或飞行导航，本轮以机器人操作为主。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "DirectAct: Action Experts Can Just Predict the Action Chunk without Denoising",
+      "arxiv": "2612.29037",
+      "doi": "",
+      "date": "2026-12-17",
+      "sourceIds": [
+        "curated"
+      ],
+      "status": "duplicate",
+      "reason": "已在文献库，沿用已有编号。",
+      "paperId": null,
+      "duplicateOf": "p162"
+    },
+    {
+      "title": "Lessons, Not Gradients: Experience-Driven Learning for Robotic Agents",
+      "arxiv": "2612.27860",
+      "doi": "",
+      "date": "2026-12-17",
+      "sourceIds": [
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。效率、强化与纠错（RoboDojo）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Canvas-VLN: From Future Plans to Execution-Grounded Memories for Vision-Language Navigation",
+      "arxiv": "2612.29957",
+      "doi": "",
+      "date": "2026-12-18",
+      "sourceIds": [
+        "curated"
+      ],
+      "status": "excluded",
+      "reason": "重叠窗口，延续原审计。飞行、导航或移动控制为主，本批以有操作任务证据的机器人策略为主。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Measuring the Model, Not the Drive: How Well Do Open-Loop Metrics Predict Closed-Loop Driving Robustness under Visual Degradations?",
+      "arxiv": "2612.29585",
+      "doi": "",
+      "date": "2026-12-17",
+      "sourceIds": [
+        "curated"
+      ],
+      "status": "excluded",
+      "reason": "重叠窗口，延续原审计。主要评估交通驾驶或飞行导航，本轮以机器人操作为主。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Refusal Does Not Reliably Generalize When Models Are Embodied",
+      "arxiv": "2612.31228",
+      "doi": "",
+      "date": "2026-12-18",
+      "sourceIds": [
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。鲁棒性、强化与纠错（实机相关、定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "The Teachable Robot: Tactile process memory and structure transfer expertise via a sense of success",
+      "arxiv": "2612.30564",
+      "doi": "",
+      "date": "2026-12-18",
+      "sourceIds": [
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "重叠窗口，延续原审计。记忆与长程、触觉与接触（定量报告）。保留专题线索，未完成全文与协议审核。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Harnessing Frontier Models for Closed-Loop Driving",
+      "arxiv": "2612.30158",
+      "doi": "",
+      "date": "2026-12-18",
+      "sourceIds": [
+        "curated"
+      ],
+      "status": "excluded",
+      "reason": "重叠窗口，延续原审计。主要评估交通驾驶或飞行导航，本轮以机器人操作为主。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "MXI-RoboICL: Geometry-Aware Embodied In-Context Learning",
+      "arxiv": "2612.31854",
+      "doi": "",
+      "date": "2026-12-19",
+      "sourceIds": [
+        "curated"
+      ],
+      "status": "duplicate",
+      "reason": "已在文献库，沿用已有编号。",
+      "paperId": null,
+      "duplicateOf": "p186"
+    },
+    {
+      "title": "PhiDrive: Learning to Drive with Physics-Inspired Risk Potentials",
+      "arxiv": "2612.32028",
+      "doi": "",
+      "date": "2026-12-19",
+      "sourceIds": [
+        "curated"
+      ],
+      "status": "excluded",
+      "reason": "重叠窗口，延续原审计。主要评估交通驾驶或飞行导航，本轮以机器人操作为主。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "DexWLA: Scaling Embodied Foundation Models for Agentic Dexterous Manipulation",
+      "arxiv": "2612.35449",
+      "doi": "",
+      "date": "2026-12-21",
+      "sourceIds": [
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "跨本体及智能体，需拆分规划与低层策略、核对任务成功定义。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "DR-JEPA: Dead Reckoning with JEPA World Models for Long-Horizon Manipulation under Unreliable Vision",
+      "arxiv": "2612.35193",
+      "doi": "",
+      "date": "2026-12-21",
+      "sourceIds": [
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "世界模型或中间表征监督，需核动作条件、测试时额外计算和受控对比。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "A Cross-Embodiment Agent for Humanoid Loco-Manipulation",
+      "arxiv": "2612.35138",
+      "doi": "",
+      "date": "2026-12-21",
+      "sourceIds": [
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "跨本体及智能体，需拆分规划与低层策略、核对任务成功定义。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Datum: A Simple yet Surprisingly Strong Baseline for Native Robot-Use Agents",
+      "arxiv": "2612.35146",
+      "doi": "",
+      "date": "2026-12-21",
+      "sourceIds": [
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "跨本体及智能体，需拆分规划与低层策略、核对任务成功定义。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "LiveRUA: Towards Real-Time, Physically Interactive Robot-Use Agents",
+      "arxiv": "2612.34811",
+      "doi": "",
+      "date": "2026-12-21",
+      "sourceIds": [
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "跨本体及智能体，需拆分规划与低层策略、核对任务成功定义。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Same Policy, Better View: Uncertainty-Guided Viewpoint Search for Manipulation Recovery",
+      "arxiv": "2612.34207",
+      "doi": "",
+      "date": "2026-12-21",
+      "sourceIds": [
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "几何或视觉泛化，需核观测条件、跨视角与新物体划分。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "WeaveMem: Scalable Streaming Memory with Interval Dynamics",
+      "arxiv": "2612.34096",
+      "doi": "",
+      "date": "2026-12-21",
+      "sourceIds": [
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "时序状态与记忆，需核历史信息窗口、任务依赖与独立测试集。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "CoMeBench: A Contract-Structured Benchmark for Memory-Dependent Humanoid Loco-Manipulation",
+      "arxiv": "2612.36576",
+      "doi": "",
+      "date": "2026-12-22",
+      "sourceIds": [
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "评估或诊断方向，需核指标定义、负对照及其与闭环表现的联系。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "HingeTrace: Learning Transferable 3D Motion Guidance for Articulated Object Manipulation",
+      "arxiv": "2612.36514",
+      "doi": "",
+      "date": "2026-12-22",
+      "sourceIds": [
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "几何或视觉泛化，需核观测条件、跨视角与新物体划分。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Raiden: Multi-Modal Data Collection and Digital-Twin Policy Evaluation for Bimanual YAMs",
+      "arxiv": "2612.36361",
+      "doi": "",
+      "date": "2026-12-22",
+      "sourceIds": [
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "数据、传感器或仿真基础设施，需区分资产规模与下游操作增益。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "ForceDuplex: Full-Duplex Force-Aware Robot Agents that Listen, Feel and Revise While Acting",
+      "arxiv": "2612.36391",
+      "doi": "",
+      "date": "2026-12-22",
+      "sourceIds": [
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "力触觉操作，需核传感器条件、接触任务与对照。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "HomeBody: A Humanoid That Explores, Remembers, and Acts on Its Own",
+      "arxiv": "2612.36163",
+      "doi": "",
+      "date": "2026-12-22",
+      "sourceIds": [
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "时序状态与记忆，需核历史信息窗口、任务依赖与独立测试集。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Scaling by Structure: The Champion Solution to the 2026 BEHAVIOR Challenge",
+      "arxiv": "2612.35965",
+      "doi": "",
+      "date": "2026-12-21",
+      "sourceIds": [
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "跨本体及智能体，需拆分规划与低层策略、核对任务成功定义。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Pace Your Tokens: Efficient Embodied Search in Open-world Indoor Scenes",
+      "arxiv": "2612.35894",
+      "doi": "",
+      "date": "2026-12-21",
+      "sourceIds": [
+        "curated"
+      ],
+      "status": "excluded",
+      "reason": "场景定位、无人机或导航任务，超出本次操作策略范围。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Scaling Reinforcement Learning in World Models for Generalist Embodied Agents",
+      "arxiv": "2612.35592",
+      "doi": "",
+      "date": "2026-12-21",
+      "sourceIds": [
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "跨本体及智能体，需拆分规划与低层策略、核对任务成功定义。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "PER: Learning Active Perception for Bimanual Manipulation via Role and Viewpoint Prediction",
+      "arxiv": "2612.37531",
+      "doi": "",
+      "date": "2026-12-22",
+      "sourceIds": [
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "几何或视觉泛化，需核观测条件、跨视角与新物体划分。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Speak, Plan, Switch: A Benchmark and Interactive Agent Harness for Acting on Evolving User Intent",
+      "arxiv": "2612.37610",
+      "doi": "",
+      "date": "2026-12-22",
+      "sourceIds": [
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "评估或诊断方向，需核指标定义、负对照及其与闭环表现的联系。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Parallelizing Flows for One-Pass Action Generation",
+      "arxiv": "2612.37079",
+      "doi": "",
+      "date": "2026-12-22",
+      "sourceIds": [
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "执行效率方向，需核端到端延迟、硬件、执行步数与成功率对照。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "DexGauge: Benchmarking Dexterous Manipulation Beyond Task Success",
+      "arxiv": "2612.38303",
+      "doi": "",
+      "date": "2026-12-23",
+      "sourceIds": [
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "评估或诊断方向，需核指标定义、负对照及其与闭环表现的联系。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Not Your Average Joe: Role-Guided Robot Acclimation at Deployment",
+      "arxiv": "2612.38641",
+      "doi": "",
+      "date": "2026-12-23",
+      "sourceIds": [
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "动作学习、适配或后训练，需核训练数据可得性及部署时使用的额外信息。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Code of Conduct: Code-Only Policies for Embodied Urban Navigation",
+      "arxiv": "2612.38342",
+      "doi": "",
+      "date": "2026-12-23",
+      "sourceIds": [
+        "curated"
+      ],
+      "status": "excluded",
+      "reason": "场景定位、无人机或导航任务，超出本次操作策略范围。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "ResetGuard: Preparing Context Resets Ahead of Demand in On-Device Streaming Vision-Language Navigation",
+      "arxiv": "2612.38133",
+      "doi": "",
+      "date": "2026-12-23",
+      "sourceIds": [
+        "curated"
+      ],
+      "status": "excluded",
+      "reason": "场景定位、无人机或导航任务，超出本次操作策略范围。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "Auriga-Atom: Hierarchical Composition of Deliberative Planners and Action Models for Bimanual Manipulation",
+      "arxiv": "2612.40608",
+      "doi": "",
+      "date": "2026-12-24",
+      "sourceIds": [
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "跨本体及智能体，需拆分规划与低层策略、核对任务成功定义。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "STARS*: Staged Agentic Robotic Disassembly System with a Self-Improving Frontier Model",
+      "arxiv": "2612.40330",
+      "doi": "",
+      "date": "2026-12-24",
+      "sourceIds": [
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "跨本体及智能体，需拆分规划与低层策略、核对任务成功定义。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "What Should We Collect Next? Budget-Aware Data Mixture Allocation for Policy Hill Climbing",
+      "arxiv": "2612.39999",
+      "doi": "",
+      "date": "2026-12-23",
+      "sourceIds": [
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "数据、传感器或仿真基础设施，需区分资产规模与下游操作增益。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for Robot-Use Agents",
+      "arxiv": "2612.41437",
+      "doi": "",
+      "date": "2026-12-24",
+      "sourceIds": [
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "跨本体及智能体，需拆分规划与低层策略、核对任务成功定义。",
+      "paperId": null,
+      "duplicateOf": null
+    },
+    {
+      "title": "$η_0$: On the Emergence of Robot Use Capabilities in Agentic Models",
+      "arxiv": "2612.40976",
+      "doi": "",
+      "date": "2026-12-24",
+      "sourceIds": [
+        "curated"
+      ],
+      "status": "deferred",
+      "reason": "跨本体及智能体，需拆分规划与低层策略、核对任务成功定义。",
+      "paperId": null,
+      "duplicateOf": null
+    }
+  ],
+  "counts": {
+    "total": 445,
+    "selected": 6,
+    "deferred": 364,
+    "excluded": 42,
+    "duplicate": 33,
+    "crossSource": 229
+  },
+  "status": "success",
+  "notes": "截至 12 月 27 日实际检索快照。按 arXiv、DOI、规范标题去重。索引有收录时滞，选择状态仅表示本轮通过全文与协议核验的论文。未归入新论文的线索按原审计或题目、摘要分类，不声称已阅读全文。"
+}

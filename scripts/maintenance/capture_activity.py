@@ -15,13 +15,22 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 REPO='https://github.com/invoidstar/VLA-Radar'
 def digest(v):return hashlib.sha256(json.dumps(v,ensure_ascii=False,sort_keys=True).encode()).hexdigest()[:20]
-def read_prior(root,base,path):
- r=subprocess.run(['git','show',base+':'+path],cwd=root,text=True,capture_output=True)
- if r.returncode:
-  known=subprocess.run(['git','cat-file','-e',base],cwd=root,capture_output=True)
-  if known.returncode:raise ValueError('Unknown base commit')
-  return None
- return json.loads(r.stdout)
+def prior_records(root,base):
+ # Compare to the exact baseline, including staged and untracked additions.
+ # Enumerate the baseline once instead of running git show for every record.
+ dirs=['catalog/papers','catalog/results']
+ paths=subprocess.run(['git','ls-tree','-r','--name-only','-z',base,'--',*dirs],
+                      cwd=root,check=True,capture_output=True).stdout.decode('utf-8').split('\0')
+ existing={p for p in paths if re.fullmatch(r'catalog/(?:papers/p|results/r-)[^/]+\.json',p)}
+ current={f.relative_to(root).as_posix() for d,pat in zip(dirs,['p*.json','r-*.json']) for f in (root/d).glob(pat)}
+ # Only load the old blobs for tracked files whose content may have changed.
+ changed=subprocess.run(['git','diff','--name-only','--no-renames','-z',base,'--',*dirs],
+                        cwd=root,check=True,capture_output=True).stdout.decode('utf-8').split('\0')
+ prior=dict.fromkeys(current-existing)
+ for path in sorted(current.intersection(existing,changed)):
+  r=subprocess.run(['git','show',base+':'+path],cwd=root,check=True,capture_output=True)
+  prior[path]=json.loads(r.stdout)
+ return prior
 def display(v):
  s=v if isinstance(v,str) else json.dumps(v,ensure_ascii=False,sort_keys=True)
  return s if len(s)<=900 else s[:900]+'… [摘录；完整记录见来源]'
@@ -51,17 +60,22 @@ def capture(root,base,at):
  when=datetime.fromisoformat(at.replace('Z','+00:00'))
  if when.tzinfo is None:raise ValueError('Activity timestamp must include timezone')
  subprocess.run(['git','cat-file','-e',base+'^{commit}'],cwd=root,check=True,capture_output=True)
- logpath=root/'catalog/activity.json';log=json.loads(logpath.read_text()) if logpath.exists() else {'schemaVersion':1,'events':[]}
+ prior=prior_records(root,base)
+ logpath=root/'catalog/activity.json';log=json.loads(logpath.read_text(encoding='utf-8')) if logpath.exists() else {'schemaVersion':1,'events':[]}
  known={e['id'] for e in log['events']};events=[]
  for f in sorted((root/'catalog/papers').glob('p*.json')):
-  path=f.relative_to(root).as_posix();old=read_prior(root,base,path);new=json.loads(f.read_text());events.extend(paper_events(old,new,at,base))
+  path=f.relative_to(root).as_posix()
+  if path not in prior:continue
+  old=prior[path];new=json.loads(f.read_text(encoding='utf-8'));events.extend(paper_events(old,new,at,base))
  for f in sorted((root/'catalog/results').glob('r-*.json')):
-  path=f.relative_to(root).as_posix();old=read_prior(root,base,path);new=json.loads(f.read_text())
+  path=f.relative_to(root).as_posix()
+  if path not in prior:continue
+  old=prior[path];new=json.loads(f.read_text(encoding='utf-8'))
   if old==new:continue
   events.append({'id':'result-change-'+digest([old,new]),'kind':'result','paperId':new['paperId'],'title':new['method']+' · 评测记录变更','date':at[:10],'observedAt':at,'mode':'change','summary':new['trackId']+' · '+new['sourceVersion'],'source':new['source'],'baseCommit':base,'changes':changes(old or {},new)})
  added=[e for e in events if e['id'] not in known]
  log['events'].extend(added);log['events'].sort(key=lambda e:(e['observedAt'],e['id']))
- if added:logpath.write_text(json.dumps(log,ensure_ascii=False,indent=2)+'\n')
+ if added:logpath.write_text(json.dumps(log,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
  print(f'Activity: {len(added)} new real changes; no snapshots converted to historical updates.')
  return added
 if __name__=='__main__':

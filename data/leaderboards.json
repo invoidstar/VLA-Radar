@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-26",
+  "updatedAt": "2026-12-27",
   "settingCount": 8,
-  "resultCount": 111,
+  "resultCount": 122,
   "settings": [
     {
       "id": "sr-libero",
@@ -59,9 +59,10 @@
         "vlatalker-v1-libero",
         "w2vla-v1-libero",
         "waim-libero",
+        "wam-vla-libero",
         "xiaomi0-v2-libero"
       ],
-      "resultCount": 47
+      "resultCount": 49
     },
     {
       "id": "sr-robotwin",
@@ -89,6 +90,7 @@
         "lajepa-twin-full",
         "lawam-v1-robotwin",
         "native-rua-twin",
+        "origin0-robotwin",
         "patchwam-v1-robotwin-full",
         "robotwin2-flashvla-v1-pi05-all",
         "robotwin2-selfwam-27500",
@@ -98,9 +100,10 @@
         "swiftwam-c2r",
         "turbovla-v3-robotwin50-mixed",
         "vigar-v1-robotwin-clean2500",
-        "waim-twin"
+        "waim-twin",
+        "wam-vla-robotwin"
       ],
-      "resultCount": 24
+      "resultCount": 27
     },
     {
       "id": "sr-robodojo",
@@ -125,6 +128,7 @@
         "gowam-dojo-sr",
         "lend-hands-dojo",
         "native-rua-dojo-sr",
+        "origin0-robodojo",
         "pyrua-v2-robodojo-sim-author-sr",
         "robodojo-coap-v1-sim-sr",
         "robodojo-physevo-v1-sim-sr",
@@ -133,7 +137,7 @@
         "sla-v1-robodojo-sim-sr",
         "steer-s1-dojo-sr"
       ],
-      "resultCount": 13
+      "resultCount": 14
     },
     {
       "id": "sr-robocasa",
@@ -156,9 +160,10 @@
         "robocasa24-rldx-v2",
         "robocasa24-xiaomi-300demos",
         "seer-v2-robocasa24-main",
-        "sla-v1-robocasa-panda24"
+        "sla-v1-robocasa-panda24",
+        "wam-vla-robocasa"
       ],
-      "resultCount": 6
+      "resultCount": 8
     },
     {
       "id": "sr-simplerenv",
@@ -246,10 +251,12 @@
         "geact-v1-libero-plus",
         "leanwam-libero-plus",
         "native-rua-plus",
+        "origin0-plus",
         "sla-v1-libero-plus",
-        "waim-plus"
+        "waim-plus",
+        "wam-vla-plus"
       ],
-      "resultCount": 6
+      "resultCount": 9
     },
     {
       "id": "sr-libero-pro",
@@ -1173,6 +1180,34 @@
       "rank": 32
     },
     {
+      "id": "r-w-wam-libero",
+      "paperId": "p221",
+      "method": "W-WAM",
+      "trackId": "wam-vla-libero",
+      "values": {
+        "SR": 97.3,
+        "Spatial": 97.4,
+        "Object": 99.4,
+        "Goal": 96.6,
+        "Long": 95.8
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-27",
+      "source": "https://arxiv.org/html/2612.41454v1#S4.T1",
+      "sourceVersion": "arXiv 2612.41454v1",
+      "locator": "Table 1 · W-WAM",
+      "attribution": "author-reported",
+      "trainingData": "Fast-WAM 的 1,712 条示范，四套件联合训练 10 轮，批量 128，共 21,700 步。",
+      "evaluationNotes": "40 项任务各 50 个初态，共 2,000 回合。双视角和本体输入，每 10 步重规划。原表 Overall。",
+      "supersedes": "",
+      "methodId": "wwam",
+      "displayTier": "primary",
+      "sourceClass": "paper-reported",
+      "settingId": "sr-libero",
+      "sourceColumn": "Overall",
+      "rank": 32
+    },
+    {
       "id": "r-alignvla-libero-1",
       "paperId": "p166",
       "method": "AlignVLA",
@@ -1198,7 +1233,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Average",
-      "rank": 33
+      "rank": 34
     },
     {
       "id": "r-dms-ieee-libero-oft-dms",
@@ -1226,7 +1261,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Average",
-      "rank": 33
+      "rank": 34
     },
     {
       "id": "r-gwm-v1-libero-gwm",
@@ -1254,7 +1289,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Average",
-      "rank": 35
+      "rank": 36
     },
     {
       "id": "r-libero-oft-multi-view-openvla-oft",
@@ -1282,7 +1317,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Average",
-      "rank": 35
+      "rank": 36
     },
     {
       "id": "r-simvla-2-libero-7",
@@ -1310,7 +1345,35 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Average",
-      "rank": 37
+      "rank": 38
+    },
+    {
+      "id": "r-q-vla-libero",
+      "paperId": "p221",
+      "method": "Q-VLA",
+      "trackId": "wam-vla-libero",
+      "values": {
+        "SR": 96.25,
+        "Spatial": 97.6,
+        "Object": 99.0,
+        "Goal": 97.2,
+        "Long": 91.2
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-27",
+      "source": "https://arxiv.org/html/2612.41454v1#S4.T1",
+      "sourceVersion": "arXiv 2612.41454v1",
+      "locator": "Table 1 · Q-VLA",
+      "attribution": "author-reported",
+      "trainingData": "Fast-WAM 的 1,712 条示范，四套件联合训练 10 轮，批量 128，共 21,700 步。",
+      "evaluationNotes": "40 项任务各 50 个初态，共 2,000 回合。双视角和本体输入，每 10 步重规划。原表 Overall。",
+      "supersedes": "",
+      "methodId": "qvla",
+      "displayTier": "primary",
+      "sourceClass": "paper-reported",
+      "settingId": "sr-libero",
+      "sourceColumn": "Overall",
+      "rank": 39
     },
     {
       "id": "r-fastvla-v1-libero",
@@ -1338,7 +1401,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Average",
-      "rank": 38
+      "rank": 40
     },
     {
       "id": "r-native-rua-libero-2",
@@ -1366,7 +1429,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Average",
-      "rank": 39
+      "rank": 41
     },
     {
       "id": "r-dms-ieee-libero-univla-dms",
@@ -1394,7 +1457,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Average",
-      "rank": 40
+      "rank": 42
     },
     {
       "id": "r-dms-ieee-libero-pi0-dms",
@@ -1422,7 +1485,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Average",
-      "rank": 41
+      "rank": 43
     },
     {
       "id": "r-directact-libero-2",
@@ -1450,7 +1513,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Average",
-      "rank": 42
+      "rank": 44
     },
     {
       "id": "r-savla-v1-libero-savla",
@@ -1478,7 +1541,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Average",
-      "rank": 43
+      "rank": 45
     },
     {
       "id": "r-libero-openvla-v3-singleview-cleaned-openvla",
@@ -1506,7 +1569,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Average",
-      "rank": 44
+      "rank": 46
     },
     {
       "id": "r-dms-ieee-libero-openvla-dms",
@@ -1534,7 +1597,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Average",
-      "rank": 44
+      "rank": 46
     },
     {
       "id": "r-libero-infoentropy-v1-100-ours",
@@ -1562,7 +1625,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Average",
-      "rank": 46
+      "rank": 48
     },
     {
       "id": "r-dms-ieee-libero-octo-dms",
@@ -1590,7 +1653,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-libero",
       "sourceColumn": "Average",
-      "rank": 47
+      "rank": 49
     },
     {
       "id": "r-democritus-full-6",
@@ -1827,6 +1890,32 @@
       "rank": 9
     },
     {
+      "id": "r-w-wam-robotwin",
+      "paperId": "p221",
+      "method": "W-WAM",
+      "trackId": "wam-vla-robotwin",
+      "values": {
+        "SR": 91.91,
+        "Clean": 92.04,
+        "Random": 91.78
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-27",
+      "source": "https://arxiv.org/html/2612.41454v1#S4.T2",
+      "sourceVersion": "arXiv 2612.41454v1",
+      "locator": "Table 2 · W-WAM",
+      "attribution": "author-reported",
+      "trainingData": "RoboTwin 2.0 每任务 50 条干净与 500 条随机示范。留出 1% 后合训 27,225 条，5 轮，批量 1,024。",
+      "evaluationNotes": "三视角与本体状态，每 24 步重规划。50 项任务每种环境各 100 回合，同一检查点，共 10,000 回合。取表 2 两种环境的等权 Average。",
+      "supersedes": "",
+      "methodId": "wwam",
+      "displayTier": "primary",
+      "sourceClass": "paper-reported",
+      "settingId": "sr-robotwin",
+      "sourceColumn": "Average",
+      "rank": 10
+    },
+    {
       "id": "r-kairos32-twin-3",
       "paperId": "p171",
       "method": "Kairos 3.2 + Agent + WM",
@@ -1850,7 +1939,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robotwin",
       "sourceColumn": "Average",
-      "rank": 10
+      "rank": 11
     },
     {
       "id": "r-l1ft-twin-2",
@@ -1876,7 +1965,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robotwin",
       "sourceColumn": "Average",
-      "rank": 10
+      "rank": 11
     },
     {
       "id": "r-lawam-v1-robotwin-lawam",
@@ -1902,7 +1991,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robotwin",
       "sourceColumn": "Average",
-      "rank": 12
+      "rank": 13
     },
     {
       "id": "r-directact-twin-3",
@@ -1928,7 +2017,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robotwin",
       "sourceColumn": "Average",
-      "rank": 13
+      "rank": 14
     },
     {
       "id": "r-simvla-2-twin-6",
@@ -1954,7 +2043,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robotwin",
       "sourceColumn": "Average",
-      "rank": 14
+      "rank": 15
     },
     {
       "id": "r-robotwin2-flashvla-v1-pi05-all-flash",
@@ -1980,7 +2069,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robotwin",
       "sourceColumn": "Average",
-      "rank": 15
+      "rank": 16
     },
     {
       "id": "r-dexwac-twin-6",
@@ -2006,7 +2095,33 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robotwin",
       "sourceColumn": "Average",
-      "rank": 16
+      "rank": 17
+    },
+    {
+      "id": "r-q-vla-robotwin",
+      "paperId": "p221",
+      "method": "Q-VLA",
+      "trackId": "wam-vla-robotwin",
+      "values": {
+        "SR": 89.06,
+        "Clean": 89.16,
+        "Random": 88.96
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-27",
+      "source": "https://arxiv.org/html/2612.41454v1#S4.T2",
+      "sourceVersion": "arXiv 2612.41454v1",
+      "locator": "Table 2 · Q-VLA",
+      "attribution": "author-reported",
+      "trainingData": "RoboTwin 2.0 每任务 50 条干净与 500 条随机示范。留出 1% 后合训 27,225 条，5 轮，批量 1,024。",
+      "evaluationNotes": "三视角与本体状态，每 24 步重规划。50 项任务每种环境各 100 回合，同一检查点，共 10,000 回合。取表 2 两种环境的等权 Average。",
+      "supersedes": "",
+      "methodId": "qvla",
+      "displayTier": "primary",
+      "sourceClass": "paper-reported",
+      "settingId": "sr-robotwin",
+      "sourceColumn": "Average",
+      "rank": 18
     },
     {
       "id": "r-turbovla-v3-robotwin-mixed-ours",
@@ -2032,7 +2147,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robotwin",
       "sourceColumn": "Average",
-      "rank": 17
+      "rank": 19
     },
     {
       "id": "r-sana-robot-twin-3",
@@ -2058,7 +2173,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robotwin",
       "sourceColumn": "Average",
-      "rank": 18
+      "rank": 20
     },
     {
       "id": "r-waim-twin-3",
@@ -2084,7 +2199,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robotwin",
       "sourceColumn": "Average",
-      "rank": 19
+      "rank": 21
     },
     {
       "id": "r-sla-v1-robotwin-ours",
@@ -2110,7 +2225,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robotwin",
       "sourceColumn": "Average",
-      "rank": 20
+      "rank": 22
     },
     {
       "id": "r-swiftwam-c2r-5",
@@ -2136,7 +2251,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robotwin",
       "sourceColumn": "Average",
-      "rank": 21
+      "rank": 23
     },
     {
       "id": "r-vigar-v1-robotwin-main",
@@ -2162,7 +2277,33 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robotwin",
       "sourceColumn": "Average",
-      "rank": 22
+      "rank": 24
+    },
+    {
+      "id": "r-origin0-robotwin",
+      "paperId": "p222",
+      "method": "ORIGIN-0",
+      "trackId": "origin0-robotwin",
+      "values": {
+        "SR": 73.69,
+        "Clean": 85.76,
+        "Random": 61.62
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-27",
+      "source": "https://arxiv.org/html/2612.40796v1#S6.T9",
+      "sourceVersion": "arXiv 2612.40796v1",
+      "locator": "Table 9 · ORIGIN-0",
+      "attribution": "author-reported",
+      "trainingData": "预训练含 RoboTwin Clean，之后仅用 2,450 条 Clean 示范联合微调，末端轨迹和图像同步做高度增强。",
+      "evaluationNotes": "RoboTwin 2.0 三路 RGB、本体、相机标定和语言，15 Hz 执行 1 秒动作块。每任务每场景 100 次，合计 10,000 回合。取表 9 的 Avg。",
+      "supersedes": "",
+      "methodId": "origin0",
+      "displayTier": "primary",
+      "sourceClass": "paper-reported",
+      "settingId": "sr-robotwin",
+      "sourceColumn": "Average",
+      "rank": 25
     },
     {
       "id": "r-native-rua-twin-3",
@@ -2188,7 +2329,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robotwin",
       "sourceColumn": "Average",
-      "rank": 23
+      "rank": 26
     },
     {
       "id": "r-gam-v1-robotwin-ours",
@@ -2214,7 +2355,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robotwin",
       "sourceColumn": "Average",
-      "rank": 24
+      "rank": 27
     },
     {
       "id": "r-coap-v1-robodojo-sim-sr",
@@ -2449,6 +2590,35 @@
       "rank": 8
     },
     {
+      "id": "r-origin0-robodojo",
+      "paperId": "p222",
+      "method": "ORIGIN-0",
+      "trackId": "origin0-robodojo",
+      "values": {
+        "SR": 21.75,
+        "Generalization": 19.56,
+        "Precision": 19.92,
+        "Long-Horizon": 20.17,
+        "Memory": 48.44,
+        "Open": 0.67
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-27",
+      "source": "https://arxiv.org/html/2612.40796v1#S6.T10",
+      "sourceVersion": "arXiv 2612.40796v1",
+      "locator": "Table 10 · ORIGIN-0",
+      "attribution": "author-reported",
+      "trainingData": "跨域预训练含 RoboDojo 真机与仿真示范，后续在 RoboDojo 示范上微调，记忆任务用近密远疏历史。",
+      "evaluationNotes": "Isaac Sim 双 ARX X5，25 Hz，含 Open 的五类 42 项任务。三随机种子平均，取表 10 各列斜线左侧 SR。Overall 右侧 27.07 为 Score。",
+      "supersedes": "",
+      "methodId": "origin0",
+      "displayTier": "primary",
+      "sourceClass": "paper-reported",
+      "settingId": "sr-robodojo",
+      "sourceColumn": "Overall",
+      "rank": 9
+    },
+    {
       "id": "r-atom05-wam-dojo-8",
       "paperId": "p207",
       "method": "Atom-0.5 II",
@@ -2475,7 +2645,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robodojo",
       "sourceColumn": "Average",
-      "rank": 9
+      "rank": 10
     },
     {
       "id": "r-sla-v1-robodojo-sim-sr-ours",
@@ -2504,7 +2674,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robodojo",
       "sourceColumn": "Average",
-      "rank": 10
+      "rank": 11
     },
     {
       "id": "r-lend-hands-dojo-7",
@@ -2533,7 +2703,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robodojo",
       "sourceColumn": "Overall",
-      "rank": 11
+      "rank": 12
     },
     {
       "id": "r-gowam-dojo-sr-2",
@@ -2562,7 +2732,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robodojo",
       "sourceColumn": "Average",
-      "rank": 12
+      "rank": 13
     },
     {
       "id": "r-cosmos-latent-dojo-sr-2",
@@ -2591,7 +2761,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robodojo",
       "sourceColumn": "Average",
-      "rank": 13
+      "rank": 14
     },
     {
       "id": "r-kairos32-casa-1",
@@ -2760,6 +2930,62 @@
       "settingId": "sr-robocasa",
       "sourceColumn": "Average",
       "rank": 6
+    },
+    {
+      "id": "r-w-wam-robocasa",
+      "paperId": "p221",
+      "method": "W-WAM",
+      "trackId": "wam-vla-robocasa",
+      "values": {
+        "SR": 60.25,
+        "PickPlace": null,
+        "OpenClose": null,
+        "KnobLever": null,
+        "ButtonInsert": null
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-27",
+      "source": "https://arxiv.org/html/2612.41454v1#S4.T3",
+      "sourceVersion": "arXiv 2612.41454v1",
+      "locator": "Table 3 · W-WAM",
+      "attribution": "author-reported",
+      "trainingData": "1,199 条人工示范与 1,200 条 MimicGen 轨迹混合，训练 2,361 条、验证 38 条。训练 10 轮，批量 128。",
+      "evaluationNotes": "24 项原子任务，五个厨房各 10 次，均用留出物体。见过的风格 720 回合，未见风格 480 回合，Overall 汇总全部 1,200 回合，每 16 步重规划。",
+      "supersedes": "",
+      "methodId": "wwam",
+      "displayTier": "primary",
+      "sourceClass": "paper-reported",
+      "settingId": "sr-robocasa",
+      "sourceColumn": "Overall",
+      "rank": 7
+    },
+    {
+      "id": "r-q-vla-robocasa",
+      "paperId": "p221",
+      "method": "Q-VLA",
+      "trackId": "wam-vla-robocasa",
+      "values": {
+        "SR": 57.25,
+        "PickPlace": null,
+        "OpenClose": null,
+        "KnobLever": null,
+        "ButtonInsert": null
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-27",
+      "source": "https://arxiv.org/html/2612.41454v1#S4.T3",
+      "sourceVersion": "arXiv 2612.41454v1",
+      "locator": "Table 3 · Q-VLA",
+      "attribution": "author-reported",
+      "trainingData": "1,199 条人工示范与 1,200 条 MimicGen 轨迹混合，训练 2,361 条、验证 38 条。训练 10 轮，批量 128。",
+      "evaluationNotes": "24 项原子任务，五个厨房各 10 次，均用留出物体。见过的风格 720 回合，未见风格 480 回合，Overall 汇总全部 1,200 回合，每 16 步重规划。",
+      "supersedes": "",
+      "methodId": "qvla",
+      "displayTier": "primary",
+      "sourceClass": "paper-reported",
+      "settingId": "sr-robocasa",
+      "sourceColumn": "Overall",
+      "rank": 8
     },
     {
       "id": "r-cosmos-latent-simpler-2",
@@ -3324,6 +3550,99 @@
       "settingId": "sr-libero-plus",
       "sourceColumn": "Average",
       "rank": 6
+    },
+    {
+      "id": "r-origin0-plus",
+      "paperId": "p222",
+      "method": "ORIGIN-0",
+      "trackId": "origin0-plus",
+      "values": {
+        "SR": 78.1,
+        "Camera": 78.0,
+        "Robot": 73.2,
+        "Language": 26.4,
+        "Light": 97.4,
+        "Background": 94.1,
+        "Noise": 96.3,
+        "Layout": 81.7
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-27",
+      "source": "https://arxiv.org/html/2612.40796v1#S6.T8",
+      "sourceVersion": "arXiv 2612.40796v1",
+      "locator": "Table 8 · ORIGIN-0",
+      "attribution": "author-reported",
+      "trainingData": "跨域预训练后仅用标准 LIBERO 四套无扰动示范微调。",
+      "evaluationNotes": "7 类扰动，每个样例测试一次，取全部 10,030 个样例的 Overall。",
+      "supersedes": "",
+      "methodId": "origin0",
+      "displayTier": "primary",
+      "sourceClass": "paper-reported",
+      "settingId": "sr-libero-plus",
+      "sourceColumn": "Overall",
+      "rank": 7
+    },
+    {
+      "id": "r-w-wam-plus",
+      "paperId": "p221",
+      "method": "W-WAM",
+      "trackId": "wam-vla-plus",
+      "values": {
+        "SR": 71.05,
+        "Camera": 59.29,
+        "Robot": 62.45,
+        "Language": 88.87,
+        "Light": 95.97,
+        "Background": 39.41,
+        "Noise": 71.02,
+        "Layout": 77.84
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-27",
+      "source": "https://arxiv.org/html/2612.41454v1#S4.T4",
+      "sourceVersion": "arXiv 2612.41454v1",
+      "locator": "Table 4 · W-WAM",
+      "attribution": "author-reported",
+      "trainingData": "LIBERO 标准四套合训 1,712 条示范，10 轮，直接测试，无额外扰动数据。",
+      "evaluationNotes": "7 类扰动，每个样例一次，Overall 按 10,030 个测试样例汇总。取表 4 主模型。",
+      "supersedes": "",
+      "methodId": "wwam",
+      "displayTier": "primary",
+      "sourceClass": "paper-reported",
+      "settingId": "sr-libero-plus",
+      "sourceColumn": "Overall",
+      "rank": 8
+    },
+    {
+      "id": "r-q-vla-plus",
+      "paperId": "p221",
+      "method": "Q-VLA",
+      "trackId": "wam-vla-plus",
+      "values": {
+        "SR": 64.62,
+        "Camera": 48.03,
+        "Robot": 65.16,
+        "Language": 44.7,
+        "Light": 82.57,
+        "Background": 79.37,
+        "Noise": 68.89,
+        "Layout": 73.18
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-27",
+      "source": "https://arxiv.org/html/2612.41454v1#S4.T4",
+      "sourceVersion": "arXiv 2612.41454v1",
+      "locator": "Table 4 · Q-VLA",
+      "attribution": "author-reported",
+      "trainingData": "LIBERO 标准四套合训 1,712 条示范，10 轮，直接测试，无额外扰动数据。",
+      "evaluationNotes": "7 类扰动，每个样例一次，Overall 按 10,030 个测试样例汇总。取表 4 主模型。",
+      "supersedes": "",
+      "methodId": "qvla",
+      "displayTier": "primary",
+      "sourceClass": "paper-reported",
+      "settingId": "sr-libero-plus",
+      "sourceColumn": "Overall",
+      "rank": 9
     },
     {
       "id": "r-sana-robot-pro-1",

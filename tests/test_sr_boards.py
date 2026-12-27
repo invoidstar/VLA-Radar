@@ -40,6 +40,28 @@ class SRBoardTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     project(self.config,self.tracks,rows)
 
+    def test_december_comparison_protocols(self):
+        def read(name):
+            return json.loads((ROOT / name).read_text(encoding="utf-8"))
+        index = read(read("data/library.json")["boardIndexUrl"])
+        boards = {s["dataset"]: read(s["resultUrl"]) for s in index["settings"]}
+        rows = {r["id"]: r for b in boards.values() for r in b["results"]}
+        for rid, score in {
+            "r-w-wam-libero": 97.3, "r-q-vla-libero": 96.25,
+            "r-w-wam-robotwin": 91.91, "r-q-vla-robotwin": 89.06,
+            "r-origin0-robotwin": 73.69, "r-origin0-robodojo": 21.75,
+        }.items():
+            self.assertEqual(rows[rid]["values"]["SR"], score)
+        wrp = "r-wrp-v1-robotwin"
+        self.assertNotIn(wrp, rows)
+        components = {r["id"]: r for r in boards["RoboTwin"]["components"]}
+        self.assertEqual(components[wrp]["values"], {"SR": None, "Clean": 93.5, "Random": 74.8})
+        models = read("catalog/benchmark-models.json")["paper"]
+        for rid in (wrp, "r-origin0-robotwin"):
+            self.assertEqual(models[rid]["training"], "C")
+        for rid in ("r-w-wam-robotwin", "r-q-vla-robotwin"):
+            self.assertEqual(models[rid]["training"], "C+R")
+
     def test_environment_reports_never_create_totals(self):
         spec = self.config['boards'][0]
         spec['componentReports'] = ['only']

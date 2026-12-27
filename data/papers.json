@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-26",
+  "updatedAt": "2026-12-27",
   "title": "VLA Research Radar",
   "collection": "2019—2026 · 关键文献与近期研究",
   "description": "结合奠基性工作与近期成果，整理公开论文的方法、量化结论和证据边界；关键文献为编辑精选，不是引用量排名。",
@@ -63,6 +63,302 @@
     }
   ],
   "papers": [
+    {
+      "id": "p221",
+      "name": "WAM Beats VLA",
+      "title": "WAM Beats VLA on Most Tasks in a Controlled Comparison",
+      "team": "北京大学、南方科技大学、新加坡国立大学 · Ying Wu 等",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-24",
+      "dateNote": "首次公开日期按 arXiv v1 记录。",
+      "collectionMonth": "2026-12",
+      "versionNote": "已核对 arXiv 2612.41454v1 正文、原表及实验条件。",
+      "topics": [
+        "world",
+        "evaluation",
+        "action"
+      ],
+      "tags": [
+        "W-WAM",
+        "Q-VLA",
+        "视频监督",
+        "受控对比"
+      ],
+      "priority": "deep",
+      "contribution": "对齐动作专家、示范和训练日程，单独检验训练时的视频预测与部署时的未来生成。",
+      "findings": "114 项常规仿真任务中 W-WAM 胜 62 项、平 20 项。去掉视频监督后，六组对照均落后于 Q-VLA。",
+      "limitations": "背景替换时 Q-VLA 更稳。主干预训练与语言接口不同，比较范围限于两套具体方案。",
+      "insight": "先看保持推理路径不变的消融，再比较联合生成增加的时延和成功率。",
+      "readingFocus": "图 2、表 4、表 11 与附录 F",
+      "evidence": "checked",
+      "evidenceNote": "原表数值来自作者报告，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.41454v1"
+        },
+        {
+          "label": "论文正文与实验",
+          "url": "https://arxiv.org/html/2612.41454v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.41454v1",
+      "arxiv": "2612.41454",
+      "doi": ""
+    },
+    {
+      "id": "p222",
+      "name": "ORIGIN-0",
+      "title": "ORIGIN-0: Embracing Action-Centric Physical AI Pretraining",
+      "team": "ZYT AI Team · Zikang Zhou 等",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-24",
+      "dateNote": "首次公开日期按 arXiv v1 记录。",
+      "collectionMonth": "2026-12",
+      "versionNote": "已核对 arXiv 2612.40796v1 正文、原表及实验条件。",
+      "topics": [
+        "pretraining",
+        "world",
+        "action",
+        "spatial"
+      ],
+      "tags": [
+        "RAW",
+        "World Transformer",
+        "潜动作",
+        "跨域预训练"
+      ],
+      "priority": "deep",
+      "contribution": "以潜动作连接状态预测和物理控制，用统一时空查询建模多视角、不同采样率和多种执行机构。",
+      "findings": "RoboTwin 2.0 仅用 Clean 示范微调，平均成功率 73.69%。LIBERO-Plus 总体 78.1%，语言扰动项 26.4%。",
+      "limitations": "预训练语料包含相关基准的示范。RoboDojo 记忆项与开放词汇项差距明显。",
+      "insight": "分别检查训练时的后验、在线可用的先验和真实控制梯度，才能判断哪些世界知识会影响执行。",
+      "readingFocus": "图 1、表 2、表 8 至 10、图 16 和表 12",
+      "evidence": "checked",
+      "evidenceNote": "原表数值来自作者报告，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.40796v1"
+        },
+        {
+          "label": "论文正文与实验",
+          "url": "https://arxiv.org/html/2612.40796v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.40796v1",
+      "arxiv": "2612.40796",
+      "doi": ""
+    },
+    {
+      "id": "p224",
+      "name": "R3M-WAM",
+      "title": "R3M-WAM: Rethinking End-to-End Memory Supervision for History-Dependent Robotic Manipulation",
+      "team": "Yiqi Deng, Jiafeng Xu, Haoming Xu et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-24",
+      "dateNote": "arXiv 首版提交日期（UTC）。",
+      "collectionMonth": "2026-12",
+      "versionNote": "已核对 arXiv 2612.40741v1 正文、原表与附录 A–C。",
+      "topics": [
+        "memory",
+        "world",
+        "action"
+      ],
+      "tags": [
+        "跨动作块记忆",
+        "预测监督",
+        "潜动作",
+        "RMBench"
+      ],
+      "priority": "deep",
+      "contribution": "在 LaWAM 原有查询上加入历史状态，通过预测潜动作和未来特征来训练记忆分支，保留原有的流匹配动作生成。",
+      "findings": "RMBench 九项任务中，联合训练的单个 Mamba2 模型平均成功率为 61.1%，逐任务训练的九个 GRU 模型平均为 66.6%。真机按指定数量抽纸成功 55/56 次。",
+      "limitations": "两种训练配方的任务覆盖、步数和历史长度不同。梯度消融只在单项任务上做，尚未直接检验低噪声输入泄露动作选择的假说。",
+      "insight": "判断记忆是否真的参与决策，可以先固定模型和非记忆部分的训练目标，再单独改变哪些损失允许更新记忆参数。",
+      "readingFocus": "先看图 1 的状态歧义，再沿图 2 核对记忆更新时刻。用表 4 和表 5 区分监督来源与存储结构的作用。",
+      "evidence": "checked",
+      "evidenceNote": "论文原表和正文核验，实验数据由作者报告。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.40741v1"
+        },
+        {
+          "label": "论文正文与实验",
+          "url": "https://arxiv.org/html/2612.40741v1"
+        },
+        {
+          "label": "PDF v1",
+          "url": "https://arxiv.org/pdf/2612.40741v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.40741v1",
+      "arxiv": "2612.40741",
+      "doi": ""
+    },
+    {
+      "id": "p225",
+      "name": "MF-OPD",
+      "title": "MF-OPD: On-Policy Distillation for Multi-Task Flow VLAs",
+      "team": "Yifan Chang, Jiangnan Shao, Xiaofeng Wang et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-24",
+      "dateNote": "首次公开日期以 arXiv v1 为据。",
+      "collectionMonth": "2026-12",
+      "versionNote": "已核对 arXiv 2612.41128v1 的多步蒸馏目标、算法 1、表 1 至表 3 与真机演示。",
+      "topics": [
+        "action",
+        "efficiency"
+      ],
+      "tags": [
+        "在策略蒸馏",
+        "流匹配",
+        "多任务后训练",
+        "观测缓存",
+        "教师置信度",
+        "π0.5"
+      ],
+      "priority": "deep",
+      "contribution": "让冻结的单任务教师在学生实际到达的状态上逐步纠正动作生成过程，把多项技能合到一个连续动作策略里。",
+      "findings": "RoboTwin 2.0 Hard 四项任务平均成功率为 80.3%，PiPER 真机三项为 80.0%，分别比只在专家示范上蒸馏高 8.5 和 28.3 个百分点。",
+      "limitations": "每项真机任务只测 20 次。训练仍需单任务专家、定期采集学生轨迹以及多次教师查询，未给出统一计算预算下的对照。",
+      "insight": "可以复用旧观测，同时让当前学生重新生成内部去噪轨迹。两种数据的新鲜程度决定了蒸馏究竟在哪一层跟随学生。",
+      "readingFocus": "式（8）至（13）的轨迹监督、缓存刷新、真机消融和部署成本",
+      "evidence": "checked",
+      "evidenceNote": "原文报告值。笔记注明各组实验的训练数据、任务范围与评测次数。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "首发版本",
+          "url": "https://arxiv.org/abs/2612.41128v1"
+        },
+        {
+          "label": "正文与实验 · v1",
+          "url": "https://arxiv.org/html/2612.41128v1"
+        },
+        {
+          "label": "原始表格 · PDF 第 6 页",
+          "url": "https://arxiv.org/pdf/2612.41128v1#page=6"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.41128v1",
+      "arxiv": "2612.41128",
+      "doi": ""
+    },
+    {
+      "id": "p226",
+      "name": "GRAM",
+      "title": "GRAM: Geometric Relational Action Model for Robotic Manipulation",
+      "team": "Yingji Zhong, Xiaoji Zheng, Xiaoyang Guo et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-24",
+      "dateNote": "首次公开日期以 arXiv v1 为据。",
+      "collectionMonth": "2026-12",
+      "versionNote": "已核对 arXiv 2612.40603v1 的几何分支、主实验、附录 A 至 E 和分项表。",
+      "topics": [
+        "spatial",
+        "action",
+        "evaluation"
+      ],
+      "tags": [
+        "手物关系",
+        "立体视觉",
+        "视觉目标",
+        "RoboCasa-Geom",
+        "空间泛化",
+        "IRON"
+      ],
+      "priority": "deep",
+      "contribution": "先从双目点图中分别找手和操作目标，再将两两关系解码为动作途经点，让几何信息参与连续控制。",
+      "findings": "GRAM 在 RoboCasa GR1 Tabletop 取得 77.0%，DIAL 为 70.2%。在另行训练的 RoboCasa-Geom 高度测试中，GRAM 插值为 78.5%，外推为 59.7%。",
+      "limitations": "仿真推理需要双目估深与额外编码器。真机桌面高度试验主要考察训练范围内的插值，最远端的仿真横移仅剩 3 项任务可计分。",
+      "insight": "给策略输入点图并不能保证它据此行动。交换特征、固定动作头，再看哪些扰动改变了控制结果，更能检验模型实际依赖的信息。",
+      "readingFocus": "手与目标的特征配对、未来手位监督、高度外推、双目推理成本",
+      "evidence": "checked",
+      "evidenceNote": "原文报告值。笔记注明各组实验的训练数据、任务范围与评测次数。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "首发版本",
+          "url": "https://arxiv.org/abs/2612.40603v1"
+        },
+        {
+          "label": "正文与实验 · v1",
+          "url": "https://arxiv.org/html/2612.40603v1"
+        },
+        {
+          "label": "原始表格 · PDF 第 6 页",
+          "url": "https://arxiv.org/pdf/2612.40603v1#page=6"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.40603v1",
+      "arxiv": "2612.40603",
+      "doi": ""
+    },
+    {
+      "id": "p223",
+      "name": "WRP",
+      "title": "World Representation Policy: Predictive World Modeling for Scalable Robot Learning Beyond Visual Reconstruction",
+      "team": "Nan Sun, Runze Suo, Yongkun Yang et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-22",
+      "dateNote": "arXiv 首版提交日期（UTC）。",
+      "collectionMonth": "2026-12",
+      "versionNote": "已核对 arXiv 2612.36783v1 方法、实验与原表。",
+      "topics": [
+        "world",
+        "pretraining",
+        "spatial"
+      ],
+      "tags": [
+        "未来表征预测",
+        "选择性跨流注意力",
+        "第一视角视频",
+        "三维点图"
+      ],
+      "priority": "deep",
+      "contribution": "分别预测未来语义、时空和三维几何特征，让动作专家在中间层读取它们。预训练保留全部预测目标，后训练允许按计算预算关闭部分未来分支。",
+      "findings": "RoboTwin 2.0 仅用干净示范训练，Clean / Random 成功率为 93.5% / 74.8%。LIBERO-Plus 报告 84.2%，五项真机任务共 250 次测试成功率为 55.6%。",
+      "limitations": "表 2 与正文对新增未来 RGB 分支的消融成绩有冲突。完整模型的结果一致，未披露各推理分支的实测时延或完整参数量。",
+      "insight": "比较表征监督时，先把当前观测和未来预测目标分开。单独预测 RGB 很强，三种非 RGB 目标同时使用时的效果更值得解释。",
+      "readingFocus": "对照表 1 的目标组合、图 2 的注意力方向和表 2 的主结果，再用图 4 检查数据规模如何影响随机场景。",
+      "evidence": "checked",
+      "evidenceNote": "论文原表和正文核验，实验数据由作者报告。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.36783v1"
+        },
+        {
+          "label": "论文正文与实验",
+          "url": "https://arxiv.org/html/2612.36783v1"
+        },
+        {
+          "label": "PDF v1",
+          "url": "https://arxiv.org/pdf/2612.36783v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.36783v1",
+      "arxiv": "2612.36783",
+      "doi": ""
+    },
     {
       "id": "p220",
       "name": "π1",
