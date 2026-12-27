@@ -1,0 +1,339 @@
+{
+  "schemaVersion": 2,
+  "paper": {
+    "id": "p375",
+    "name": "RUA-Arena",
+    "title": "RUA-Arena: Benchmarking Recursive Self-Improvement for Robot-Use Agents",
+    "team": "Xingwu Zhang, Jingyi Zhang, Yuxi Wei et al.",
+    "venue": "arXiv",
+    "publicationType": "preprint",
+    "publicationStatus": "arXiv v2 预印本",
+    "firstPublished": "2026-12-22",
+    "dateNote": "首次公开日期按 arXiv v1 记录。",
+    "collectionMonth": "2026-12",
+    "versionNote": "按 arXiv v2 核对场景划分、评分和表 2 的留出迁移。",
+    "topics": [
+      "evaluation",
+      "memory"
+    ],
+    "tags": [
+      "递归改进",
+      "冻结迁移",
+      "计时评测"
+    ],
+    "priority": "deep",
+    "contribution": "把智能体的练习阶段与留出测试隔开，固定练习机会、冻结累积的程序和记忆，考察六类变化下的单次迁移和时间成本。",
+    "findings": "在 Astra 上，EmbodiedEvo 的留出成功率为 68.9%，RPent 为 67.2%，计入完成时长后的十分钟分数分别为 42.3 和 46.5。更换基础模型后两者的相对表现也会变。",
+    "limitations": "模拟桌面任务只覆盖两组本体迁移。完整主实验与六个任务族上的预算消融不能直接相减，领先方法的小差距也有统计不确定性。",
+    "insight": "评估自我改进时，先对照同一系统零练习与有练习的表现，再隔离测试时写入、重试和额外感知带来的收益。",
+    "readingFocus": "图 2 对照练习和冻结边界，表 2 与图 5 对照两种排序，附表 D.1 检查权限与练习量。",
+    "evidence": "checked",
+    "evidenceNote": "原表数值来自作者报告，未独立复现。",
+    "hasCautionaryResult": true,
+    "sources": [
+      {
+        "label": "arXiv v1",
+        "url": "https://arxiv.org/abs/2612.37516v1"
+      },
+      {
+        "label": "论文原文",
+        "url": "https://arxiv.org/html/2612.37516v2"
+      },
+      {
+        "label": "arXiv v2",
+        "url": "https://arxiv.org/abs/2612.37516v2"
+      }
+    ],
+    "paperUrl": "https://arxiv.org/abs/2612.37516v2",
+    "arxiv": "2612.37516",
+    "doi": ""
+  },
+  "publication": {
+    "firstArxivAt": "2026-12-22",
+    "firstArxivSource": "https://arxiv.org/abs/2612.37516v1",
+    "latestArxivVersion": "v2",
+    "latestArxivAt": "2026-12-23",
+    "status": "preprint",
+    "venue": "arXiv",
+    "doi": "",
+    "acceptedAt": null,
+    "publishedAt": null,
+    "lastCheckedAt": "2026-12-27",
+    "history": [
+      {
+        "kind": "arxiv_first",
+        "date": "2026-12-22",
+        "observedAt": "2026-12-27",
+        "venue": "arXiv",
+        "source": "https://arxiv.org/abs/2612.37516v1",
+        "note": "首版提交，未据此推断会议或期刊状态。"
+      },
+      {
+        "kind": "arxiv_version",
+        "date": "2026-12-23",
+        "observedAt": "2026-12-27",
+        "venue": "arXiv",
+        "source": "https://arxiv.org/abs/2612.37516v2",
+        "note": "核对修订版表 2 与评测流程。"
+      }
+    ],
+    "alerts": []
+  },
+  "note": {
+    "status": "expanded",
+    "updatedAt": "2026-12-27",
+    "verifiedAt": "2026-12-27",
+    "version": "arXiv 2612.37516v2 · 方法与实验",
+    "sections": [
+      {
+        "id": "reading-1",
+        "title": "练习过的智能体到底学会了什么",
+        "body": "一段抓取程序经过六次失败和修订后终于夹住杯子，至少有三种解释。它可能记住了固定布局下的精确位置，可能找到了一条可迁移的抓取规则，也可能仍然依赖每次测试中的继续试错。RUA-Arena 把这三个来源拆开。先给每个软件框架相同的练习上限，再把生成的程序、提示、技能和记忆冻结，最后让它只试一次。开发条件和留出条件分别评分。观察成绩时先问经验在哪里获得、哪些内容可以带走，再问测试条件变动后还剩下多少收益。",
+        "sources": [
+          {
+            "label": "arXiv 2612.37516v2 · S1",
+            "url": "https://arxiv.org/html/2612.37516v2#S1"
+          },
+          {
+            "label": "arXiv 2612.37516v2 · S1.F2",
+            "url": "https://arxiv.org/html/2612.37516v2#S1.F2"
+          }
+        ]
+      },
+      {
+        "id": "reading-2",
+        "title": "相同练习预算如何落地",
+        "body": "每个任务族默认最多进行六次开发试验，框架可在练习回合之后修改持久状态。一旦通过两个不同的开发种子就提前结束。因而给出的数字是相同的机会限制，实际消耗的回合数和运行时间可以不同。冻结后，测试实例只给一次完整执行机会，每次最多三十五个末端动作步骤，另设基础模型对应的实际时间上限。对需要反复生成代码的系统，这两种限制约束不同的资源。复现实验应既记录已用动作，又记录在等待推理和工具时花掉的时间。",
+        "sources": [
+          {
+            "label": "arXiv 2612.37516v2 · S3.SS1",
+            "url": "https://arxiv.org/html/2612.37516v2#S3.SS1"
+          },
+          {
+            "label": "arXiv 2612.37516v2 · S4.SS2",
+            "url": "https://arxiv.org/html/2612.37516v2#S4.SS2"
+          }
+        ]
+      },
+      {
+        "id": "reading-3",
+        "title": "六种变化对应六个不同的问题",
+        "body": "换场景检查对背景、台面与周边布局的依赖，换物体检查已写好的程序是否绑定特定几何。任务规则变化直接更改成功条件，旧动作即使执行得很准也可能得到错误结果。指令变化包含直接改写、表达意图和间接指代，主要检验语言与动作之间的对应。换本体则把程序带到另一种机器人上。最后一项同时引入前五种变化，要求这些适应能力能够一起工作。应对照图 3 中每行真正改变的条件，避免把语言改写、规则改写和物体替换都笼统算作换了一条指令。",
+        "sources": [
+          {
+            "label": "arXiv 2612.37516v2 · S3.SS2",
+            "url": "https://arxiv.org/html/2612.37516v2#S3.SS2"
+          },
+          {
+            "label": "arXiv 2612.37516v2 · S1.F3",
+            "url": "https://arxiv.org/html/2612.37516v2#S1.F3"
+          }
+        ]
+      },
+      {
+        "id": "reading-4",
+        "title": "每组实验怎样从五百三十九个实例中抽取二百一十个",
+        "body": "库中三十个任务族有一半使用单臂，一半使用双臂，分别含二百六十八和二百七十一个验证实例。主实验在每族的开发条件和六种留出条件下各取一个代表实例。因此单个框架配一个基础模型对应三十个开发回合和一百八十个留出回合。另有五十一个开发实例供练习，以及二百七十八个留出实例作为隐藏池。七种框架分别搭配三个基础模型，共得到四千四百一十次评测。后一个数没有把所有可用布局都测一遍，也没有把前期练习算成新的留出证据。",
+        "sources": [
+          {
+            "label": "arXiv 2612.37516v2 · S3.SS3",
+            "url": "https://arxiv.org/html/2612.37516v2#S3.SS3"
+          },
+          {
+            "label": "arXiv 2612.37516v2 · S4.SS2",
+            "url": "https://arxiv.org/html/2612.37516v2#S4.SS2"
+          }
+        ]
+      },
+      {
+        "id": "reading-5",
+        "title": "终态合格仍可能被拒绝",
+        "body": "前视相机和腕部相机提供彩色图与标定信息，系统还能读取本体状态，不能直接拿到目标深度或模拟器内部位姿。动作以末端命令提交，机器人特有的运动学在接口内部解决。评分端先检查最终状态是否满足预定条件，再沿轨迹判断物理过程是否有效。作者在 Astra 与 Neon 上发现，初步通过终态判断的样本中有 7.6% 未通过这层复核。这里的分母只包括终态初筛合格的轨迹，不能直接从所有方法总成功率中统一扣掉相同百分点。",
+        "sources": [
+          {
+            "label": "arXiv 2612.37516v2 · S3.SS4",
+            "url": "https://arxiv.org/html/2612.37516v2#S3.SS4"
+          }
+        ]
+      },
+      {
+        "id": "reading-6",
+        "title": "如何区分初始工具与后天练习的影响",
+        "body": "零样本基线不保留跨回合状态，也不参与练习。其余六种框架中，有的根据旧经历恢复动作原语或持续维护规则，有的迭代修改技能树、代码和失败处理策略。表中某个完整系统相对零样本的提高，同时包含初始工具、组织程序的方法和练习带来的变化。要判断练习本身值多少钱，应找同一套框架在练习预算为零时的对照。开发成功率减去六类留出宏平均描述的是两种条件的差距，也不能充当练习前后的变化。",
+        "sources": [
+          {
+            "label": "arXiv 2612.37516v2 · S4.SS1",
+            "url": "https://arxiv.org/html/2612.37516v2#S4.SS1"
+          },
+          {
+            "label": "arXiv 2612.37516v2 · S4.SS3",
+            "url": "https://arxiv.org/html/2612.37516v2#S4.SS3"
+          }
+        ]
+      },
+      {
+        "id": "reading-7",
+        "title": "固定基础模型以后再比较方法",
+        "body": "表 2 中，Astra 的零样本留出成功率为 13.3%，使用 EmbodiedEvo 后为 68.9%，RPent 为 67.2%。Neon 的起点更高，达到 24.4%，但最好的 ENPIRE 为 48.3%，另几种方法的细微差距没有表现出稳定排序。Luna 上 EmbodiedEvo 只有 2.2%，其余多种组合接近零。由此可以看出，能独立解决一些任务和能够把执行记录转成可用技能，是两个不同的能力。跨模型平均一个框架的排名，很容易把它与某一模型的适配优势掩盖掉。",
+        "sources": [
+          {
+            "label": "arXiv 2612.37516v2 · S4.T2",
+            "url": "https://arxiv.org/html/2612.37516v2#S4.T2"
+          },
+          {
+            "label": "arXiv 2612.37516v2 · S5.SS1",
+            "url": "https://arxiv.org/html/2612.37516v2#S5.SS1"
+          }
+        ]
+      },
+      {
+        "id": "reading-8",
+        "title": "哪类迁移最容易被总体均值遮住",
+        "body": "同样使用 Astra 与 EmbodiedEvo，新场景下为 83.3%，规则改变后为 56.7%，组合变化为 60.0%。这个差别说明换一个背景后能做对的任务，并不一定能在新目标约束下继续完成。读换本体一列时还要注意，评测接口已经负责把末端动作转换到各机器人的运动学。跨本体高分反映程序能够在这层公共接口上复用，尚未直接检验模型能否仅凭图像学会新的关节映射。若要比较低层控制迁移，必须使不同方法掌握相同的运动学信息。",
+        "sources": [
+          {
+            "label": "arXiv 2612.37516v2 · S4.T2",
+            "url": "https://arxiv.org/html/2612.37516v2#S4.T2"
+          },
+          {
+            "label": "arXiv 2612.37516v2 · S5.SS2",
+            "url": "https://arxiv.org/html/2612.37516v2#S5.SS2"
+          }
+        ]
+      },
+      {
+        "id": "reading-9",
+        "title": "限定等待时间后，哪套框架更合适",
+        "body": "论文的时间分数把一次成功的权重随实际耗时线性降低，到六百秒时变为零，失败也为零。一次恰好用三百秒完成的试验因此只能得到一半贡献。这里包含模型思考、感知、工具调用和仿真所花的时间。Astra 上 RPent 的留出成功率略低于 EmbodiedEvo，十分钟加权得分却是 46.5 对 42.3。图 5 的累计曲线还能看到三分钟时两者已有差距。作者提示这一反转在当前样本下仍有不确定性，部署选型时更适合先确定可接受的等待期限，再核查完整曲线。",
+        "sources": [
+          {
+            "label": "arXiv 2612.37516v2 · S4.SS3",
+            "url": "https://arxiv.org/html/2612.37516v2#S4.SS3"
+          },
+          {
+            "label": "arXiv 2612.37516v2 · S4.F5",
+            "url": "https://arxiv.org/html/2612.37516v2#S4.F5"
+          },
+          {
+            "label": "arXiv 2612.37516v2 · S5.SS3",
+            "url": "https://arxiv.org/html/2612.37516v2#S5.SS3"
+          }
+        ]
+      },
+      {
+        "id": "reading-10",
+        "title": "六族消融怎样隔离练习效果",
+        "body": "附录 D.1 单独使用三个单臂与三个双臂任务族，每个条件只有四十二回合，其中三十六个是留出实例。Astra 的零样本基线为 11.1%，拥有 EmbodiedEvo 但没有练习时已达到 44.4%，六次上限时为 61.1%。练习带来约十七个百分点的提升，同时平均耗时从约三百六十九秒降至二百三十八秒。预算增到十次又回落到 52.8%。这组变化可以支持程序复用在该小样本中节省探索，但不能据此断言六次是跨任务、跨模型的最佳预算。",
+        "sources": [
+          {
+            "label": "arXiv 2612.37516v2 · S5.SS4",
+            "url": "https://arxiv.org/html/2612.37516v2#S5.SS4"
+          },
+          {
+            "label": "arXiv 2612.37516v2 · S5.F6",
+            "url": "https://arxiv.org/html/2612.37516v2#S5.F6"
+          },
+          {
+            "label": "arXiv 2612.37516v2 · A4.T1",
+            "url": "https://arxiv.org/html/2612.37516v2#A4.T1"
+          }
+        ]
+      },
+      {
+        "id": "reading-11",
+        "title": "为什么还要固定推理档位",
+        "body": "如果练习过的程序在测试时恰好获得更长的思考时间，就很难分清是先前经验还是临场推理在起作用。附表在相同任务族上提高测试阶段的推理预算，成功率由中档的百分之六十一左右上升至约百分之六十九，平均耗时却接近翻倍。相应的时间分数从四十点九降至二十六点六。想要判断保存旧经验能否替代更多临场计算，应当交叉改变练习量和测试推理预算，比较同样时间上限内能完成几个留出任务，并把首次构建经验所花的时间另列。",
+        "sources": [
+          {
+            "label": "arXiv 2612.37516v2 · S5.SS4",
+            "url": "https://arxiv.org/html/2612.37516v2#S5.SS4"
+          },
+          {
+            "label": "arXiv 2612.37516v2 · A4.T1",
+            "url": "https://arxiv.org/html/2612.37516v2#A4.T1"
+          }
+        ]
+      },
+      {
+        "id": "reading-12",
+        "title": "冻结、重试与给真值分别改变了什么",
+        "body": "同一小样本中，允许继续修改持久内容让留出成功率升至 77.8%，允许每个实例尝试三次则到 80.6%。后者的平均时间也从约二百三十八秒增到约四百五十一秒。若直接比较最终成功，额外机会就会被当成迁移能力。给零样本系统提供物体三维真值同样提高了成功率，但对练习过的系统帮助较小。将这类实验移向真实工位时，可以先固定旧经验、重试次数和感知输入，再增加不同接触负载和移动环境，检验哪些增益能够离开模拟器继续成立。",
+        "sources": [
+          {
+            "label": "arXiv 2612.37516v2 · S5.SS4",
+            "url": "https://arxiv.org/html/2612.37516v2#S5.SS4"
+          },
+          {
+            "label": "arXiv 2612.37516v2 · A4.T1",
+            "url": "https://arxiv.org/html/2612.37516v2#A4.T1"
+          },
+          {
+            "label": "arXiv 2612.37516v2 · S6",
+            "url": "https://arxiv.org/html/2612.37516v2#S6"
+          }
+        ]
+      }
+    ],
+    "coverage": {
+      "level": "deep",
+      "scope": "primary-methods-experiments",
+      "source": "https://arxiv.org/html/2612.37516v2"
+    },
+    "tables": [
+      {
+        "title": "同用 Astra 的留出集对照",
+        "columns": [
+          "框架",
+          "开发成功率 %",
+          "留出宏平均 %",
+          "十分钟加权分"
+        ],
+        "rows": [
+          [
+            "Zero-Shot",
+            "13.3",
+            "13.3",
+            "10.9"
+          ],
+          [
+            "RPent",
+            "73.3",
+            "67.2",
+            "46.5"
+          ],
+          [
+            "EmbodiedEvo",
+            "76.7",
+            "68.9",
+            "42.3"
+          ],
+          [
+            "RoboRSI",
+            "63.3",
+            "50.0",
+            "8.5"
+          ]
+        ],
+        "locator": "表 2",
+        "caption": "每行三十个开发回合，一百八十个留出回合。最后一列含耗时折减。"
+      }
+    ],
+    "figures": [
+      {
+        "title": "冻结时刻决定能带走什么",
+        "url": "https://arxiv.org/html/2612.37516v2#S1.F2",
+        "caption": "沿练习与评测的分界看代码、技能和记忆何时停止写入。"
+      },
+      {
+        "title": "达到同一成功率要等多久",
+        "url": "https://arxiv.org/html/2612.37516v2#S4.F5",
+        "caption": "左图读实际时间的累计成功率，右图比较按耗时折减的评价。"
+      }
+    ],
+    "benchmarkReview": {
+      "status": "not-applicable",
+      "checkedAt": "2026-12-27",
+      "note": "表 2 是 RUA-Arena 自建三十任务族的留出迁移。四千四百一十个评测回合与附表 D.1 的六族诊断均不属于站内八个主榜。"
+    }
+  }
+}

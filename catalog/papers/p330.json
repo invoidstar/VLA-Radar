@@ -240,6 +240,25 @@
             "url": "https://arxiv.org/html/2612.37219v1#S5.T4"
           }
         ]
+      },
+      {
+        "id": "reading-11",
+        "title": "一次评测会加载几套策略",
+        "body": "分别查看四套任务权重，主模型各有 75.41 亿参数。动作头和本体投影另外贡献约 1.51 亿和 1682 万，再把论文列出的共享选择器计入一次，单套约 77.1 亿。四套任务切换时要换权重，把它们相加描述的是存储需求。选择器的准确规模仅见论文给出的约数，因此保留估算标记。",
+        "sources": [
+          {
+            "label": "原文依据",
+            "url": "https://arxiv.org/html/2612.37219v1#S4.SS1.p3.1"
+          },
+          {
+            "label": "实现",
+            "url": "https://github.com/moojink/openvla-oft/blob/e4287e94541f459edc4feabc4e181f537cd569a8/experiments/robot/libero/run_libero_eval.py"
+          },
+          {
+            "label": "权重与配置",
+            "url": "https://huggingface.co/moojink/openvla-7b-oft-finetuned-libero-spatial/tree/6d0231af0e48c5985f1ff86908f4674b84bc049b"
+          }
+        ]
       }
     ],
     "coverage": {

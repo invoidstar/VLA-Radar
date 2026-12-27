@@ -236,6 +236,25 @@
             "url": "https://arxiv.org/html/2612.34092v1#S4.SS3"
           }
         ]
+      },
+      {
+        "id": "reading-11",
+        "title": "学生部署时要保留什么",
+        "body": "从公开配置还原，完整 Wan 基座约 113.85 亿参数，三十层动作专家与输入、时间、寄存器和输出映射再占约 6.42 亿。还有一层把模态特征投到学生通道的无偏置矩阵，尺寸 4096 乘 3072，会增加一千多万个参数。排除冻结教师与固定提示缓冲量后约为 120.4 亿。尚缺同轮训练的完整任务权重，这里按结构推算。",
+        "sources": [
+          {
+            "label": "原文依据",
+            "url": "https://arxiv.org/html/2612.34092v1#S4.SS1"
+          },
+          {
+            "label": "实现",
+            "url": "https://github.com/mumucc01/KRUG/blob/6a6af3ea6fe93294a22d737459cb4fa3bcebbdf3/krug/models/video_action.py#L103-L121"
+          },
+          {
+            "label": "权重与配置",
+            "url": "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B/blob/921dbaf3f1674a56f47e83fb80a34bac8a8f203e/diffusion_pytorch_model.safetensors.index.json"
+          }
+        ]
       }
     ],
     "coverage": {

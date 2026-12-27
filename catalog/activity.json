@@ -213215,6 +213215,858 @@
           "after": "2026-12-27"
         }
       ]
+    },
+    {
+      "id": "change-02deb595dfd574e5c5d2",
+      "kind": "note",
+      "paperId": "p352",
+      "title": "Solis · 笔记变更",
+      "date": "2026-12-27",
+      "observedAt": "2026-12-27T12:40:38+00:00",
+      "mode": "change",
+      "summary": "本站内容变更；不是论文首次公开时间。",
+      "source": "https://github.com/invoidstar/VLA-Radar/blob/main/catalog/papers/p352.json",
+      "baseCommit": "27192111f880697d7c7aca84e705828077a71488",
+      "changes": [
+        {
+          "field": "section:reading-11",
+          "before": "null",
+          "after": "{\"body\": \"公开推理实现把动作与价值放进已有的潜变量位置，沿用同一套去噪网络。把 Wan 主网络、文本编码器与视频自编码器一并保留时，按上游结构约为 113.85 亿参数。若外部预先算好语言特征，部署端可以只保留约 57.04 亿。两种方案可以产生相同的动作，却有很不一样的本地存储需求。当前未取得同版任务权重，两个基准都按完整结构估算。\", \"sources\": [{\"label\": \"原文依据\", \"url\": \"https://arxiv.org/html/2612.30630v1#S4.SS1\"}, {\"label\": \"实现\", \"url\": \"https://github.com/solis-robotics/Solis/blob/a013ebd1ae2345279ec815f326411a5f98cf8d58/model/df_unified_model.py#L290-L309\"}, {\"label\": \"权重与配置\", \"url\": \"https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B/blob/921dbaf3f1674a56f47e83fb80a34bac8a8f203e/diffusion_pytorch_model.safetensors.index.json\"}], \"title\": \"统一预测有没有额外增加动作头\"}"
+        }
+      ]
+    },
+    {
+      "id": "change-0ec1f23cca15912cc502",
+      "kind": "note",
+      "paperId": "p330",
+      "title": "InfoGainVLA · 笔记变更",
+      "date": "2026-12-27",
+      "observedAt": "2026-12-27T12:40:38+00:00",
+      "mode": "change",
+      "summary": "本站内容变更；不是论文首次公开时间。",
+      "source": "https://github.com/invoidstar/VLA-Radar/blob/main/catalog/papers/p330.json",
+      "baseCommit": "27192111f880697d7c7aca84e705828077a71488",
+      "changes": [
+        {
+          "field": "section:reading-11",
+          "before": "null",
+          "after": "{\"body\": \"分别查看四套任务权重，主模型各有 75.41 亿参数。动作头和本体投影另外贡献约 1.51 亿和 1682 万，再把论文列出的共享选择器计入一次，单套约 77.1 亿。四套任务切换时要换权重，把它们相加描述的是存储需求。选择器的准确规模仅见论文给出的约数，因此保留估算标记。\", \"sources\": [{\"label\": \"原文依据\", \"url\": \"https://arxiv.org/html/2612.37219v1#S4.SS1.p3.1\"}, {\"label\": \"实现\", \"url\": \"https://github.com/moojink/openvla-oft/blob/e4287e94541f459edc4feabc4e181f537cd569a8/experiments/robot/libero/run_libero_eval.py\"}, {\"label\": \"权重与配置\", \"url\": \"https://huggingface.co/moojink/openvla-7b-oft-finetuned-libero-spatial/tree/6d0231af0e48c5985f1ff86908f4674b84bc049b\"}], \"title\": \"一次评测会加载几套策略\"}"
+        }
+      ]
+    },
+    {
+      "id": "change-117635087aba0a2ede32",
+      "kind": "note",
+      "paperId": "p367",
+      "title": "BAFR · 笔记变更",
+      "date": "2026-12-27",
+      "observedAt": "2026-12-27T12:40:38+00:00",
+      "mode": "change",
+      "summary": "本站内容变更；不是论文首次公开时间。",
+      "source": "https://github.com/invoidstar/VLA-Radar/blob/main/catalog/papers/p367.json",
+      "baseCommit": "27192111f880697d7c7aca84e705828077a71488",
+      "changes": [
+        {
+          "field": "section:reading-12",
+          "before": "null",
+          "after": "{\"body\": \"原生 OpenPI 的 51 组逻辑数组合计 3,353,433,872 个参数。另一套公开转换权重还保存了动作专家的词表输出层，比前者多 263,323,648 个。按原生结构估计，部署单套策略约 33.53 亿。正则化用到的冻结参照只在训练时提供约束。作者没有给出可直接匹配本次任务的最终文件，不能由转换版的额外输出层推断模型变大。\", \"sources\": [{\"label\": \"原文依据\", \"url\": \"https://arxiv.org/html/2612.20995v1#S4.SS1\"}, {\"label\": \"实现\", \"url\": \"https://github.com/Physical-Intelligence/openpi/blob/main/src/openpi/models/pi0.py\"}, {\"label\": \"权重与配置\", \"url\": \"https://huggingface.co/lerobot/pi05_base/blob/22c30e5b34f9e7ab738b1b34fc2fc5ecfe2d28f0/model.safetensors\"}, {\"label\": \"原生模型\", \"url\": \"https://storage.googleapis.com/openpi-assets/checkpoints/pi05_base/params/array_metadatas/process_0\"}], \"title\": \"训练要保留参照，执行只需一个策略\"}"
+        }
+      ]
+    },
+    {
+      "id": "change-2ebfbb741afb34ba840b",
+      "kind": "note",
+      "paperId": "p369",
+      "title": "AVATAR · 笔记变更",
+      "date": "2026-12-27",
+      "observedAt": "2026-12-27T12:40:38+00:00",
+      "mode": "change",
+      "summary": "本站内容变更；不是论文首次公开时间。",
+      "source": "https://github.com/invoidstar/VLA-Radar/blob/main/catalog/papers/p369.json",
+      "baseCommit": "27192111f880697d7c7aca84e705828077a71488",
+      "changes": [
+        {
+          "field": "section:reading-11",
+          "before": "null",
+          "after": "{\"body\": \"三种策略各用原有的权重，改变的是动作令牌在求解中的重复计算。π0.5 按原生 OpenPI 结构约 33.53 亿。Fast-WAM 两套公开策略连同文本和视频模块均约 124.06 亿。ImageWAM 的 4B 版本最容易误计。409 个权重名里有 140 个指向已有存储，重复累加会多出 3,680,509,440 个参数。去重后加上文本编码与图像自编码器，两个基准均约 86.24 亿。论文未指明使用哪个容量版本，因此后一个数字仅在 4B 配置下成立。\", \"sources\": [{\"label\": \"原文依据\", \"url\": \"https://arxiv.org/html/2612.20857v1#Sx5.SSx1\"}, {\"label\": \"实现\", \"url\": \"https://github.com/yuyangalin/ImageWAM/blob/1b369b03ab1bd8822ebec60b6537114be653c75e/src/imagewam/models/backbones/flux2_video_expert.py\"}, {\"label\": \"权重与配置\", \"url\": \"https://huggingface.co/yuyangalin/ImageWAM-FLUX.2-4B-LIBERO/blob/5d1b7651b6a0e863fe0556ddc409213c38f6ee85/model.pt\"}, {\"label\": \"原生模型\", \"url\": \"https://storage.googleapis.com/openpi-assets/checkpoints/pi05_base/params/array_metadatas/process_0\"}, {\"label\": \"Fast-WAM\", \"url\": \"https://huggingface.co/yuanty/fastwam/blob/8eaceeb24c3cc92ff2a9c9a9d266a4941b836705/libero_uncond_2cam2… [摘录；完整记录见来源]"
+        }
+      ]
+    },
+    {
+      "id": "change-2f6d0cb488c8c7d8f476",
+      "kind": "collected",
+      "paperId": "p376",
+      "title": "StreamingRUA · 新收录",
+      "date": "2026-12-27",
+      "observedAt": "2026-12-27T12:40:38+00:00",
+      "mode": "change",
+      "summary": "本站内容变更；不是论文首次公开时间。",
+      "source": "https://github.com/invoidstar/VLA-Radar/blob/main/catalog/papers/p376.json",
+      "baseCommit": "27192111f880697d7c7aca84e705828077a71488",
+      "changes": [
+        {
+          "field": "firstPublished",
+          "before": "null",
+          "after": "2026-12-22"
+        },
+        {
+          "field": "readingVersion",
+          "before": "null",
+          "after": "arXiv 2612.37232v1 · 方法与实验"
+        },
+        {
+          "field": "title",
+          "before": "null",
+          "after": "StreamingRUA: Physical Choices Are All You Need for Streaming Robot-Use Agents"
+        }
+      ]
+    },
+    {
+      "id": "change-45cff81edf01f0dc20c3",
+      "kind": "collected",
+      "paperId": "p375",
+      "title": "RUA-Arena · 新收录",
+      "date": "2026-12-27",
+      "observedAt": "2026-12-27T12:40:38+00:00",
+      "mode": "change",
+      "summary": "本站内容变更；不是论文首次公开时间。",
+      "source": "https://github.com/invoidstar/VLA-Radar/blob/main/catalog/papers/p375.json",
+      "baseCommit": "27192111f880697d7c7aca84e705828077a71488",
+      "changes": [
+        {
+          "field": "firstPublished",
+          "before": "null",
+          "after": "2026-12-22"
+        },
+        {
+          "field": "readingVersion",
+          "before": "null",
+          "after": "arXiv 2612.37516v2 · 方法与实验"
+        },
+        {
+          "field": "title",
+          "before": "null",
+          "after": "RUA-Arena: Benchmarking Recursive Self-Improvement for Robot-Use Agents"
+        }
+      ]
+    },
+    {
+      "id": "change-4ee37b2792489e675dbd",
+      "kind": "note",
+      "paperId": "p354",
+      "title": "HERON-WorldRUA-Preview · 笔记变更",
+      "date": "2026-12-27",
+      "observedAt": "2026-12-27T12:40:38+00:00",
+      "mode": "change",
+      "summary": "本站内容变更；不是论文首次公开时间。",
+      "source": "https://github.com/invoidstar/VLA-Radar/blob/main/catalog/papers/p354.json",
+      "baseCommit": "27192111f880697d7c7aca84e705828077a71488",
+      "changes": [
+        {
+          "field": "section:reading-12",
+          "before": "null",
+          "after": "{\"body\": \"作者代码仓库的论文入口指向这份预览报告。当前公开实现采用 GPT-6.2-Astra，RoboDojo 汇总表也改为四维。若用它复核预览版，需要先改回文中的 GPT-6-Astra 服务，恢复开放任务，并检查成功判据和提示是否一致。这里保留原表五维 74.44% 的成功率。可以审查公开的控制程序，但不能从程序行数推知远程模型参数量。\", \"sources\": [{\"label\": \"原文依据\", \"url\": \"https://arxiv.org/html/2612.29099v1#S5.p3.1\"}, {\"label\": \"实现\", \"url\": \"https://github.com/Noetix-Robotics/HERON-WorldRUA/blob/99e59532b7da282833399f8d6c6ff0cf3a24f28d/README.md\"}], \"title\": \"复现时先对齐预览版\"}"
+        }
+      ]
+    },
+    {
+      "id": "change-681e3ecb838e63accf25",
+      "kind": "collected",
+      "paperId": "p372",
+      "title": "Manicraft · 新收录",
+      "date": "2026-12-27",
+      "observedAt": "2026-12-27T12:40:38+00:00",
+      "mode": "change",
+      "summary": "本站内容变更；不是论文首次公开时间。",
+      "source": "https://github.com/invoidstar/VLA-Radar/blob/main/catalog/papers/p372.json",
+      "baseCommit": "27192111f880697d7c7aca84e705828077a71488",
+      "changes": [
+        {
+          "field": "firstPublished",
+          "before": "null",
+          "after": "2026-12-24"
+        },
+        {
+          "field": "readingVersion",
+          "before": "null",
+          "after": "arXiv 2612.41040v1 · 方法与实验"
+        },
+        {
+          "field": "title",
+          "before": "null",
+          "after": "Manicraft: Agentic Manipulation of Articulated Objects"
+        }
+      ]
+    },
+    {
+      "id": "change-72334c810f4b41d9e45c",
+      "kind": "note",
+      "paperId": "p344",
+      "title": "KRUG · 笔记变更",
+      "date": "2026-12-27",
+      "observedAt": "2026-12-27T12:40:38+00:00",
+      "mode": "change",
+      "summary": "本站内容变更；不是论文首次公开时间。",
+      "source": "https://github.com/invoidstar/VLA-Radar/blob/main/catalog/papers/p344.json",
+      "baseCommit": "27192111f880697d7c7aca84e705828077a71488",
+      "changes": [
+        {
+          "field": "section:reading-11",
+          "before": "null",
+          "after": "{\"body\": \"从公开配置还原，完整 Wan 基座约 113.85 亿参数，三十层动作专家与输入、时间、寄存器和输出映射再占约 6.42 亿。还有一层把模态特征投到学生通道的无偏置矩阵，尺寸 4096 乘 3072，会增加一千多万个参数。排除冻结教师与固定提示缓冲量后约为 120.4 亿。尚缺同轮训练的完整任务权重，这里按结构推算。\", \"sources\": [{\"label\": \"原文依据\", \"url\": \"https://arxiv.org/html/2612.34092v1#S4.SS1\"}, {\"label\": \"实现\", \"url\": \"https://github.com/mumucc01/KRUG/blob/6a6af3ea6fe93294a22d737459cb4fa3bcebbdf3/krug/models/video_action.py#L103-L121\"}, {\"label\": \"权重与配置\", \"url\": \"https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B/blob/921dbaf3f1674a56f47e83fb80a34bac8a8f203e/diffusion_pytorch_model.safetensors.index.json\"}], \"title\": \"学生部署时要保留什么\"}"
+        }
+      ]
+    },
+    {
+      "id": "change-76e6641476a18a4b73c3",
+      "kind": "collected",
+      "paperId": "p373",
+      "title": "The Harness · 新收录",
+      "date": "2026-12-27",
+      "observedAt": "2026-12-27T12:40:38+00:00",
+      "mode": "change",
+      "summary": "本站内容变更；不是论文首次公开时间。",
+      "source": "https://github.com/invoidstar/VLA-Radar/blob/main/catalog/papers/p373.json",
+      "baseCommit": "27192111f880697d7c7aca84e705828077a71488",
+      "changes": [
+        {
+          "field": "firstPublished",
+          "before": "null",
+          "after": "2026-12-23"
+        },
+        {
+          "field": "readingVersion",
+          "before": "null",
+          "after": "arXiv 2612.39739v1 · 方法与实验"
+        },
+        {
+          "field": "title",
+          "before": "null",
+          "after": "The Harness: One Agent Harness for Anything that Acts"
+        }
+      ]
+    },
+    {
+      "id": "change-784b01a3bd1f064570c6",
+      "kind": "note",
+      "paperId": "p334",
+      "title": "SLOVA · 笔记变更",
+      "date": "2026-12-27",
+      "observedAt": "2026-12-27T12:40:38+00:00",
+      "mode": "change",
+      "summary": "本站内容变更；不是论文首次公开时间。",
+      "source": "https://github.com/invoidstar/VLA-Radar/blob/main/catalog/papers/p334.json",
+      "baseCommit": "27192111f880697d7c7aca84e705828077a71488",
+      "changes": [
+        {
+          "field": "section:reading-11",
+          "before": "null",
+          "after": "{\"body\": \"按公开的 CLIP 配置，词嵌入、位置嵌入、十二层残差块、归一化和末端投影合计约 6343 万个参数。若八层解码器采用四倍前馈宽度，它只占约 630 万。两个相机共享截短的视觉网络，计入图像投影与控制输出后，整套约 7200 万。视觉网络截断位置与任务头细节会影响最后几位，仍需作者完整权重确认。\", \"sources\": [{\"label\": \"原文依据\", \"url\": \"https://arxiv.org/html/2612.36421v1#S3.T1\"}, {\"label\": \"实现\", \"url\": \"https://github.com/openai/CLIP/blob/main/clip/model.py\"}, {\"label\": \"权重与配置\", \"url\": \"https://huggingface.co/openai/clip-vit-base-patch32/blob/main/config.json\"}], \"title\": \"小型控制器的大头在哪里\"}"
+        }
+      ]
+    },
+    {
+      "id": "change-78554e8f7c2ae0890391",
+      "kind": "collected",
+      "paperId": "p382",
+      "title": "XR-Harness · 新收录",
+      "date": "2026-12-27",
+      "observedAt": "2026-12-27T12:40:38+00:00",
+      "mode": "change",
+      "summary": "本站内容变更；不是论文首次公开时间。",
+      "source": "https://github.com/invoidstar/VLA-Radar/blob/main/catalog/papers/p382.json",
+      "baseCommit": "27192111f880697d7c7aca84e705828077a71488",
+      "changes": [
+        {
+          "field": "firstPublished",
+          "before": "null",
+          "after": "2026-12-16"
+        },
+        {
+          "field": "readingVersion",
+          "before": "null",
+          "after": "arXiv 2612.26417v2 · 方法与实验"
+        },
+        {
+          "field": "title",
+          "before": "null",
+          "after": "XR-Harness: Unified Embodiment Primitives for Physical Foundation Models"
+        }
+      ]
+    },
+    {
+      "id": "change-84f70c21013adff14f50",
+      "kind": "collected",
+      "paperId": "p380",
+      "title": "Continual RUA · 新收录",
+      "date": "2026-12-27",
+      "observedAt": "2026-12-27T12:40:38+00:00",
+      "mode": "change",
+      "summary": "本站内容变更；不是论文首次公开时间。",
+      "source": "https://github.com/invoidstar/VLA-Radar/blob/main/catalog/papers/p380.json",
+      "baseCommit": "27192111f880697d7c7aca84e705828077a71488",
+      "changes": [
+        {
+          "field": "firstPublished",
+          "before": "null",
+          "after": "2026-12-18"
+        },
+        {
+          "field": "readingVersion",
+          "before": "null",
+          "after": "arXiv 2612.31068v1 · 方法与实验"
+        },
+        {
+          "field": "title",
+          "before": "null",
+          "after": "From Episodic to Continual Robot-Use Agents for Long-Horizon Mobile Manipulation"
+        }
+      ]
+    },
+    {
+      "id": "change-8c65b1e02de742cb3ed2",
+      "kind": "note",
+      "paperId": "p328",
+      "title": "WorldRUA · 笔记变更",
+      "date": "2026-12-27",
+      "observedAt": "2026-12-27T12:40:38+00:00",
+      "mode": "change",
+      "summary": "本站内容变更；不是论文首次公开时间。",
+      "source": "https://github.com/invoidstar/VLA-Radar/blob/main/catalog/papers/p328.json",
+      "baseCommit": "27192111f880697d7c7aca84e705828077a71488",
+      "changes": [
+        {
+          "field": "section:reading-11",
+          "before": "null",
+          "after": "{\"body\": \"控制循环里有两部分成本需要单独看。几何建模会随场景复杂度消耗计算，外部规划则随推理轮数和上下文变化。作者设置指向 Opus 5.5，未公布服务权重规模。公开模型库中另有名称相近的 4B 模型，使用的基座和训练流程均不符合这一配置。若评估部署成本，更直接的办法是同时记录几何求解耗时、服务延迟和单次成功所需调用次数。\", \"sources\": [{\"label\": \"原文依据\", \"url\": \"https://arxiv.org/html/2612.38306v1#S4.T2\"}, {\"label\": \"实现\", \"url\": \"https://github.com/WURO-AI/WorldRUA/blob/main/README.md\"}, {\"label\": \"权重与配置\", \"url\": \"https://huggingface.co/TuWaveGod/World-RUA-4B\"}], \"title\": \"几何求解与语言服务的边界\"}"
+        }
+      ]
+    },
+    {
+      "id": "change-8f71f90ce451197ad3dc",
+      "kind": "collected",
+      "paperId": "p378",
+      "title": "Embodied Studio · 新收录",
+      "date": "2026-12-27",
+      "observedAt": "2026-12-27T12:40:38+00:00",
+      "mode": "change",
+      "summary": "本站内容变更；不是论文首次公开时间。",
+      "source": "https://github.com/invoidstar/VLA-Radar/blob/main/catalog/papers/p378.json",
+      "baseCommit": "27192111f880697d7c7aca84e705828077a71488",
+      "changes": [
+        {
+          "field": "firstPublished",
+          "before": "null",
+          "after": "2026-12-20"
+        },
+        {
+          "field": "readingVersion",
+          "before": "null",
+          "after": "arXiv 2612.33569v1 · 方法与实验"
+        },
+        {
+          "field": "title",
+          "before": "null",
+          "after": "Embodied Studio: Benchmarking Robot-Use Agents with Agent-Driven Task Generation"
+        }
+      ]
+    },
+    {
+      "id": "change-afe87b1b1f08d66c9cbe",
+      "kind": "collected",
+      "paperId": "p379",
+      "title": "InfiniRUA · 新收录",
+      "date": "2026-12-27",
+      "observedAt": "2026-12-27T12:40:38+00:00",
+      "mode": "change",
+      "summary": "本站内容变更；不是论文首次公开时间。",
+      "source": "https://github.com/invoidstar/VLA-Radar/blob/main/catalog/papers/p379.json",
+      "baseCommit": "27192111f880697d7c7aca84e705828077a71488",
+      "changes": [
+        {
+          "field": "firstPublished",
+          "before": "null",
+          "after": "2026-12-20"
+        },
+        {
+          "field": "readingVersion",
+          "before": "null",
+          "after": "arXiv 2612.32891v1 · 方法与实验"
+        },
+        {
+          "field": "title",
+          "before": "null",
+          "after": "InfiniRUA: Asynchronous Context Compaction for Continuous Robot Use"
+        }
+      ]
+    },
+    {
+      "id": "change-b2fda4a3512d8ae82e89",
+      "kind": "collected",
+      "paperId": "p381",
+      "title": "StreamRUA · 新收录",
+      "date": "2026-12-27",
+      "observedAt": "2026-12-27T12:40:38+00:00",
+      "mode": "change",
+      "summary": "本站内容变更；不是论文首次公开时间。",
+      "source": "https://github.com/invoidstar/VLA-Radar/blob/main/catalog/papers/p381.json",
+      "baseCommit": "27192111f880697d7c7aca84e705828077a71488",
+      "changes": [
+        {
+          "field": "firstPublished",
+          "before": "null",
+          "after": "2026-12-16"
+        },
+        {
+          "field": "readingVersion",
+          "before": "null",
+          "after": "arXiv 2612.26902v2 · 方法与实验"
+        },
+        {
+          "field": "title",
+          "before": "null",
+          "after": "StreamRUA: Full-Duplex Streaming Robot-Use Agents"
+        }
+      ]
+    },
+    {
+      "id": "change-ba4b2897a2ed6296214e",
+      "kind": "note",
+      "paperId": "p348",
+      "title": "CLEAR · 笔记变更",
+      "date": "2026-12-27",
+      "observedAt": "2026-12-27T12:40:38+00:00",
+      "mode": "change",
+      "summary": "本站内容变更；不是论文首次公开时间。",
+      "source": "https://github.com/invoidstar/VLA-Radar/blob/main/catalog/papers/p348.json",
+      "baseCommit": "27192111f880697d7c7aca84e705828077a71488",
+      "changes": [
+        {
+          "field": "section:reading-12",
+          "before": "null",
+          "after": "{\"body\": \"两个基准分别发布策略文件。每份有 2346 个键，按存储位置与形状合并共享引用后还剩 1608 个张量。扣除八组长度 32 的统计缓冲区，LIBERO 和 RoboTwin 分别有 2,565,950,855 和 2,565,953,294 个参数。这里计入文件里的冻结动作解码器。RoboTwin 发布版的训练步数与附录有出入，复现实验时还应记录所选的检查点。\", \"sources\": [{\"label\": \"原文依据\", \"url\": \"https://arxiv.org/html/2612.33052v1#A4.T7\"}, {\"label\": \"实现\", \"url\": \"https://github.com/Jason2Wang07/CLEAR/blob/7c2d02fc1f4894bd58efb511d0e0e8b430b9d356/latent_action_model/libero_stage2/runtime_contract.py#L539-L542\"}, {\"label\": \"权重与配置\", \"url\": \"https://huggingface.co/Jason2Jason/CLEAR/blob/eeb4df9f1933c54b8fee86270777fc4da26dd677/libero/policy/final_model/pytorch_model.pt\"}], \"title\": \"按公开文件复核策略大小\"}"
+        }
+      ]
+    },
+    {
+      "id": "change-bf694653a53955d0170f",
+      "kind": "note",
+      "paperId": "p336",
+      "title": "CausalCache · 笔记变更",
+      "date": "2026-12-27",
+      "observedAt": "2026-12-27T12:40:38+00:00",
+      "mode": "change",
+      "summary": "本站内容变更；不是论文首次公开时间。",
+      "source": "https://github.com/invoidstar/VLA-Radar/blob/main/catalog/papers/p336.json",
+      "baseCommit": "27192111f880697d7c7aca84e705828077a71488",
+      "changes": [
+        {
+          "field": "section:reading-12",
+          "before": "null",
+          "after": "{\"body\": \"RoboTwin 的三相机策略有 6,020,749,518 个参数。按独立张量而非文件大小计数，加上文本塔和视频自编码器，完整 Fast-WAM 为 12,406,348,522 个参数。改变缓存策略影响的是每一轮实际运行了多少层。已有指令嵌入时还可以卸载文本塔，这笔节省来自运行环境的选择，评估缓存本身时需要固定该条件。\", \"sources\": [{\"label\": \"原文依据\", \"url\": \"https://arxiv.org/html/2612.36088v1#S4.SS1\"}, {\"label\": \"实现\", \"url\": \"https://github.com/yuantianyuan01/FastWAM/blob/7faa71108368fbb3b6885649f112af607427a2d4/README.md\"}, {\"label\": \"权重与配置\", \"url\": \"https://huggingface.co/yuanty/fastwam/blob/8eaceeb24c3cc92ff2a9c9a9d266a4941b836705/robotwin_uncond_3cam_384.pt\"}], \"title\": \"哪些计算可以省掉\"}"
+        }
+      ]
+    },
+    {
+      "id": "change-c191fda86fc6e60b3f46",
+      "kind": "collected",
+      "paperId": "p383",
+      "title": "ETT · 新收录",
+      "date": "2026-12-27",
+      "observedAt": "2026-12-27T12:40:38+00:00",
+      "mode": "change",
+      "summary": "本站内容变更；不是论文首次公开时间。",
+      "source": "https://github.com/invoidstar/VLA-Radar/blob/main/catalog/papers/p383.json",
+      "baseCommit": "27192111f880697d7c7aca84e705828077a71488",
+      "changes": [
+        {
+          "field": "firstPublished",
+          "before": "null",
+          "after": "2026-12-13"
+        },
+        {
+          "field": "readingVersion",
+          "before": "null",
+          "after": "arXiv 2612.20749v1 · 方法与实验"
+        },
+        {
+          "field": "title",
+          "before": "null",
+          "after": "Embodied Task Topology: Discovering Task Relationships from Embodied Motion"
+        }
+      ]
+    },
+    {
+      "id": "change-cad6e737a0f7b6d26e52",
+      "kind": "collected",
+      "paperId": "p377",
+      "title": "LongRua-Mech · 新收录",
+      "date": "2026-12-27",
+      "observedAt": "2026-12-27T12:40:38+00:00",
+      "mode": "change",
+      "summary": "本站内容变更；不是论文首次公开时间。",
+      "source": "https://github.com/invoidstar/VLA-Radar/blob/main/catalog/papers/p377.json",
+      "baseCommit": "27192111f880697d7c7aca84e705828077a71488",
+      "changes": [
+        {
+          "field": "firstPublished",
+          "before": "null",
+          "after": "2026-12-22"
+        },
+        {
+          "field": "readingVersion",
+          "before": "null",
+          "after": "arXiv 2612.36158v1 · 方法与实验"
+        },
+        {
+          "field": "title",
+          "before": "null",
+          "after": "LongRua-Mech: Agency Above, Accountability Below for Compositional Robot-Use Agents"
+        }
+      ]
+    },
+    {
+      "id": "change-d99b23e2407b68f1bb7e",
+      "kind": "note",
+      "paperId": "p335",
+      "title": "4DTac · 笔记变更",
+      "date": "2026-12-27",
+      "observedAt": "2026-12-27T12:40:38+00:00",
+      "mode": "change",
+      "summary": "本站内容变更；不是论文首次公开时间。",
+      "source": "https://github.com/invoidstar/VLA-Radar/blob/main/catalog/papers/p335.json",
+      "baseCommit": "27192111f880697d7c7aca84e705828077a71488",
+      "changes": [
+        {
+          "field": "section:reading-11",
+          "before": "null",
+          "after": "{\"body\": \"训练文件里的缓存容易让人低估部署规模。公开评测保留了在线文本编码设置，因而要加回约 56.81 亿参数的 umT5。第五千步的策略、渲染器、几何和图像特征网络、完整视频自编码器以及文本塔共 13,540,736,749 个参数。点图与彩色图像共用自编码器，计一次。若部署时只保留编码路径，总量约 129.86 亿。这两种口径对应不同的装载方式。\", \"sources\": [{\"label\": \"原文依据\", \"url\": \"https://arxiv.org/html/2612.36281v1#S3.SS4\"}, {\"label\": \"实现\", \"url\": \"https://github.com/Haoming99/4DTac/blob/c4e11d5cb9d1ad512338d7e2af8dbb0867fd349e/flexpi/configs/sim_libero.yaml#L17\"}, {\"label\": \"权重与配置\", \"url\": \"https://huggingface.co/Haoming99/4DTac/blob/9cf485cb0eedb75e341f2ec612efcd6af0fa62ab/libero_4dtac/checkpoints/weights/step_005000.pt\"}], \"title\": \"训练时缓存指令，评测时重新编码\"}"
+        }
+      ]
+    },
+    {
+      "id": "change-dc803b740bc7985c0c87",
+      "kind": "note",
+      "paperId": "p339",
+      "title": "HoloAgent-1 · 笔记变更",
+      "date": "2026-12-27",
+      "observedAt": "2026-12-27T12:40:38+00:00",
+      "mode": "change",
+      "summary": "本站内容变更；不是论文首次公开时间。",
+      "source": "https://github.com/invoidstar/VLA-Radar/blob/main/catalog/papers/p339.json",
+      "baseCommit": "27192111f880697d7c7aca84e705828077a71488",
+      "changes": [
+        {
+          "field": "section:reading-11",
+          "before": "null",
+          "after": "{\"body\": \"HWM-0 的表 18 对三个共享分支合计得到 72.48 亿。RoboDojo 公开包另含规划器、文本编码和视频自编码等权重，五个分片共存储 11,543,947,952 个权重元素。两种数字覆盖不同模块，把它们相加会多算。运行时的分支选择与外部规划服务的规模仍然无法由发布包确认，榜单在说明里保留这些组件的口径。\", \"sources\": [{\"label\": \"原文依据\", \"url\": \"https://arxiv.org/html/2612.35204v1#S6.T4\"}, {\"label\": \"实现\", \"url\": \"https://github.com/HorizonRobotics/HoloAgent/blob/main/docs/holoagent-1/README.md\"}, {\"label\": \"权重与配置\", \"url\": \"https://huggingface.co/HorizonRobotics/HWM-0-RoboDojo/tree/3da09ab21fd1500bef9f18352a1255a8a87545aa\"}], \"title\": \"共享主干和发布包为何大小不同\"}"
+        }
+      ]
+    },
+    {
+      "id": "change-e10c1641790f82119cd3",
+      "kind": "note",
+      "paperId": "p363",
+      "title": "TAM · 笔记变更",
+      "date": "2026-12-27",
+      "observedAt": "2026-12-27T12:40:38+00:00",
+      "mode": "change",
+      "summary": "本站内容变更；不是论文首次公开时间。",
+      "source": "https://github.com/invoidstar/VLA-Radar/blob/main/catalog/papers/p363.json",
+      "baseCommit": "27192111f880697d7c7aca84e705828077a71488",
+      "changes": [
+        {
+          "field": "section:reading-11",
+          "before": "null",
+          "after": "{\"body\": \"以公开的上游跟踪器为参照，文本编码器有 5,680,910,336 个参数，三套分别实例化的视频自编码器各有 126,892,531 个。只移用这四项，主网络和任务头按 TAM 附录给出的约 29.9 亿计，合起来约 90.5 亿。这个估算依赖冻结模块结构不变的假设。若再加一次原跟踪器的变换器，就会把已被替换的主网络重复计算。\", \"sources\": [{\"label\": \"原文依据\", \"url\": \"https://arxiv.org/html/2612.22942v1#S2.SS0.SSS0.Px1.p1\"}, {\"label\": \"实现\", \"url\": \"https://github.com/cvlab-kaist/TAM\"}, {\"label\": \"权重与配置\", \"url\": \"https://huggingface.co/trackcraft3r/checkpoint/blob/e397c1050bd540062cbd6642ba06a344ca80f116/model.safetensors\"}], \"title\": \"冻结模块占了多少\"}"
+        },
+        {
+          "field": "section:reading-5",
+          "before": "{\"body\": \"训练沿用原跟踪器已经学到的高秩适配权重，并保持它们生效。新增的低秩适配器用秩一百二十八调整注意力和前馈映射，跨三十个变换器块共三百个线性层。原始主干、编码器以及已有的轨迹输出头保持冻结。附录列出视频变换器与任务头合计约二十九亿九千万参数，其中训练约一亿七千五百四十万。这个差距回答的是更新多少权重，不能由此估计每次前向的总开销。文本编码器和多套自编码器也被明确列出，公开的上游跟踪器还缺少面向操作的读出层与适配权重，无法据此还原完整部署规模。\", \"sources\": [{\"label\": \"arXiv 2612.22942v1 · S4.SS1\", \"url\": \"https://arxiv.org/html/2612.22942v1#S4.SS1\"}, {\"label\": \"arXiv 2612.22942v1 · S2.SS0.SSS0.Px1.p1\", \"url\": \"https://arxiv.org/html/2612.22942v1#S2.SS0.SSS0.Px1.p1\"}], \"title\": \"小规模更新背后仍有大模型\"}",
+          "after": "{\"body\": \"训练沿用原跟踪器已经学到的高秩适配权重，并保持它们生效。新增的低秩适配器用秩一百二十八调整注意力和前馈映射，跨三十个变换器块共三百个线性层。原始主干、编码器以及已有的轨迹输出头保持冻结。附录列出视频变换器与任务头合计约二十九亿九千万参数，其中训练约一亿七千五百四十万。这个差距回答的是更新多少权重，不能由此估计每次前向的总开销。还要另外核对未计入这张表的文本和视频编码模块。\", \"sources\": [{\"label\": \"arXiv 2612.22942v1 · S4.SS1\", \"url\": \"https://arxiv.org/html/2612.22942v1#S4.SS1\"}, {\"label\": \"arXiv 2612.22942v1 · S2.SS0.SSS0.Px1.p1\", \"url\": \"https://arxiv.org/html/2612.22942v1#S2.SS0.SSS0.Px1.p1\"}], \"title\": \"小规模更新背后仍有大模型\"}"
+        }
+      ]
+    },
+    {
+      "id": "change-ef23a2ca6be0333c0a6d",
+      "kind": "collected",
+      "paperId": "p374",
+      "title": "Robo-Pi · 新收录",
+      "date": "2026-12-27",
+      "observedAt": "2026-12-27T12:40:38+00:00",
+      "mode": "change",
+      "summary": "本站内容变更；不是论文首次公开时间。",
+      "source": "https://github.com/invoidstar/VLA-Radar/blob/main/catalog/papers/p374.json",
+      "baseCommit": "27192111f880697d7c7aca84e705828077a71488",
+      "changes": [
+        {
+          "field": "firstPublished",
+          "before": "null",
+          "after": "2026-12-23"
+        },
+        {
+          "field": "readingVersion",
+          "before": "null",
+          "after": "arXiv 2612.38661v1 · 方法与实验"
+        },
+        {
+          "field": "title",
+          "before": "null",
+          "after": "What Makes a Good Harness for Robot-Use Agents?"
+        }
+      ]
+    },
+    {
+      "id": "result-change-4669e8799e873fd7ed91",
+      "kind": "result",
+      "paperId": "p373",
+      "title": "The Harness Fast · 评测记录变更",
+      "date": "2026-12-27",
+      "observedAt": "2026-12-27T12:40:38+00:00",
+      "mode": "change",
+      "summary": "paper-p373-robodojo · arXiv 2612.39739v1",
+      "source": "https://arxiv.org/html/2612.39739v1#A9.T14",
+      "baseCommit": "27192111f880697d7c7aca84e705828077a71488",
+      "changes": [
+        {
+          "field": "attribution",
+          "before": "null",
+          "after": "author-reported"
+        },
+        {
+          "field": "evaluationNotes",
+          "before": "null",
+          "after": "包含 Open 的五维等权 SR，2100 回合。"
+        },
+        {
+          "field": "evidence",
+          "before": "null",
+          "after": "checked"
+        },
+        {
+          "field": "id",
+          "before": "null",
+          "after": "r-paper-p373-robodojo-1"
+        },
+        {
+          "field": "locator",
+          "before": "null",
+          "after": "附表 14 与 §4.1 · The Harness Fast"
+        },
+        {
+          "field": "method",
+          "before": "null",
+          "after": "The Harness Fast"
+        },
+        {
+          "field": "paperId",
+          "before": "null",
+          "after": "p373"
+        },
+        {
+          "field": "source",
+          "before": "null",
+          "after": "https://arxiv.org/html/2612.39739v1#A9.T14"
+        },
+        {
+          "field": "sourceVersion",
+          "before": "null",
+          "after": "arXiv 2612.39739v1"
+        },
+        {
+          "field": "supersedes",
+          "before": "null",
+          "after": ""
+        },
+        {
+          "field": "trackId",
+          "before": "null",
+          "after": "paper-p373-robodojo"
+        },
+        {
+          "field": "trainingData",
+          "before": "null",
+          "after": "冻结程序与公开 Simate-beta，DeepSeek V4.1 Flash"
+        },
+        {
+          "field": "values",
+          "before": "null",
+          "after": "{\"Average\": 33.54, \"Generalization\": 29.05, \"Long-Horizon\": 45.42, \"Memory\": 47.56, \"Open\": 15.92, \"Precision\": 29.75}"
+        },
+        {
+          "field": "verifiedAt",
+          "before": "null",
+          "after": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "result-change-4cab679be32c23ca1d63",
+      "kind": "result",
+      "paperId": "p381",
+      "title": "StreamRUA (Kimi-K3.1) · 评测记录变更",
+      "date": "2026-12-27",
+      "observedAt": "2026-12-27T12:40:38+00:00",
+      "mode": "change",
+      "summary": "paper-p381-robodojo · arXiv 2612.26902v2",
+      "source": "https://arxiv.org/html/2612.26902v2#S4.T4",
+      "baseCommit": "27192111f880697d7c7aca84e705828077a71488",
+      "changes": [
+        {
+          "field": "attribution",
+          "before": "null",
+          "after": "author-reported"
+        },
+        {
+          "field": "evaluationNotes",
+          "before": "null",
+          "after": "论文自测，非官网提交。仿真 ARX-X5，三路 RGB，每项单布局，五维等权。另报连续得分 24.87。"
+        },
+        {
+          "field": "evidence",
+          "before": "null",
+          "after": "checked"
+        },
+        {
+          "field": "id",
+          "before": "null",
+          "after": "r-paper-p381-robodojo-1"
+        },
+        {
+          "field": "locator",
+          "before": "null",
+          "after": "表 4 · Kimi-K3.1 · StreamRUA (Kimi-K3.1)"
+        },
+        {
+          "field": "method",
+          "before": "null",
+          "after": "StreamRUA (Kimi-K3.1)"
+        },
+        {
+          "field": "paperId",
+          "before": "null",
+          "after": "p381"
+        },
+        {
+          "field": "source",
+          "before": "null",
+          "after": "https://arxiv.org/html/2612.26902v2#S4.T4"
+        },
+        {
+          "field": "sourceVersion",
+          "before": "null",
+          "after": "arXiv 2612.26902v2"
+        },
+        {
+          "field": "supersedes",
+          "before": "null",
+          "after": ""
+        },
+        {
+          "field": "trackId",
+          "before": "null",
+          "after": "paper-p381-robodojo"
+        },
+        {
+          "field": "trainingData",
+          "before": "null",
+          "after": "冻结模型，回合内保留 KV 历史，仅用通道 A。"
+        },
+        {
+          "field": "values",
+          "before": "null",
+          "after": "{\"Average\": 20, \"Generalization\": 16.7, \"Long-Horizon\": 12.5, \"Memory\": 33.3, \"Open\": 37.5, \"Precision\": 0}"
+        },
+        {
+          "field": "verifiedAt",
+          "before": "null",
+          "after": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "id": "result-change-e91f25561c1e80586c59",
+      "kind": "result",
+      "paperId": "p382",
+      "title": "XR-Harness (GPT-6.3-Astra) · 评测记录变更",
+      "date": "2026-12-27",
+      "observedAt": "2026-12-27T12:40:38+00:00",
+      "mode": "change",
+      "summary": "paper-p382-robodojo · arXiv 2612.26417v2",
+      "source": "https://arxiv.org/html/2612.26417v2#S4.T4",
+      "baseCommit": "27192111f880697d7c7aca84e705828077a71488",
+      "changes": [
+        {
+          "field": "attribution",
+          "before": "null",
+          "after": "author-reported"
+        },
+        {
+          "field": "evaluationNotes",
+          "before": "null",
+          "after": "论文自测，非官网提交。双臂仿真，标定 RGB、本体状态和动作回执，使用五维成功率。对应连续得分 93.6。"
+        },
+        {
+          "field": "evidence",
+          "before": "null",
+          "after": "checked"
+        },
+        {
+          "field": "id",
+          "before": "null",
+          "after": "r-paper-p382-robodojo-1"
+        },
+        {
+          "field": "locator",
+          "before": "null",
+          "after": "表 4 · GPT-6.3-Astra · XR-Harness (GPT-6.3-Astra)"
+        },
+        {
+          "field": "method",
+          "before": "null",
+          "after": "XR-Harness (GPT-6.3-Astra)"
+        },
+        {
+          "field": "paperId",
+          "before": "null",
+          "after": "p382"
+        },
+        {
+          "field": "source",
+          "before": "null",
+          "after": "https://arxiv.org/html/2612.26417v2#S4.T4"
+        },
+        {
+          "field": "sourceVersion",
+          "before": "null",
+          "after": "arXiv 2612.26417v2"
+        },
+        {
+          "field": "supersedes",
+          "before": "null",
+          "after": ""
+        },
+        {
+          "field": "trackId",
+          "before": "null",
+          "after": "paper-p382-robodojo"
+        },
+        {
+          "field": "trainingData",
+          "before": "null",
+          "after": "通用智能体，未引入任务专用技能。"
+        },
+        {
+          "field": "values",
+          "before": "null",
+          "after": "{\"Average\": 90.8, \"Generalization\": 91.7, \"Long-Horizon\": 91.7, \"Memory\": 100, \"Open\": 85.4, \"Precision\": 85.4}"
+        },
+        {
+          "field": "verifiedAt",
+          "before": "null",
+          "after": "2026-12-27"
+        }
+      ]
     }
   ]
 }

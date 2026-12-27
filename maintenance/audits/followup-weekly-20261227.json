@@ -1,0 +1,241 @@
+{
+  "checkedAt": "2026-12-27",
+  "origin": "maintenance/audits/discovery/discovery-2026-12-13-2026-12-27-weekly.json",
+  "scope": "本周首次核查并专题保留的 14 篇。原检索记录保留当时判断。",
+  "coverage": {
+    "reviewed": 14,
+    "selected": 12,
+    "deferred": 2,
+    "results": 3
+  },
+  "records": [
+    {
+      "index": 18,
+      "key": "arxiv:2612.40549",
+      "arxiv": "2612.40549",
+      "title": "LoopRUA: A Self-Improving Robot-Use Agent: the Winning Solution to PhyRC 2027 Phase 1",
+      "sources": [
+        "https://arxiv.org/html/2612.40549v1",
+        "https://emprise.cs.cornell.edu/phyrc/challenge-2027/"
+      ],
+      "evidence": "§III、IV-C、表 I、V-C、V-D、V-H，主办方 Phase 1 final results",
+      "decision": "deferred",
+      "paperId": null,
+      "review": "主办方证实 LoopRUA 在 PhyRC 2027 第一阶段三个隐藏布局均得 50 分，以 0.3933 分每秒赢得同分比较。15 次改动中有 7 次未通过从头验证，提示短回放会误导策略迭代。运行时为固定双机穿衣程序，仅适配一件衣服与单个人体模板。局部对照中衣物缩小或放大 5% 后满分比例降到 38% 或 63%，抓取靠仿真附着。尚未核实作者策略源码或跨衣物验证，保留在可变形物体专题，待可复用方案或实机结果再纳入。赛题平均积分和同分裁决速度均不并入通用成功率榜。",
+      "resultIds": []
+    },
+    {
+      "index": 35,
+      "key": "arxiv:2612.38661",
+      "arxiv": "2612.38661",
+      "title": "What Makes a Good Harness for Robot-Use Agents?",
+      "sources": [
+        "https://arxiv.org/html/2612.38661v1",
+        "https://henryliu0405.github.io/robo-pi/",
+        "https://github.com/henryliu0405/robo-pi",
+        "https://github.com/henryliu0405/robo-pi/blob/main/integrations/embodied/GUIDE.md"
+      ],
+      "evidence": "图 3、表 4–5、图 5 及图 8",
+      "decision": "selected",
+      "paperId": "p374",
+      "review": "同一模型下固定工作区与工具可用性，首次动作失败和缓存费用揭示仅统计成功率的盲区。主实验为 EFE 子集，未形成五维 RoboDojo 主榜。",
+      "resultIds": []
+    },
+    {
+      "index": 46,
+      "key": "arxiv:2612.37516",
+      "arxiv": "2612.37516",
+      "title": "RUA-Arena: Benchmarking Recursive Self-Improvement for Robot-Use Agents",
+      "sources": [
+        "https://arxiv.org/html/2612.37516v2",
+        "https://xwzhang221.github.io/RUA-Arena/",
+        "https://github.com/xwzhang221/RUA-Arena",
+        "https://huggingface.co/datasets/XingwuZhang/RUA-Arena-Assets"
+      ],
+      "evidence": "v2 §3.1–3.4、表 2、图 5–6、表 D.1",
+      "decision": "selected",
+      "paperId": "p375",
+      "review": "练习、冻结和留出迁移独立计分，附录进一步分离初始框架、重试、继续写入与推理成本，具备完整对照。自建基准单独记录。",
+      "resultIds": []
+    },
+    {
+      "index": 48,
+      "key": "arxiv:2612.37232",
+      "arxiv": "2612.37232",
+      "title": "StreamingRUA: Physical Choices Are All You Need for Streaming Robot-Use Agents",
+      "sources": [
+        "https://arxiv.org/html/2612.37232v1",
+        "https://github.com/mikamikasuki/StreamingRUA",
+        "https://github.com/mikamikasuki/StreamingRUA/blob/main/data/switch.csv",
+        "https://github.com/mikamikasuki/StreamingRUA/blob/main/scripts/paper_numbers.py",
+        "https://github.com/mikamikasuki/StreamingRUA/blob/main/LICENSE"
+      ],
+      "evidence": "表 1、式 2–3、图 5 与附录 I、O",
+      "decision": "selected",
+      "paperId": "p376",
+      "review": "流式改令的几何判据与可反事实核验的碰撞机制有独立价值。复算公开记录，晚十毫秒转向救回 366 个结果、损失 50 个。自定义实验不并入主榜。",
+      "resultIds": []
+    },
+    {
+      "index": 67,
+      "key": "arxiv:2612.36158",
+      "arxiv": "2612.36158",
+      "title": "LongRua-Mech: Agency Above, Accountability Below for Compositional Robot-Use Agents",
+      "sources": [
+        "https://arxiv.org/html/2612.36158v1",
+        "https://github.com/LongShine-AI-Research/LongRua-Mech",
+        "https://robodojo-benchmark.com/leaderboard",
+        "https://github.com/XPolicyLab/XPolicyLab/pull/292#issuecomment-8039126844"
+      ],
+      "evidence": "表 2、图 2 至 4、附录 A、XPolicyLab #292 更新",
+      "decision": "selected",
+      "paperId": "p377",
+      "review": "公开仓库与提交更新给出独立复核的版本差异，配对消融能区分任务结果和动作证据缺口。四维本地评测不进五维主榜。",
+      "resultIds": []
+    },
+    {
+      "index": 107,
+      "key": "arxiv:2612.33569",
+      "arxiv": "2612.33569",
+      "title": "Embodied Studio: Benchmarking Robot-Use Agents with Agent-Driven Task Generation",
+      "sources": [
+        "https://arxiv.org/html/2612.33569v1",
+        "https://ys-imtech.github.io/projects/EmbodiedStudio/",
+        "https://github.com/YS-IMTech/EmbodiedStudio",
+        "https://huggingface.co/datasets/ysmikey/RoboCha-40"
+      ],
+      "evidence": "§3.1–3.3、图 1–3、表 2–4",
+      "decision": "selected",
+      "paperId": "p378",
+      "review": "从任务规格生成可编辑评测环境，给出复用项目和任务包。表 3 展示增加推理预算让部分进度变好而完成数量不变，表 4 可按变量追溯失败。四十项平台和 29 项适配集均为 RoboCha 自有协议。",
+      "resultIds": []
+    },
+    {
+      "index": 118,
+      "key": "arxiv:2612.32891",
+      "arxiv": "2612.32891",
+      "title": "InfiniRUA: Asynchronous Context Compaction for Continuous Robot Use",
+      "sources": [
+        "https://arxiv.org/html/2612.32891v1"
+      ],
+      "evidence": "式 2 至 6、表 1 至 2、图 4、§7",
+      "decision": "selected",
+      "paperId": "p379",
+      "review": "任务边界折叠和异步维护可用两因素对照区分。放碗诊断显示正确动作仍会引用过期指令，值得作为跨回合记忆的反例收录。每项两起点不入标准 LIBERO。",
+      "resultIds": []
+    },
+    {
+      "index": 135,
+      "key": "arxiv:2612.31068",
+      "arxiv": "2612.31068",
+      "title": "From Episodic to Continual Robot-Use Agents for Long-Horizon Mobile Manipulation",
+      "sources": [
+        "https://arxiv.org/html/2612.31068v1"
+      ],
+      "evidence": "图 1 至 3、表 1 至 3、§5",
+      "decision": "selected",
+      "paperId": "p380",
+      "review": "保持物理场景、清空对话的对照能检验外部记忆。消融揭示回复减少与行走距离增加可以同时发生。仅有理想化仿真抓放和另行导航评测。",
+      "resultIds": []
+    },
+    {
+      "index": 195,
+      "key": "arxiv:2612.26902",
+      "arxiv": "2612.26902",
+      "title": "StreamRUA: Full-Duplex Streaming Robot-Use Agents",
+      "sources": [
+        "https://arxiv.org/html/2612.26902v2",
+        "https://github.com/synsis/StreamRUA",
+        "https://synsis.github.io/StreamRUA/"
+      ],
+      "evidence": "v2 表 1 至 6、图 2、§4.1 至 §4.4",
+      "decision": "selected",
+      "paperId": "p381",
+      "review": "逐行执行与状态检查可分别消融。修订版补齐双臂仿真五维，主报 Kimi-K3.1 20.00%，单布局，不把外部 252 回合或另一后端混入。",
+      "resultIds": [
+        "r-paper-p381-robodojo-1"
+      ]
+    },
+    {
+      "index": 203,
+      "key": "arxiv:2612.26417",
+      "arxiv": "2612.26417",
+      "title": "XR-Harness: Unified Embodiment Primitives for Physical Foundation Models",
+      "sources": [
+        "https://arxiv.org/html/2612.26417v2",
+        "https://github.com/X-Square-Robot/xr-harness",
+        "https://x2robot.com/pages/xr-harness"
+      ],
+      "evidence": "v2 表 1 至 9，图 7 至 9，式 4",
+      "decision": "selected",
+      "paperId": "p382",
+      "review": "统一设备读写、晚到修订拒绝与动作后核验都有独立实验。表 4 保留五维主结果 90.8%，四维 92.2% 与连续分 93.6 均不代填。",
+      "resultIds": [
+        "r-paper-p382-robodojo-1"
+      ]
+    },
+    {
+      "index": 280,
+      "key": "arxiv:2612.20749",
+      "arxiv": "2612.20749",
+      "title": "Embodied Task Topology: Discovering Task Relationships from Embodied Motion",
+      "sources": [
+        "https://arxiv.org/html/2612.20749v1#S5",
+        "https://arxiv.org/html/2612.20749v1#A1.F1"
+      ],
+      "evidence": "表 1–2、附表 S5、S11 和附图 S1",
+      "decision": "selected",
+      "paperId": "p383",
+      "review": "六项任务逐项留出时检索的源策略均匹配候选最优，反向迁移却不对称。分开核对能力分组与定向迁移的样本数，均不进全任务榜。",
+      "resultIds": []
+    },
+    {
+      "index": 321,
+      "key": "arxiv:2612.39739",
+      "arxiv": "2612.39739",
+      "title": "The Harness: One Agent Harness for Anything that Acts",
+      "sources": [
+        "https://arxiv.org/html/2612.39739v1#A9.T14",
+        "https://github.com/EvolvingLMMs-Lab/the-harness"
+      ],
+      "evidence": "图 3、表 4、5、8、9 与附表 14",
+      "decision": "selected",
+      "paperId": "p373",
+      "review": "在统一的 42 项任务中对照策略与程序调度，记忆和开放维度解释大部分增益。仅提取 Fast 的五维成功率，单列 Max 与子集消融。",
+      "resultIds": [
+        "r-paper-p373-robodojo-1"
+      ]
+    },
+    {
+      "index": 324,
+      "key": "arxiv:2612.27098",
+      "arxiv": "2612.27098",
+      "title": "Skydive Duo: Bridge, Don't Swallow -- Differentiable Latent Bridging for Drift-Free Multimodality and Full-Duplex Speech",
+      "sources": [
+        "https://arxiv.org/html/2612.27098v2#S4.T7.fig2",
+        "https://github.com/Skywalker-yqz/SkydiveDuo",
+        "https://huggingface.co/Skywalker0410/SkydiveDuo"
+      ],
+      "evidence": "v2 表 7 的机器人子表及作者代码与模型卡",
+      "decision": "deferred",
+      "paperId": null,
+      "review": "修订稿表 7 将冻结的 Wan 和 π0.5 连接后，动作 ODE 均方误差由 0.1068 降至 0.0908。仓库及公开权重以语音任务为主，未查到对应机器人闭环成功率或独立策略检查点。保留为多模态表征专题，待出现闭环对照再收录。",
+      "resultIds": []
+    },
+    {
+      "index": 390,
+      "key": "arxiv:2612.41040",
+      "arxiv": "2612.41040",
+      "title": "Manicraft: Agentic Manipulation of Articulated Objects",
+      "sources": [
+        "https://arxiv.org/html/2612.41040v1",
+        "https://manicraft-agent.github.io/"
+      ],
+      "evidence": "图 2、表 2–3、附录 C.2、表 A.7–9 和 A.13、附录 E",
+      "decision": "selected",
+      "paperId": "p372",
+      "review": "百题对照中从几何搜索的 70 项提高到完整方法的 83 项，另有两套下游模型检验合成示范对预训练的价值。自建测试和动作生成指标留在笔记。",
+      "resultIds": []
+    }
+  ]
+}

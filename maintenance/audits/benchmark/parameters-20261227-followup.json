@@ -1,0 +1,473 @@
+{
+  "checkedAt": "2026-12-27",
+  "base": "27192111f880697d7c7aca84e705828077a71488",
+  "unit": "B",
+  "scope": "此前 17 条条件估算与 4 条缺失值。公开发布的完整配置按独立张量计数。存在分支选择、版本不明或配置推断的仍标 ≈。外部服务不以局部权重替代总量。",
+  "records": [
+    {
+      "resultId": "r-paper-p328-robotwin-1",
+      "paperId": "p328",
+      "method": "WorldRUA",
+      "dataset": "RoboTwin",
+      "previousB": null,
+      "basis": "未披露整模",
+      "paramsB": null,
+      "estimated": false,
+      "scope": "外部服务",
+      "locator": "表 2 与作者仓库的模型设置",
+      "evidence": "复查作者仓库的服务配置。Hugging Face 上同名项目以 Qwen 系列为基础，来源和架构都与论文不符。几何求解与规划请求次数无法换算为模型参数量。",
+      "sources": [
+        "https://arxiv.org/html/2612.38306v1#S4.T2",
+        "https://github.com/WURO-AI/WorldRUA/blob/main/README.md",
+        "https://github.com/WURO-AI/WorldRUA/blob/main/docs/SETTINGS.md",
+        "https://huggingface.co/TuWaveGod/World-RUA-4B"
+      ]
+    },
+    {
+      "resultId": "r-paper-p330-libero-1",
+      "paperId": "p330",
+      "method": "InfoGainVLA · OFT",
+      "dataset": "LIBERO",
+      "previousB": 7.71,
+      "basis": "条件估算",
+      "paramsB": 7.71,
+      "estimated": true,
+      "scope": "含共享选择器的同架构估算",
+      "locator": "§3.3、§4.1，OFT 四套主权重、action_head 与 proprio_projector",
+      "evidence": "分别核对 Spatial、Object、Goal 和 10 的 OFT 权重。每套主模型 7,541,237,184 个参数，另有 16 个动作头张量共 151,117,831 个参数和 4 个本体投影张量共 16,818,176 个参数。共享选择器按文中 0.725M 计一次，单套约 7.710B。未将四套独立策略相加。",
+      "sources": [
+        "https://arxiv.org/html/2612.37219v1#S4.SS1.p3.1",
+        "https://arxiv.org/html/2612.37219v1#S3.SS3.p2.1",
+        "https://github.com/moojink/openvla-oft/blob/e4287e94541f459edc4feabc4e181f537cd569a8/experiments/robot/libero/run_libero_eval.py",
+        "https://huggingface.co/moojink/openvla-7b-oft-finetuned-libero-spatial/tree/6d0231af0e48c5985f1ff86908f4674b84bc049b",
+        "https://huggingface.co/moojink/openvla-7b-oft-finetuned-libero-object/tree/4c89574e1c538b6c102f43f0526d60a9d3650148",
+        "https://huggingface.co/moojink/openvla-7b-oft-finetuned-libero-goal/tree/c2d0f9fbbd82674683b397ff923168a12f6a307b",
+        "https://huggingface.co/moojink/openvla-7b-oft-finetuned-libero-10/tree/95220f9a3421a7ff12d4218e73d09ade830fa9a3"
+      ]
+    },
+    {
+      "resultId": "r-paper-p334-libero-1",
+      "paperId": "p334",
+      "method": "SLOVA",
+      "dataset": "LIBERO",
+      "previousB": 0.072,
+      "basis": "条件估算",
+      "paramsB": 0.072,
+      "estimated": true,
+      "scope": "策略配置估算",
+      "locator": "§3.2、表 1 与 CLIP 文本网络配置",
+      "evidence": "词嵌入 49,408×512，位置嵌入 77×512，加十二层残差块、最终归一化及文本投影共 63,428,096。两相机共享截短的 ResNet，另计 FiLM、位置读出和动作层。未定位整模文件，前馈倍率和任务头仍需假设。",
+      "sources": [
+        "https://arxiv.org/html/2612.36421v1#S3.T1",
+        "https://arxiv.org/html/2612.36421v1#S3.SS2",
+        "https://github.com/openai/CLIP/blob/main/clip/model.py",
+        "https://huggingface.co/openai/clip-vit-base-patch32/blob/main/config.json"
+      ]
+    },
+    {
+      "resultId": "r-paper-p335-libero-1",
+      "paperId": "p335",
+      "method": "4DTac · flex-π",
+      "dataset": "LIBERO",
+      "previousB": 7.305,
+      "basis": "公开权重",
+      "paramsB": 13.540736749,
+      "estimated": false,
+      "scope": "公开评测配置加载的完整权重",
+      "locator": "step_005000.pt，tactile_encoder.cond_mask、encoder.image_mean、encoder.image_std、_EVAL_ONLY_MODEL_FIELDS",
+      "evidence": "sim_libero.yaml 第 17 行启用文本编码，评测加载配置时保留该设置。检查两套评测共用的 step_005000。2,185 个张量共 6,699,212,162 个元素，扣除 cond_mask 的 26 个元素后含渲染器共 6,699,212,136 个参数。另计 MoGe-3 ViT-L 370,284,393 个参数（扣除均值与标准差六个元素）、无分类头 DINOv3-B 85,641,216、完整 Wan VAE 704,688,668 和 umT5 5,680,910,336。点图与 RGB 共享 VAE。公开配置合计 13,540,736,749 个参数，包含视频解码器。若只计编码器及量化卷积，VAE 为 149,637,088，整套为 12,985,685,169。",
+      "sources": [
+        "https://huggingface.co/Haoming99/4DTac/blob/9cf485cb0eedb75e341f2ec612efcd6af0fa62ab/libero_4dtac/checkpoints/weights/step_005000.pt",
+        "https://huggingface.co/Haoming99/4DTac/blob/9cf485cb0eedb75e341f2ec612efcd6af0fa62ab/libero_4dtac/config.yaml",
+        "https://github.com/Haoming99/4DTac/blob/c4e11d5cb9d1ad512338d7e2af8dbb0867fd349e/docs/CHECKPOINTS.md",
+        "https://github.com/Haoming99/4DTac/blob/c4e11d5cb9d1ad512338d7e2af8dbb0867fd349e/flexpi/configs/sim_libero.yaml#L17",
+        "https://github.com/Haoming99/4DTac/blob/c4e11d5cb9d1ad512338d7e2af8dbb0867fd349e/flexpi/experiments/libero/eval_libero_single.py#L1421-L1441",
+        "https://github.com/Haoming99/4DTac/blob/c4e11d5cb9d1ad512338d7e2af8dbb0867fd349e/flexpi/src/flexpi/models/helpers/loader.py#L191-L210",
+        "https://github.com/Haoming99/4DTac/blob/c4e11d5cb9d1ad512338d7e2af8dbb0867fd349e/flexpi/src/flexpi/models/visual_tactile_encoder.py#L251",
+        "https://github.com/Haoming99/4DTac/blob/c4e11d5cb9d1ad512338d7e2af8dbb0867fd349e/flexpi/src/flexpi/models/dino_encoder.py#L61",
+        "https://github.com/Haoming99/4DTac/blob/c4e11d5cb9d1ad512338d7e2af8dbb0867fd349e/scripts/eval/libero/eval_libero.sh#L20-L48",
+        "https://huggingface.co/microsoft/moge-3-vitl/blob/cad1078e31a8f138e2d36af43f456832294eb814/model.pt",
+        "https://huggingface.co/timm/vit_base_patch16_dinov3.lvd1689m/tree/c6a5fb7d12bbd3cf3b0079253141c3332aaed7da",
+        "https://github.com/microsoft/MoGe/blob/7ff472ddecc2f05fa2efc5396337b3e0de5f7247/moge/model/modules/dinov2_encoder.py#L38-L39",
+        "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B/blob/921dbaf3f1674a56f47e83fb80a34bac8a8f203e/models_t5_umt5-xxl-enc-bf16.pth",
+        "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B/blob/921dbaf3f1674a56f47e83fb80a34bac8a8f203e/Wan2.2_VAE.pth",
+        "https://arxiv.org/html/2612.36281v1#S3.SS4"
+      ]
+    },
+    {
+      "resultId": "r-paper-p335-libero-plus-2",
+      "paperId": "p335",
+      "method": "4DTac · flex-π",
+      "dataset": "LIBERO-Plus",
+      "previousB": 7.305,
+      "basis": "公开权重",
+      "paramsB": 13.540736749,
+      "estimated": false,
+      "scope": "公开评测配置加载的完整权重",
+      "locator": "step_005000.pt，tactile_encoder.cond_mask、encoder.image_mean、encoder.image_std、_EVAL_ONLY_MODEL_FIELDS",
+      "evidence": "sim_libero.yaml 第 17 行启用文本编码，评测加载配置时保留该设置。检查两套评测共用的 step_005000。2,185 个张量共 6,699,212,162 个元素，扣除 cond_mask 的 26 个元素后含渲染器共 6,699,212,136 个参数。另计 MoGe-3 ViT-L 370,284,393 个参数（扣除均值与标准差六个元素）、无分类头 DINOv3-B 85,641,216、完整 Wan VAE 704,688,668 和 umT5 5,680,910,336。点图与 RGB 共享 VAE。公开配置合计 13,540,736,749 个参数，包含视频解码器。若只计编码器及量化卷积，VAE 为 149,637,088，整套为 12,985,685,169。",
+      "sources": [
+        "https://huggingface.co/Haoming99/4DTac/blob/9cf485cb0eedb75e341f2ec612efcd6af0fa62ab/libero_4dtac/checkpoints/weights/step_005000.pt",
+        "https://huggingface.co/Haoming99/4DTac/blob/9cf485cb0eedb75e341f2ec612efcd6af0fa62ab/libero_4dtac/config.yaml",
+        "https://github.com/Haoming99/4DTac/blob/c4e11d5cb9d1ad512338d7e2af8dbb0867fd349e/docs/CHECKPOINTS.md",
+        "https://github.com/Haoming99/4DTac/blob/c4e11d5cb9d1ad512338d7e2af8dbb0867fd349e/flexpi/configs/sim_libero.yaml#L17",
+        "https://github.com/Haoming99/4DTac/blob/c4e11d5cb9d1ad512338d7e2af8dbb0867fd349e/flexpi/experiments/libero/eval_libero_single.py#L1421-L1441",
+        "https://github.com/Haoming99/4DTac/blob/c4e11d5cb9d1ad512338d7e2af8dbb0867fd349e/flexpi/src/flexpi/models/helpers/loader.py#L191-L210",
+        "https://github.com/Haoming99/4DTac/blob/c4e11d5cb9d1ad512338d7e2af8dbb0867fd349e/flexpi/src/flexpi/models/visual_tactile_encoder.py#L251",
+        "https://github.com/Haoming99/4DTac/blob/c4e11d5cb9d1ad512338d7e2af8dbb0867fd349e/flexpi/src/flexpi/models/dino_encoder.py#L61",
+        "https://github.com/Haoming99/4DTac/blob/c4e11d5cb9d1ad512338d7e2af8dbb0867fd349e/scripts/eval/libero/eval_libero.sh#L20-L48",
+        "https://huggingface.co/microsoft/moge-3-vitl/blob/cad1078e31a8f138e2d36af43f456832294eb814/model.pt",
+        "https://huggingface.co/timm/vit_base_patch16_dinov3.lvd1689m/tree/c6a5fb7d12bbd3cf3b0079253141c3332aaed7da",
+        "https://github.com/microsoft/MoGe/blob/7ff472ddecc2f05fa2efc5396337b3e0de5f7247/moge/model/modules/dinov2_encoder.py#L38-L39",
+        "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B/blob/921dbaf3f1674a56f47e83fb80a34bac8a8f203e/models_t5_umt5-xxl-enc-bf16.pth",
+        "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B/blob/921dbaf3f1674a56f47e83fb80a34bac8a8f203e/Wan2.2_VAE.pth",
+        "https://arxiv.org/html/2612.36281v1#S3.SS4"
+      ]
+    },
+    {
+      "resultId": "r-paper-p336-robotwin-1",
+      "paperId": "p336",
+      "method": "CausalCache",
+      "dataset": "RoboTwin",
+      "previousB": 12.406,
+      "basis": "公开权重",
+      "paramsB": 12.406348522,
+      "estimated": false,
+      "scope": "公开 Fast-WAM 完整模型",
+      "locator": "实验设置与公开策略权重、Wan2.2 组件",
+      "evidence": "按 1,651 个主策略张量的逻辑形状去重计数，排除存储对齐填充。RoboTwin 使用三相机权重。计入完整编码器与自编码器。若已缓存指令且卸载文本塔，余 6,725,438,186。精确值描述公开完整配置，论文未给本地文件摘要。",
+      "sources": [
+        "https://arxiv.org/html/2612.36088v1#S4.SS1",
+        "https://huggingface.co/yuanty/fastwam/blob/8eaceeb24c3cc92ff2a9c9a9d266a4941b836705/robotwin_uncond_3cam_384.pt",
+        "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B/blob/921dbaf3f1674a56f47e83fb80a34bac8a8f203e/models_t5_umt5-xxl-enc-bf16.pth",
+        "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B/blob/921dbaf3f1674a56f47e83fb80a34bac8a8f203e/Wan2.2_VAE.pth",
+        "https://github.com/yuantianyuan01/FastWAM/blob/7faa71108368fbb3b6885649f112af607427a2d4/README.md"
+      ]
+    },
+    {
+      "resultId": "r-paper-p339-robodojo-1",
+      "paperId": "p339",
+      "method": "HoloAgent-1 + HWM-0",
+      "dataset": "RoboDojo",
+      "previousB": null,
+      "basis": "未披露整模",
+      "paramsB": null,
+      "estimated": false,
+      "scope": "已知组件",
+      "locator": "表 4、HWM-0 表 18 与公开包的五个分片",
+      "evidence": "分模块核对，规划器 2,752,294,720，文本 2,212,752,192，变换器 5,874,212,372，自编码器 704,688,668。这里统计的是公开包存储量。公开文件不能证明评测时每个分支都加载，也不能确认跨模块共享与远程推理服务的规模。",
+      "sources": [
+        "https://arxiv.org/html/2612.35204v1#S6.T4",
+        "https://arxiv.org/html/2612.35204v1#S5.F9",
+        "https://arxiv.org/pdf/2612.24933v1#page=45",
+        "https://github.com/HorizonRobotics/HoloAgent/blob/main/docs/holoagent-1/README.md",
+        "https://huggingface.co/HorizonRobotics/HWM-0-RoboDojo/tree/3da09ab21fd1500bef9f18352a1255a8a87545aa"
+      ]
+    },
+    {
+      "resultId": "r-paper-p344-robotwin-1",
+      "paperId": "p344",
+      "method": "KRUG",
+      "dataset": "RoboTwin",
+      "previousB": 12.03,
+      "basis": "条件估算",
+      "paramsB": 12.0395,
+      "estimated": true,
+      "scope": "含文本编码器、VAE 与动作专家的学生模型估算",
+      "locator": "§4.1，video_action.py 的模态投影与动作配置、distillation.py 的学生构造",
+      "evidence": "Wan2.2 三个分片分别有 2,456,243,200、2,498,905,088、44,639,424 个参数。加上 umT5 的 5,680,910,336 和 VAE 的 704,688,668，合计 11,385,386,716。动作专家每层 20,988,928 个参数，乘 30 层后加输入 4,229,120、时间映射 7,610,368、寄存器 4,096 和输出 16,398，共 641,527,822。学生还会安装无偏置的模态投影 12,582,912，补入后共约 12.0395B。剔除固定提示缓冲量及教师。未取得对应任务检查点。",
+      "sources": [
+        "https://github.com/mumucc01/KRUG/blob/6a6af3ea6fe93294a22d737459cb4fa3bcebbdf3/krug/models/video_action.py#L103-L121",
+        "https://github.com/mumucc01/KRUG/blob/6a6af3ea6fe93294a22d737459cb4fa3bcebbdf3/krug/models/distillation.py#L131-L138",
+        "https://github.com/mumucc01/KRUG/blob/6a6af3ea6fe93294a22d737459cb4fa3bcebbdf3/krug/models/action_expert.py#L126-L205",
+        "https://github.com/mumucc01/KRUG/blob/6a6af3ea6fe93294a22d737459cb4fa3bcebbdf3/krug/models/video_action.py#L446-L472",
+        "https://github.com/mumucc01/KRUG/blob/6a6af3ea6fe93294a22d737459cb4fa3bcebbdf3/README.md",
+        "https://arxiv.org/html/2612.34092v1#S4.SS1",
+        "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B/blob/921dbaf3f1674a56f47e83fb80a34bac8a8f203e/diffusion_pytorch_model.safetensors.index.json",
+        "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B/blob/921dbaf3f1674a56f47e83fb80a34bac8a8f203e/models_t5_umt5-xxl-enc-bf16.pth",
+        "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B/blob/921dbaf3f1674a56f47e83fb80a34bac8a8f203e/Wan2.2_VAE.pth"
+      ]
+    },
+    {
+      "resultId": "r-paper-p348-libero-1",
+      "paperId": "p348",
+      "method": "CLEAR",
+      "dataset": "LIBERO",
+      "previousB": 2.566,
+      "basis": "公开权重",
+      "paramsB": 2.565950855,
+      "estimated": false,
+      "scope": "发布的完整策略权重",
+      "locator": "libero/policy/final_model，stage2_latent_affine、paired_latent_predictor 及其 action_head 的 register_buffer",
+      "evidence": "从 libero 的 PyTorch 元数据读取 2,346 个键，按存储、偏移和形状去重为 1,608 个张量，合计 2,565,951,111 个元素。依据源码扣除 4 组中心和尺度、4 组对数方差上下界共 8×32 个缓冲元素，余 1,600 个参数张量。含冻结动作解码器 708,359 个参数，不含额外教师。",
+      "sources": [
+        "https://huggingface.co/Jason2Jason/CLEAR/blob/eeb4df9f1933c54b8fee86270777fc4da26dd677/libero/policy/final_model/pytorch_model.pt",
+        "https://github.com/Jason2Wang07/CLEAR/blob/7c2d02fc1f4894bd58efb511d0e0e8b430b9d356/latent_action_model/libero_stage2/runtime_contract.py#L539-L542",
+        "https://github.com/Jason2Wang07/CLEAR/blob/7c2d02fc1f4894bd58efb511d0e0e8b430b9d356/latent_action_model/robotwin_stage2/paired.py#L220-L221",
+        "https://github.com/Jason2Wang07/CLEAR/blob/7c2d02fc1f4894bd58efb511d0e0e8b430b9d356/latent_action_model/robotwin_stage2/paired.py#L462-L463",
+        "https://github.com/Jason2Wang07/CLEAR/blob/7c2d02fc1f4894bd58efb511d0e0e8b430b9d356/README.md",
+        "https://arxiv.org/html/2612.33052v1#A4.T7"
+      ]
+    },
+    {
+      "resultId": "r-paper-p348-robotwin-2",
+      "paperId": "p348",
+      "method": "CLEAR",
+      "dataset": "RoboTwin",
+      "previousB": 2.566,
+      "basis": "公开权重",
+      "paramsB": 2.565953294,
+      "estimated": false,
+      "scope": "发布的完整策略权重",
+      "locator": "robotwin/policy/final_model，stage2_latent_affine、paired_latent_predictor 及其 action_head 的 register_buffer",
+      "evidence": "从 robotwin 的 PyTorch 元数据读取 2,346 个键，按存储、偏移和形状去重为 1,608 个张量，合计 2,565,953,550 个元素。依据源码扣除 4 组中心和尺度、4 组对数方差上下界共 8×32 个缓冲元素，余 1,600 个参数张量。含冻结动作解码器 710,798 个参数，不含额外教师。公开版本训练步数与论文附表有差异，数值对应发布版。",
+      "sources": [
+        "https://huggingface.co/Jason2Jason/CLEAR/blob/eeb4df9f1933c54b8fee86270777fc4da26dd677/robotwin/policy/final_model/pytorch_model.pt",
+        "https://github.com/Jason2Wang07/CLEAR/blob/7c2d02fc1f4894bd58efb511d0e0e8b430b9d356/latent_action_model/libero_stage2/runtime_contract.py#L539-L542",
+        "https://github.com/Jason2Wang07/CLEAR/blob/7c2d02fc1f4894bd58efb511d0e0e8b430b9d356/latent_action_model/robotwin_stage2/paired.py#L220-L221",
+        "https://github.com/Jason2Wang07/CLEAR/blob/7c2d02fc1f4894bd58efb511d0e0e8b430b9d356/latent_action_model/robotwin_stage2/paired.py#L462-L463",
+        "https://github.com/Jason2Wang07/CLEAR/blob/7c2d02fc1f4894bd58efb511d0e0e8b430b9d356/README.md",
+        "https://arxiv.org/html/2612.33052v1#A4.T7"
+      ]
+    },
+    {
+      "resultId": "r-paper-p352-libero-1",
+      "paperId": "p352",
+      "method": "Solis",
+      "dataset": "LIBERO",
+      "previousB": 11.385,
+      "basis": "条件估算",
+      "paramsB": 11.385,
+      "estimated": true,
+      "scope": "含文本编码器和完整 VAE 的估算",
+      "locator": "§4.1，df_unified_model.py 第 290–309、365 行及 Wan 三个分片、umT5 和 VAE",
+      "evidence": "Wan2.2 三个分片分别有 2,456,243,200、2,498,905,088、44,639,424 个参数。加上 umT5 的 5,680,910,336 和 VAE 的 704,688,668，合计 11,385,386,716。公开推理代码将动作与价值放入已有的潜变量槽位，未发现独立的可学习动作专家。接收已编码的文本时，DiT 与 VAE 为 5,704,476,380 个参数。未取得对应完整任务权重，两个套件均按同结构估算。",
+      "sources": [
+        "https://github.com/solis-robotics/Solis/blob/a013ebd1ae2345279ec815f326411a5f98cf8d58/model/df_unified_model.py#L290-L309",
+        "https://github.com/solis-robotics/Solis/blob/a013ebd1ae2345279ec815f326411a5f98cf8d58/model/wan_model.py",
+        "https://github.com/solis-robotics/Solis/blob/a013ebd1ae2345279ec815f326411a5f98cf8d58/README.md",
+        "https://arxiv.org/html/2612.30630v1#S4.SS1",
+        "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B/blob/921dbaf3f1674a56f47e83fb80a34bac8a8f203e/diffusion_pytorch_model.safetensors.index.json",
+        "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B/blob/921dbaf3f1674a56f47e83fb80a34bac8a8f203e/models_t5_umt5-xxl-enc-bf16.pth",
+        "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B/blob/921dbaf3f1674a56f47e83fb80a34bac8a8f203e/Wan2.2_VAE.pth"
+      ]
+    },
+    {
+      "resultId": "r-paper-p352-robotwin-2",
+      "paperId": "p352",
+      "method": "Solis",
+      "dataset": "RoboTwin",
+      "previousB": 11.385,
+      "basis": "条件估算",
+      "paramsB": 11.385,
+      "estimated": true,
+      "scope": "含文本编码器和完整 VAE 的估算",
+      "locator": "§4.1，df_unified_model.py 第 290–309、365 行及 Wan 三个分片、umT5 和 VAE",
+      "evidence": "Wan2.2 三个分片分别有 2,456,243,200、2,498,905,088、44,639,424 个参数。加上 umT5 的 5,680,910,336 和 VAE 的 704,688,668，合计 11,385,386,716。公开推理代码将动作与价值放入已有的潜变量槽位，未发现独立的可学习动作专家。接收已编码的文本时，DiT 与 VAE 为 5,704,476,380 个参数。未取得对应完整任务权重，两个套件均按同结构估算。",
+      "sources": [
+        "https://github.com/solis-robotics/Solis/blob/a013ebd1ae2345279ec815f326411a5f98cf8d58/model/df_unified_model.py#L290-L309",
+        "https://github.com/solis-robotics/Solis/blob/a013ebd1ae2345279ec815f326411a5f98cf8d58/model/wan_model.py",
+        "https://github.com/solis-robotics/Solis/blob/a013ebd1ae2345279ec815f326411a5f98cf8d58/README.md",
+        "https://arxiv.org/html/2612.30630v1#S4.SS1",
+        "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B/blob/921dbaf3f1674a56f47e83fb80a34bac8a8f203e/diffusion_pytorch_model.safetensors.index.json",
+        "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B/blob/921dbaf3f1674a56f47e83fb80a34bac8a8f203e/models_t5_umt5-xxl-enc-bf16.pth",
+        "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B/blob/921dbaf3f1674a56f47e83fb80a34bac8a8f203e/Wan2.2_VAE.pth"
+      ]
+    },
+    {
+      "resultId": "r-paper-p354-robodojo-1",
+      "paperId": "p354",
+      "method": "HERON-WorldRUA-Preview",
+      "dataset": "RoboDojo",
+      "previousB": null,
+      "basis": "未披露整模",
+      "paramsB": null,
+      "estimated": false,
+      "scope": "外部服务",
+      "locator": "§5、表 1 与作者 RoboDojo 入口",
+      "evidence": "作者代码链接到这篇预览稿，当前实现使用 GPT-6.2-Astra，公开表只包括四维。保留原文五维的 74.44%，未检出可核对的预览版模型权重。",
+      "sources": [
+        "https://arxiv.org/html/2612.29099v1#S5.p3.1",
+        "https://arxiv.org/html/2612.29099v1#S4.T1",
+        "https://github.com/Noetix-Robotics/HERON-WorldRUA/blob/99e59532b7da282833399f8d6c6ff0cf3a24f28d/README.md",
+        "https://github.com/Noetix-Robotics/HERON-WorldRUA/blob/99e59532b7da282833399f8d6c6ff0cf3a24f28d/robodojo/policy/deploy.py"
+      ]
+    },
+    {
+      "resultId": "r-paper-p363-simplerenv-1",
+      "paperId": "p363",
+      "method": "TAM",
+      "dataset": "SimplerEnv",
+      "previousB": null,
+      "basis": "条件估算",
+      "paramsB": 9.05,
+      "estimated": true,
+      "scope": "含冻结文本编码器及三套 VAE 的估算",
+      "locator": "附录 B，TrackCraft3r 的 pipe.text_encoder、pipe.vae、pipe.vae_pj、pipe.vae_vis",
+      "evidence": "论文将任务头、旧适配器与新适配器归入约 2.99B 的主网络。上游权重头共 2,249 个张量，合计 8,880,630,361 个元素。去掉上游 DiT 的 2,819,042,432 个元素，仅移用冻结的 5,680,910,336 个文本参数和三套各 126,892,531 个参数的独立 VAE。三者在代码中分别实例化。加回论文给出的主网络约为 9.05B。尚未找到对应任务检查点，不能把主网络的两位小数扩写为精确值。",
+      "sources": [
+        "https://arxiv.org/html/2612.22942v1#S2.SS0.SSS0.Px1.p1",
+        "https://github.com/cvlab-kaist/TAM",
+        "https://github.com/cvlab-kaist/TrackCraft3r/blob/21e8fcaf4b6375b3044cead210d5808e1d81760b/examples/wanvideo/model_training/train.py",
+        "https://huggingface.co/trackcraft3r/checkpoint/blob/e397c1050bd540062cbd6642ba06a344ca80f116/model.safetensors"
+      ]
+    },
+    {
+      "resultId": "r-paper-p367-libero-1",
+      "paperId": "p367",
+      "method": "BAFR",
+      "dataset": "LIBERO",
+      "previousB": 3.353,
+      "basis": "条件估算",
+      "paramsB": 3.35343,
+      "estimated": true,
+      "scope": "按 OpenPI 原生 π0.5 估算",
+      "locator": "实验设置、OpenPI 的 51 个逻辑数组及 LeRobot 权重",
+      "evidence": "原生 OpenPI 按逻辑形状计数。LeRobot 版本的 812 个权重共 3,616,757,520，多出 257,152×1,024 的专家词表输出层。这个差异来自实现选择。原文确认沿用策略结构，未公开可唯一对应评测的检查点，不把任一实现的精确计数直接当成论文原值。",
+      "sources": [
+        "https://arxiv.org/html/2612.20995v1#S4.SS1",
+        "https://storage.googleapis.com/openpi-assets/checkpoints/pi05_base/params/array_metadatas/process_0",
+        "https://github.com/Physical-Intelligence/openpi/blob/main/src/openpi/models/pi0.py",
+        "https://huggingface.co/lerobot/pi05_base/blob/22c30e5b34f9e7ab738b1b34fc2fc5ecfe2d28f0/model.safetensors",
+        "https://github.com/kaist-ami/BAFR/blob/main/README.md"
+      ]
+    },
+    {
+      "resultId": "r-paper-p369-libero-4",
+      "paperId": "p369",
+      "method": "AVATAR (π0.5)",
+      "dataset": "LIBERO",
+      "previousB": 3.353,
+      "basis": "条件估算",
+      "paramsB": 3.35343,
+      "estimated": true,
+      "scope": "按 OpenPI 原生 π0.5 估算",
+      "locator": "实验设置、OpenPI 的 51 个逻辑数组及 LeRobot 权重",
+      "evidence": "原生 OpenPI 按逻辑形状计数。LeRobot 版本的 812 个权重共 3,616,757,520，多出 257,152×1,024 的专家词表输出层。这个差异来自实现选择。原文确认沿用策略结构，未公开可唯一对应评测的检查点，不把任一实现的精确计数直接当成论文原值。",
+      "sources": [
+        "https://arxiv.org/html/2612.20857v1#Sx5.SSx1",
+        "https://storage.googleapis.com/openpi-assets/checkpoints/pi05_base/params/array_metadatas/process_0",
+        "https://github.com/Physical-Intelligence/openpi/blob/main/src/openpi/models/pi0.py",
+        "https://huggingface.co/lerobot/pi05_base/blob/22c30e5b34f9e7ab738b1b34fc2fc5ecfe2d28f0/model.safetensors"
+      ]
+    },
+    {
+      "resultId": "r-paper-p369-libero-5",
+      "paperId": "p369",
+      "method": "AVATAR (FastWAM)",
+      "dataset": "LIBERO",
+      "previousB": 12.406,
+      "basis": "公开权重",
+      "paramsB": 12.406309603,
+      "estimated": false,
+      "scope": "公开 Fast-WAM 完整模型",
+      "locator": "实验设置与公开策略权重、Wan2.2 组件",
+      "evidence": "按 1,651 个主策略张量的逻辑形状去重计数，排除存储对齐填充。LIBERO 的两个公开两相机版本形状计数一致。计入完整编码器与自编码器。若已缓存指令且卸载文本塔，余 6,725,399,267。精确值描述公开完整配置，论文未给本地文件摘要。",
+      "sources": [
+        "https://arxiv.org/html/2612.20857v1#Sx5.SSx1",
+        "https://huggingface.co/yuanty/fastwam/blob/8eaceeb24c3cc92ff2a9c9a9d266a4941b836705/libero_uncond_2cam224.pt",
+        "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B/blob/921dbaf3f1674a56f47e83fb80a34bac8a8f203e/models_t5_umt5-xxl-enc-bf16.pth",
+        "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B/blob/921dbaf3f1674a56f47e83fb80a34bac8a8f203e/Wan2.2_VAE.pth",
+        "https://github.com/yuantianyuan01/FastWAM/blob/7faa71108368fbb3b6885649f112af607427a2d4/README.md",
+        "https://huggingface.co/yuanty/fastwam/blob/8eaceeb24c3cc92ff2a9c9a9d266a4941b836705/libero_optional_idm_2cam224.pt"
+      ]
+    },
+    {
+      "resultId": "r-paper-p369-libero-6",
+      "paperId": "p369",
+      "method": "AVATAR (ImageWAM)",
+      "dataset": "LIBERO",
+      "previousB": 12.304,
+      "basis": "条件估算",
+      "paramsB": 8.62414,
+      "estimated": true,
+      "scope": "按 ImageWAM 的 4B 版本估算",
+      "locator": "附录 A、FLUX.2 配置、评测脚本及权重",
+      "evidence": "409 个名字对应 269 段唯一权重，直接求和会重复 3,680,509,440 个元素。代码将同一组双流与单流模块挂到两个路径。评测打开文本编码，计 4,022,468,096，VAE 去除 257 个统计缓冲元素后计 84,046,115。完整 4B 配置合计 8,624,140,323，论文未区分 4B 与 9B。",
+      "sources": [
+        "https://arxiv.org/html/2612.20857v1#Sx5.SSx1",
+        "https://arxiv.org/html/2612.20857v1#A1.SSx1",
+        "https://huggingface.co/yuyangalin/ImageWAM-FLUX.2-4B-LIBERO/blob/5d1b7651b6a0e863fe0556ddc409213c38f6ee85/model.pt",
+        "https://github.com/yuyangalin/ImageWAM/blob/1b369b03ab1bd8822ebec60b6537114be653c75e/src/imagewam/models/backbones/flux2_video_expert.py",
+        "https://github.com/yuyangalin/ImageWAM/blob/1b369b03ab1bd8822ebec60b6537114be653c75e/configs/model/imagewam_flux2_klein_4b_base.yaml",
+        "https://github.com/yuyangalin/ImageWAM/blob/1b369b03ab1bd8822ebec60b6537114be653c75e/scripts/flux2/run_eval_flux2_libero.sh",
+        "https://huggingface.co/Qwen/Qwen3-4B/tree/1cfa9a7208912126459214e8b04321603b3df60c",
+        "https://huggingface.co/black-forest-labs/FLUX.2-klein-base-4B/blob/a3b4f4849157f664bdbc776fd7453c2783562f4d/vae/diffusion_pytorch_model.safetensors"
+      ]
+    },
+    {
+      "resultId": "r-paper-p369-robotwin-1",
+      "paperId": "p369",
+      "method": "AVATAR (π0.5)",
+      "dataset": "RoboTwin",
+      "previousB": 3.353,
+      "basis": "条件估算",
+      "paramsB": 3.35343,
+      "estimated": true,
+      "scope": "按 OpenPI 原生 π0.5 估算",
+      "locator": "实验设置、OpenPI 的 51 个逻辑数组及 LeRobot 权重",
+      "evidence": "原生 OpenPI 按逻辑形状计数。LeRobot 版本的 812 个权重共 3,616,757,520，多出 257,152×1,024 的专家词表输出层。这个差异来自实现选择。原文确认沿用策略结构，未公开可唯一对应评测的检查点，不把任一实现的精确计数直接当成论文原值。",
+      "sources": [
+        "https://arxiv.org/html/2612.20857v1#Sx5.SSx1",
+        "https://storage.googleapis.com/openpi-assets/checkpoints/pi05_base/params/array_metadatas/process_0",
+        "https://github.com/Physical-Intelligence/openpi/blob/main/src/openpi/models/pi0.py",
+        "https://huggingface.co/lerobot/pi05_base/blob/22c30e5b34f9e7ab738b1b34fc2fc5ecfe2d28f0/model.safetensors"
+      ]
+    },
+    {
+      "resultId": "r-paper-p369-robotwin-2",
+      "paperId": "p369",
+      "method": "AVATAR (FastWAM)",
+      "dataset": "RoboTwin",
+      "previousB": 12.406,
+      "basis": "公开权重",
+      "paramsB": 12.406348522,
+      "estimated": false,
+      "scope": "公开 Fast-WAM 完整模型",
+      "locator": "实验设置与公开策略权重、Wan2.2 组件",
+      "evidence": "按 1,651 个主策略张量的逻辑形状去重计数，排除存储对齐填充。RoboTwin 使用三相机权重。计入完整编码器与自编码器。若已缓存指令且卸载文本塔，余 6,725,438,186。精确值描述公开完整配置，论文未给本地文件摘要。",
+      "sources": [
+        "https://arxiv.org/html/2612.20857v1#Sx5.SSx1",
+        "https://huggingface.co/yuanty/fastwam/blob/8eaceeb24c3cc92ff2a9c9a9d266a4941b836705/robotwin_uncond_3cam_384.pt",
+        "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B/blob/921dbaf3f1674a56f47e83fb80a34bac8a8f203e/models_t5_umt5-xxl-enc-bf16.pth",
+        "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B/blob/921dbaf3f1674a56f47e83fb80a34bac8a8f203e/Wan2.2_VAE.pth",
+        "https://github.com/yuantianyuan01/FastWAM/blob/7faa71108368fbb3b6885649f112af607427a2d4/README.md"
+      ]
+    },
+    {
+      "resultId": "r-paper-p369-robotwin-3",
+      "paperId": "p369",
+      "method": "AVATAR (ImageWAM)",
+      "dataset": "RoboTwin",
+      "previousB": 12.304,
+      "basis": "条件估算",
+      "paramsB": 8.6242,
+      "estimated": true,
+      "scope": "按 ImageWAM 的 4B 版本估算",
+      "locator": "附录 A、FLUX.2 配置、评测脚本及权重",
+      "evidence": "409 个名字对应 269 段唯一权重，直接求和会重复 3,680,509,440 个元素。代码将同一组双流与单流模块挂到两个路径。评测打开文本编码，计 4,022,468,096，VAE 去除 257 个统计缓冲元素后计 84,046,115。完整 4B 配置合计 8,624,200,739，论文未区分 4B 与 9B。",
+      "sources": [
+        "https://arxiv.org/html/2612.20857v1#Sx5.SSx1",
+        "https://arxiv.org/html/2612.20857v1#A1.SSx1",
+        "https://huggingface.co/yuyangalin/ImageWAM-FLUX.2-4B-RoboTwin/blob/ca99fe8a80bb4d7252b733996772347ba361d4f1/model.pt",
+        "https://github.com/yuyangalin/ImageWAM/blob/1b369b03ab1bd8822ebec60b6537114be653c75e/src/imagewam/models/backbones/flux2_video_expert.py",
+        "https://github.com/yuyangalin/ImageWAM/blob/1b369b03ab1bd8822ebec60b6537114be653c75e/configs/model/imagewam_flux2_klein_4b_base.yaml",
+        "https://github.com/yuyangalin/ImageWAM/blob/1b369b03ab1bd8822ebec60b6537114be653c75e/scripts/flux2/run_eval_flux2_robotwin.sh",
+        "https://huggingface.co/Qwen/Qwen3-4B/tree/1cfa9a7208912126459214e8b04321603b3df60c",
+        "https://huggingface.co/black-forest-labs/FLUX.2-klein-base-4B/blob/a3b4f4849157f664bdbc776fd7453c2783562f4d/vae/diffusion_pytorch_model.safetensors"
+      ]
+    }
+  ],
+  "teamIcon": {
+    "paperId": "p331",
+    "team": "Z Robotics",
+    "label": "智澄 AI",
+    "evidence": "两篇署名均为 Z Robotics。智澄 AI 英文官网列明 Z Robotics Inc，并从研究入口关联通讯作者 Luhui Hu。使用官网高清图标。",
+    "sources": [
+      "https://arxiv.org/pdf/2612.36972v1#page=1",
+      "https://arxiv.org/pdf/2611.24062v1#page=1",
+      "https://www.zhicheng-robot.com/en/index.html",
+      "https://www.zhicheng-robot.com/assets/icon-192.png"
+    ]
+  }
+}

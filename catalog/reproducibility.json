@@ -4112,13 +4112,19 @@
     "p339": {
       "level": "baseline",
       "verifiedAt": "2026-12-27",
-      "note": "HoloAgent 作者仓库明确当前部署说明适用于旧版，首版报告对应实现计划于 2027 年 1 月初开放。已核实项目演示和报告，未标记新版本代码可用。",
+      "note": "HoloAgent 作者仓库明确当前部署说明适用于旧版，首版报告对应实现计划于 2027 年 1 月初开放。已核实项目演示和报告，未标记新版本代码可用。 HWM-0 子策略另有公开权重，未覆盖外部规划器。",
       "items": {
         "project": {
           "status": "available",
           "url": "https://horizonrobotics.github.io/robot_lab/holoagent_1",
           "source": "https://horizonrobotics.github.io/robot_lab/holoagent_1",
           "note": "作者报告、演示及版本链接。"
+        },
+        "weights": {
+          "status": "partial",
+          "url": "https://huggingface.co/HorizonRobotics/HWM-0-RoboDojo",
+          "source": "https://huggingface.co/HorizonRobotics/HWM-0-RoboDojo/tree/3da09ab21fd1500bef9f18352a1255a8a87545aa",
+          "note": "可核实 HWM-0 组件，未包含完整 HoloAgent-1。"
         }
       }
     },
@@ -4249,7 +4255,7 @@
     "p348": {
       "level": "baseline",
       "verifiedAt": "2026-12-27",
-      "note": "核对论文列出的公开资源，尚未确认可复现对应配置的完整训练和评测流程。",
+      "note": "已核对两个基准的公开策略权重及运行代码。RoboTwin 发布权重的步数和论文附录不同。",
       "items": {
         "code": {
           "status": "available",
@@ -4262,6 +4268,12 @@
           "url": "https://huggingface.co/Jason2Jason/CLEAR",
           "source": "https://huggingface.co/Jason2Jason/CLEAR",
           "note": "作者项目主页。"
+        },
+        "weights": {
+          "status": "available",
+          "url": "https://huggingface.co/Jason2Jason/CLEAR",
+          "source": "https://huggingface.co/Jason2Jason/CLEAR/blob/eeb4df9f1933c54b8fee86270777fc4da26dd677/libero/policy/final_model/pytorch_model.pt",
+          "note": "LIBERO 与 RoboTwin 分别提供最终策略文件。"
         }
       }
     },
@@ -4367,8 +4379,15 @@
     "p354": {
       "level": "baseline",
       "verifiedAt": "2026-12-27",
-      "note": "原表及正文可核对输入约束、官方容器与分组协议。作者称将开放实现，本次未核实到与该预览版对应的公开代码或完整权重。",
-      "items": {}
+      "note": "作者公开同系列实现。当前代码使用 GPT-6.2-Astra，论文预览版使用 GPT-6-Astra。榜单沿用预览版完整五维实验。",
+      "items": {
+        "code": {
+          "status": "available",
+          "url": "https://github.com/Noetix-Robotics/HERON-WorldRUA",
+          "source": "https://github.com/Noetix-Robotics/HERON-WorldRUA/blob/99e59532b7da282833399f8d6c6ff0cf3a24f28d/robodojo/policy/deploy.py",
+          "note": "可查看机器人适配器和程序执行逻辑，版本与预览实验有差异。"
+        }
+      }
     },
     "p355": {
       "level": "deep",
@@ -4731,6 +4750,255 @@
           "source": "https://github.com/MemoryDP/MemoryDP"
         }
       }
+    },
+    "p372": {
+      "level": "baseline",
+      "verifiedAt": "2026-12-27",
+      "note": "项目页展示交互视频，代码与数据的联合下载按钮标为待发布，实际链接留空。附录给出了提示词、筛选预算与下游训练细节。",
+      "items": {
+        "project": {
+          "status": "available",
+          "url": "https://manicraft-agent.github.io/",
+          "source": "https://manicraft-agent.github.io/",
+          "note": "作者提供轨迹、模板及失败案例演示。"
+        },
+        "code": {
+          "status": "unavailable",
+          "url": null,
+          "source": "https://manicraft-agent.github.io/",
+          "note": "核查当日，作者将代码与数据入口标注为即将发布，未链接代码仓库。"
+        },
+        "dataset": {
+          "status": "unavailable",
+          "url": null,
+          "source": "https://manicraft-agent.github.io/",
+          "note": "已展示 Manicraft-20K 片段，作者尚未在该入口提供完整数据下载。"
+        },
+        "evaluation": {
+          "status": "partial",
+          "url": "https://arxiv.org/html/2612.41040v1#A4",
+          "source": "https://arxiv.org/html/2612.41040v1#A4",
+          "note": "附录 D 提供仿真次数、重复试验、基线和困难任务的抽样口径，未提供一键运行的评测包。"
+        }
+      }
+    },
+    "p373": {
+      "level": "baseline",
+      "verifiedAt": "2026-12-27",
+      "note": "作者仓库公开通用智能体框架。尚未确认与附表 14 一致的全部 RoboDojo 配置及技能库，未复跑评测。",
+      "items": {
+        "code": {
+          "status": "available",
+          "url": "https://github.com/EvolvingLMMs-Lab/the-harness",
+          "source": "https://github.com/EvolvingLMMs-Lab/the-harness",
+          "note": "作者公开实现。"
+        }
+      }
+    },
+    "p374": {
+      "level": "baseline",
+      "verifiedAt": "2026-12-27",
+      "note": "仓库提供 Robo-Pi 开发指南、已记录观测的快速示例及 EFE 环境接入。完整对照依赖外部模型、评测环境和匹配渠道。",
+      "items": {
+        "code": {
+          "status": "available",
+          "url": "https://github.com/henryliu0405/robo-pi",
+          "source": "https://github.com/henryliu0405/robo-pi",
+          "note": "作者公开实现。"
+        },
+        "project": {
+          "status": "available",
+          "url": "https://henryliu0405.github.io/robo-pi/",
+          "source": "https://henryliu0405.github.io/robo-pi/",
+          "note": "作者项目主页。"
+        },
+        "evaluation": {
+          "status": "available",
+          "url": "https://github.com/henryliu0405/robo-pi/blob/main/integrations/embodied/GUIDE.md",
+          "source": "https://github.com/henryliu0405/robo-pi/blob/main/integrations/embodied/GUIDE.md",
+          "note": "作者指南包含接入 EFE 和本地检查。"
+        },
+        "license": {
+          "status": "available",
+          "url": "https://github.com/henryliu0405/robo-pi/blob/main/LICENSE",
+          "source": "https://github.com/henryliu0405/robo-pi/blob/main/LICENSE",
+          "note": "仓库根许可证为 MIT，模型服务仍依各自条款。"
+        }
+      }
+    },
+    "p375": {
+      "level": "baseline",
+      "verifiedAt": "2026-12-27",
+      "note": "作者提供模拟器接入、冻结迁移流程与任务资产。完整运行依赖 Isaac Sim、外部模型服务和对应预算，不能从静态样例重现在线耗时。",
+      "items": {
+        "code": {
+          "status": "available",
+          "url": "https://github.com/xwzhang221/RUA-Arena",
+          "source": "https://github.com/xwzhang221/RUA-Arena",
+          "note": "作者公开实现。"
+        },
+        "project": {
+          "status": "available",
+          "url": "https://xwzhang221.github.io/RUA-Arena/",
+          "source": "https://xwzhang221.github.io/RUA-Arena/",
+          "note": "作者项目主页。"
+        },
+        "evaluation": {
+          "status": "available",
+          "url": "https://xwzhang221.github.io/RUA-Arena/doc/#usage/quick-evaluation",
+          "source": "https://xwzhang221.github.io/RUA-Arena/doc/#usage/quick-evaluation",
+          "note": "作者文档列出运行与离线计分路径。"
+        },
+        "dataset": {
+          "status": "available",
+          "url": "https://huggingface.co/datasets/XingwuZhang/RUA-Arena-Assets",
+          "source": "https://huggingface.co/datasets/XingwuZhang/RUA-Arena-Assets",
+          "note": "作者提供的 OpenUSD 仿真资产。"
+        },
+        "license": {
+          "status": "available",
+          "url": "https://github.com/xwzhang221/RUA-Arena/blob/main/LICENSE",
+          "source": "https://github.com/xwzhang221/RUA-Arena/blob/main/LICENSE",
+          "note": "仓库 Apache 2.0。"
+        }
+      }
+    },
+    "p376": {
+      "level": "baseline",
+      "verifiedAt": "2026-12-27",
+      "note": "作者公开源代码、回放数据和数字核验脚本。仓库声明 MITNC-1.1 为有附加条件的源码可见许可，未按通用开源仓库收录。",
+      "items": {
+        "code": {
+          "status": "partial",
+          "url": "https://github.com/mikamikasuki/StreamingRUA",
+          "source": "https://github.com/mikamikasuki/StreamingRUA",
+          "note": "作者公开源码，MITNC-1.1 含附加条件，不按 OSI 开源实现标记。"
+        },
+        "evaluation": {
+          "status": "available",
+          "url": "https://github.com/mikamikasuki/StreamingRUA/blob/main/scripts/paper_numbers.py",
+          "source": "https://github.com/mikamikasuki/StreamingRUA/blob/main/scripts/paper_numbers.py",
+          "note": "含表格与图示数据的核验方法。"
+        },
+        "dataset": {
+          "status": "available",
+          "url": "https://github.com/mikamikasuki/StreamingRUA/blob/main/data/switch.csv",
+          "source": "https://github.com/mikamikasuki/StreamingRUA/blob/main/data/switch.csv",
+          "note": "已逐项核对图 5 的配对计数。"
+        },
+        "license": {
+          "status": "available",
+          "url": "https://github.com/mikamikasuki/StreamingRUA/blob/main/LICENSE",
+          "source": "https://github.com/mikamikasuki/StreamingRUA/blob/main/LICENSE",
+          "note": "作者明确标记 MITNC-1.1 源码可见，非 OSI 开源。"
+        }
+      }
+    },
+    "p377": {
+      "level": "baseline",
+      "verifiedAt": "2026-12-27",
+      "note": "作者公开运行时及仿真评测说明，代码采用 Apache 2.0。复现还依赖 SAM 3 权重与外部规划模型。仓库新版已替换论文首版的预算读取方式。",
+      "items": {
+        "code": {
+          "status": "available",
+          "url": "https://github.com/LongShine-AI-Research/LongRua-Mech",
+          "source": "https://github.com/LongShine-AI-Research/LongRua-Mech",
+          "note": "作者公开实现。"
+        }
+      }
+    },
+    "p378": {
+      "level": "baseline",
+      "verifiedAt": "2026-12-27",
+      "note": "已核对作者代码、任务协议与 RoboCha-40 数据包清单。可分别下载任务输入、评测环境及含可编辑工程的完整包。",
+      "items": {
+        "code": {
+          "status": "available",
+          "url": "https://github.com/YS-IMTech/EmbodiedStudio",
+          "source": "https://github.com/YS-IMTech/EmbodiedStudio",
+          "note": "作者公开实现。"
+        },
+        "project": {
+          "status": "available",
+          "url": "https://ys-imtech.github.io/projects/EmbodiedStudio/",
+          "source": "https://ys-imtech.github.io/projects/EmbodiedStudio/",
+          "note": "作者项目主页。"
+        },
+        "evaluation": {
+          "status": "available",
+          "url": "https://ys-imtech.github.io/projects/EmbodiedStudio/docs/robocha-40.html",
+          "source": "https://ys-imtech.github.io/projects/EmbodiedStudio/docs/robocha-40.html",
+          "note": "任务分类与控制、评分接口。"
+        },
+        "dataset": {
+          "status": "available",
+          "url": "https://huggingface.co/datasets/ysmikey/RoboCha-40",
+          "source": "https://huggingface.co/datasets/ysmikey/RoboCha-40",
+          "note": "作者发布四十项任务的输入、运行和完整工程包，另有共用机器人资源。"
+        },
+        "license": {
+          "status": "available",
+          "url": "https://github.com/YS-IMTech/EmbodiedStudio/blob/main/LICENSE",
+          "source": "https://github.com/YS-IMTech/EmbodiedStudio/blob/main/LICENSE",
+          "note": "代码为 MIT。数据卡另列部分模型、字体和机器人资源的原许可。"
+        }
+      }
+    },
+    "p379": {
+      "level": "baseline",
+      "verifiedAt": "2026-12-27",
+      "note": "主试验使用冻结的 PEAR，已核对调度约束和摘要流程。暂未定位到作者发布的本方法完整运行时与长会话日志。",
+      "items": {}
+    },
+    "p380": {
+      "level": "baseline",
+      "verifiedAt": "2026-12-27",
+      "note": "查阅论文方法、补充配置和公开索引，未核到完整运行时与三场景配置的作者发布。论文列出的基线代码不能作为本文的实现链接。",
+      "items": {}
+    },
+    "p381": {
+      "level": "baseline",
+      "verifiedAt": "2026-12-27",
+      "note": "仓库公开执行器、实验入口与任务配置。复测需另外配置推理服务、分割和深度估计模型及对应模拟器。论文没有将 Kimi-K3.1 明确映射到 Pro 权重。",
+      "items": {
+        "code": {
+          "status": "available",
+          "url": "https://github.com/synsis/StreamRUA",
+          "source": "https://github.com/synsis/StreamRUA",
+          "note": "作者公开实现。"
+        },
+        "project": {
+          "status": "available",
+          "url": "https://synsis.github.io/StreamRUA/",
+          "source": "https://synsis.github.io/StreamRUA/",
+          "note": "作者项目主页。"
+        }
+      }
+    },
+    "p382": {
+      "level": "baseline",
+      "verifiedAt": "2026-12-27",
+      "note": "作者仓库提供 MIT 许可的运行框架、RAP 接口和多个设备适配器。RoboDojo 实验还需配置模拟器和相应推理服务，代码许可不涵盖外部后端的模型权重。",
+      "items": {
+        "code": {
+          "status": "available",
+          "url": "https://github.com/X-Square-Robot/xr-harness",
+          "source": "https://github.com/X-Square-Robot/xr-harness",
+          "note": "作者公开实现。"
+        },
+        "project": {
+          "status": "available",
+          "url": "https://x2robot.com/pages/xr-harness",
+          "source": "https://x2robot.com/pages/xr-harness",
+          "note": "作者项目主页。"
+        }
+      }
+    },
+    "p383": {
+      "level": "baseline",
+      "verifiedAt": "2026-12-27",
+      "note": "已核对第 5 节、附录 A 与 D 的划分、选源与评测次数。未找到与该文对应的作者实现或检查点，榜单能力向量与自行训练的六个策略分别处理。",
+      "items": {}
     }
   }
 }

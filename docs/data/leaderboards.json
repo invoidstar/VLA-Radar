@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "updatedAt": "2026-12-27",
   "settingCount": 8,
-  "resultCount": 215,
+  "resultCount": 218,
   "settings": [
     {
       "id": "sr-libero",
@@ -176,6 +176,9 @@
         "paper-p308-robodojo",
         "paper-p339-robodojo",
         "paper-p354-robodojo",
+        "paper-p373-robodojo",
+        "paper-p381-robodojo",
+        "paper-p382-robodojo",
         "pyrua-v2-robodojo-sim-author-sr",
         "robodojo-coap-v1-sim-sr",
         "robodojo-physevo-v1-sim-sr",
@@ -184,7 +187,7 @@
         "sla-v1-robodojo-sim-sr",
         "steer-s1-dojo-sr"
       ],
-      "resultCount": 19
+      "resultCount": 22
     },
     {
       "id": "sr-robocasa",
@@ -3890,6 +3893,35 @@
       "rank": 42
     },
     {
+      "id": "r-paper-p382-robodojo-1",
+      "paperId": "p382",
+      "method": "XR-Harness (GPT-6.3-Astra)",
+      "trackId": "paper-p382-robodojo",
+      "values": {
+        "SR": 90.8,
+        "Generalization": 91.7,
+        "Precision": 85.4,
+        "Long-Horizon": 91.7,
+        "Memory": 100,
+        "Open": 85.4
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-27",
+      "source": "https://arxiv.org/html/2612.26417v2#S4.T4",
+      "sourceVersion": "arXiv 2612.26417v2",
+      "locator": "表 4 · GPT-6.3-Astra · XR-Harness (GPT-6.3-Astra)",
+      "attribution": "author-reported",
+      "trainingData": "通用智能体，未引入任务专用技能。",
+      "evaluationNotes": "论文自测，非官网提交。双臂仿真，标定 RGB、本体状态和动作回执，使用五维成功率。对应连续得分 93.6。",
+      "supersedes": "",
+      "methodId": "xrharnessgpt63astra",
+      "displayTier": "primary",
+      "sourceClass": "paper-reported",
+      "settingId": "sr-robodojo",
+      "sourceColumn": "Average",
+      "rank": 1
+    },
+    {
       "id": "r-paper-p354-robodojo-1",
       "paperId": "p354",
       "method": "HERON-WorldRUA-Preview",
@@ -3916,7 +3948,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robodojo",
       "sourceColumn": "Average",
-      "rank": 1
+      "rank": 2
     },
     {
       "id": "r-coap-v1-robodojo-sim-sr",
@@ -3945,7 +3977,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robodojo",
       "sourceColumn": "Average",
-      "rank": 2
+      "rank": 3
     },
     {
       "id": "r-physevo-v1-robodojo-sim-sr",
@@ -3974,7 +4006,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robodojo",
       "sourceColumn": "Average",
-      "rank": 3
+      "rank": 4
     },
     {
       "id": "r-pyrua-v2-robodojo-author-sr",
@@ -4003,7 +4035,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robodojo",
       "sourceColumn": "Average",
-      "rank": 4
+      "rank": 5
     },
     {
       "id": "r-native-rua-dojo-sr-1",
@@ -4032,7 +4064,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robodojo",
       "sourceColumn": "Average",
-      "rank": 5
+      "rank": 6
     },
     {
       "id": "r-paper-p339-robodojo-1",
@@ -4061,7 +4093,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robodojo",
       "sourceColumn": "Average",
-      "rank": 6
+      "rank": 7
     },
     {
       "id": "r-agent-on-guard-main-9",
@@ -4090,7 +4122,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robodojo",
       "sourceColumn": "Average",
-      "rank": 7
+      "rank": 8
     },
     {
       "id": "r-paper-p308-robodojo-2",
@@ -4119,7 +4151,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robodojo",
       "sourceColumn": "Average",
-      "rank": 8
+      "rank": 9
     },
     {
       "id": "r-steer-s1-dojo-sr-3",
@@ -4148,7 +4180,36 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robodojo",
       "sourceColumn": "Average",
-      "rank": 9
+      "rank": 10
+    },
+    {
+      "id": "r-paper-p373-robodojo-1",
+      "paperId": "p373",
+      "method": "The Harness Fast",
+      "trackId": "paper-p373-robodojo",
+      "values": {
+        "SR": 33.54,
+        "Generalization": 29.05,
+        "Precision": 29.75,
+        "Long-Horizon": 45.42,
+        "Memory": 47.56,
+        "Open": 15.92
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-27",
+      "source": "https://arxiv.org/html/2612.39739v1#A9.T14",
+      "sourceVersion": "arXiv 2612.39739v1",
+      "locator": "附表 14 与 §4.1 · The Harness Fast",
+      "attribution": "author-reported",
+      "trainingData": "冻结程序与公开 Simate-beta，DeepSeek V4.1 Flash",
+      "evaluationNotes": "包含 Open 的五维等权 SR，2100 回合。",
+      "supersedes": "",
+      "methodId": "theharnessfast",
+      "displayTier": "primary",
+      "sourceClass": "paper-reported",
+      "settingId": "sr-robodojo",
+      "sourceColumn": "Average",
+      "rank": 11
     },
     {
       "id": "r-sana-robot-dojo-sr-3",
@@ -4177,7 +4238,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robodojo",
       "sourceColumn": "Average",
-      "rank": 10
+      "rank": 12
     },
     {
       "id": "r-sagevla-a2-dojo-sr-3",
@@ -4206,7 +4267,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robodojo",
       "sourceColumn": "Average",
-      "rank": 11
+      "rank": 13
     },
     {
       "id": "r-origin0-robodojo",
@@ -4235,7 +4296,36 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robodojo",
       "sourceColumn": "Overall",
-      "rank": 12
+      "rank": 14
+    },
+    {
+      "id": "r-paper-p381-robodojo-1",
+      "paperId": "p381",
+      "method": "StreamRUA (Kimi-K3.1)",
+      "trackId": "paper-p381-robodojo",
+      "values": {
+        "SR": 20,
+        "Generalization": 16.7,
+        "Precision": 0,
+        "Long-Horizon": 12.5,
+        "Memory": 33.3,
+        "Open": 37.5
+      },
+      "evidence": "checked",
+      "verifiedAt": "2026-12-27",
+      "source": "https://arxiv.org/html/2612.26902v2#S4.T4",
+      "sourceVersion": "arXiv 2612.26902v2",
+      "locator": "表 4 · Kimi-K3.1 · StreamRUA (Kimi-K3.1)",
+      "attribution": "author-reported",
+      "trainingData": "冻结模型，回合内保留 KV 历史，仅用通道 A。",
+      "evaluationNotes": "论文自测，非官网提交。仿真 ARX-X5，三路 RGB，每项单布局，五维等权。另报连续得分 24.87。",
+      "supersedes": "",
+      "methodId": "streamruakimik31",
+      "displayTier": "primary",
+      "sourceClass": "paper-reported",
+      "settingId": "sr-robodojo",
+      "sourceColumn": "Average",
+      "rank": 15
     },
     {
       "id": "r-paper-p302-robodojo-4",
@@ -4264,7 +4354,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robodojo",
       "sourceColumn": "Average",
-      "rank": 13
+      "rank": 16
     },
     {
       "id": "r-atom05-wam-dojo-8",
@@ -4293,7 +4383,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robodojo",
       "sourceColumn": "Average",
-      "rank": 14
+      "rank": 17
     },
     {
       "id": "r-paper-p227-robodojo-3",
@@ -4322,7 +4412,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robodojo",
       "sourceColumn": "Overall",
-      "rank": 15
+      "rank": 18
     },
     {
       "id": "r-sla-v1-robodojo-sim-sr-ours",
@@ -4351,7 +4441,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robodojo",
       "sourceColumn": "Average",
-      "rank": 16
+      "rank": 19
     },
     {
       "id": "r-lend-hands-dojo-7",
@@ -4380,7 +4470,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robodojo",
       "sourceColumn": "Overall",
-      "rank": 17
+      "rank": 20
     },
     {
       "id": "r-gowam-dojo-sr-2",
@@ -4409,7 +4499,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robodojo",
       "sourceColumn": "Average",
-      "rank": 18
+      "rank": 21
     },
     {
       "id": "r-cosmos-latent-dojo-sr-2",
@@ -4438,7 +4528,7 @@
       "sourceClass": "paper-reported",
       "settingId": "sr-robodojo",
       "sourceColumn": "Average",
-      "rank": 19
+      "rank": 22
     },
     {
       "id": "r-kairos32-casa-1",

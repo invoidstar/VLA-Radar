@@ -241,6 +241,25 @@
             "url": "https://arxiv.org/html/2612.38306v1#S5.SS3"
           }
         ]
+      },
+      {
+        "id": "reading-11",
+        "title": "几何求解与语言服务的边界",
+        "body": "控制循环里有两部分成本需要单独看。几何建模会随场景复杂度消耗计算，外部规划则随推理轮数和上下文变化。作者设置指向 Opus 5.5，未公布服务权重规模。公开模型库中另有名称相近的 4B 模型，使用的基座和训练流程均不符合这一配置。若评估部署成本，更直接的办法是同时记录几何求解耗时、服务延迟和单次成功所需调用次数。",
+        "sources": [
+          {
+            "label": "原文依据",
+            "url": "https://arxiv.org/html/2612.38306v1#S4.T2"
+          },
+          {
+            "label": "实现",
+            "url": "https://github.com/WURO-AI/WorldRUA/blob/main/README.md"
+          },
+          {
+            "label": "权重与配置",
+            "url": "https://huggingface.co/TuWaveGod/World-RUA-4B"
+          }
+        ]
       }
     ],
     "coverage": {

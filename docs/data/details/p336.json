@@ -237,6 +237,25 @@
             "url": "https://arxiv.org/html/2612.36088v1#S4.SS3"
           }
         ]
+      },
+      {
+        "id": "reading-12",
+        "title": "哪些计算可以省掉",
+        "body": "RoboTwin 的三相机策略有 6,020,749,518 个参数。按独立张量而非文件大小计数，加上文本塔和视频自编码器，完整 Fast-WAM 为 12,406,348,522 个参数。改变缓存策略影响的是每一轮实际运行了多少层。已有指令嵌入时还可以卸载文本塔，这笔节省来自运行环境的选择，评估缓存本身时需要固定该条件。",
+        "sources": [
+          {
+            "label": "原文依据",
+            "url": "https://arxiv.org/html/2612.36088v1#S4.SS1"
+          },
+          {
+            "label": "实现",
+            "url": "https://github.com/yuantianyuan01/FastWAM/blob/7faa71108368fbb3b6885649f112af607427a2d4/README.md"
+          },
+          {
+            "label": "权重与配置",
+            "url": "https://huggingface.co/yuanty/fastwam/blob/8eaceeb24c3cc92ff2a9c9a9d266a4941b836705/robotwin_uncond_3cam_384.pt"
+          }
+        ]
       }
     ],
     "coverage": {

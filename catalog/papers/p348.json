@@ -253,6 +253,25 @@
             "url": "https://github.com/Jason2Wang07/CLEAR/blob/main/docs/training.md"
           }
         ]
+      },
+      {
+        "id": "reading-12",
+        "title": "按公开文件复核策略大小",
+        "body": "两个基准分别发布策略文件。每份有 2346 个键，按存储位置与形状合并共享引用后还剩 1608 个张量。扣除八组长度 32 的统计缓冲区，LIBERO 和 RoboTwin 分别有 2,565,950,855 和 2,565,953,294 个参数。这里计入文件里的冻结动作解码器。RoboTwin 发布版的训练步数与附录有出入，复现实验时还应记录所选的检查点。",
+        "sources": [
+          {
+            "label": "原文依据",
+            "url": "https://arxiv.org/html/2612.33052v1#A4.T7"
+          },
+          {
+            "label": "实现",
+            "url": "https://github.com/Jason2Wang07/CLEAR/blob/7c2d02fc1f4894bd58efb511d0e0e8b430b9d356/latent_action_model/libero_stage2/runtime_contract.py#L539-L542"
+          },
+          {
+            "label": "权重与配置",
+            "url": "https://huggingface.co/Jason2Jason/CLEAR/blob/eeb4df9f1933c54b8fee86270777fc4da26dd677/libero/policy/final_model/pytorch_model.pt"
+          }
+        ]
       }
     ],
     "coverage": {

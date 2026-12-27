@@ -252,6 +252,25 @@
             "url": "https://arxiv.org/html/2612.35204v1#S6.SS4"
           }
         ]
+      },
+      {
+        "id": "reading-11",
+        "title": "共享主干和发布包为何大小不同",
+        "body": "HWM-0 的表 18 对三个共享分支合计得到 72.48 亿。RoboDojo 公开包另含规划器、文本编码和视频自编码等权重，五个分片共存储 11,543,947,952 个权重元素。两种数字覆盖不同模块，把它们相加会多算。运行时的分支选择与外部规划服务的规模仍然无法由发布包确认，榜单在说明里保留这些组件的口径。",
+        "sources": [
+          {
+            "label": "原文依据",
+            "url": "https://arxiv.org/html/2612.35204v1#S6.T4"
+          },
+          {
+            "label": "实现",
+            "url": "https://github.com/HorizonRobotics/HoloAgent/blob/main/docs/holoagent-1/README.md"
+          },
+          {
+            "label": "权重与配置",
+            "url": "https://huggingface.co/HorizonRobotics/HWM-0-RoboDojo/tree/3da09ab21fd1500bef9f18352a1255a8a87545aa"
+          }
+        ]
       }
     ],
     "coverage": {

@@ -1,3 +1,9 @@
+## 2026-12-27 — 复核专题论文与模型权重
+
+- [14 篇逐篇复核](maintenance/audits/followup-weekly-20261227.json)后收录 12 篇，论文库增至 383 篇。新增 146 节中文笔记、13 张表及 24 处图示解读。LoopRUA 与 Skydive Duo 保留实验定位及再评条件。
+- RoboDojo 新增三条五维仿真自测结果。The Harness Fast、StreamRUA 与 XR-Harness 覆盖相同的 42 项任务，分别报告 2100、42 和 252 回合。四维、局部任务与过程得分留在笔记。
+- [逐条核查 21 条模型记录](maintenance/audits/benchmark/parameters-20261227-followup.json)，7 条按公开权重计数，含 TAM 在内 11 条为估算，3 条未披露完整系统规模。修正 ImageWAM 重复引用和 4DTac 文本塔计数，补入 Z Robotics 官网图标。13 篇已有笔记增加部署分析，补充 CLEAR 权重、HWM-0 组件和 HERON 同系列实现。
+
 ## 2026-12-27 — 跨分类检索与基准原表补录
 
 - [12 月 13 日至 27 日检索记录](maintenance/audits/discovery/discovery-2026-12-13-2026-12-27-weekly.json)合并 391 篇候选。115 篇已收录，203 篇沿用历史判断。首次核查 73 篇，收录 55 篇，专题保留 14 篇，排除 4 篇。按摘要补查评测名称和跨分类条目，保留首发日及引用版本。
