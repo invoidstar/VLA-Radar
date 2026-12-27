@@ -46,7 +46,9 @@ def audit(root,limit=100,due_days=30,max_seconds=180):
         try:
             try:_,code,final=fetch(url,method='HEAD',attempts=1,timeout=10)
             except HTTPError as e:
-                if e.code!=405:raise
+                # OpenReview search rejects HEAD with 400 even for valid queries.
+                if e.code != 405 and not (e.code == 400 and url.startswith('https://api.openreview.net/notes/search?')):
+                    raise
                 _,code,final=fetch(url,method='GET',attempts=1,timeout=10,max_bytes=1000000)
             status='reachable'
         except HTTPError as e:code=e.code;status='not-found' if code in {404,410} else 'blocked-or-transient';error=str(e)

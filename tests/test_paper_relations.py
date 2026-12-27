@@ -12,8 +12,10 @@ def test_relation_registry_is_referentially_closed():
     ids={r["paper"]["id"] for r in records}
     rel=load_relations(ROOT,ids)
     assert rel["schemaVersion"]==1
-    assert len(rel["links"])==3
-    assert len(rel["series"])==6
+    # New verified links and series are expected. Guard identity and the
+    # specific historical lineages below instead of freezing catalog size.
+    assert len(rel["links"]) == len({x["id"] for x in rel["links"]})
+    assert len(rel["series"]) == len({x["id"] for x in rel["series"]})
     assert all(x["fromPaperId"] in ids and x["toPaperId"] in ids for x in rel["links"])
     assert all(set(x["paperIds"])<=ids for x in rel["series"])
 
@@ -24,6 +26,8 @@ def test_key_lineages_are_explicit_and_directional():
     assert ("extends","p069","p064") in triples
     assert ("extends","p072","p066") in triples
     assert ("follow-up-of","p087","p086") in triples
+    assert ("extends","p221","p078") in triples
+    assert ("extends","p224","p111") in triples
 
 def test_series_membership_covers_initial_verified_families():
     _,records,_,_=read_catalog(ROOT)

@@ -14490,6 +14490,178 @@
         "Average"
       ],
       "source": "https://arxiv.org/html/2611.08156v2#A1.T6"
+    },
+    {
+      "id": "wam-vla-libero",
+      "dataset": "LIBERO",
+      "name": "LIBERO · W-WAM / Q-VLA · Table 1",
+      "version": "arXiv 2612.41454v1",
+      "tasks": "40",
+      "split": "Spatial / Object / Goal / Long",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "40 项任务各 50 个初态，共 2,000 回合。双视角和本体输入，每 10 步重规划。原表 Overall。",
+      "trainingRegime": "Fast-WAM 的 1,712 条示范，四套件联合训练 10 轮，批量 128，共 21,700 步。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Spatial",
+        "Object",
+        "Goal",
+        "Long",
+        "Overall"
+      ],
+      "source": "https://arxiv.org/html/2612.41454v1#S4.T1"
+    },
+    {
+      "id": "wam-vla-robotwin",
+      "dataset": "RoboTwin",
+      "name": "RoboTwin · W-WAM / Q-VLA · Table 2",
+      "version": "arXiv 2612.41454v1",
+      "tasks": "50",
+      "split": "Clean + Random",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "三视角与本体状态，每 24 步重规划。50 项任务每种环境各 100 回合，同一检查点，共 10,000 回合。取表 2 两种环境的等权 Average。",
+      "trainingRegime": "RoboTwin 2.0 每任务 50 条干净与 500 条随机示范。留出 1% 后合训 27,225 条，5 轮，批量 1,024。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Clean",
+        "Random",
+        "Average"
+      ],
+      "source": "https://arxiv.org/html/2612.41454v1#S4.T2"
+    },
+    {
+      "id": "wam-vla-robocasa",
+      "dataset": "RoboCasa",
+      "name": "RoboCasa · W-WAM / Q-VLA · Table 3",
+      "version": "arXiv 2612.41454v1",
+      "tasks": "24",
+      "split": "Kitchen v0.2.0 / PandaMobile",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "24 项原子任务，五个厨房各 10 次，均用留出物体。见过的风格 720 回合，未见风格 480 回合，Overall 汇总全部 1,200 回合，每 16 步重规划。",
+      "trainingRegime": "1,199 条人工示范与 1,200 条 MimicGen 轨迹混合，训练 2,361 条、验证 38 条。训练 10 轮，批量 128。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Overall"
+      ],
+      "source": "https://arxiv.org/html/2612.41454v1#S4.T3"
+    },
+    {
+      "id": "wam-vla-plus",
+      "dataset": "LIBERO-Plus",
+      "name": "LIBERO-Plus · W-WAM / Q-VLA · Table 4",
+      "version": "arXiv 2612.41454v1",
+      "tasks": "10,030",
+      "split": "7 perturbation axes",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "7 类扰动，每个样例一次，Overall 按 10,030 个测试样例汇总。取表 4 主模型。",
+      "trainingRegime": "LIBERO 标准四套合训 1,712 条示范，10 轮，直接测试，无额外扰动数据。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Camera",
+        "Robot",
+        "Language",
+        "Light",
+        "Background",
+        "Noise",
+        "Layout",
+        "Overall"
+      ],
+      "source": "https://arxiv.org/html/2612.41454v1#S4.T4"
+    },
+    {
+      "id": "origin0-plus",
+      "dataset": "LIBERO-Plus",
+      "name": "LIBERO-Plus · ORIGIN-0 · Table 8",
+      "version": "arXiv 2612.40796v1",
+      "tasks": "10,030",
+      "split": "7 perturbation axes",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "7 类扰动，每个样例测试一次，取全部 10,030 个样例的 Overall。",
+      "trainingRegime": "跨域预训练后仅用标准 LIBERO 四套无扰动示范微调。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Camera",
+        "Robot",
+        "Language",
+        "Light",
+        "Background",
+        "Noise",
+        "Layout",
+        "Overall"
+      ],
+      "source": "https://arxiv.org/html/2612.40796v1#S6.T8"
+    },
+    {
+      "id": "origin0-robotwin",
+      "dataset": "RoboTwin",
+      "name": "RoboTwin · ORIGIN-0 · Table 9",
+      "version": "arXiv 2612.40796v1",
+      "tasks": "50",
+      "split": "Clean + Random",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "RoboTwin 2.0 三路 RGB、本体、相机标定和语言，15 Hz 执行 1 秒动作块。每任务每场景 100 次，合计 10,000 回合。取表 9 的 Avg。",
+      "trainingRegime": "预训练含 RoboTwin Clean，之后仅用 2,450 条 Clean 示范联合微调，末端轨迹和图像同步做高度增强。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Clean",
+        "Random",
+        "Average"
+      ],
+      "source": "https://arxiv.org/html/2612.40796v1#S6.T9"
+    },
+    {
+      "id": "origin0-robodojo",
+      "dataset": "RoboDojo",
+      "name": "RoboDojo · ORIGIN-0 · Table 10",
+      "version": "arXiv 2612.40796v1",
+      "tasks": "42",
+      "split": "simulation including Open",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "Isaac Sim 双 ARX X5，25 Hz，含 Open 的五类 42 项任务。三随机种子平均，取表 10 各列斜线左侧 SR。Overall 右侧 27.07 为 Score。",
+      "trainingRegime": "跨域预训练含 RoboDojo 真机与仿真示范，后续在 RoboDojo 示范上微调，记忆任务用近密远疏历史。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Generalization",
+        "Precision",
+        "Long-Horizon",
+        "Memory",
+        "Open",
+        "Overall"
+      ],
+      "source": "https://arxiv.org/html/2612.40796v1#S6.T10"
+    },
+    {
+      "id": "wrp-v1-robotwin",
+      "dataset": "RoboTwin",
+      "name": "WRP · RoboTwin 2.0 · Table 2",
+      "version": "arXiv 2612.36783v1",
+      "tasks": "50 tasks",
+      "split": "Clean / Random",
+      "metric": "Task success rate",
+      "unit": "percent",
+      "direction": "higher",
+      "protocol": "RoboTwin 2.0 全部 50 项双臂任务。表 2 的 C2C 和 C2R 分别对应 Clean 与 Random 场景的任务成功率。",
+      "trainingRegime": "RoboTwin 2.0 仅用干净示范训练（Clean only）。预训练使用约 20,000 小时第一视角视频和 2,300 小时机器人轨迹。",
+      "comparisonScope": "paper-table",
+      "columns": [
+        "Clean",
+        "Random"
+      ],
+      "source": "https://arxiv.org/html/2612.36783v1#S4.T2"
     }
   ]
 }

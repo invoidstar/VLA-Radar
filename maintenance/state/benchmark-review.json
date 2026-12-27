@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "reviewedAt": "2026-12-23",
+  "reviewedAt": "2026-12-27",
   "scope": "Per-paper editorial disposition; existing checked rows preserved. Unextracted tables remain deferred, not automatically ranked.",
   "papers": {
     "p001": {
@@ -5161,6 +5161,68 @@
       "trackIds": [],
       "resultIds": [],
       "note": "跨平台与组合任务采用作者自建场景及逐任务评分。自主执行和人类指导提供的信息不同，未找到本库标准协议的总体 SR。"
+    },
+    "p221": {
+      "status": "extracted",
+      "trackIds": [
+        "wam-vla-libero",
+        "wam-vla-robotwin",
+        "wam-vla-robocasa",
+        "wam-vla-plus"
+      ],
+      "resultIds": [
+        "r-w-wam-libero",
+        "r-q-vla-libero",
+        "r-w-wam-robotwin",
+        "r-q-vla-robotwin",
+        "r-w-wam-robocasa",
+        "r-q-vla-robocasa",
+        "r-w-wam-plus",
+        "r-q-vla-plus"
+      ],
+      "note": "表 1 至 4 抽取两套主模型的四种评测结果。表 5 额外含环境扰动，不合入四类 PRO。层窗口、数据扩展、Joint 与真机自设任务留在笔记。"
+    },
+    "p222": {
+      "status": "extracted",
+      "trackIds": [
+        "origin0-plus",
+        "origin0-robotwin",
+        "origin0-robodojo"
+      ],
+      "resultIds": [
+        "r-origin0-plus",
+        "r-origin0-robotwin",
+        "r-origin0-robodojo"
+      ],
+      "note": "表 8 至 10 收录三种操作基准的主模型成功率，RoboDojo 积分仅作说明。表 11 是子集和控制配置对照，驾驶指标、开环误差和真机案例不进入操作主榜。"
+    },
+    "p224": {
+      "status": "not-applicable",
+      "trackIds": [],
+      "resultIds": [],
+      "note": "表 2 是 RMBench 九项记忆任务的结果，表 6 是 AGIBot G2 按数抽纸实验。两者均不属于现有主榜。RoboTwin 仅用于初始化，未在此报告对应任务成功率。"
+    },
+    "p225": {
+      "status": "not-applicable",
+      "trackIds": [],
+      "resultIds": [],
+      "note": "表 1 只测 RoboTwin 2.0 Hard 四个自选任务。表 2 和表 3 使用 PiPER 自建真机任务。均未覆盖本站相应主榜的完整任务范围。"
+    },
+    "p226": {
+      "status": "not-applicable",
+      "trackIds": [],
+      "resultIds": [],
+      "note": "表 1 的 77.0% 来自 RoboCasa GR1 Tabletop，本站 RoboCasa 采用 Panda 24 个原子任务，两者平台与任务均不同。几何扰动、分布外设置和 IRON 真机结果也不并入主榜。"
+    },
+    "p223": {
+      "status": "extracted",
+      "trackIds": [
+        "wrp-v1-robotwin"
+      ],
+      "resultIds": [
+        "r-wrp-v1-robotwin"
+      ],
+      "note": "表 2 的 WRP 主模型仅登记 RoboTwin 2.0 干净示范训练下的 Clean、Random 分项。LIBERO-Plus 报告 84.2%，未说明完整样例数与汇总方式，留在笔记。表 1 为目标消融，表 2 未来 RGB 消融与正文数字冲突，均不纳入主榜。"
     }
   }
 }

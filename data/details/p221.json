@@ -1,0 +1,377 @@
+{
+  "schemaVersion": 2,
+  "paper": {
+    "id": "p221",
+    "name": "WAM Beats VLA",
+    "title": "WAM Beats VLA on Most Tasks in a Controlled Comparison",
+    "team": "北京大学、南方科技大学、新加坡国立大学 · Ying Wu 等",
+    "venue": "arXiv",
+    "publicationType": "preprint",
+    "publicationStatus": "arXiv v1 预印本",
+    "firstPublished": "2026-12-24",
+    "dateNote": "首次公开日期按 arXiv v1 记录。",
+    "collectionMonth": "2026-12",
+    "versionNote": "已核对 arXiv 2612.41454v1 正文、原表及实验条件。",
+    "topics": [
+      "world",
+      "evaluation",
+      "action"
+    ],
+    "tags": [
+      "W-WAM",
+      "Q-VLA",
+      "视频监督",
+      "受控对比"
+    ],
+    "priority": "deep",
+    "contribution": "对齐动作专家、示范和训练日程，单独检验训练时的视频预测与部署时的未来生成。",
+    "findings": "114 项常规仿真任务中 W-WAM 胜 62 项、平 20 项。去掉视频监督后，六组对照均落后于 Q-VLA。",
+    "limitations": "背景替换时 Q-VLA 更稳。主干预训练与语言接口不同，比较范围限于两套具体方案。",
+    "insight": "先看保持推理路径不变的消融，再比较联合生成增加的时延和成功率。",
+    "readingFocus": "图 2、表 4、表 11 与附录 F",
+    "evidence": "checked",
+    "evidenceNote": "原表数值来自作者报告，未独立复现。",
+    "hasCautionaryResult": true,
+    "sources": [
+      {
+        "label": "arXiv v1",
+        "url": "https://arxiv.org/abs/2612.41454v1"
+      },
+      {
+        "label": "论文正文与实验",
+        "url": "https://arxiv.org/html/2612.41454v1"
+      }
+    ],
+    "paperUrl": "https://arxiv.org/abs/2612.41454v1",
+    "arxiv": "2612.41454",
+    "doi": ""
+  },
+  "publication": {
+    "firstArxivAt": "2026-12-24",
+    "firstArxivSource": "https://arxiv.org/abs/2612.41454v1",
+    "latestArxivVersion": "v1",
+    "latestArxivAt": "2026-12-24",
+    "status": "preprint",
+    "venue": "arXiv",
+    "doi": "",
+    "acceptedAt": null,
+    "publishedAt": null,
+    "lastCheckedAt": "2026-12-27",
+    "history": [
+      {
+        "kind": "arxiv_first",
+        "date": "2026-12-24",
+        "observedAt": "2026-12-27",
+        "venue": "arXiv",
+        "source": "https://arxiv.org/abs/2612.41454v1",
+        "note": "首版提交，未据此推断会议或期刊状态。"
+      }
+    ],
+    "alerts": []
+  },
+  "note": {
+    "status": "expanded",
+    "updatedAt": "2026-12-27",
+    "verifiedAt": "2026-12-27",
+    "version": "arXiv 2612.41454v1 · 正文与实验",
+    "sections": [
+      {
+        "id": "reading-1",
+        "title": "怎样让两类策略比得更公平",
+        "body": "同样在厨房里把杯子放到指定位置，一套策略可能读过更多机器人演示，另一套可能用了更大的动作头。把两个公开检查点的成功率直接相减，很难判断未来预测究竟帮了多少忙。作者为每个基准各训练一对策略，让它们使用同一批示范、相同的相机视角、相同数量的观测令牌和相同的优化日程。动作专家的结构也一致，但两套参数从各自的随机初始化出发。由此得到两个层次的比较。主表检验整套方案在指定训练条件下的表现，去掉视频监督的消融则进一步检验其中一条训练信号的价值。",
+        "sources": [
+          {
+            "label": "arXiv 2612.41454v1 · S1",
+            "url": "https://arxiv.org/html/2612.41454v1#S1"
+          },
+          {
+            "label": "arXiv 2612.41454v1 · S4.SS1",
+            "url": "https://arxiv.org/html/2612.41454v1#S4.SS1"
+          }
+        ]
+      },
+      {
+        "id": "reading-2",
+        "title": "同一条指令怎样进入动作专家",
+        "body": "Q-VLA 用 Qwen3-VL-8B 编码当前多视角图像与文本，再把本体状态投影为一个令牌，与前两者组成前缀。W-WAM 用 Wan2.2-TI2V-5B 的视觉自编码器处理当前图像，把机器人状态拼到冻结的 UMT5-XXL 指令表示后面，再通过交叉注意力写入当前帧。两条路线都由主干向动作专家提供语言和状态线索。所谓规模相近要结合模块清单理解，视频侧还使用约 5.68B 的独立文本编码器。两套策略沿用了各自主干的预训练历史，也保留了不同的视觉与语言接口。",
+        "sources": [
+          {
+            "label": "arXiv 2612.41454v1 · S3.SS1",
+            "url": "https://arxiv.org/html/2612.41454v1#S3.SS1"
+          },
+          {
+            "label": "arXiv 2612.41454v1 · A1",
+            "url": "https://arxiv.org/html/2612.41454v1#A1"
+          }
+        ]
+      },
+      {
+        "id": "reading-3",
+        "title": "相同的动作头仍然能读到不同的信息",
+        "body": "两边都预测 32 步动作块。每个带噪动作向量对应一个查询，既读取同一动作块中的其他时刻，也读取主干给出的上下文。专家有 30 层、约 6.38 亿参数。Wan 的 30 层可以一一配对，Qwen 的 36 层则选第 4 至 33 层，把 8 个键值头各分给 3 个动作查询头。附录解释了接口的隐含选择，低于窗口的层仍会通过隐藏状态收到动作梯度，高于窗口的层收不到。因此把窗口前移或后移会同时改变特征内容与梯度覆盖。表 1 中 Q-VLA 主配置得 96.25%，前移到第 1 至 30 层降至 91.75%。",
+        "sources": [
+          {
+            "label": "arXiv 2612.41454v1 · S3.SS2",
+            "url": "https://arxiv.org/html/2612.41454v1#S3.SS2"
+          },
+          {
+            "label": "arXiv 2612.41454v1 · A1.T1",
+            "url": "https://arxiv.org/html/2612.41454v1#A1.T1"
+          },
+          {
+            "label": "arXiv 2612.41454v1 · S4.T1",
+            "url": "https://arxiv.org/html/2612.41454v1#S4.T1"
+          }
+        ]
+      },
+      {
+        "id": "reading-4",
+        "title": "未来画面怎样影响从未见过它的控制器",
+        "body": "训练时把示范动作和高斯噪声按时刻 t 线性插值，监督专家预测从干净动作指向噪声的速度。无效维度和无效时刻从误差中剔除。W-WAM 再给后续视频潜变量单独采样噪声和时间，首帧保持干净并排除在视频损失外。关键在附录式 1 的注意力方向。未来帧能读当前帧，当前帧与动作均看不到未来帧。因此视频损失可以反向更新当前表示，行动时却无需先生成未来画面。部署时两套策略都从噪声开始，用十步欧拉积分得到动作块，再按环境要求只执行前一部分。",
+        "sources": [
+          {
+            "label": "arXiv 2612.41454v1 · S3.SS3",
+            "url": "https://arxiv.org/html/2612.41454v1#S3.SS3"
+          },
+          {
+            "label": "arXiv 2612.41454v1 · A1.E1",
+            "url": "https://arxiv.org/html/2612.41454v1#A1.E1"
+          },
+          {
+            "label": "arXiv 2612.41454v1 · A1.T1",
+            "url": "https://arxiv.org/html/2612.41454v1#A1.T1"
+          }
+        ]
+      },
+      {
+        "id": "reading-5",
+        "title": "114 项任务中，多数优势来自哪些地方",
+        "body": "图 2 为每个基础任务各投一票。LIBERO 有 40 项，RoboTwin 有 50 项，两种场景先在每项内合并，RoboCasa 有 24 项。W-WAM 取得 62 胜、20 平，仍有 32 项由 Q-VLA 领先。LIBERO 的训练集实际有 1,712 条示范，四套件合训 10 轮，每项测试 50 个初态。W-WAM 总体高 1.05 个百分点，长程任务高 4.60 个百分点，在空间、目标两套件反而各低 0.20、0.60 个百分点。看任务胜负能了解优势的分布，看分项分数才能知道幅度。",
+        "sources": [
+          {
+            "label": "arXiv 2612.41454v1 · S4.F2",
+            "url": "https://arxiv.org/html/2612.41454v1#S4.F2"
+          },
+          {
+            "label": "arXiv 2612.41454v1 · S4.T1",
+            "url": "https://arxiv.org/html/2612.41454v1#S4.T1"
+          },
+          {
+            "label": "arXiv 2612.41454v1 · A1.T2",
+            "url": "https://arxiv.org/html/2612.41454v1#A1.T2"
+          }
+        ]
+      },
+      {
+        "id": "reading-6",
+        "title": "把场景随机化和训练示范分开读",
+        "body": "RoboTwin 2.0 的每项任务同时贡献 50 条干净演示和 500 条随机演示，按轨迹留出 1% 后共有 27,225 条训练轨迹。两套策略都用三路相机和 14 维本体状态，批量 1,024 训练 5 轮，执行 24 步后再规划。每种环境各跑 5,000 回合。W-WAM 的 Clean 和 Random 分别达 92.04% 与 91.78%，Q-VLA 为 89.16% 与 88.96%。这里两列很接近，与训练过程中已经看到大量随机场景有关。要考察仅用干净示范能否抵抗外观变化，应另看只用 Clean 示范训练的工作。",
+        "sources": [
+          {
+            "label": "arXiv 2612.41454v1 · S4.T2",
+            "url": "https://arxiv.org/html/2612.41454v1#S4.T2"
+          },
+          {
+            "label": "arXiv 2612.41454v1 · A1.SS2",
+            "url": "https://arxiv.org/html/2612.41454v1#A1.SS2"
+          },
+          {
+            "label": "arXiv 2612.41454v1 · A2.SS1",
+            "url": "https://arxiv.org/html/2612.41454v1#A2.SS1"
+          }
+        ]
+      },
+      {
+        "id": "reading-7",
+        "title": "增加演示究竟改变了什么",
+        "body": "RoboCasa Kitchen v0.2.0 使用 PandaMobile，在五个厨房里各做 24 项原子任务，每项每厨房 10 回合。三个厨房的风格出现过，另两个风格被留出，物体实例全部留出。表 3 的总体值把 720 与 480 回合合并。表 8 把每任务约 100 条演示扩大到约 200 条，轮数从十轮减到五轮，W-WAM 从 60.25% 升到 64.92%，Q-VLA 从 57.25% 降到 51.50%。附表 S3 又显示，更新次数从 50,850 变成 52,220，新增数据主要来自 MimicGen。轨迹多样性、合成占比和重复学习次数一同变化，单凭这两行难以推断所有 VLA 的数据扩展趋势。",
+        "sources": [
+          {
+            "label": "arXiv 2612.41454v1 · S4.T3",
+            "url": "https://arxiv.org/html/2612.41454v1#S4.T3"
+          },
+          {
+            "label": "arXiv 2612.41454v1 · S5.T8",
+            "url": "https://arxiv.org/html/2612.41454v1#S5.T8"
+          },
+          {
+            "label": "arXiv 2612.41454v1 · A2.T3",
+            "url": "https://arxiv.org/html/2612.41454v1#A2.T3"
+          },
+          {
+            "label": "arXiv 2612.41454v1 · A2.SS1",
+            "url": "https://arxiv.org/html/2612.41454v1#A2.SS1"
+          }
+        ]
+      },
+      {
+        "id": "reading-8",
+        "title": "替换背景与改写语言给出相反答案",
+        "body": "沿用标准 LIBERO 检查点，Plus 的 10,030 个扰动样例各运行一次。W-WAM 的总体成功率为 71.05%，Q-VLA 为 64.62%。指令改写时前者以 88.87% 对 44.70% 领先，换背景时却以 39.41% 对 79.37% 落后。表 14 中五个 W-WAM 配置在背景项都落后于三个 Q-VLA 配置，说明这种脆弱性值得单独追踪。表 5 的 Pro 每个任务每种变化测试 50 个初态，还包含环境变化，五类汇总分别为 43.55% 与 34.47%。两种方法在物体位置交换时分别仅得 3.50% 和 0.75%。",
+        "sources": [
+          {
+            "label": "arXiv 2612.41454v1 · S4.T4",
+            "url": "https://arxiv.org/html/2612.41454v1#S4.T4"
+          },
+          {
+            "label": "arXiv 2612.41454v1 · S4.T5",
+            "url": "https://arxiv.org/html/2612.41454v1#S4.T5"
+          },
+          {
+            "label": "arXiv 2612.41454v1 · S5.T14",
+            "url": "https://arxiv.org/html/2612.41454v1#S5.T14"
+          }
+        ]
+      },
+      {
+        "id": "reading-9",
+        "title": "用相同推理路径隔离视频监督的收益",
+        "body": "在六种基准和数据规模组合里，去掉视频损失后 W-WAM 均落后于 Q-VLA，恢复监督后提升 10.65 至 16.00 个百分点。表 11 更适合估算部署代价。每任务增加 24 条示范时，只有动作监督的版本在 Plus 得 73.04%，恢复视频训练得 87.17%，两者平均延迟仅差 0.14 毫秒。让动作在训练和测试都能读取未来视频的 Joint 得 90.31%，但每块耗时从 83.25 增至 399.91 毫秒。这里使用 RTX 5090、批量一、预热后 200 次调用，排除了通信与机械运动。",
+        "sources": [
+          {
+            "label": "arXiv 2612.41454v1 · S5.SS2",
+            "url": "https://arxiv.org/html/2612.41454v1#S5.SS2"
+          },
+          {
+            "label": "arXiv 2612.41454v1 · S5.T11",
+            "url": "https://arxiv.org/html/2612.41454v1#S5.T11"
+          },
+          {
+            "label": "arXiv 2612.41454v1 · A6.T24",
+            "url": "https://arxiv.org/html/2612.41454v1#A6.T24"
+          }
+        ]
+      },
+      {
+        "id": "reading-10",
+        "title": "真机上把抓对目标和完成操作分开",
+        "body": "Franka Research 3 上四个标准任务各做 25 次。W-WAM 共完成 78 次，Q-VLA 完成 72 次，最大优势出现在翻转支架，而堆叠和插入都由 Q-VLA 领先。加入无关、外观相似或与别的任务相关的干扰物后，每种策略再做 120 次。W-WAM 抓起目标的比例为 73.3%，完整成功仅 40.0%，Q-VLA 对应 56.7% 和 26.7%。两个比例都按所有回合计算。搬运任务抓起一种食材就计抓取，完整完成需要把两种都放进篮子。这个区别能帮助定位是识别目标出错，还是后续路径与放置失败。",
+        "sources": [
+          {
+            "label": "arXiv 2612.41454v1 · S4.SS4",
+            "url": "https://arxiv.org/html/2612.41454v1#S4.SS4"
+          },
+          {
+            "label": "arXiv 2612.41454v1 · S4.T6",
+            "url": "https://arxiv.org/html/2612.41454v1#S4.T6"
+          },
+          {
+            "label": "arXiv 2612.41454v1 · S4.T7",
+            "url": "https://arxiv.org/html/2612.41454v1#S4.T7"
+          }
+        ]
+      },
+      {
+        "id": "reading-11",
+        "title": "复核时怎样选择正确的检查点",
+        "body": "作者提供十个仿真策略目录。对照表 4 时应取原始 LIBERO 训练的两套十轮权重，使用相同的 Plus 评测配置，另有 plus51 目录对应增加了扰动轨迹的实验。RoboCasa 的主表对应 rc100，rc200 用于数据扩展分析。先记录相机顺序、归一化统计、重规划间隔和模拟器版本，再核对回合数。权重包里的合成观测测试只能检查输出是否为有限值及形状是否正确。论文给出了评测次数，主表未给跨独立训练种子的方差，应将微小差距理解为本组实验的点估计。",
+        "sources": [
+          {
+            "label": "arXiv 2612.41454v1 · A1.T2",
+            "url": "https://arxiv.org/html/2612.41454v1#A1.T2"
+          },
+          {
+            "label": "arXiv 2612.41454v1 · A2.SS1",
+            "url": "https://arxiv.org/html/2612.41454v1#A2.SS1"
+          },
+          {
+            "label": "官方仿真权重与协议",
+            "url": "https://huggingface.co/ipplab/WAM-vs-VLA"
+          },
+          {
+            "label": "作者代码与实验索引",
+            "url": "https://github.com/iPPLab/WAM-vs-VLA"
+          }
+        ]
+      }
+    ],
+    "coverage": {
+      "level": "deep",
+      "scope": "primary-methods-experiments",
+      "source": "https://arxiv.org/html/2612.41454v1"
+    },
+    "figures": [],
+    "tables": [
+      {
+        "title": "两套策略的主结果（成功率 %）",
+        "columns": [
+          "评测",
+          "W-WAM",
+          "Q-VLA",
+          "每策略回合数"
+        ],
+        "rows": [
+          [
+            "LIBERO",
+            "97.30",
+            "96.25",
+            "2,000"
+          ],
+          [
+            "RoboTwin 2.0",
+            "91.91",
+            "89.06",
+            "10,000"
+          ],
+          [
+            "RoboCasa",
+            "60.25",
+            "57.25",
+            "1,200"
+          ],
+          [
+            "LIBERO-Plus",
+            "71.05",
+            "64.62",
+            "10,030"
+          ],
+          [
+            "LIBERO-Pro（五类）",
+            "43.55",
+            "34.47",
+            "10,000"
+          ]
+        ],
+        "locator": "Tables 1–5",
+        "caption": "按主配置重排。RoboTwin 取 Average，其他取 Overall。Plus 和 Pro 沿用 LIBERO 检查点。"
+      },
+      {
+        "title": "训练监督与测试时生成的代价",
+        "columns": [
+          "策略",
+          "Plus 成功率（%）",
+          "平均延迟（毫秒）"
+        ],
+        "rows": [
+          [
+            "仅动作监督的 W-WAM",
+            "73.04",
+            "83.11"
+          ],
+          [
+            "W-WAM",
+            "87.17",
+            "83.25"
+          ],
+          [
+            "W-WAM-Joint",
+            "90.31",
+            "399.91"
+          ],
+          [
+            "Q-VLA",
+            "75.07",
+            "67.57"
+          ]
+        ],
+        "locator": "Table 11, Table S24",
+        "caption": "每任务额外 24 条演示，按训练信号重排。延迟为单张 RTX 5090 离线返回 32 步动作块的耗时。"
+      }
+    ],
+    "benchmarkReview": {
+      "status": "extracted",
+      "checkedAt": "2026-12-27",
+      "note": "表 1 至 4 抽取两套主模型的四种评测结果。表 5 额外含环境扰动，不合入四类 PRO。层窗口、数据扩展、Joint 与真机自设任务留在笔记。"
+    }
+  }
+}

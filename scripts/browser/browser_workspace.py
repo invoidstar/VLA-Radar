@@ -5,22 +5,36 @@ _SCRIPT_ROOT=_Path(__file__).resolve().parents[1]
 for _name in ('build','validate','browser','maintenance','discovery','migrations'):
     _candidate=str(_SCRIPT_ROOT/_name)
     if _candidate not in _sys.path:_sys.path.insert(0,_candidate)
-import json,os,shutil,socket,subprocess,time
+import json,os,shutil,tempfile
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from threading import Thread
 from playwright.sync_api import sync_playwright
-ROOT=Path(__file__).resolve().parents[2]
-PUBLIC_ROOT=Path('/tmp/vla-radar-public')
-subprocess.run(['python',str(ROOT/'scripts/build/stage_site.py'),'--output',str(PUBLIC_ROOT)],check=True)
-OUT=Path(os.environ.get('RADAR_WORKSPACE_OUTPUT','/tmp/radar-workspace'));OUT.mkdir(parents=True,exist_ok=True)
-s=socket.socket();s.bind(('127.0.0.1',0));port=s.getsockname()[1];s.close()
-server=subprocess.Popen(['python','-m','http.server',str(port),'--bind','127.0.0.1'],cwd=PUBLIC_ROOT,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL);time.sleep(.3)
-base=f'http://127.0.0.1:{port}/';checks=[];errors=[];requests=[]
+from stage_site import stage
+
+class StaticFiles(SimpleHTTPRequestHandler):
+ # Windows MIME registry entries may not be suitable for browser modules.
+ extensions_map={**SimpleHTTPRequestHandler.extensions_map,'.js':'text/javascript','.json':'application/json'}
+ def log_message(self,*args):pass
+
+def browser_options():
+ if os.name=='nt':
+  for root in ('ProgramFiles(x86)','ProgramFiles','LOCALAPPDATA'):
+   if os.environ.get(root) and (Path(os.environ[root])/'Microsoft/Edge/Application/msedge.exe').is_file():
+    return {'channel':'msedge'}
+ return {'executable_path':shutil.which('chromium') or shutil.which('google-chrome')}
+
+OUT=Path(os.environ.get('RADAR_WORKSPACE_OUTPUT') or tempfile.mkdtemp(prefix='radar-workspace-'))
+OUT.mkdir(parents=True,exist_ok=True)
+print('Workspace audit:',OUT)
+checks=[];errors=[];requests=[]
 def yes(name,value):
  assert value,name
  checks.append(name)
-try:
+def run(base,PUBLIC_ROOT):
  with sync_playwright() as p:
-  browser=p.chromium.launch(executable_path=shutil.which('chromium') or shutil.which('google-chrome'),headless=True,args=['--no-sandbox'])
+  browser=p.chromium.launch(headless=True,**browser_options())
   context=browser.new_context(viewport={'width':1440,'height':1000},accept_downloads=True)
   page=context.new_page();page.on('pageerror',lambda e:errors.append(str(e)));page.on('request',lambda r:requests.append(r.url))
   page.goto(base,wait_until='networkidle');page.wait_for_selector('.paper-card')
@@ -39,7 +53,7 @@ try:
   page.locator('[data-reader-export]').first.click();page.wait_for_selector('#workspace-export[open]')
   yes('export dialog has accessible name',page.locator('#workspace-export').get_attribute('aria-labelledby')=='export-title')
   with page.expect_download() as dl:page.locator('#export-md').click()
-  download=dl.value;target=OUT/download.suggested_filename;download.save_as(str(target));content=target.read_text()
+  download=dl.value;target=OUT/download.suggested_filename;download.save_as(str(target));content=target.read_text(encoding='utf-8')
   yes('markdown retains reading version and body','arXiv 2608.27550' in content and '研究问题' in content)
   yes('markdown does not include private state','vla-radar.reading.v1' not in content)
   page.keyboard.press('Escape');yes('export Escape closes dialog',not page.locator('#workspace-export').evaluate('(d)=>d.open'))
@@ -106,9 +120,19 @@ try:
   yes('SR leaderboard CSV download',dl.value.suggested_filename.endswith('.csv'))
   page.goto(base,wait_until='networkidle');page.wait_for_selector('.paper-card');page.locator('.detail-btn').first.click();page.wait_for_selector('.note-section');page.locator('#paper-detail [data-focus]').click();page.wait_for_selector('.reader-chapter');yes('modal to dedicated reader closes modal',not page.locator('#paper-dialog').evaluate('(d)=>d.open'))
   yes('no uncaught JS errors',not errors)
-  (OUT/'audit.json').write_text(json.dumps({'status':'pass','checks':checks,'count':len(checks),'errors':errors,'mode':'real HTTP Chromium on CI; not production CDN or physical mobile hardware','requests':len(requests)},ensure_ascii=False,indent=2))
+  (OUT/'audit.json').write_text(json.dumps({'status':'pass','checks':checks,'count':len(checks),'errors':errors,'mode':'loopback HTTP, Chromium desktop and emulated mobile viewports','requests':len(requests)},ensure_ascii=False,indent=2),encoding='utf-8')
   print('PASS workspace integration:',len(checks),'checks; real HTTP');browser.close()
+
+try:
+ with tempfile.TemporaryDirectory(prefix='vla-radar-public-') as tmp:
+  public_root=stage(Path(tmp)/'pages')
+  with ThreadingHTTPServer(('127.0.0.1',0),partial(StaticFiles,directory=str(public_root))) as server:
+   worker=Thread(target=server.serve_forever,daemon=True)
+   worker.start()
+   try:
+    run(f'http://127.0.0.1:{server.server_port}/',public_root)
+   finally:
+    server.shutdown()
+    worker.join()
 except Exception as exc:
- (OUT/'failure.json').write_text(json.dumps({'error':str(exc),'checksPassed':checks,'pageErrors':errors},ensure_ascii=False,indent=2));raise
-finally:
- server.terminate();server.wait()
+ (OUT/'failure.json').write_text(json.dumps({'error':str(exc),'checksPassed':checks,'pageErrors':errors},ensure_ascii=False,indent=2),encoding='utf-8');raise

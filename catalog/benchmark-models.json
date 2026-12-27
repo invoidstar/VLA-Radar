@@ -2062,6 +2062,237 @@
         "https://github.com/GehaoZhang6/Grounded-Action-Model/blob/7c061b90fd7dcf9a85cba000969f3907f47cdbc1/configs/libero_pro.yaml",
         "https://github.com/GehaoZhang6/Grounded-Action-Model/blob/7c061b90fd7dcf9a85cba000969f3907f47cdbc1/benchmarks/libero_pro/eval.py"
       ]
+    },
+    "r-w-wam-libero": {
+      "source": "https://arxiv.org/html/2612.41454v1",
+      "type": "WAM",
+      "team": "PKU",
+      "date": "2026-12-24",
+      "dateSource": "https://arxiv.org/abs/2612.41454v1",
+      "dateKind": "published",
+      "teamSource": "https://arxiv.org/html/2612.41454v1",
+      "paramsB": 12.02302436,
+      "paramsSource": "https://huggingface.co/ipplab/WAM-vs-VLA/tree/1ce709f8d355c90cb42239f129e9b54f7d82e518/libero-w-wam-standard-e10/params",
+      "paramsReferences": [
+        "https://huggingface.co/ipplab/WAM-vs-VLA/tree/1ce709f8d355c90cb42239f129e9b54f7d82e518/libero-w-wam-standard-e10/params",
+        "https://huggingface.co/ipplab/WAM-vs-VLA/blob/main/checkpoints.json",
+        "https://github.com/iPPLab/WAM-vs-VLA/blob/119d5cbebf911f9fe488a1d17c1d52aeca0673cf/docs/checkpoints.md",
+        "https://modelscope.cn/models/DiffSynth-Studio/Wan-Series-Converted-Safetensors/files",
+        "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B/tree/main"
+      ],
+      "paramsScope": "完整导出与共享编码器",
+      "note": "官方 libero-w-wam-standard-e10 的 OCDBT 索引中，69 个独立 .zarray 按形状计 5,637,425,351 个参数。另计官方指南指定的冻结 UMT5 编码器 5,680,910,336 及完整 Wan2.2 VAE 704,688,668 个参数，按 safetensors 头部统计，含未执行的解码层。"
+    },
+    "r-q-vla-libero": {
+      "source": "https://arxiv.org/html/2612.41454v1",
+      "type": "VLA",
+      "team": "PKU",
+      "date": "2026-12-24",
+      "dateSource": "https://arxiv.org/abs/2612.41454v1",
+      "dateKind": "published",
+      "teamSource": "https://arxiv.org/html/2612.41454v1",
+      "paramsB": 8.78243148,
+      "paramsSource": "https://huggingface.co/ipplab/WAM-vs-VLA/tree/1ce709f8d355c90cb42239f129e9b54f7d82e518/libero-q-vla-m30-e10/params",
+      "paramsReferences": [
+        "https://huggingface.co/ipplab/WAM-vs-VLA/tree/1ce709f8d355c90cb42239f129e9b54f7d82e518/libero-q-vla-m30-e10/params",
+        "https://huggingface.co/ipplab/WAM-vs-VLA/blob/main/checkpoints.json",
+        "https://github.com/iPPLab/WAM-vs-VLA/blob/119d5cbebf911f9fe488a1d17c1d52aeca0673cf/docs/checkpoints.md"
+      ],
+      "paramsScope": "完整策略导出",
+      "note": "官方 libero-q-vla-m30-e10 的 OCDBT 索引中，1,211 个独立 .zarray 按完整形状计 8,782,431,479 个参数。包括语言、视觉、动作专家和状态投影，分片不重复计数。"
+    },
+    "r-w-wam-robotwin": {
+      "source": "https://arxiv.org/html/2612.41454v1",
+      "type": "WAM",
+      "team": "PKU",
+      "date": "2026-12-24",
+      "dateSource": "https://arxiv.org/abs/2612.41454v1",
+      "dateKind": "published",
+      "teamSource": "https://arxiv.org/html/2612.41454v1",
+      "paramsB": 12.02306327,
+      "paramsSource": "https://huggingface.co/ipplab/WAM-vs-VLA/tree/1ce709f8d355c90cb42239f129e9b54f7d82e518/robotwin-w-wam-standard-e5/params",
+      "paramsReferences": [
+        "https://huggingface.co/ipplab/WAM-vs-VLA/tree/1ce709f8d355c90cb42239f129e9b54f7d82e518/robotwin-w-wam-standard-e5/params",
+        "https://huggingface.co/ipplab/WAM-vs-VLA/blob/main/checkpoints.json",
+        "https://github.com/iPPLab/WAM-vs-VLA/blob/119d5cbebf911f9fe488a1d17c1d52aeca0673cf/docs/checkpoints.md",
+        "https://modelscope.cn/models/DiffSynth-Studio/Wan-Series-Converted-Safetensors/files",
+        "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B/tree/main"
+      ],
+      "paramsScope": "完整导出与共享编码器",
+      "note": "官方 robotwin-w-wam-standard-e5 的 OCDBT 索引中，69 个独立 .zarray 按形状计 5,637,464,270 个参数。另计官方指南指定的冻结 UMT5 编码器 5,680,910,336 及完整 Wan2.2 VAE 704,688,668 个参数，按 safetensors 头部统计，含未执行的解码层。",
+      "training": "C+R"
+    },
+    "r-q-vla-robotwin": {
+      "source": "https://arxiv.org/html/2612.41454v1",
+      "type": "VLA",
+      "team": "PKU",
+      "date": "2026-12-24",
+      "dateSource": "https://arxiv.org/abs/2612.41454v1",
+      "dateKind": "published",
+      "teamSource": "https://arxiv.org/html/2612.41454v1",
+      "paramsB": 8.7824704,
+      "paramsSource": "https://huggingface.co/ipplab/WAM-vs-VLA/tree/1ce709f8d355c90cb42239f129e9b54f7d82e518/robotwin-q-vla-m30-e5/params",
+      "paramsReferences": [
+        "https://huggingface.co/ipplab/WAM-vs-VLA/tree/1ce709f8d355c90cb42239f129e9b54f7d82e518/robotwin-q-vla-m30-e5/params",
+        "https://huggingface.co/ipplab/WAM-vs-VLA/blob/main/checkpoints.json",
+        "https://github.com/iPPLab/WAM-vs-VLA/blob/119d5cbebf911f9fe488a1d17c1d52aeca0673cf/docs/checkpoints.md"
+      ],
+      "paramsScope": "完整策略导出",
+      "note": "官方 robotwin-q-vla-m30-e5 的 OCDBT 索引中，1,211 个独立 .zarray 按完整形状计 8,782,470,398 个参数。包括语言、视觉、动作专家和状态投影，分片不重复计数。",
+      "training": "C+R"
+    },
+    "r-w-wam-robocasa": {
+      "source": "https://arxiv.org/html/2612.41454v1",
+      "type": "WAM",
+      "team": "PKU",
+      "date": "2026-12-24",
+      "dateSource": "https://arxiv.org/abs/2612.41454v1",
+      "dateKind": "published",
+      "teamSource": "https://arxiv.org/html/2612.41454v1",
+      "paramsB": 12.02302845,
+      "paramsSource": "https://huggingface.co/ipplab/WAM-vs-VLA/tree/1ce709f8d355c90cb42239f129e9b54f7d82e518/rc100-w-wam-standard-e10/params",
+      "paramsReferences": [
+        "https://huggingface.co/ipplab/WAM-vs-VLA/tree/1ce709f8d355c90cb42239f129e9b54f7d82e518/rc100-w-wam-standard-e10/params",
+        "https://huggingface.co/ipplab/WAM-vs-VLA/blob/main/checkpoints.json",
+        "https://github.com/iPPLab/WAM-vs-VLA/blob/119d5cbebf911f9fe488a1d17c1d52aeca0673cf/docs/checkpoints.md",
+        "https://modelscope.cn/models/DiffSynth-Studio/Wan-Series-Converted-Safetensors/files",
+        "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B/tree/main"
+      ],
+      "paramsScope": "完整导出与共享编码器",
+      "note": "官方 rc100-w-wam-standard-e10 的 OCDBT 索引中，69 个独立 .zarray 按形状计 5,637,429,447 个参数。另计官方指南指定的冻结 UMT5 编码器 5,680,910,336 及完整 Wan2.2 VAE 704,688,668 个参数，按 safetensors 头部统计，含未执行的解码层。"
+    },
+    "r-q-vla-robocasa": {
+      "source": "https://arxiv.org/html/2612.41454v1",
+      "type": "VLA",
+      "team": "PKU",
+      "date": "2026-12-24",
+      "dateSource": "https://arxiv.org/abs/2612.41454v1",
+      "dateKind": "published",
+      "teamSource": "https://arxiv.org/html/2612.41454v1",
+      "paramsB": 8.78243557,
+      "paramsSource": "https://huggingface.co/ipplab/WAM-vs-VLA/tree/1ce709f8d355c90cb42239f129e9b54f7d82e518/rc100-q-vla-m30-e10/params",
+      "paramsReferences": [
+        "https://huggingface.co/ipplab/WAM-vs-VLA/tree/1ce709f8d355c90cb42239f129e9b54f7d82e518/rc100-q-vla-m30-e10/params",
+        "https://huggingface.co/ipplab/WAM-vs-VLA/blob/main/checkpoints.json",
+        "https://github.com/iPPLab/WAM-vs-VLA/blob/119d5cbebf911f9fe488a1d17c1d52aeca0673cf/docs/checkpoints.md"
+      ],
+      "paramsScope": "完整策略导出",
+      "note": "官方 rc100-q-vla-m30-e10 的 OCDBT 索引中，1,211 个独立 .zarray 按完整形状计 8,782,435,575 个参数。包括语言、视觉、动作专家和状态投影，分片不重复计数。"
+    },
+    "r-w-wam-plus": {
+      "source": "https://arxiv.org/html/2612.41454v1",
+      "type": "WAM",
+      "team": "PKU",
+      "date": "2026-12-24",
+      "dateSource": "https://arxiv.org/abs/2612.41454v1",
+      "dateKind": "published",
+      "teamSource": "https://arxiv.org/html/2612.41454v1",
+      "paramsB": 12.02302436,
+      "paramsSource": "https://huggingface.co/ipplab/WAM-vs-VLA/tree/1ce709f8d355c90cb42239f129e9b54f7d82e518/libero-w-wam-standard-e10/params",
+      "paramsReferences": [
+        "https://huggingface.co/ipplab/WAM-vs-VLA/tree/1ce709f8d355c90cb42239f129e9b54f7d82e518/libero-w-wam-standard-e10/params",
+        "https://huggingface.co/ipplab/WAM-vs-VLA/blob/main/checkpoints.json",
+        "https://github.com/iPPLab/WAM-vs-VLA/blob/119d5cbebf911f9fe488a1d17c1d52aeca0673cf/docs/checkpoints.md",
+        "https://modelscope.cn/models/DiffSynth-Studio/Wan-Series-Converted-Safetensors/files",
+        "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B/tree/main"
+      ],
+      "paramsScope": "完整导出与共享编码器",
+      "note": "官方 libero-w-wam-standard-e10 的 OCDBT 索引中，69 个独立 .zarray 按形状计 5,637,425,351 个参数。另计官方指南指定的冻结 UMT5 编码器 5,680,910,336 及完整 Wan2.2 VAE 704,688,668 个参数，按 safetensors 头部统计，含未执行的解码层。"
+    },
+    "r-q-vla-plus": {
+      "source": "https://arxiv.org/html/2612.41454v1",
+      "type": "VLA",
+      "team": "PKU",
+      "date": "2026-12-24",
+      "dateSource": "https://arxiv.org/abs/2612.41454v1",
+      "dateKind": "published",
+      "teamSource": "https://arxiv.org/html/2612.41454v1",
+      "paramsB": 8.78243148,
+      "paramsSource": "https://huggingface.co/ipplab/WAM-vs-VLA/tree/1ce709f8d355c90cb42239f129e9b54f7d82e518/libero-q-vla-m30-e10/params",
+      "paramsReferences": [
+        "https://huggingface.co/ipplab/WAM-vs-VLA/tree/1ce709f8d355c90cb42239f129e9b54f7d82e518/libero-q-vla-m30-e10/params",
+        "https://huggingface.co/ipplab/WAM-vs-VLA/blob/main/checkpoints.json",
+        "https://github.com/iPPLab/WAM-vs-VLA/blob/119d5cbebf911f9fe488a1d17c1d52aeca0673cf/docs/checkpoints.md"
+      ],
+      "paramsScope": "完整策略导出",
+      "note": "官方 libero-q-vla-m30-e10 的 OCDBT 索引中，1,211 个独立 .zarray 按完整形状计 8,782,431,479 个参数。包括语言、视觉、动作专家和状态投影，分片不重复计数。"
+    },
+    "r-origin0-plus": {
+      "source": "https://arxiv.org/html/2612.40796v1",
+      "type": "WAM",
+      "team": "ZYT AI",
+      "date": "2026-12-24",
+      "dateSource": "https://arxiv.org/abs/2612.40796v1",
+      "dateKind": "published",
+      "teamSource": "https://github.com/ZYT-AIM/ORIGIN-0",
+      "paramsB": 1.3,
+      "paramsSource": "https://arxiv.org/html/2612.40796v1#S4.T2",
+      "paramsReferences": [
+        "https://arxiv.org/html/2612.40796v1#S4.T2",
+        "https://arxiv.org/html/2612.40796v1#S6.T9",
+        "https://github.com/ZYT-AIM/ORIGIN-0"
+      ],
+      "paramsScope": "完整策略",
+      "note": "表 2 汇总视觉动作策略总量为 1.3B。多动作块推演启用 1.1B，单块执行启用 0.9B。表 9 明确不计预缓存语言表示的 umT5。"
+    },
+    "r-origin0-robotwin": {
+      "source": "https://arxiv.org/html/2612.40796v1",
+      "type": "WAM",
+      "team": "ZYT AI",
+      "date": "2026-12-24",
+      "dateSource": "https://arxiv.org/abs/2612.40796v1",
+      "dateKind": "published",
+      "teamSource": "https://github.com/ZYT-AIM/ORIGIN-0",
+      "paramsB": 1.3,
+      "paramsSource": "https://arxiv.org/html/2612.40796v1#S4.T2",
+      "paramsReferences": [
+        "https://arxiv.org/html/2612.40796v1#S4.T2",
+        "https://arxiv.org/html/2612.40796v1#S6.T9",
+        "https://github.com/ZYT-AIM/ORIGIN-0"
+      ],
+      "paramsScope": "完整策略",
+      "note": "表 2 汇总视觉动作策略总量为 1.3B。多动作块推演启用 1.1B，单块执行启用 0.9B。表 9 明确不计预缓存语言表示的 umT5。",
+      "training": "C"
+    },
+    "r-origin0-robodojo": {
+      "source": "https://arxiv.org/html/2612.40796v1",
+      "type": "WAM",
+      "team": "ZYT AI",
+      "date": "2026-12-24",
+      "dateSource": "https://arxiv.org/abs/2612.40796v1",
+      "dateKind": "published",
+      "teamSource": "https://github.com/ZYT-AIM/ORIGIN-0",
+      "paramsB": 1.3,
+      "paramsSource": "https://arxiv.org/html/2612.40796v1#S4.T2",
+      "paramsReferences": [
+        "https://arxiv.org/html/2612.40796v1#S4.T2",
+        "https://arxiv.org/html/2612.40796v1#S6.T9",
+        "https://github.com/ZYT-AIM/ORIGIN-0"
+      ],
+      "paramsScope": "完整策略",
+      "note": "表 2 汇总视觉动作策略总量为 1.3B。多动作块推演启用 1.1B，单块执行启用 0.9B。表 9 明确不计预缓存语言表示的 umT5。"
+    },
+    "r-wrp-v1-robotwin": {
+      "source": "https://arxiv.org/html/2612.36783v1#S4.T2",
+      "type": "WAM",
+      "team": "THU",
+      "teamSource": "https://arxiv.org/pdf/2612.36783v1#page=1",
+      "date": "2026-12-22",
+      "dateSource": "https://arxiv.org/abs/2612.36783v1",
+      "dateKind": "published",
+      "training": "C",
+      "inputs": [
+        "点云"
+      ],
+      "inputSource": "https://arxiv.org/pdf/2612.36783v1#page=3",
+      "note": "图 2 显示当前三维点图经 VAE 编码，未说明各任务如何获取点图。§3.1 的 Wan2.2-TI2V-5B 用于初始化世界预测主干，独立 DiT 动作专家和各表征投影规模未披露。",
+      "paramsScope": "已知组件",
+      "paramsDetail": "初始化主干 Wan2.2-TI2V-5B",
+      "paramsReferences": [
+        "https://arxiv.org/html/2612.36783v1#S3.SS1",
+        "https://arxiv.org/html/2612.36783v1#S2.F2",
+        "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B"
+      ]
     }
   },
   "robotwin2": {
