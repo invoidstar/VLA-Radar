@@ -49,23 +49,40 @@ def test_settings_are_evaluation_protocols_not_training_buckets():
     extra = {r['trackId'] for r in results if r['paperId'] in priority}
     assert len(extra) == 138 and extra <= trackmap.keys()
     assert all((r['paperId'] in priority) == (r['trackId'] in extra) for r in results)
+    cohort_tracks, cohort_results, cohort_settings = tracks, results, settings
+    # The two Dec 27 cohorts have independent source inventories. Keep the
+    # pre-existing cap below and bound the distinct settings added by each.
+    for first, last, reports, sources, max_growth in (
+        (227, 316, 69, 57, 5),
+        (221, 226, 12, 8, 1),
+    ):
+        papers = {f'p{n}' for n in range(first, last + 1)}
+        cohort = [r for r in cohort_results if r['paperId'] in papers]
+        new_ids = {r['trackId'] for r in cohort}
+        assert len(cohort) == reports and len(new_ids) == sources
+        assert all((r['paperId'] in papers) == (r['trackId'] in new_ids) for r in results)
+        cohort_tracks = [t for t in cohort_tracks if t['id'] not in new_ids]
+        cohort_results = [r for r in cohort_results if r['trackId'] not in new_ids]
+        earlier = build_settings(cohort_tracks, cohort_results)
+        assert 0 <= len(cohort_settings) - len(earlier) <= max_growth
+        cohort_settings = earlier
     # Count the later La-JEPA source tables independently of the frozen review cohorts.
-    la = {t['id'] for t in tracks if t['id'].startswith('lajepa-')}
+    la = {t['id'] for t in cohort_tracks if t['id'].startswith('lajepa-')}
     assert len(la) == 15
     assert all((r['paperId'] == 'p218') == (r['trackId'] in la) for r in results)
-    reviewed = build_settings([t for t in tracks if t['id'] not in la],
-                              [r for r in results if r['trackId'] not in la])
-    assert 0 <= len(settings) - len(reviewed) <= len(la)
-    old_tracks = [t for t in tracks if t['id'] not in extra | la]
-    old_results = [r for r in results if r['trackId'] not in extra | la]
+    reviewed = build_settings([t for t in cohort_tracks if t['id'] not in la],
+                              [r for r in cohort_results if r['trackId'] not in la])
+    assert 0 <= len(cohort_settings) - len(reviewed) <= len(la)
+    old_tracks = [t for t in cohort_tracks if t['id'] not in extra | la]
+    old_results = [r for r in cohort_results if r['trackId'] not in extra | la]
     old_settings = build_settings(old_tracks, old_results)
     assert 0 <= len(reviewed) - len(old_settings) <= len(extra)
     prior = build_settings([t for t in old_tracks if t['id'] not in additions],
                            [r for r in old_results if r['trackId'] not in additions])
     assert 0 <= len(old_settings) - len(prior) <= len(additions)
     before = backfill | additions | extra | la
-    previous = build_settings([t for t in tracks if t['id'] not in before],
-                              [r for r in results if r['trackId'] not in before])
+    previous = build_settings([t for t in cohort_tracks if t['id'] not in before],
+                              [r for r in cohort_results if r['trackId'] not in before])
     assert 0 <= len(prior) - len(previous) <= len(backfill)
 
     groups = {tid: i for i,s in enumerate(settings) for tid in s['trackIds'] if tid in backfill}
@@ -74,8 +91,8 @@ def test_settings_are_evaluation_protocols_not_training_buckets():
     assert groups['gowam-dojo-score'] != groups['gowam-dojo-sr']
     assert groups['swiftwam-c2r'] != groups['webvla-c2r']
     december_ids |= before
-    historical_tracks = [track for track in tracks if track['id'] not in december_ids]
-    historical_results = [result for result in results if result['trackId'] not in december_ids]
+    historical_tracks = [track for track in cohort_tracks if track['id'] not in december_ids]
+    historical_results = [result for result in cohort_results if result['trackId'] not in december_ids]
     historical_settings = build_settings(historical_tracks, historical_results)
     assert 0 <= len(previous) - len(historical_settings) <= len(december_ids - before)
     actprune_tracks=[t for t in tracks if t['id'].startswith('actprune-v1-')]

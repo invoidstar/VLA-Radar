@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 2,
+  "paper": {
+    "id": "p269",
+    "name": "Alignment-Keyed Replay",
+    "title": "Alignment-Keyed Replay: Retrieving by Execution Phase to Specialize Vision-Language-Action Models",
+    "team": "Mateo Andrés Valcárcel Ríos, Eleni Dimitra Papadopoulou, Gabriel Esteban Quiñones Morales et al.",
+    "venue": "arXiv",
+    "publicationType": "preprint",
+    "publicationStatus": "arXiv v1 预印本",
+    "firstPublished": "2026-12-22",
+    "dateNote": "首次公开日期按 arXiv v1 记录。",
+    "collectionMonth": "2026-12",
+    "versionNote": "核对 arXiv 2612.36454v1 的方法、实验和结果边界。",
+    "topics": [
+      "memory",
+      "pretraining",
+      "action"
+    ],
+    "tags": [
+      "轨迹对齐",
+      "经验重放",
+      "少样本微调"
+    ],
+    "priority": "selective",
+    "contribution": "把单帧视觉相似度与跨轨迹学到的执行阶段相似度混合，在少量示范适配时筛选旧经验，部署不增加检索。",
+    "findings": "每个目标任务给 12 条示范，OpenVLA 目标域从 63.8% 到 70.2%，旧域从 77.5% 降到 76.6%。换 OpenVLA-OFT 后差值置信区间包含零。",
+    "limitations": "检索先限定相同任务模板，测试仅覆盖两个套件中的十个模板。对没有历史记录的新任务无法直接使用。",
+    "insight": "诊断经验重放应同时核对邻居所处阶段、与新样本梯度是否相冲突、在新旧两个环境中实际获得和损失的成功次数。",
+    "readingFocus": "式 7 至 11、表 II 至 V、第四节 G 与第六节",
+    "evidence": "checked",
+    "evidenceNote": "原表数值来自作者报告，未独立复现。",
+    "hasCautionaryResult": true,
+    "sources": [
+      {
+        "label": "arXiv v1",
+        "url": "https://arxiv.org/abs/2612.36454v1"
+      },
+      {
+        "label": "论文原文",
+        "url": "https://arxiv.org/html/2612.36454v1"
+      }
+    ],
+    "paperUrl": "https://arxiv.org/abs/2612.36454v1",
+    "arxiv": "2612.36454",
+    "doi": ""
+  },
+  "publication": {
+    "firstArxivAt": "2026-12-22",
+    "firstArxivSource": "https://arxiv.org/abs/2612.36454v1",
+    "latestArxivVersion": "v1",
+    "latestArxivAt": "2026-12-22",
+    "status": "preprint",
+    "venue": "arXiv",
+    "doi": "",
+    "acceptedAt": null,
+    "publishedAt": null,
+    "lastCheckedAt": "2026-12-27",
+    "history": [
+      {
+        "kind": "arxiv_first",
+        "date": "2026-12-22",
+        "observedAt": "2026-12-27",
+        "venue": "arXiv",
+        "source": "https://arxiv.org/abs/2612.36454v1",
+        "note": "首版提交，未据此推断会议或期刊状态。"
+      }
+    ],
+    "alerts": []
+  },
+  "note": {
+    "status": "expanded",
+    "updatedAt": "2026-12-27",
+    "verifiedAt": "2026-12-27",
+    "version": "arXiv 2612.36454v1 · 方法与实验",
+    "sections": [
+      {
+        "id": "reading-1",
+        "title": "什么时候两帧很像，动作却相反",
+        "body": "夹爪接近杯口和放下杯子后离开，单张图像可能几乎一致，下一步却朝完全相反的方向移动。少量目标域示范微调时，检索到错误阶段的旧片段会向模型传递不一致的动作监督。这里把历史用在训练数据的选择环节。完成适配后，原来的动作策略可以直接运行。",
+        "sources": [
+          {
+            "label": "arXiv 2612.36454v1 · S2",
+            "url": "https://arxiv.org/html/2612.36454v1#S2"
+          },
+          {
+            "label": "arXiv 2612.36454v1 · S3.SS1",
+            "url": "https://arxiv.org/html/2612.36454v1#S3.SS1"
+          }
+        ]
+      },
+      {
+        "id": "reading-2",
+        "title": "用成功执行对齐进度",
+        "body": "每个时刻取最近八个视觉嵌入，每隔四个控制步取一次，对应 5 Hz。开头不足时补零并标记有效位置。两条成功轨迹完成速度可能不同，Soft-DTW 允许局部拉伸时间，让相同阶段的窗口互相匹配。只最小化对齐成本可能让所有窗口坍缩为同一个向量，作者另加轨迹内部的对比约束来保留阶段差异。",
+        "sources": [
+          {
+            "label": "arXiv 2612.36454v1 · S3.E7",
+            "url": "https://arxiv.org/html/2612.36454v1#S3.E7"
+          },
+          {
+            "label": "arXiv 2612.36454v1 · S3.E8",
+            "url": "https://arxiv.org/html/2612.36454v1#S3.E8"
+          }
+        ]
+      },
+      {
+        "id": "reading-3",
+        "title": "为什么仍要保留当前画面",
+        "body": "两个相同阶段也可能有不同物体位姿。式 9 将归一化视觉向量和时序向量的内积加权相加，权重为零就退回受控的单帧余弦检索。入围窗口的采样还考虑相似度温度和轨迹年龄。训练保留目标示范的动作损失、旧成功窗口的模仿，并区分成功与失败回放，避免把失败动作当作正示范。",
+        "sources": [
+          {
+            "label": "arXiv 2612.36454v1 · S3.E9",
+            "url": "https://arxiv.org/html/2612.36454v1#S3.E9"
+          },
+          {
+            "label": "arXiv 2612.36454v1 · S3.E10",
+            "url": "https://arxiv.org/html/2612.36454v1#S3.E10"
+          },
+          {
+            "label": "arXiv 2612.36454v1 · S3.E11",
+            "url": "https://arxiv.org/html/2612.36454v1#S3.E11"
+          }
+        ]
+      },
+      {
+        "id": "reading-4",
+        "title": "更高的邻居命中能否证明读到了阶段",
+        "body": "二十个任务模板每套件各分三个开发、两个验证和五个测试模板。评估阶段利用模拟器状态和目标谓词定义子目标与动作阶段，允许两步的过渡误差。前五邻居中，单帧余弦约有三成四不兼容。仅加经过时间也有改善，但两条轨迹速度不同时，绝对时间无法稳定标定阶段。\n\n| 检索方法 | 前五命中率 | 平均倒数排名百分制 |\n|---|---|---|\n| 模板内随机 | 24.0 | – |\n| 单帧余弦 | 66.0 | 74.8 |\n| 加时间 | 71.3 | 79.0 |\n| 历史池化 | 73.1 | 80.2 |\n| 学习先后顺序 | 75.9 | 82.6 |\n| 阶段对齐 | 82.0 | 87.9 |\n| 真值阶段 | 97.5 | 98.9 |",
+        "sources": [
+          {
+            "label": "arXiv 2612.36454v1 · S4.SS2",
+            "url": "https://arxiv.org/html/2612.36454v1#S4.SS2"
+          },
+          {
+            "label": "arXiv 2612.36454v1 · S4.T2",
+            "url": "https://arxiv.org/html/2612.36454v1#S4.T2"
+          }
+        ]
+      },
+      {
+        "id": "reading-5",
+        "title": "适应目标环境时付出的旧域代价",
+        "body": "每个测试模板的旧经验有 30 条专家示范和至多 30 条预训练策略失败轨迹。目标域改变材质光照或物体与容器布局。相同 12 条目标示范下，阶段对齐相对匹配余弦的目标增益区间是 2.3 到 10.5 个百分点，旧环境均值略降。若目标是保护原能力，选择基线时要同时设定可接受的旧域损失。\n\n| 方法 | 目标域成功率 | 旧域成功率 |\n|---|---|---|\n| 未适配 | 41.2 | 78.4 |\n| 仅目标LoRA | 58.7 ± 1.9 | 70.1 ± 1.6 |\n| 随机回放 | 61.5 ± 1.7 | 76.9 ± 1.2 |\n| ExpReS-VLA | 63.0 ± 1.6 | 77.2 ± 1.1 |\n| 匹配余弦 | 63.8 ± 1.5 | 77.5 ± 1.1 |\n| 加时间 | 65.6 ± 1.6 | 77.3 ± 1.2 |\n| 历史池化 | 66.4 ± 1.5 | 77.4 ± 1.1 |\n| 先后顺序 | 67.1 ± 1.4 | 77.0 ± 1.2 |\n| 阶段对齐 | 70.2 ± 1.4 | 76.6 ± 1.2 |\n| 真值阶段 | 72.5 ± 1.3 | 76.8 ± 1.1 |",
+        "sources": [
+          {
+            "label": "arXiv 2612.36454v1 · S4.T3",
+            "url": "https://arxiv.org/html/2612.36454v1#S4.T3"
+          },
+          {
+            "label": "arXiv 2612.36454v1 · S4.SS7",
+            "url": "https://arxiv.org/html/2612.36454v1#S4.SS7"
+          }
+        ]
+      },
+      {
+        "id": "reading-6",
+        "title": "对比梯度和窗口消融",
+        "body": "目标样本与检索样本梯度余弦小于零的比例从 31% 降至 18%，这支持取回的监督更一致。表 IV 在验证模板和四个测试模板上单独做消融，不能与全量测试直接相减。将窗口退化到单帧、打乱轨迹配对，或去掉避免坍缩的项都会降低成绩。延长到十六个时刻也没有明显超过八帧。\n\n| 变体 | 目标域成功率与标准误 |\n|---|---|\n| 八帧 | 69.0± 1.7 |\n| 仅时序 | 66.2± 1.9 |\n| 无对齐损失 | 64.9± 2.0 |\n| 无对比正则 | 63.5± 2.1 |\n| 打乱执行配对 | 64.1± 2.0 |\n| 单帧 | 64.3± 2.0 |\n| 四帧 | 67.5± 1.8 |\n| 十六帧 | 68.6± 1.7 |\n| 仅模仿余弦 | 61.0± 2.2 |\n| 仅模仿阶段 | 66.7± 1.9 |",
+        "sources": [
+          {
+            "label": "arXiv 2612.36454v1 · S4.SS10",
+            "url": "https://arxiv.org/html/2612.36454v1#S4.SS10"
+          },
+          {
+            "label": "arXiv 2612.36454v1 · S4.T4",
+            "url": "https://arxiv.org/html/2612.36454v1#S4.T4"
+          }
+        ]
+      },
+      {
+        "id": "reading-7",
+        "title": "额外开销主要在训练",
+        "body": "每个窗口索引由 2,048 增到 2,176 字节，增加 128 字节，约为原来的 6.25%。时序编码器一次训练约 0.6 GPU 小时，之后单次适配多半分钟。对于反复进行现场微调的应用，这部分成本能否摊薄取决于不同域是否能复用同一编码器和同一历史库。\n\n| 资源 | 匹配余弦 | 阶段检索 |\n|---|---|---|\n| 窗口字节 | 2,048 | 2,176 |\n| 编码器GPU小时 | – | 0.6 |\n| 单次适配分钟 | 9.8± 0.1 | 10.3± 0.1 |\n| 峰值显存GB | 26.1± 0.0 | 26.3± 0.0 |",
+        "sources": [
+          {
+            "label": "arXiv 2612.36454v1 · S4.T5",
+            "url": "https://arxiv.org/html/2612.36454v1#S4.T5"
+          }
+        ]
+      },
+      {
+        "id": "reading-8",
+        "title": "第二个底座给出的限制",
+        "body": "在 OpenVLA-OFT 上重新比较，阶段检索均值为 88.7%，匹配余弦为 85.5%，差值区间从负 0.8 到正 7.1，无法确认同等提升。检索器还要求知道当前任务属于哪种模板，并且库中有对应经历。下一步可固定任务身份逐步降低历史密度，再引入未见模板，分开验证缺数据与错误匹配各自造成的损失。",
+        "sources": [
+          {
+            "label": "arXiv 2612.36454v1 · S4.SS7",
+            "url": "https://arxiv.org/html/2612.36454v1#S4.SS7"
+          },
+          {
+            "label": "arXiv 2612.36454v1 · S6",
+            "url": "https://arxiv.org/html/2612.36454v1#S6"
+          }
+        ]
+      }
+    ],
+    "coverage": {
+      "level": "deep",
+      "scope": "primary-methods-experiments",
+      "source": "https://arxiv.org/html/2612.36454v1"
+    },
+    "tables": [],
+    "figures": [],
+    "benchmarkReview": {
+      "status": "not-applicable",
+      "checkedAt": "2026-12-27",
+      "note": "LIBERO-Long 和 Spatial 各五个测试模板，另有人为纹理或布局变化和少样本预算。保留新旧域对照，不放入四套件标准榜。"
+    }
+  }
+}

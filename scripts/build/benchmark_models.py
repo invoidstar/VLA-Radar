@@ -57,7 +57,7 @@ def model_index(root, config, official):
                 raise ValueError('Missing team icon source for ' + report_id)
             inputs = item.get('inputs', [])
             if not isinstance(inputs, list) or len(set(inputs)) != len(inputs) or any(
-                    v not in {'深度','点云','触觉','目标图像','力觉','音频','力矩','腕力','双目'} for v in inputs):
+                    v not in {'深度','点云','触觉','目标图像','力觉','音频','力矩','腕力','双目','相机外参','物体图像'} for v in inputs):
                 raise ValueError('Invalid extra inputs for ' + report_id)
             if inputs and not item.get('inputSource'):
                 raise ValueError('Document additional input for ' + report_id)

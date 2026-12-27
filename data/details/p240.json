@@ -1,0 +1,279 @@
+{
+  "schemaVersion": 2,
+  "paper": {
+    "id": "p240",
+    "name": "SwiftRTC",
+    "title": "SwiftRTC: Accelerating Real-Time Chunking in World Action Models Without Retraining",
+    "team": "Jiaming Tan, Guodong Lv, Yixing Zhang et al.",
+    "venue": "arXiv",
+    "publicationType": "preprint",
+    "publicationStatus": "arXiv v1 预印本",
+    "firstPublished": "2026-12-23",
+    "dateNote": "首次公开日期按 arXiv v1 记录。",
+    "collectionMonth": "2026-12",
+    "versionNote": "核对 arXiv 2612.39884v1 的方法、实验和结果边界。",
+    "topics": [
+      "efficiency",
+      "world",
+      "action"
+    ],
+    "tags": [
+      "异步控制",
+      "动作块衔接",
+      "向量雅可比积"
+    ],
+    "priority": "deep",
+    "contribution": "先检查视频特征会不会受动作修改影响，再缩小引导梯度的计算范围，让下一步视频推理和上一步动作修正同时进行。",
+    "findings": "同一 Phoenix-MWA 检查点在传送带真机各测十五次，SwiftRTC、朴素异步与原始推理时 RTC 分别成功十三、八、两次。",
+    "limitations": "只有通过依赖检查的上下文可以移出反向计算。真实控制仍会偶发动作队列耗尽，不能用中位延迟声称始终满足实时要求。",
+    "insight": "先记录控制器还剩几个动作，再判断模型返回是否及时。延迟相近的方案，动作块交接时的方向突变仍会影响抓取。",
+    "readingFocus": "从式 15 判断哪一项梯度真正为零，再读图 5 的端到端时间、图 6 的停顿和图 7 的成功次数。",
+    "evidence": "checked",
+    "evidenceNote": "原表数值来自作者报告，未独立复现。",
+    "hasCautionaryResult": true,
+    "sources": [
+      {
+        "label": "arXiv v1",
+        "url": "https://arxiv.org/abs/2612.39884v1"
+      },
+      {
+        "label": "论文原文",
+        "url": "https://arxiv.org/html/2612.39884v1"
+      }
+    ],
+    "paperUrl": "https://arxiv.org/abs/2612.39884v1",
+    "arxiv": "2612.39884",
+    "doi": ""
+  },
+  "publication": {
+    "firstArxivAt": "2026-12-23",
+    "firstArxivSource": "https://arxiv.org/abs/2612.39884v1",
+    "latestArxivVersion": "v1",
+    "latestArxivAt": "2026-12-23",
+    "status": "preprint",
+    "venue": "arXiv",
+    "doi": "",
+    "acceptedAt": null,
+    "publishedAt": null,
+    "lastCheckedAt": "2026-12-27",
+    "history": [
+      {
+        "kind": "arxiv_first",
+        "date": "2026-12-23",
+        "observedAt": "2026-12-27",
+        "venue": "arXiv",
+        "source": "https://arxiv.org/abs/2612.39884v1",
+        "note": "首版提交，未据此推断会议或期刊状态。"
+      }
+    ],
+    "alerts": []
+  },
+  "note": {
+    "status": "expanded",
+    "updatedAt": "2026-12-27",
+    "verifiedAt": "2026-12-27",
+    "version": "arXiv 2612.39884v1 · 方法与实验",
+    "sections": [
+      {
+        "id": "reading-1",
+        "title": "两种来不及的抓取",
+        "body": "传送带上的物块正在移动，机械臂开始前伸后，新图像对应的下一段动作还在计算。最简单的异步方案可以让手臂一直运动，但新旧动作块可能对接近方向做出相反判断。另一种方案在生成时要求新动作衔接已经执行或即将执行的前缀，等待修正的过程又可能耗光命令。图 6 记录一段八秒的右臂轨迹，前者在十五次切换中出现七次超过 0.05 弧度的目标反转，后者有 170 个控制周期停在上一目标。两种失误最后都可能表现为抓空。",
+        "sources": [
+          {
+            "label": "arXiv 2612.39884v1 · S1",
+            "url": "https://arxiv.org/html/2612.39884v1#S1"
+          },
+          {
+            "label": "arXiv 2612.39884v1 · S4.F6",
+            "url": "https://arxiv.org/html/2612.39884v1#S4.F6"
+          }
+        ]
+      },
+      {
+        "id": "reading-2",
+        "title": "能否把视频计算和动作修正分开",
+        "body": "原始推理时 RTC 用新预测动作与已有前缀的偏差，计算应该怎样改变带噪动作。视频与动作联合生成时，即便只想修正动作，直接对整个网络求导也会牵涉大量视频标记。作者固定观测、去噪日程和视频噪声，考虑两条初始动作不同的计算。若上下文编码不读动作，视频查询始终不能看到动作键，且后续视频状态更新不再绕其他路径读入动作，两个过程的同一步视频特征就保持一致。这是缩小梯度范围的前提。",
+        "sources": [
+          {
+            "label": "arXiv 2612.39884v1 · S3.SS1",
+            "url": "https://arxiv.org/html/2612.39884v1#S3.SS1"
+          },
+          {
+            "label": "arXiv 2612.39884v1 · S5",
+            "url": "https://arxiv.org/html/2612.39884v1#S5"
+          }
+        ]
+      },
+      {
+        "id": "reading-3",
+        "title": "检查要跨过层和去噪步",
+        "body": "只查看一层注意力掩码还不够。AutoAct 从接收带噪动作的标记开始，逐层追踪哪些查询能够读到它们，把所有可能被影响的位置都标记出来。进入下一次去噪时，保留下来的状态会继承先前的依赖，新的动作输入也再次加入。反复传播后仍没有被标记的上下文，才能作为与动作无关的部分处理。这个检查在单向 OpenWAM 上通过，在双方互相可见时拒绝冻结整个视频分支。换用结构不同的世界模型需要重新验证。",
+        "sources": [
+          {
+            "label": "arXiv 2612.39884v1 · S3.E13",
+            "url": "https://arxiv.org/html/2612.39884v1#S3.E13"
+          },
+          {
+            "label": "arXiv 2612.39884v1 · S3.SS2",
+            "url": "https://arxiv.org/html/2612.39884v1#S3.SS2"
+          },
+          {
+            "label": "arXiv 2612.39884v1 · S4.SS3",
+            "url": "https://arxiv.org/html/2612.39884v1#S4.SS3"
+          }
+        ]
+      },
+      {
+        "id": "reading-4",
+        "title": "省掉的是哪部分求导",
+        "body": "式 15 把动作速度对当前动作的导数分成两路。第一路固定视频条件，直接计算动作变化造成的输出差异。第二路先改变视频特征，再借变化后的特征影响动作。通过前面的检查后，第二路中视频特征对动作的导数为零，剩下的向量与雅可比矩阵乘积仍要完整计算。仅在视频键值上停止梯度时，打包的注意力实现可能继续遍历视频查询。作者将查询拆开，各自保留原本可见的键和归一化范围，只让动作查询参与反向计算。",
+        "sources": [
+          {
+            "label": "arXiv 2612.39884v1 · S3.E15",
+            "url": "https://arxiv.org/html/2612.39884v1#S3.E15"
+          },
+          {
+            "label": "arXiv 2612.39884v1 · S3.SS3",
+            "url": "https://arxiv.org/html/2612.39884v1#S3.SS3"
+          }
+        ]
+      },
+      {
+        "id": "reading-5",
+        "title": "让下一次视频去噪提前开始",
+        "body": "假设第 k 步视频上下文已经算完，动作分支仍在求引导方向。原来的步内并行只能让同一步的动作层尽早使用视频键值，下一次视频层仍在等待。根据式 19，下一步视频潜变量只需当前视频状态，完全可以提前开始。动作分支仍然读取与它同一去噪步的特征，因此提前计算不会把前一轮摄像机观测偷偷带进当前预测。两条计算流共享显卡算力和带宽，节省的实际时间还要看重叠时的资源竞争。",
+        "sources": [
+          {
+            "label": "arXiv 2612.39884v1 · S3.E19",
+            "url": "https://arxiv.org/html/2612.39884v1#S3.E19"
+          },
+          {
+            "label": "arXiv 2612.39884v1 · S3.SS4",
+            "url": "https://arxiv.org/html/2612.39884v1#S3.SS4"
+          }
+        ]
+      },
+      {
+        "id": "reading-6",
+        "title": "结果一致要分计算精度讨论",
+        "body": "确定性 FP32 参考执行中，四个模型的四百次请求用于比较拆分前后的引导计算，五百次请求用于比较串行和跨步执行。作者报告这些检查中的对应输出逐位相同。改用实际部署常见的 BF16，RTX PRO 6000 上动作的相对二范数误差中位数为 0.15% 到 0.25%，重复运行原 RTC 也会出现至多 0.23% 的中位差异。代数上的依赖消除与低精度执行的舍入误差需要分开报告，不能把参考测试的逐位一致推广到所有设备。",
+        "sources": [
+          {
+            "label": "arXiv 2612.39884v1 · S4.SS2",
+            "url": "https://arxiv.org/html/2612.39884v1#S4.SS2"
+          },
+          {
+            "label": "arXiv 2612.39884v1 · S4.SS3",
+            "url": "https://arxiv.org/html/2612.39884v1#S4.SS3"
+          }
+        ]
+      },
+      {
+        "id": "reading-7",
+        "title": "模型调用与端到端时间相差多少",
+        "body": "五种配置在 RTX PRO 6000 相对原 RTC 加速 1.91 到 2.40 倍，在 H800 为 1.71 到 2.10 倍。真机客户端还要采集三路相机画面、压缩上传，并等待动作序列回传。相同 Phoenix-MWA 检查点的服务器中位延迟由 801.1 降到 386.2 毫秒，从开始采集到客户端收到结果则从 855.0 降到 440.4 毫秒。朴素异步为 455.5 毫秒。后两种方案时间接近，适合进一步观察新旧动作能否顺利衔接。",
+        "sources": [
+          {
+            "label": "arXiv 2612.39884v1 · S4.SS3",
+            "url": "https://arxiv.org/html/2612.39884v1#S4.SS3"
+          },
+          {
+            "label": "arXiv 2612.39884v1 · S4.SS4",
+            "url": "https://arxiv.org/html/2612.39884v1#S4.SS4"
+          }
+        ]
+      },
+      {
+        "id": "reading-8",
+        "title": "从控制器的视角算剩余时间",
+        "body": "PiPER 每秒发出三十条命令，一次预测返回三十二个动作。动作块从观测发生时开始编号，拿到结果时必须跳过已经过去的部分。偏移至少为八步且没有请求在途时发起下一次请求。SwiftRTC 发请求时的中位偏移已经到了第十四步，只剩十八步、约六百毫秒可用。按每次请求的实际期限减去等待时间，原 RTC 的中位余量是负二十步，SwiftRTC 为正四步。不过它仍偶尔耗尽缓存，说明中位数不能替代误期次数。训练时 RTC 和朴素异步在这次计时里都未错过期限。训练时方法预先学习如何处理已有动作前缀，SwiftRTC 则可以直接在原有任务模型上使用。是否有条件重新训练也是选择这两种方案的重要差异。",
+        "sources": [
+          {
+            "label": "arXiv 2612.39884v1 · S4.T3",
+            "url": "https://arxiv.org/html/2612.39884v1#S4.T3"
+          },
+          {
+            "label": "arXiv 2612.39884v1 · S4.SS4",
+            "url": "https://arxiv.org/html/2612.39884v1#S4.SS4"
+          }
+        ]
+      },
+      {
+        "id": "reading-9",
+        "title": "同样的控制规则下实际抓到了几次",
+        "body": "三种方法共享低速传送带、命令限制和切换规则，均关闭动作混合。十五次尝试里，SwiftRTC 有十三次把运动中的方块转移到桌面，朴素异步为八次，原推理时 RTC 为两次。训练时 RTC 也测了等待时间，但未参加这张成功率图。另在 RoboTwin 三项任务六十回合中，按六十毫秒控制周期，SwiftRTC 的 690 次请求全部按时，最慢 877 毫秒。这里测量的是请求能否及时返回，与回合能否完成目标是两个不同事件。",
+        "sources": [
+          {
+            "label": "arXiv 2612.39884v1 · S4.F7",
+            "url": "https://arxiv.org/html/2612.39884v1#S4.F7"
+          },
+          {
+            "label": "arXiv 2612.39884v1 · S4.SS4",
+            "url": "https://arxiv.org/html/2612.39884v1#S4.SS4"
+          }
+        ]
+      },
+      {
+        "id": "reading-10",
+        "title": "复现时先固定哪些量",
+        "body": "一个可以操作的检查顺序是先固定视频随机数和动作输入，在同一精度下对比每步引导、视频预测与最终动作。确认拆分有效后，再使用相同请求规则记录每次发起时还剩多少命令，以及收到结果时需要跳过多少步。最后对齐相同速度和目标初始位置，比较切换点的关节跳变与抓取结果。若只看模型运行时间，既会漏掉等待相机与网络的开销，也看不到动作块之间突然反向造成的失败。",
+        "sources": [
+          {
+            "label": "arXiv 2612.39884v1 · S5",
+            "url": "https://arxiv.org/html/2612.39884v1#S5"
+          },
+          {
+            "label": "arXiv 2612.39884v1 · S4.SS4",
+            "url": "https://arxiv.org/html/2612.39884v1#S4.SS4"
+          }
+        ]
+      }
+    ],
+    "coverage": {
+      "level": "deep",
+      "scope": "primary-methods-experiments",
+      "source": "https://arxiv.org/html/2612.39884v1"
+    },
+    "tables": [
+      {
+        "title": "同一个传送带任务检查点",
+        "columns": [
+          "运行方式",
+          "端到端中位数（毫秒）",
+          "成功次数"
+        ],
+        "rows": [
+          [
+            "朴素异步",
+            "455.5",
+            "8/15"
+          ],
+          [
+            "推理时 RTC",
+            "855",
+            "2/15"
+          ],
+          [
+            "SwiftRTC",
+            "440.4",
+            "13/15"
+          ]
+        ],
+        "locator": "Figures 5 and 7",
+        "caption": "延迟来自连续运行计时，成功次数来自低速传送带各十五次试验。"
+      }
+    ],
+    "figures": [
+      {
+        "title": "图 6 · 关节指令交接时发生什么",
+        "url": "https://arxiv.org/html/2612.39884v1#S4.F6",
+        "caption": "观察短时间内的反向跳变和保持上一目标的水平区间，分别对应衔接不佳与缓冲耗尽。"
+      }
+    ],
+    "benchmarkReview": {
+      "status": "not-applicable",
+      "checkedAt": "2026-12-27",
+      "note": "RoboTwin 只测三项任务的动作到达期限，成功次数来自低速传送带真机。两种结果均不对应全任务成功率。"
+    }
+  }
+}

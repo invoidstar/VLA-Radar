@@ -1,0 +1,225 @@
+{
+  "schemaVersion": 2,
+  "paper": {
+    "id": "p279",
+    "name": "Where Low-Bit VLA Policies Fail",
+    "title": "Where Low-Bit VLA Policies Fail: Layer Isolation and Conditional Recovery on LIBERO-Spatial",
+    "team": "Khagendra Khatri, Moayed Daniel Daneshyari",
+    "venue": "arXiv",
+    "publicationType": "preprint",
+    "publicationStatus": "arXiv v1 预印本",
+    "firstPublished": "2026-12-21",
+    "dateNote": "首次公开日期按 arXiv v1 记录。",
+    "collectionMonth": "2026-12",
+    "versionNote": "核对 arXiv 2612.35884v1 的方法、实验和结果边界。",
+    "topics": [
+      "efficiency",
+      "evaluation",
+      "action"
+    ],
+    "tags": [
+      "低比特量化",
+      "逐层诊断",
+      "配对实验"
+    ],
+    "priority": "deep",
+    "contribution": "把单独量化一个模块造成的失败，与在其余模块低精度时恢复该模块挽救的失败分开测试，并记录同一初始条件下的结果翻转。",
+    "findings": "Octo 单独量化最后投影可降至 0/50，但保护该层只恢复到 23/50。OpenVLA 量化前后均为 41/50，却有十次结果翻转。",
+    "limitations": "主要证据是 LIBERO-Spatial 上的模拟权重量化。闭环成功率实验没有测低比特内核的吞吐或真实显存收益。",
+    "insight": "逐层敏感性图应同时包含单独破坏、局部修复和重新校准三列，保留每条轨迹的成功标记。",
+    "readingFocus": "表 1、2、3、附录表 4、图 1 和图 3",
+    "evidence": "checked",
+    "evidenceNote": "原表数值来自作者报告，未独立复现。",
+    "hasCautionaryResult": true,
+    "sources": [
+      {
+        "label": "arXiv v1",
+        "url": "https://arxiv.org/abs/2612.35884v1"
+      },
+      {
+        "label": "论文原文",
+        "url": "https://arxiv.org/html/2612.35884v1"
+      }
+    ],
+    "paperUrl": "https://arxiv.org/abs/2612.35884v1",
+    "arxiv": "2612.35884",
+    "doi": ""
+  },
+  "publication": {
+    "firstArxivAt": "2026-12-21",
+    "firstArxivSource": "https://arxiv.org/abs/2612.35884v1",
+    "latestArxivVersion": "v1",
+    "latestArxivAt": "2026-12-21",
+    "status": "preprint",
+    "venue": "arXiv",
+    "doi": "",
+    "acceptedAt": null,
+    "publishedAt": null,
+    "lastCheckedAt": "2026-12-27",
+    "history": [
+      {
+        "kind": "arxiv_first",
+        "date": "2026-12-21",
+        "observedAt": "2026-12-27",
+        "venue": "arXiv",
+        "source": "https://arxiv.org/abs/2612.35884v1",
+        "note": "首版提交，未据此推断会议或期刊状态。"
+      }
+    ],
+    "alerts": []
+  },
+  "note": {
+    "status": "expanded",
+    "updatedAt": "2026-12-27",
+    "verifiedAt": "2026-12-27",
+    "version": "arXiv 2612.35884v1 · 方法与实验",
+    "sections": [
+      {
+        "id": "reading-1",
+        "title": "两种相反的干预",
+        "body": "先固定策略、初始状态和噪声种子，把目标张量映射到有限权重网格再还原为浮点值做前向。第一种试验只改变这个张量，检验它单独是否足以导致任务失败。第二种把整组权重量化，仅保留它的参考精度，检验其他层已有误差时是否还能补救。若多个环节都能单独破坏动作，这两个试验完全可能同时得出敏感却难修复的结论。",
+        "sources": [
+          {
+            "label": "arXiv 2612.35884v1 · S3.SS2",
+            "url": "https://arxiv.org/html/2612.35884v1#S3.SS2"
+          },
+          {
+            "label": "arXiv 2612.35884v1 · S3.T1",
+            "url": "https://arxiv.org/html/2612.35884v1#S3.T1"
+          }
+        ]
+      },
+      {
+        "id": "reading-2",
+        "title": "时间步映射也会成为关键环节",
+        "body": "Cosmos Policy 需要按当前噪声水平决定动作更新方向。对时间嵌入里的两个线性映射分别试验，第一层单独量化后全部失败，第二层却保留 50 次成功。在低精度模型中保护第一层，种子 7 恢复到 48 次。下表前后两种合并条件各有 100 对，单种子只有 50 对，同一列计数不能直接比较大小。\n\n| Cosmos 参考与干预 | 两组成功数 | 均成功 | 只参考 | 只干预 | 均失败 | 差值与95%区间 |\n|---|---|---|---|---|---|---|\n| 时间嵌入整体 | 97/0 | 0 | 97 | 0 | 3 | +97 [+90.4, +99.0] |\n| 第一映射 | 49/0 | 0 | 49 | 0 | 1 | +98 [+86.9, +99.6] |\n| 保护嵌入 | 97/98 | 96 | 1 | 2 | 1 | -1 [-6.1, +3.6] |\n| 第二映射 | 49/50 | 49 | 0 | 1 | 0 | -2 [-10.5, +5.3] |",
+        "sources": [
+          {
+            "label": "arXiv 2612.35884v1 · S3.T2",
+            "url": "https://arxiv.org/html/2612.35884v1#S3.T2"
+          },
+          {
+            "label": "arXiv 2612.35884v1 · S3.F1",
+            "url": "https://arxiv.org/html/2612.35884v1#S3.F1"
+          },
+          {
+            "label": "arXiv 2612.35884v1 · A1.T4",
+            "url": "https://arxiv.org/html/2612.35884v1#A1.T4"
+          }
+        ]
+      },
+      {
+        "id": "reading-3",
+        "title": "保护动作输出层要看网格",
+        "body": "OpenVLA-OFT 的 fc2 只有 28,672 个权重，却直接影响七维动作。四位网格下保护它多成功 41 次。三位且每 128 个权重成组时也能恢复 14 次。但三位逐通道条件下，保护前后都失败。先比较相同位宽和分组的受保护与未保护版本，才能区分改进来自保留精度还是改变分组。\n\n| OFT 成对条件 A 与 B | 成功数 | 均成功 | 只 A | 只 B | 均失败 | 差值与95%区间 |\n|---|---|---|---|---|---|---|\n| W4与保护 | 8/49 | 8 | 0 | 41 | 1 | -82.0 [-89.7, -67.3] |\n| W3分组与保护 | 36/50 | 36 | 0 | 14 | 0 | -28.0 [-41.7, -15.3] |\n| W3逐通道与保护 | 0/0 | 0 | 0 | 0 | 50 | 0.0 [-7.1, +7.1] |\n| 参考与分组保护 | 50/50 | 50 | 0 | 0 | 0 | 0.0 [-7.1, +7.1] |\n| 参考与未保护分组 | 50/36 | 36 | 14 | 0 | 0 | +28.0 [+15.3, +41.7] |\n| 参考与W4保护 | 50/49 | 49 | 1 | 0 | 0 | +2.0 [-5.3, +10.5] |\n| 参考与W4 | 50/8 | 8 | 42 | 0 | 0 | +84.0 [+69.6, +91.7] |\n| 参考与只量化fc2至W2 | 50/0 | 0 | 50 | 0 | 0 | +100 [+89.9, +100] |",
+        "sources": [
+          {
+            "label": "arXiv 2612.35884v1 · S5.SS1",
+            "url": "https://arxiv.org/html/2612.35884v1#S5.SS1"
+          },
+          {
+            "label": "arXiv 2612.35884v1 · A1.T4",
+            "url": "https://arxiv.org/html/2612.35884v1#A1.T4"
+          }
+        ]
+      },
+      {
+        "id": "reading-4",
+        "title": "原生头与重训头不要混读",
+        "body": "原生 Octo 的最终 Dense_1 投影有 7,168 个权重。单独破坏这个投影使成功次数归零，恢复它之后还有 12 次的总量差距。再看重新训练的动作头，保护最终投影分别只带来 4、2、0 次成功的增量，在多重比较校正后证据不足。投影名称相似并不保证误差在扩散、流匹配和一次回归中的传播方式相同。\n\n| 四位条件 | 全精度成功次数 | 量化头 | 保护输出投影 |\n|---|---|---|---|\n| 原生 Octo | 35 | 见原表 | 23 |\n| 重训扩散 | 37 | 0 | 4 |\n| 重训流匹配 | 43 | 29 | 31 |\n| 重训 L1 | 41 | 40 | 40 |",
+        "sources": [
+          {
+            "label": "arXiv 2612.35884v1 · S3.T2",
+            "url": "https://arxiv.org/html/2612.35884v1#S3.T2"
+          },
+          {
+            "label": "arXiv 2612.35884v1 · S5.SS3",
+            "url": "https://arxiv.org/html/2612.35884v1#S5.SS3"
+          }
+        ]
+      },
+      {
+        "id": "reading-5",
+        "title": "同一主干换头仍可能比较失衡",
+        "body": "原生检查点的差异可能来自视觉主干或训练语料，所以作者固定 Octo 编码器后再换三种动作头。预先要求全精度头之间的差距不超过十个百分点。第一组中最低 37、最高 43，相差六次即十二个百分点，未通过这个门槛。后续采用预先指定的另一个扩散种子只能提供有条件支持，不能把首轮结果写成头部架构的普遍排序。",
+        "sources": [
+          {
+            "label": "arXiv 2612.35884v1 · S3.F3",
+            "url": "https://arxiv.org/html/2612.35884v1#S3.F3"
+          },
+          {
+            "label": "arXiv 2612.35884v1 · S3.SS4",
+            "url": "https://arxiv.org/html/2612.35884v1#S3.SS4"
+          },
+          {
+            "label": "arXiv 2612.35884v1 · S3.T2",
+            "url": "https://arxiv.org/html/2612.35884v1#S3.T2"
+          }
+        ]
+      },
+      {
+        "id": "reading-6",
+        "title": "三位量化能否通过校准修复",
+        "body": "L1 动作头逐通道舍入只成功零次，改成 128 一组后为 17 次。表 3 明确第一次评测曾为 18 次，配对分析使用 17 次。GPTQ 取 8,192 个缓存特征窗口，逐层拟合激活输出；量化感知训练则重新优化三万步。两次校准和两次重训都跨过预定恢复门槛，说明这个配置存在可行的恢复路径。\n\n| Octo L1 配置 | 成功次数 | 与直接分组舍入相比 |\n|---|---|---|\n| 参考 | 41/50 | 未干预 |\n| 逐通道 | 0/50 | 低17次 |\n| 分组直接舍入 | 17/50 | 配对基准 |\n| GPTQ 第一批 | 43/50 | 多26次 |\n| GPTQ 第二批 | 42/50 | 多25次 |\n| 重训种子0 | 39/50 | 多22次 |\n| 重训种子1 | 43/50 | 多26次 |",
+        "sources": [
+          {
+            "label": "arXiv 2612.35884v1 · S7.T3",
+            "url": "https://arxiv.org/html/2612.35884v1#S7.T3"
+          },
+          {
+            "label": "arXiv 2612.35884v1 · S7",
+            "url": "https://arxiv.org/html/2612.35884v1#S7"
+          }
+        ]
+      },
+      {
+        "id": "reading-7",
+        "title": "均值不变仍有回归",
+        "body": "OpenVLA 原始与四位版本都成功 41 次，共同成功只有 36 次。五次原来能完成的任务失败，另五次从失败转为成功，净差值为零。在这批样本上，至少有五条原先可靠的轨迹值得回访。GPTQ 第一批也比参考多两次成功，但仍丢掉两个原本成功的初始状态。保留逐次结果比只存均值更适合定位部署风险。\n\n| 条件 A 与 B | 成功数 | 均成功 | 只 A | 只 B | 均失败 | 差值与95%区间 |\n|---|---|---|---|---|---|---|\n| OpenVLA参考与W4 | 41/41 | 36 | 5 | 5 | 4 | 0.0 [-12.8, +12.8] |\n| Octo参考与GPTQ一 | 41/43 | 39 | 2 | 4 | 5 | -4.0 [-14.6, +6.2] |\n| Octo参考与GPTQ二 | 41/42 | 38 | 3 | 4 | 5 | -2.0 [-13.1, +9.0] |\n| 分组与GPTQ一 | 17/43 | 15 | 2 | 28 | 5 | -52.0 [-65.3, -34.0] |",
+        "sources": [
+          {
+            "label": "arXiv 2612.35884v1 · A1.T4",
+            "url": "https://arxiv.org/html/2612.35884v1#A1.T4"
+          },
+          {
+            "label": "arXiv 2612.35884v1 · S3.SS5",
+            "url": "https://arxiv.org/html/2612.35884v1#S3.SS5"
+          }
+        ]
+      },
+      {
+        "id": "reading-8",
+        "title": "下一轮应该如何缩小排查范围",
+        "body": "π₀.₅ 的参考精度完成 49 次，三位条件只改语言前缀完成 33 次，视觉加投影则完成 48 次。语言干预能重现整套视觉语言模型 18 次损失中的 13 次，仍留下另外五次需要继续检查。实际部署宜按这类重合关系排列排查顺序，再用真实打包权重测吞吐、控制周期和内存，最后用同一批初始条件重跑闭环。",
+        "sources": [
+          {
+            "label": "arXiv 2612.35884v1 · S3.T2",
+            "url": "https://arxiv.org/html/2612.35884v1#S3.T2"
+          },
+          {
+            "label": "arXiv 2612.35884v1 · S3.SS2",
+            "url": "https://arxiv.org/html/2612.35884v1#S3.SS2"
+          }
+        ]
+      }
+    ],
+    "coverage": {
+      "level": "deep",
+      "scope": "primary-methods-experiments",
+      "source": "https://arxiv.org/html/2612.35884v1"
+    },
+    "tables": [],
+    "figures": [
+      {
+        "title": "图 1 · 同一层的两种干预",
+        "url": "https://arxiv.org/html/2612.35884v1#S3.F1",
+        "caption": "逐次对照只量化和只保护的方向。"
+      }
+    ],
+    "benchmarkReview": {
+      "status": "not-applicable",
+      "checkedAt": "2026-12-27",
+      "note": "量化干预、分组方式与种子面板属于诊断实验，主要覆盖单套件，不能拼接为 LIBERO 四组总体。"
+    }
+  }
+}

@@ -1,0 +1,232 @@
+{
+  "schemaVersion": 2,
+  "paper": {
+    "id": "p298",
+    "name": "PLATO",
+    "title": "PLATO: A Unified World-State Representation for VLA Perception and Prediction",
+    "team": "Yuyin Yang, Zherui Qiu, Junhao Cai et al.",
+    "venue": "arXiv",
+    "publicationType": "preprint",
+    "publicationStatus": "arXiv v1 预印本",
+    "firstPublished": "2026-12-21",
+    "dateNote": "首次公开日期按 arXiv v1 记录。",
+    "collectionMonth": "2026-12",
+    "versionNote": "核对 arXiv 2612.34276v1 的方法、实验和结果边界。",
+    "topics": [
+      "world",
+      "spatial",
+      "pretraining"
+    ],
+    "tags": [
+      "状态词元",
+      "未来监督",
+      "跨视角"
+    ],
+    "priority": "deep",
+    "contribution": "用 128 个场景查询压缩多视角特征，量化结果用于预测未来，量化前的连续状态可以作为当前上下文。",
+    "findings": "在相同预训练数据上增加场景预测使 LIBERO-Plus 从 81.25% 到 88.82%，继续提供当前场景后达到 89.88%，其中相机项提升 5.69 个百分点。",
+    "limitations": "纯监督部署与在线读取场景的计算代价不同。几何探针中两个数据集采用伪标注，另一个采用模拟器真值。",
+    "insight": "检验世界表征时分别问清训练目标是否让底座学会几何，以及测试时额外提供几何上下文能否抵消相机移动。",
+    "readingFocus": "图 2 至 4、表 1 至 5、附录表 8、11、12 及作者仓库",
+    "evidence": "checked",
+    "evidenceNote": "原表数值来自作者报告，未独立复现。",
+    "hasCautionaryResult": true,
+    "sources": [
+      {
+        "label": "arXiv v1",
+        "url": "https://arxiv.org/abs/2612.34276v1"
+      },
+      {
+        "label": "论文原文",
+        "url": "https://arxiv.org/html/2612.34276v1"
+      }
+    ],
+    "paperUrl": "https://arxiv.org/abs/2612.34276v1",
+    "arxiv": "2612.34276",
+    "doi": ""
+  },
+  "publication": {
+    "firstArxivAt": "2026-12-21",
+    "firstArxivSource": "https://arxiv.org/abs/2612.34276v1",
+    "latestArxivVersion": "v1",
+    "latestArxivAt": "2026-12-21",
+    "status": "preprint",
+    "venue": "arXiv",
+    "doi": "",
+    "acceptedAt": null,
+    "publishedAt": null,
+    "lastCheckedAt": "2026-12-27",
+    "history": [
+      {
+        "kind": "arxiv_first",
+        "date": "2026-12-21",
+        "observedAt": "2026-12-27",
+        "venue": "arXiv",
+        "source": "https://arxiv.org/abs/2612.34276v1",
+        "note": "首版提交，未据此推断会议或期刊状态。"
+      }
+    ],
+    "alerts": []
+  },
+  "note": {
+    "status": "expanded",
+    "updatedAt": "2026-12-27",
+    "verifiedAt": "2026-12-27",
+    "version": "arXiv 2612.34276v1 · 方法与实验",
+    "sections": [
+      {
+        "id": "reading-1",
+        "title": "把多视角观测压进一组查询",
+        "body": "固定 VGGT-Ω，从多个层次读取图块特征。128 个宽度 1024 的场景查询通过交叉注意力收集不同机位的证据，然后在场景标记之间交换信息。投影到 16 维后，每个位置与 16,384 个码字做余弦匹配。保留量化前连续值和量化后的索引，使下游既能接收可微特征，也能用离散分类预测尚未出现的场景。",
+        "sources": [
+          {
+            "label": "arXiv 2612.34276v1 · S3.F2",
+            "url": "https://arxiv.org/html/2612.34276v1#S3.F2"
+          },
+          {
+            "label": "arXiv 2612.34276v1 · A1.T5",
+            "url": "https://arxiv.org/html/2612.34276v1#A1.T5"
+          }
+        ]
+      },
+      {
+        "id": "reading-2",
+        "title": "除了重建还要预测动作",
+        "body": "用带相机条件的解码器恢复深度、点图和 DINO 特征，分别保留几何与外观。只做好这一步可能仍然把运动中重要的小物体忽略掉。正向和逆向动力学再把场景变化同末端位姿、夹具状态连接起来。表 5 给出的动力学头跨度为 32 步。读实验时要把这类分词器训练目标与后续 VLA 预测未来状态的目标分开。",
+        "sources": [
+          {
+            "label": "arXiv 2612.34276v1 · S3.SS2",
+            "url": "https://arxiv.org/html/2612.34276v1#S3.SS2"
+          },
+          {
+            "label": "arXiv 2612.34276v1 · S3.E4",
+            "url": "https://arxiv.org/html/2612.34276v1#S3.E4"
+          }
+        ]
+      },
+      {
+        "id": "reading-3",
+        "title": "训练多看未来，执行时可以关掉",
+        "body": "未来监督使用若干控制步之后的场景离散码作为标签，动作分支通过注意力掩码隔离未来信息。训练的共享特征仍然受到预测损失的影响，但部署可以切掉生成分支。另一条路径是把当前场景编码直接作为输入，这时推理每步都要保留分词器。两者的相机输入来源相同，延时与显存开销却可能很不一样。",
+        "sources": [
+          {
+            "label": "arXiv 2612.34276v1 · S3.SS3",
+            "url": "https://arxiv.org/html/2612.34276v1#S3.SS3"
+          },
+          {
+            "label": "arXiv 2612.34276v1 · A1.T11",
+            "url": "https://arxiv.org/html/2612.34276v1#A1.T11"
+          }
+        ]
+      },
+      {
+        "id": "reading-4",
+        "title": "同一份初始化怎样比较",
+        "body": "从相同 Wall-OSS 权重出发，用约 101 万条多本体轨迹训练七万步。下游各任务只保留动作损失，RoboTwin 再训练十万步，另两套下游训练两万步。因此表 1 的差距测的是预训练阶段额外监督留下了多少能力。提升最明显的是两项分布变化测试，RoboTwin 随机环境只高 0.58 个百分点。\n\n| 预训练目标 | RoboTwin 干净／随机 | LIBERO-Plus | RoboCasa Human-50 |\n|---|---|---|---|\n| 仅动作 | 88.08 / 88.60 | 81.25 | 48.67 |\n| 增加场景预测 | 89.72 / 89.18 | 88.82 | 55.00 |\n| 变化 | +1.64 / +0.58 | +7.57 | +6.33 |",
+        "sources": [
+          {
+            "label": "arXiv 2612.34276v1 · S4.T1",
+            "url": "https://arxiv.org/html/2612.34276v1#S4.T1"
+          },
+          {
+            "label": "arXiv 2612.34276v1 · A1.T12",
+            "url": "https://arxiv.org/html/2612.34276v1#A1.T12"
+          }
+        ]
+      },
+      {
+        "id": "reading-5",
+        "title": "当前场景额外贡献多少",
+        "body": "对已接受未来监督的同一检查点，分别在下游加入或省略连续特征。按各类实际评测次数加权，整体只增加 1.06 个百分点，相机项却多 5.69 个百分点，机器人初态一项下降 1.74 个百分点。多视角信息更有助于适应观察位置的变化，不能直接消除相同场景下不同起始姿态带来的控制差异。\n\n| 后训练设置 | 相机 | 初态 | 语言 | 光照 | 背景 | 噪声 | 布局 | 加权总体 |\n|---|---|---|---|---|---|---|---|---|\n| 无上下文 | 80.30 | 84.13 | 86.01 | 96.50 | 95.45 | 97.69 | 85.64 | 88.82 |\n| 连续上下文 | 85.99 | 82.39 | 86.08 | 96.58 | 96.75 | 97.75 | 87.30 | 89.88 |",
+        "sources": [
+          {
+            "label": "arXiv 2612.34276v1 · S4.T2",
+            "url": "https://arxiv.org/html/2612.34276v1#S4.T2"
+          },
+          {
+            "label": "arXiv 2612.34276v1 · S4.SS2",
+            "url": "https://arxiv.org/html/2612.34276v1#S4.SS2"
+          }
+        ]
+      },
+      {
+        "id": "reading-6",
+        "title": "几何改善能否从冻结特征读出",
+        "body": "固定预训练策略，按轨迹划分训练、验证和测试，使用相同的岭回归探针读取深度和法线。下面每一对列按原始、增加监督排列。LIBERO 和 RoboTwin 用 VGGT 伪几何，深度均方根误差经过中位数归一化，RoboCasa 的深度以米计。只有同一行同一指标内才可直接作差，表内仍然可以看到真实模拟器几何的读出误差下降。\n\n| 数据 | 相对误差原 | 监督后 | 均方根原 | 监督后 | 法线角原 | 监督后 |\n|---|---|---|---|---|---|---|\n| S4.T3.4.1.3 LIBERO | 0.0977 | 0.0764 | 0.1766 | 0.1530 | 7.53 | 5.56 |\n| S4.T3.4.1.4 RoboTwin | 0.0573 | 0.0531 | 0.0745 | 0.0700 | 9.65 | 9.15 |\n| S4.T3.4.1.5 RoboCasa | 0.1595 | 0.1270 | 0.1874 | 0.1496 | 16.29 | 11.81 |",
+        "sources": [
+          {
+            "label": "arXiv 2612.34276v1 · S4.T3",
+            "url": "https://arxiv.org/html/2612.34276v1#S4.T3"
+          },
+          {
+            "label": "arXiv 2612.34276v1 · A1.T8",
+            "url": "https://arxiv.org/html/2612.34276v1#A1.T8"
+          }
+        ]
+      },
+      {
+        "id": "reading-7",
+        "title": "连续上下文和连续预测的结果不同",
+        "body": "固定 Qwen3.5-2B 与随机初始化动作专家，改用 RoboTwin 四万步训练。量化前的连续表征如果拿来预测，合计成功率与只做动作相近。换成离散目标提高约三个百分点。Cosmos 的二维码在干净环境甚至稍高，但随机环境落后，说明几何和预测接口都可能参与差异。这组预算和底座与 Wall-OSS 主实验不同。\n\n| 目标 | 干净 | 随机 | 合计 |\n|---|---|---|---|\n| 仅动作 | 69.80 | 70.62 | 70.21 |\n| 二维离散 | 73.72 | 70.20 | 71.96 |\n| 三维连续 | 69.54 | 70.80 | 70.17 |\n| 深度与语义 | 66.14 | 66.90 | 66.52 |\n| 三维离散 | 73.48 | 73.02 | 73.25 |",
+        "sources": [
+          {
+            "label": "arXiv 2612.34276v1 · S4.T4",
+            "url": "https://arxiv.org/html/2612.34276v1#S4.T4"
+          },
+          {
+            "label": "arXiv 2612.34276v1 · A1.SS3",
+            "url": "https://arxiv.org/html/2612.34276v1#A1.SS3"
+          }
+        ]
+      },
+      {
+        "id": "reading-8",
+        "title": "换个机位插花会发生什么",
+        "body": "真机的穿扎带、传送带分拣、玩具抓取和连续插花均未用来训练分词器。π₀.₅ 做两万步后训练，随机条件下四项平均从 47.92% 到 73.33%。插花还有独立的换机位实验。相对只加未来监督，输入离散的当前场景后，固定机位多 6.67 个百分点，换机位后多 40 个百分点。此处输入为离散码，与仿真连续上下文应分别说明。",
+        "sources": [
+          {
+            "label": "arXiv 2612.34276v1 · S4.F3",
+            "url": "https://arxiv.org/html/2612.34276v1#S4.F3"
+          },
+          {
+            "label": "arXiv 2612.34276v1 · S4.F4",
+            "url": "https://arxiv.org/html/2612.34276v1#S4.F4"
+          }
+        ]
+      },
+      {
+        "id": "reading-9",
+        "title": "复现先辨认检查点",
+        "body": "仓库明确说明 RoboTwin 两套公开权重使用下游训练种子 10242 和评测种子 0，与表 1 是不同的运行。公开权重在干净环境中，纯动作与 PLATO 分别为 89.76% 和 90.36%。若要验证论文表 2，应选带 Context 后缀的 LIBERO 检查点并加载分词器。普通版本只用了未来监督，直接运行对应的是 88.82% 那一行。",
+        "sources": [
+          {
+            "label": "arXiv 2612.34276v1 · https://github.com/yuyinyang3y/PLATO",
+            "url": "https://github.com/yuyinyang3y/PLATO"
+          },
+          {
+            "label": "arXiv 2612.34276v1 · S4.T1",
+            "url": "https://arxiv.org/html/2612.34276v1#S4.T1"
+          }
+        ]
+      }
+    ],
+    "coverage": {
+      "level": "deep",
+      "scope": "primary-methods-experiments",
+      "source": "https://arxiv.org/html/2612.34276v1"
+    },
+    "tables": [],
+    "figures": [
+      {
+        "title": "图 2 · 两条使用路径",
+        "url": "https://arxiv.org/html/2612.34276v1#S3.F2",
+        "caption": "比较推理时是否需要当前场景分词器。"
+      }
+    ],
+    "benchmarkReview": {
+      "status": "extracted",
+      "checkedAt": "2026-12-27",
+      "note": "表 2 记录含连续上下文的 Plus 七类加权成功率。表 1 RoboTwin 仅录论文两项分数，训练示范构成未明，公开权重另有一组运行。Human-50 不合并到 24 任务榜。"
+    }
+  }
+}

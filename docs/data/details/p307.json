@@ -1,0 +1,217 @@
+{
+  "schemaVersion": 2,
+  "paper": {
+    "id": "p307",
+    "name": "EtherWM",
+    "title": "EtherWM: Large Video Models for Minute-Long Robot World Modeling",
+    "team": "Shiqin Nie, Junyu Wu, Youyi Kou et al.",
+    "venue": "arXiv",
+    "publicationType": "preprint",
+    "publicationStatus": "arXiv v1 预印本",
+    "firstPublished": "2026-12-16",
+    "dateNote": "首次公开日期按 arXiv v1 记录。",
+    "collectionMonth": "2026-12",
+    "versionNote": "核对 arXiv 2612.26939v1 的方法、实验和结果边界。",
+    "topics": [
+      "world",
+      "memory",
+      "evaluation"
+    ],
+    "tags": [
+      "动作条件视频",
+      "轨迹迁移",
+      "生成校正"
+    ],
+    "priority": "deep",
+    "contribution": "用运动分支预测相邻时刻的潜变量变化，再由可学习增益把差异反馈给视频流场，两者读取共同的近期和远期记忆。",
+    "findings": "跨回合换动作后轨迹准确度从 63.51 降到 61.02。固定 π₀.₅ 用预测结果给轨迹排序，Franka 两项任务分别多成功 5 和 6 次。",
+    "limitations": "跨回合对照限制在固定相机和一致坐标约定。轨迹对齐不能证明接触后果正确，真机仅比较两个重排器。",
+    "insight": "世界模型可能只在复现原片段时看起来可靠。把相同动作放进不同背景，再看末端轨迹和物体交互，能更直接判断控制价值。",
+    "readingFocus": "式 7 和 8、表 2 至 4、表 11 至 13、图 14",
+    "evidence": "checked",
+    "evidenceNote": "原表数值来自作者报告，未独立复现。",
+    "hasCautionaryResult": true,
+    "sources": [
+      {
+        "label": "arXiv v1",
+        "url": "https://arxiv.org/abs/2612.26939v1"
+      },
+      {
+        "label": "论文原文",
+        "url": "https://arxiv.org/html/2612.26939v1"
+      }
+    ],
+    "paperUrl": "https://arxiv.org/abs/2612.26939v1",
+    "arxiv": "2612.26939",
+    "doi": ""
+  },
+  "publication": {
+    "firstArxivAt": "2026-12-16",
+    "firstArxivSource": "https://arxiv.org/abs/2612.26939v1",
+    "latestArxivVersion": "v1",
+    "latestArxivAt": "2026-12-16",
+    "status": "preprint",
+    "venue": "arXiv",
+    "doi": "",
+    "acceptedAt": null,
+    "publishedAt": null,
+    "lastCheckedAt": "2026-12-27",
+    "history": [
+      {
+        "kind": "arxiv_first",
+        "date": "2026-12-16",
+        "observedAt": "2026-12-27",
+        "venue": "arXiv",
+        "source": "https://arxiv.org/abs/2612.26939v1",
+        "note": "首版提交，未据此推断会议或期刊状态。"
+      }
+    ],
+    "alerts": []
+  },
+  "note": {
+    "status": "expanded",
+    "updatedAt": "2026-12-27",
+    "verifiedAt": "2026-12-27",
+    "version": "arXiv 2612.26939v1 · 方法与实验",
+    "sections": [
+      {
+        "id": "reading-1",
+        "title": "将动作造成的变化单独建模",
+        "body": "大视频模型可以生成自然的机器人画面，却可能固守训练中常见的运动模式。EtherWM 增加 Motion Tower，读取已生成的历史、动作轨迹与场景记忆，预测下个片段各潜在位置相对前一步的变化。监督在有效位置上计算平滑绝对误差。主干负责生成内容，额外分支把注意力放到应该随动作发生的变化。",
+        "sources": [
+          {
+            "label": "arXiv 2612.26939v1 · S3.SS2",
+            "url": "https://arxiv.org/html/2612.26939v1#S3.SS2"
+          },
+          {
+            "label": "arXiv 2612.26939v1 · S3.SS5",
+            "url": "https://arxiv.org/html/2612.26939v1#S3.SS5"
+          }
+        ]
+      },
+      {
+        "id": "reading-2",
+        "title": "如何让预测真正改变画面",
+        "body": "先比较视频模型将要生成的变化与运动分支给出的变化。一个中间时刻同时是前一段运动的终点和下一段的起点，所以式 7 中对该位置的梯度是相邻两个残差的差。最后位置只接收一项。小型三维卷积网络根据残差、两路变化幅度和当前噪声级别输出有界增益，再按式 8 校正速度。增益能随位置变化，同一张图上不同区域可以有不同修正。",
+        "sources": [
+          {
+            "label": "arXiv 2612.26939v1 · S3.E7",
+            "url": "https://arxiv.org/html/2612.26939v1#S3.E7"
+          },
+          {
+            "label": "arXiv 2612.26939v1 · S3.E8",
+            "url": "https://arxiv.org/html/2612.26939v1#S3.E8"
+          }
+        ]
+      },
+      {
+        "id": "reading-3",
+        "title": "哪些历史能进入下一段",
+        "body": "近期分支从最近 15 个已完成的潜在位置各池化出 4×6 个标记，最多 360 个。长期分支只读密集窗口之前的片段，并保留起始观察，归档上限为 20 个位置。两条预测路径共享记忆，当前片段完成后才写入。训练从动作条件 H3 启动，预热运动分支一千步，再联合训练两万步并逐步增加历史窗口。\n\n| 训练元素 | 设置 |\n|---|---|\n| 视频主干 | 冻结 33B MiniMax-H3 |\n| 输入 | 15 帧每秒，480×640 |\n| 更新范围 | 运动分支、校正门、LoRA 及动作与视角适配 |\n| 密集历史上限 | 1、3、5 个片段分阶段增加 |",
+        "sources": [
+          {
+            "label": "arXiv 2612.26939v1 · S3.SS4",
+            "url": "https://arxiv.org/html/2612.26939v1#S3.SS4"
+          },
+          {
+            "label": "arXiv 2612.26939v1 · S4.SS1",
+            "url": "https://arxiv.org/html/2612.26939v1#S4.SS1"
+          }
+        ]
+      },
+      {
+        "id": "reading-4",
+        "title": "最能区分两个模型的是换轨迹",
+        "body": "固定相机下使用 8,654 对数据。匹配条件让动作来自当前回合，迁移条件把其他回合的动作送进接收场景，以源回合的夹具轨迹为参照。MiniWorld 与 EtherWM 在原始匹配条件下只差 1.19 分，换动作后差 17.37 分。后者更能排除根据场景外观复述惯常运动的解释。\n\n| 模型 | 匹配轨迹 | 迁移轨迹 | 下降 |\n|---|---|---|---|\n| S4.SS3.SSS0.Px3.p2.p2.1.2 EtherWM | 63.51 | 61.02 | 2.49 |\n| S4.SS3.SSS0.Px3.p2.p2.1.3 MiniWorld | 62.32 | 43.65 | 18.67 |\n| S4.SS3.SSS0.Px3.p2.p2.1.4 OSCAR | 59.66 | 17.53 | 42.13 |\n| S4.SS3.SSS0.Px3.p2.p2.1.5 Ctrl-World | 58.73 | 10.02 | 48.71 |\n\n| 同场景画质 | PSNR | SSIM | LPIPS | FVD | 轨迹准确度 |\n|---|---|---|---|---|---|\n| S4.SS4.p2.p1.1.2 Ctrl-World | 20.00 | 0.760 | 0.160 | 160.00 | 58.73 |\n| S4.SS4.p2.p1.1.3 OSCAR | 20.40 | 0.770 | 0.150 | 150.00 | 59.66 |\n| S4.SS4.p2.p1.1.4 MiniWorld | 21.10 | 0.790 | 0.120 | 125.00 | 62.32 |\n| S4.SS4.p2.p1.1.5 EtherWM | 21.98 | 0.802 | 0.096 | 98.04 | 63.51 |",
+        "sources": [
+          {
+            "label": "arXiv 2612.26939v1 · S4.T4",
+            "url": "https://arxiv.org/html/2612.26939v1#S4.T4"
+          },
+          {
+            "label": "arXiv 2612.26939v1 · S4.T3",
+            "url": "https://arxiv.org/html/2612.26939v1#S4.T3"
+          }
+        ]
+      },
+      {
+        "id": "reading-5",
+        "title": "得分同为百分制也有不同含义",
+        "body": "WorldArena 在 RoboTwin 2.0 上的指标经归一化后放大到百分尺度。七项里以动作跟随和光度一致性相对最佳基线的差距最易辨认，深度准确和语义对齐仍落后。动作跟随只有 12.35，不能把这一列看作机器人完成动作的成功率，也不能拿最高的深度分代表策略水平。\n\n| 评测维度 | EtherWM | 最佳对照 |\n|---|---|---|\n| 轨迹准确 | 67.38 | 64.36 (BWM) |\n| 动作跟随 | 12.35 | 5.26 (IRASim) |\n| 指令跟随 | 84.62 | 82.48 (BWM) |\n| 交互质量 | 76.83 | 73.76 (BWM) |\n| 光度一致 | 57.21 | 35.28 (Cosmos) |\n| 深度准确 | 97.19 | 97.56 (BWM) |\n| 语义对齐 | 89.54 | 90.59 (BWM) |",
+        "sources": [
+          {
+            "label": "arXiv 2612.26939v1 · S4.T2",
+            "url": "https://arxiv.org/html/2612.26939v1#S4.T2"
+          },
+          {
+            "label": "arXiv 2612.26939v1 · S4.SS3",
+            "url": "https://arxiv.org/html/2612.26939v1#S4.SS3"
+          }
+        ]
+      },
+      {
+        "id": "reading-6",
+        "title": "哪些机制有独立证据",
+        "body": "配对消融分别固定校正强度、冻结运动分支、移除记忆。后期画质对前两项存在可见差距，但移除记忆后的轨迹准确度并未明确下降，原表差值甚至为负且区间跨零。单独加入较长历史并不保证轨迹更贴近给定动作。下表的样本数和指标随比较项变化，区间应按行解读。\n\n| 比较 | 指标 | 样本数 | 差值 | 95%区间 |\n|---|---|---|---|---|\n| 完整减固定强度 | Late PSNR (dB) | 500 | +0.66 | [0.31, 1.01] |\n| 完整减冻结分支 | Late PSNR (dB) | 500 | +1.26 | [0.87, 1.65] |\n| 完整减无记忆 | TA | 500 | -1.54 | [-3.29, 0.21] |\n| 匹配对照 | Matched TA | 8,654 | +1.19 | [0.35, 2.03] |\n| 迁移对照 | Transfer TA | 8,654 | +17.37 | [16.63, 18.11] |\n| 下降幅度差 | TA drop | 8,654 | +16.18 | [15.34, 17.02] |",
+        "sources": [
+          {
+            "label": "arXiv 2612.26939v1 · S4.T11",
+            "url": "https://arxiv.org/html/2612.26939v1#S4.T11"
+          }
+        ]
+      },
+      {
+        "id": "reading-7",
+        "title": "末端动作正确还可能没有接触",
+        "body": "动作审核看可见夹具开口、朝向等条件，交互审核再看接触是否产生预期效果。两项都通过才计联合通过，有一项失败则记失败，其余保留无法确认状态。50 个片段中 EtherWM 动作通过 43 个，联合通过只有 36 个。用联合条件检查可以避免把逼真的空抓画面算作操作成功。\n\n| 模型 | 动作 | 交互 | 联合通过 | 联合未确认 |\n|---|---|---|---|---|\n| S4.SS8.SSS0.Px4.p2.p1.1.2 MiniWorld | 31/50 (62%) | 25/50 (50%) | 21/50 (42%) | 3/50 (6%) |\n| S4.SS8.SSS0.Px4.p2.p1.1.3 EtherWM | 43/50 (86%) | 39/50 (78%) | 36/50 (72%) | 2/50 (4%) |",
+        "sources": [
+          {
+            "label": "arXiv 2612.26939v1 · S4.T12",
+            "url": "https://arxiv.org/html/2612.26939v1#S4.T12"
+          },
+          {
+            "label": "arXiv 2612.26939v1 · S4.SS8",
+            "url": "https://arxiv.org/html/2612.26939v1#S4.SS8"
+          }
+        ]
+      },
+      {
+        "id": "reading-8",
+        "title": "世界模型怎么进入真机闭环",
+        "body": "同一台 Franka 和同一个 π₀.₅ 先提出候选动作，世界模型预测后果并排序。执行选中轨迹后，下一轮从最新实测画面继续。布料放置与桌面清理各多 25 个百分点，但试验总数不同。要进一步区分收益来自更准确的接触预测还是画面偏好，仍需加入不重排策略、候选覆盖上界以及推理等待成本。\n\n| 模型 | 布料放置 | 桌面清理 |\n|---|---|---|\n| S4.SS9.p3.p1.1.2 MiniWorld | 7/20 (35.0%) | 8/24 (33.3%) |\n| S4.SS9.p3.p1.1.3 EtherWM | 12/20 (60.0%) | 14/24 (58.3%) |",
+        "sources": [
+          {
+            "label": "arXiv 2612.26939v1 · S4.T13",
+            "url": "https://arxiv.org/html/2612.26939v1#S4.T13"
+          },
+          {
+            "label": "arXiv 2612.26939v1 · S4.F14",
+            "url": "https://arxiv.org/html/2612.26939v1#S4.F14"
+          },
+          {
+            "label": "arXiv 2612.26939v1 · S4.SS9",
+            "url": "https://arxiv.org/html/2612.26939v1#S4.SS9"
+          }
+        ]
+      }
+    ],
+    "coverage": {
+      "level": "deep",
+      "scope": "primary-methods-experiments",
+      "source": "https://arxiv.org/html/2612.26939v1"
+    },
+    "tables": [],
+    "figures": [
+      {
+        "title": "图 14 · 同一策略搭配不同预测器",
+        "url": "https://arxiv.org/html/2612.26939v1#S4.F14",
+        "caption": "核对布料是否真正进入抽屉以及桌面物体的位置。"
+      }
+    ],
+    "benchmarkReview": {
+      "status": "not-applicable",
+      "checkedAt": "2026-12-27",
+      "note": "RoboTwin 对应 WorldArena 的视频与交互质量，WorldOracle 也是预测评测。Franka 两项真机不属于当前主榜任务。"
+    }
+  }
+}

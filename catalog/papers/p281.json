@@ -1,0 +1,324 @@
+{
+  "schemaVersion": 2,
+  "paper": {
+    "id": "p281",
+    "name": "DexWLA",
+    "title": "DexWLA: Scaling Embodied Foundation Models for Agentic Dexterous Manipulation",
+    "team": "Sharpa Robotics · SJTU",
+    "venue": "arXiv",
+    "publicationType": "preprint",
+    "publicationStatus": "arXiv v1 预印本",
+    "firstPublished": "2026-12-21",
+    "dateNote": "首次公开日期按 arXiv v1 记录。",
+    "collectionMonth": "2026-12",
+    "versionNote": "核对 arXiv 2612.35449v1 的方法、实验和结果边界。",
+    "topics": [
+      "pretraining",
+      "world",
+      "tactile",
+      "memory"
+    ],
+    "tags": [
+      "灵巧操作",
+      "视触觉",
+      "多级指令"
+    ],
+    "priority": "deep",
+    "contribution": "把手腕、手指和机械臂动作对齐到统一时间窗口，结合视触觉预测、视频记忆与上层规划器处理灵巧接触和任务修正。",
+    "findings": "十项零样本真机合计 65/100。遮住视角后能在箱内识别并抓到目标 97 次，真正取出目标 75 次。",
+    "limitations": "插接任务成功率仍只有约三成，语音响应延迟止于意图判定，拼图恢复使用仿真。",
+    "insight": "分别核对人类视频的预训练和后训练增益，以及直接执行和带规划器的系统成绩。",
+    "readingFocus": "图 10、13 至 18，表 1 至 3 和附录 H",
+    "evidence": "checked",
+    "evidenceNote": "原表数值来自作者报告，未独立复现。",
+    "hasCautionaryResult": true,
+    "sources": [
+      {
+        "label": "arXiv v1",
+        "url": "https://arxiv.org/abs/2612.35449v1"
+      },
+      {
+        "label": "论文原文",
+        "url": "https://arxiv.org/html/2612.35449v1"
+      },
+      {
+        "label": "项目发布说明",
+        "url": "https://dexwla.github.io/"
+      }
+    ],
+    "paperUrl": "https://arxiv.org/abs/2612.35449v1",
+    "arxiv": "2612.35449",
+    "doi": ""
+  },
+  "publication": {
+    "firstArxivAt": "2026-12-21",
+    "firstArxivSource": "https://arxiv.org/abs/2612.35449v1",
+    "latestArxivVersion": "v1",
+    "latestArxivAt": "2026-12-21",
+    "status": "preprint",
+    "venue": "arXiv",
+    "doi": "",
+    "acceptedAt": null,
+    "publishedAt": null,
+    "lastCheckedAt": "2026-12-27",
+    "history": [
+      {
+        "kind": "arxiv_first",
+        "date": "2026-12-21",
+        "observedAt": "2026-12-27",
+        "venue": "arXiv",
+        "source": "https://arxiv.org/abs/2612.35449v1",
+        "note": "首版提交，未据此推断会议或期刊状态。"
+      }
+    ],
+    "alerts": []
+  },
+  "note": {
+    "status": "expanded",
+    "updatedAt": "2026-12-27",
+    "verifiedAt": "2026-12-27",
+    "version": "arXiv 2612.35449v1 · 方法与实验",
+    "sections": [
+      {
+        "id": "reading-1",
+        "title": "为什么要把计划与手部执行分开",
+        "body": "人说把拼图向左移一格，机器人需要决定是哪一块、手指要落在哪条边、什么时候应该减速。首个问题需要结合目标和布局推理，后两项要跟随接触和局部位移反复调整。DexWLA 把上层语义计划与下层高频执行分开。上层可给自然语言子任务，还可以在画面指定起点与目标位置。下层依据最新反馈调整动作。讨论性能时应先分清测的是执行策略还是两层协同的整套系统。",
+        "sources": [
+          {
+            "label": "arXiv 2612.35449v1 · S1",
+            "url": "https://arxiv.org/html/2612.35449v1#S1"
+          },
+          {
+            "label": "arXiv 2612.35449v1 · S4",
+            "url": "https://arxiv.org/html/2612.35449v1#S4"
+          }
+        ]
+      },
+      {
+        "id": "reading-2",
+        "title": "三万多小时原始视频最终用了多少",
+        "body": "原始人类第一视角视频约三万两千小时，另有跨本体机器人轨迹和自有双臂平台的视触觉示范。预训练章节单独列出了过滤后真正进入训练的数据，第一视角 24,494 小时，跨本体轨迹 2,362 小时，Sharpa W01 示范 1,831 小时，总计 28,687 小时。三万两千小时还用于标识规模研究中的最大档位。不能将原始采集量、可用时长和训练时每种来源的采样份额等同。",
+        "sources": [
+          {
+            "label": "arXiv 2612.35449v1 · S2.SS1",
+            "url": "https://arxiv.org/html/2612.35449v1#S2.SS1"
+          },
+          {
+            "label": "arXiv 2612.35449v1 · S3.SS2",
+            "url": "https://arxiv.org/html/2612.35449v1#S3.SS2"
+          }
+        ]
+      },
+      {
+        "id": "reading-3",
+        "title": "从人手到灵巧手需要保留的量",
+        "body": "作者从人类视频重建双手姿态并稳定相机，然后把手指运动映射到 22 自由度的 W01 手。每个锚点观测对应未来 64 个 60 Hz 控制步，手腕运动写成相对锚点的位姿变化，并尽量用锚点的头部相机系表达。不同机器人没有的手指、夹爪或机械臂自由度通过掩码区分。缺少标签的维度不会被当作希望保持静止的示范，这是混合不同本体数据时容易忽略的区别。",
+        "sources": [
+          {
+            "label": "arXiv 2612.35449v1 · S2.SS2",
+            "url": "https://arxiv.org/html/2612.35449v1#S2.SS2"
+          },
+          {
+            "label": "arXiv 2612.35449v1 · S2.F4",
+            "url": "https://arxiv.org/html/2612.35449v1#S2.F4"
+          }
+        ]
+      },
+      {
+        "id": "reading-4",
+        "title": "左右镜像如何避免产生矛盾标签",
+        "body": "举例说，原图中左手扶着碗，右手擦拭。只把头部画面左右翻转，策略会看到职责调换，动作标签却仍要求原来的手擦拭。作者在翻转头部画面时同步交换和翻转腕部画面、交换手别、有效性和逐手动作标签。训练采样还先决定人类视频与机器人数据的比例，再根据片段质量和示范多样性选择窗口。每一条操作轨迹对模型的影响因此也取决于跟踪可靠度与所在组别。",
+        "sources": [
+          {
+            "label": "arXiv 2612.35449v1 · S2.SS3",
+            "url": "https://arxiv.org/html/2612.35449v1#S2.SS3"
+          },
+          {
+            "label": "arXiv 2612.35449v1 · S3.SS2",
+            "url": "https://arxiv.org/html/2612.35449v1#S3.SS2"
+          }
+        ]
+      },
+      {
+        "id": "reading-5",
+        "title": "预测任务怎样接近接触过程",
+        "body": "从整项指令到粗细两级子任务，再到每只手的原子动作，模型需要判断当前该接近、抓住还是放开。短期视觉变化还用潜动作表示学习，以原子动作文字的语义相似度帮助建立人手和机器手之间的联系。后续在自有机器人上引入触觉、三维预测、视觉提示和流式记忆。视觉负责定位未接触的物体，触觉补充遮挡下手指是否碰到、是否压紧，这两类证据的可见时刻不同。",
+        "sources": [
+          {
+            "label": "arXiv 2612.35449v1 · S3.SS2",
+            "url": "https://arxiv.org/html/2612.35449v1#S3.SS2"
+          },
+          {
+            "label": "arXiv 2612.35449v1 · S3.SS3",
+            "url": "https://arxiv.org/html/2612.35449v1#S3.SS3"
+          }
+        ]
+      },
+      {
+        "id": "reading-6",
+        "title": "大规模视频训练最直观的收益",
+        "body": "第一视角视频从四千小时增加到八千和一万六千小时，验证动作误差达到最佳的时间分别约为六万、九万和十三万步，三万两千小时模型到二十万步仍在改善。研究者将各个检查点用同类下游设置微调，24 项 RoboCasa-GR1 桌面控制从不加人类视频的 58.2% 提高到最大档的 70.2%。这里使用专门的数据规模实验，表 1 的完整模型还采用其他数据和训练阶段。",
+        "sources": [
+          {
+            "label": "arXiv 2612.35449v1 · S5.F10",
+            "url": "https://arxiv.org/html/2612.35449v1#S5.F10"
+          },
+          {
+            "label": "arXiv 2612.35449v1 · S5.SS2",
+            "url": "https://arxiv.org/html/2612.35449v1#S5.SS2"
+          }
+        ]
+      },
+      {
+        "id": "reading-7",
+        "title": "仿真和真机的强项分别是什么",
+        "body": "视觉条件下 Bench2Dex 成功率为 68.1%，进展分为 77.3。RoboCasa-GR1 和 DexJoCo 的表列成功率分别为 85.1% 与 83.9%。转到真机零样本操作，每项仅测十次，指定左右手抓取和抓网球都完成十次，抽纸巾只完成一次，把物体放入抽屉只完成两次。十项合计 65 次成功，掩盖了简单抓取和需要连续接触、精确放置任务之间的巨大差异。",
+        "sources": [
+          {
+            "label": "arXiv 2612.35449v1 · S5.T1",
+            "url": "https://arxiv.org/html/2612.35449v1#S5.T1"
+          },
+          {
+            "label": "arXiv 2612.35449v1 · S5.T2",
+            "url": "https://arxiv.org/html/2612.35449v1#S5.T2"
+          }
+        ]
+      },
+      {
+        "id": "reading-8",
+        "title": "记忆、接触和精细对位的差距",
+        "body": "积木重排需要区分当前画面相近、原始布局却不同的情况，两种位置设置分别成功十次和九次，合计 95%。换成重新接入 USB 和 Type-C 接头，分别只有 35% 与 30%，两项均值为 32.5%。另外，连续整理五件工具时，转移正确 27/50，最终放对位置只有 18/50。若要定位下一个瓶颈，应分别检查阶段识别、拿起与保持、最后对位三个步骤。",
+        "sources": [
+          {
+            "label": "arXiv 2612.35449v1 · S5.F13",
+            "url": "https://arxiv.org/html/2612.35449v1#S5.F13"
+          },
+          {
+            "label": "arXiv 2612.35449v1 · S5.F14",
+            "url": "https://arxiv.org/html/2612.35449v1#S5.F14"
+          }
+        ]
+      },
+      {
+        "id": "reading-9",
+        "title": "黑箱摸取的三个不同数字",
+        "body": "遮住头部和两路腕部相机后，外部反馈只剩指尖触觉，机械臂和手的本体状态仍在使用。机器人在箱内抓到物体后，另一个小分类器根据编码特征判断类别，用语言提示让策略保持目标或放回继续搜索。分类器的验证准确率为 91.5%。真机测试首次抓住并正确辨认目标有 97 次，最终完全取出只有 75 次。这几项的样本和终点不同，不能把分类器精度视为整套操作的成功率。",
+        "sources": [
+          {
+            "label": "arXiv 2612.35449v1 · S5.SS4.SSS4",
+            "url": "https://arxiv.org/html/2612.35449v1#S5.SS4.SSS4"
+          },
+          {
+            "label": "arXiv 2612.35449v1 · A5.SS4",
+            "url": "https://arxiv.org/html/2612.35449v1#A5.SS4"
+          }
+        ]
+      },
+      {
+        "id": "reading-10",
+        "title": "后训练还能从人类视频获益吗",
+        "body": "擦碗实验固定五十条遥操作示范，再改变第一视角素材比例。从只用遥操作到两种数据一比十，已见物体成功率从 75% 升到 90%，未见物体从 55% 升到 80%。比例一比一时，已见物体只有 70%，未见物体却已经达到 65%。因此，看到最终两档都有提升，也应保留少量数据阶段在两类物体上方向不同的细节。",
+        "sources": [
+          {
+            "label": "arXiv 2612.35449v1 · S5.T3",
+            "url": "https://arxiv.org/html/2612.35449v1#S5.T3"
+          },
+          {
+            "label": "arXiv 2612.35449v1 · S5.SS4.SSS5",
+            "url": "https://arxiv.org/html/2612.35449v1#S5.SS4.SSS5"
+          }
+        ]
+      },
+      {
+        "id": "reading-11",
+        "title": "用户打断机器人后多久能改变动作",
+        "body": "作者把 64 条普通话语句合成并回放 448 次，从语音结束计时到上层程序作出意图决定，平均 146.6 毫秒，中位数 140.1 毫秒，暂停或停止指令确认平均 160.1 毫秒。这个时间终点尚未包含机器人执行完制动。要分析人员靠近时的实际反应，需要分别计量传感、识别、命令排队、控制生效和机械减速。",
+        "sources": [
+          {
+            "label": "arXiv 2612.35449v1 · S5.F16",
+            "url": "https://arxiv.org/html/2612.35449v1#S5.F16"
+          },
+          {
+            "label": "arXiv 2612.35449v1 · S5.SS5",
+            "url": "https://arxiv.org/html/2612.35449v1#S5.SS5"
+          }
+        ]
+      },
+      {
+        "id": "reading-12",
+        "title": "拼图实验里谁在恢复",
+        "body": "在仿真九宫格上，42 种布局分别测试三个扰动距离，共 126 组配对。移动第二块后，额外推偏一枚棋子，评价器依据前后画面判断继续、纠正、重排计划或等待。整套系统成功 116 次，对照为 70 次，对应 92.1% 与 55.6%。把最终位置容差从三毫米收紧至两毫米后仍分别成功 114 和 68 次。收益同时包含上层察觉偏移、构造视觉提示和下层执行修正的能力。",
+        "sources": [
+          {
+            "label": "arXiv 2612.35449v1 · S5.F18",
+            "url": "https://arxiv.org/html/2612.35449v1#S5.F18"
+          },
+          {
+            "label": "arXiv 2612.35449v1 · A8",
+            "url": "https://arxiv.org/html/2612.35449v1#A8"
+          }
+        ]
+      },
+      {
+        "id": "reading-13",
+        "title": "成功率之外的配对证据",
+        "body": "有些布局对两种方法都很容易，只比较平均值会掩盖究竟修复了哪些困难情形。对照失败的 56 个组合中，带评价器的方案解决了 48 个。若要求同一布局的三种扰动幅度全部成功，完整方案为 36 个布局，对照只有八个。这个统计直接检验同一种布局能否连续适应不同扰动，适合与总成功率一起阅读。",
+        "sources": [
+          {
+            "label": "arXiv 2612.35449v1 · A8",
+            "url": "https://arxiv.org/html/2612.35449v1#A8"
+          },
+          {
+            "label": "arXiv 2612.35449v1 · S5.F18",
+            "url": "https://arxiv.org/html/2612.35449v1#S5.F18"
+          }
+        ]
+      }
+    ],
+    "coverage": {
+      "level": "deep",
+      "scope": "primary-methods-experiments",
+      "source": "https://arxiv.org/html/2612.35449v1"
+    },
+    "tables": [
+      {
+        "title": "擦碗任务，固定五十条遥操作轨迹",
+        "columns": [
+          "遥操作与第一视角",
+          "已见 %",
+          "未见 %"
+        ],
+        "rows": [
+          [
+            "1 比 0",
+            "75",
+            "55"
+          ],
+          [
+            "1 比 1",
+            "70",
+            "65"
+          ],
+          [
+            "1 比 4",
+            "85",
+            "70"
+          ],
+          [
+            "1 比 10",
+            "90",
+            "80"
+          ]
+        ],
+        "locator": "Table 3",
+        "caption": "保持遥操作示范不变，额外加入不同比例的第一视角数据，比较相同任务下的物体迁移。"
+      }
+    ],
+    "figures": [],
+    "benchmarkReview": {
+      "status": "not-applicable",
+      "checkedAt": "2026-12-27",
+      "note": "Bench2Dex、DexJoCo 和 GR1 厨房的本体、评测集合各异。独立缩放曲线也不作为 Panda 24 项主结果。真机和拼图按各自条件解释。"
+    }
+  }
+}

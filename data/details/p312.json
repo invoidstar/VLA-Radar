@@ -1,0 +1,347 @@
+{
+  "schemaVersion": 2,
+  "paper": {
+    "id": "p312",
+    "name": "RAS-WAM",
+    "title": "Fast Inference, Better Generalization: Region-Aware Supervision for World Action Models",
+    "team": "Xiaoyang Liu, Xi Ye, Mengfei Xia et al.",
+    "venue": "arXiv",
+    "publicationType": "preprint",
+    "publicationStatus": "arXiv v1 预印本",
+    "firstPublished": "2026-12-11",
+    "dateNote": "首次公开日期按 arXiv v1 记录。",
+    "collectionMonth": "2026-12",
+    "versionNote": "核对 arXiv 2612.18449v1 的方法、实验和结果边界。",
+    "topics": [
+      "world",
+      "spatial",
+      "efficiency"
+    ],
+    "tags": [
+      "区域监督",
+      "训练损失",
+      "分布偏移"
+    ],
+    "priority": "deep",
+    "contribution": "只改未来视频速度误差的区域权重，分别归一化机械臂、目标物等任务区域与其余背景的误差。",
+    "findings": "保持每块 3.74 TFLOPs，LIBERO-Plus 回合合并成功率从 50.25% 提至 58.67%，标准 LIBERO 提升 0.90 个百分点。",
+    "limitations": "只监督任务区域可进一步提高扰动总分，但长任务和五项双臂平均下降，视频生成质量也明显退化。",
+    "insight": "比较区域归一化、全体回合加权和七类宏平均的含义。",
+    "readingFocus": "式 6、表 1 至 3、C.4、D.1",
+    "evidence": "checked",
+    "evidenceNote": "原表数值来自作者报告，未独立复现。",
+    "hasCautionaryResult": true,
+    "sources": [
+      {
+        "label": "arXiv v1",
+        "url": "https://arxiv.org/abs/2612.18449v1"
+      },
+      {
+        "label": "论文原文",
+        "url": "https://arxiv.org/html/2612.18449v1"
+      }
+    ],
+    "paperUrl": "https://arxiv.org/abs/2612.18449v1",
+    "arxiv": "2612.18449",
+    "doi": ""
+  },
+  "publication": {
+    "firstArxivAt": "2026-12-11",
+    "firstArxivSource": "https://arxiv.org/abs/2612.18449v1",
+    "latestArxivVersion": "v1",
+    "latestArxivAt": "2026-12-11",
+    "status": "preprint",
+    "venue": "arXiv",
+    "doi": "",
+    "acceptedAt": null,
+    "publishedAt": null,
+    "lastCheckedAt": "2026-12-27",
+    "history": [
+      {
+        "kind": "arxiv_first",
+        "date": "2026-12-11",
+        "observedAt": "2026-12-27",
+        "venue": "arXiv",
+        "source": "https://arxiv.org/abs/2612.18449v1",
+        "note": "首版提交，未据此推断会议或期刊状态。"
+      }
+    ],
+    "alerts": []
+  },
+  "note": {
+    "status": "expanded",
+    "updatedAt": "2026-12-27",
+    "verifiedAt": "2026-12-27",
+    "version": "arXiv 2612.18449v1 · 方法与实验",
+    "sections": [
+      {
+        "id": "reading-1",
+        "title": "已经跳过视频生成，为何还要管视频损失",
+        "body": "Fast-WAM 训练时同时优化视频与动作，但限制动作分支只能读取当前观测，当前观测也看不到未来词元。部署时能够直接输出动作。未来预测的价值因此取决于训练时它让当前特征保留了什么。若大量像素属于静止的桌布和墙面，逐位置平均误差可能使学习资源流向背景纹理，夹爪与物体之间的相对运动只获得较小权重。",
+        "sources": [
+          {
+            "label": "arXiv 2612.18449v1 · S1",
+            "url": "https://arxiv.org/html/2612.18449v1#S1"
+          },
+          {
+            "label": "arXiv 2612.18449v1 · S3",
+            "url": "https://arxiv.org/html/2612.18449v1#S3"
+          }
+        ]
+      },
+      {
+        "id": "reading-2",
+        "title": "用可控系统检验这个猜想",
+        "body": "作者先构造线性动力学环境，让观测同时混合影响专家控制的状态与无关信号，编码器可用的表示容量受到限制。固定动作目标，逐步改变未来预测中两类目标的权重，就能观察分布变化后是否仍能还原专家动作。这个设置隔离了表征容量竞争，但机器人图像没有天然给定的相关和无关子空间，实际迁移依赖能否找到可信的区域近似。",
+        "sources": [
+          {
+            "label": "arXiv 2612.18449v1 · S3.SS1",
+            "url": "https://arxiv.org/html/2612.18449v1#S3.SS1"
+          },
+          {
+            "label": "arXiv 2612.18449v1 · A1.T2",
+            "url": "https://arxiv.org/html/2612.18449v1#A1.T2"
+          }
+        ]
+      },
+      {
+        "id": "reading-3",
+        "title": "像素怎样变成潜空间权重",
+        "body": "在 LIBERO 示范帧上先用 Grounding DINO 按机器人、夹爪和任务物体提示找框，再用 SAM2 分割，边界不确定处单独标记。RoboTwin 则回放示范，从仿真器中读取实例编号。标签对齐到实际采用的相机布局与采样帧，空间上按覆盖比例汇聚，时间上保留条件帧、其后每四帧一组。这样，一个潜位置可以只部分属于夹爪。",
+        "sources": [
+          {
+            "label": "arXiv 2612.18449v1 · A2.SS2",
+            "url": "https://arxiv.org/html/2612.18449v1#A2.SS2"
+          },
+          {
+            "label": "arXiv 2612.18449v1 · A2.SS3",
+            "url": "https://arxiv.org/html/2612.18449v1#A2.SS3"
+          }
+        ]
+      },
+      {
+        "id": "reading-4",
+        "title": "区域占一成时，权重一半意味着什么",
+        "body": "每个位置的速度误差先跨通道平均。任务区和背景区分别乘上覆盖比例，再各自除以总覆盖量，最后用指定权重混合两个区域的平均损失。若任务区只占有效位置的一成，区域权重取一半时，单位任务位置的影响约为单位背景位置的九倍。原始均匀损失应按实际面积分配份额，权重为零则完全取消任务区域的未来监督。三种设置保留相同的动作损失。",
+        "sources": [
+          {
+            "label": "arXiv 2612.18449v1 · S3.SS2",
+            "url": "https://arxiv.org/html/2612.18449v1#S3.SS2"
+          },
+          {
+            "label": "arXiv 2612.18449v1 · A2.SS3",
+            "url": "https://arxiv.org/html/2612.18449v1#A2.SS3"
+          }
+        ]
+      },
+      {
+        "id": "reading-5",
+        "title": "分布偏移放大了差异",
+        "body": "默认权重 0.75 时，标准 LIBERO 在相同 2,000 回合上从 96.20% 到 97.10%，扰动环境从 50.25% 到 58.67%。后者合并所有成功与完成回合，七类各赋相同权重则是 60.16%。初态变化从 45.03% 到 60.58%，相机变化仍只有 18.07%。局部加权不能保证模型理解从陌生视角看到的同一几何布局。",
+        "sources": [
+          {
+            "label": "arXiv 2612.18449v1 · S4.T1",
+            "url": "https://arxiv.org/html/2612.18449v1#S4.T1"
+          },
+          {
+            "label": "arXiv 2612.18449v1 · A3.SS2",
+            "url": "https://arxiv.org/html/2612.18449v1#A3.SS2"
+          },
+          {
+            "label": "arXiv 2612.18449v1 · A3.T4",
+            "url": "https://arxiv.org/html/2612.18449v1#A3.T4"
+          }
+        ]
+      },
+      {
+        "id": "reading-6",
+        "title": "最好的视频和最好的动作分开出现",
+        "body": "未来画面质量用 400 段示范窗口分相机统计，平均 FVD 在权重 0.25 时为 29.77，权重 0.75 时升至 36.57，同期扰动成功率从 55.69% 提升至 58.67%。完全去掉背景监督，平均 FVD 升到 244.05，主视角尤其明显。尽管总成功率略升至 59.34%，Goal 和 Long 分别低了 1.62 和 2.74 个百分点。",
+        "sources": [
+          {
+            "label": "arXiv 2612.18449v1 · S4.T3",
+            "url": "https://arxiv.org/html/2612.18449v1#S4.T3"
+          },
+          {
+            "label": "arXiv 2612.18449v1 · A4.T1",
+            "url": "https://arxiv.org/html/2612.18449v1#A4.T1"
+          }
+        ]
+      },
+      {
+        "id": "reading-7",
+        "title": "双臂实验检验边界",
+        "body": "五个任务各用 500 条随机化示范训练，每种方法每项测 100 次并更换指令，默认权重的平均成功率从 82.20% 到 86.60%。移动订书机和敲击积木分别提升十和八个百分点，按铃和投瓶保持原值。权重增至 1 时平均又回到 82.20%。参照物和容器边界可能落在自动分割之外，保留部分背景监督具有实际意义。",
+        "sources": [
+          {
+            "label": "arXiv 2612.18449v1 · S4.T2",
+            "url": "https://arxiv.org/html/2612.18449v1#S4.T2"
+          },
+          {
+            "label": "arXiv 2612.18449v1 · A3.SS4",
+            "url": "https://arxiv.org/html/2612.18449v1#A3.SS4"
+          },
+          {
+            "label": "arXiv 2612.18449v1 · A3.T5",
+            "url": "https://arxiv.org/html/2612.18449v1#A3.T5"
+          }
+        ]
+      },
+      {
+        "id": "reading-8",
+        "title": "推理预算与训练成本",
+        "body": "在 RTX 5880 Ada 上，采用单样本、BF16、关闭编译，默认模型十次去噪生成 32 步动作，计时 254.6 毫秒，基础版是 266.9 毫秒。两者理论运算量均为 3.74 TFLOPs，换不同训练权重也会测到延迟波动。因此可复用的结论是推理路径保持不变。分割、示范回放、区域检查与缓存等成本转到离线准备阶段，实际扩充数据时仍要预算。",
+        "sources": [
+          {
+            "label": "arXiv 2612.18449v1 · A2.SS4",
+            "url": "https://arxiv.org/html/2612.18449v1#A2.SS4"
+          },
+          {
+            "label": "arXiv 2612.18449v1 · A3.T6",
+            "url": "https://arxiv.org/html/2612.18449v1#A3.T6"
+          }
+        ]
+      },
+      {
+        "id": "reading-9",
+        "title": "用分子分母复核完整扰动集",
+        "body": "附录把扰动样例按难度展开。默认策略有五组带等级样例，对应成功数 1,240、1,430、1,274、1,010、820，还有 121 个未分级样例成功 111 次。合并六组得到 5,885 次成功、10,030 次评测，比例四舍五入到两位小数为 58.67%。若丢掉没有难度标签的一组，由于这组成功率较高，会低估完整评测结果。",
+        "sources": [
+          {
+            "label": "arXiv 2612.18449v1 · A3.T3",
+            "url": "https://arxiv.org/html/2612.18449v1#A3.T3"
+          },
+          {
+            "label": "arXiv 2612.18449v1 · S4.T1",
+            "url": "https://arxiv.org/html/2612.18449v1#S4.T1"
+          }
+        ]
+      },
+      {
+        "id": "reading-10",
+        "title": "任务区域权重真的改变注意力了吗",
+        "body": "默认方案在 400 个示范窗口里有 345 个把更多视觉注意力分给了任务区，平均份额由 20.91% 升到 22.23%。按任务聚类重抽样，差值的 95% 区间约为 1.056 至 1.561 个百分点。有意思的是，模型分给全部视觉特征的注意力却由 81.62% 减至 75.92%。整体更依赖视觉与在画面里更偏向目标是两个不同的问题。",
+        "sources": [
+          {
+            "label": "arXiv 2612.18449v1 · A6.T1",
+            "url": "https://arxiv.org/html/2612.18449v1#A6.T1"
+          },
+          {
+            "label": "arXiv 2612.18449v1 · A6.T2",
+            "url": "https://arxiv.org/html/2612.18449v1#A6.T2"
+          }
+        ]
+      },
+      {
+        "id": "reading-11",
+        "title": "为什么还要重放同样的带噪动作",
+        "body": "完整推理会用上一步预测的动作作为下一步输入。如果两个检查点的动作已经不同，后面观测到的注意力差异既可能来自模型内部，也可能由输入差异诱发。作者将每一步输入替换为同样的带噪真实动作，默认模型的任务区域注意力份额相对基线仍增加约 1.318 个百分点。这个对照削弱了由采样路线差异导致结果的解释，但尚不能证明注意力本身足以引起成功率上升。",
+        "sources": [
+          {
+            "label": "arXiv 2612.18449v1 · A6.SS1",
+            "url": "https://arxiv.org/html/2612.18449v1#A6.SS1"
+          },
+          {
+            "label": "arXiv 2612.18449v1 · A6.T2",
+            "url": "https://arxiv.org/html/2612.18449v1#A6.T2"
+          }
+        ]
+      },
+      {
+        "id": "reading-12",
+        "title": "换一种世界动作结构还适用吗",
+        "body": "相同区域损失用到联合预测版本时，成功率从 71.57% 升至 71.68%，而依赖预测未来的逆动力学版本从 71.10% 升至 73.21%。两个版本每次调用分别需要 30.67 和 33.43 TFLOPs。与只看当下的路径相比，它们显式使用未来，原本就拥有另一条利用运动信息的渠道。区域监督可以沿用，增益不能直接照搬。",
+        "sources": [
+          {
+            "label": "arXiv 2612.18449v1 · S4.T1",
+            "url": "https://arxiv.org/html/2612.18449v1#S4.T1"
+          },
+          {
+            "label": "arXiv 2612.18449v1 · A3.T6",
+            "url": "https://arxiv.org/html/2612.18449v1#A3.T6"
+          }
+        ]
+      },
+      {
+        "id": "reading-13",
+        "title": "把实验移到真实数据前要补的对照",
+        "body": "仿真器可以为双臂任务提供稳定的实例身份，而实拍视频中工具、反光表面、遮挡和接触边缘更容易导致分割缺失。可对同一批视频统计目标掩码为空、只检出夹爪和只检出容器的比例，抽取含首次接触的连续片段复核。再按掩码覆盖率分层报告闭环结果，能检验方法对标注质量的依赖。",
+        "sources": [
+          {
+            "label": "arXiv 2612.18449v1 · S4.T2",
+            "url": "https://arxiv.org/html/2612.18449v1#S4.T2"
+          },
+          {
+            "label": "arXiv 2612.18449v1 · A2.SS2",
+            "url": "https://arxiv.org/html/2612.18449v1#A2.SS2"
+          }
+        ]
+      },
+      {
+        "id": "reading-14",
+        "title": "对照训练与评测的随机因素",
+        "body": "作者固定训练种子为 42，采用八张卡、每卡十六个样本、AdamW 优化与余弦学习率调度。常规任务也固定各初始状态。这样可以减少环境采样引起的差异，但只有一条训练轨迹时，很难判断 0.90 个百分点的增益换一个初始化后是否依旧成立。",
+        "sources": [
+          {
+            "label": "arXiv 2612.18449v1 · A3.T1",
+            "url": "https://arxiv.org/html/2612.18449v1#A3.T1"
+          },
+          {
+            "label": "arXiv 2612.18449v1 · A3.SS3",
+            "url": "https://arxiv.org/html/2612.18449v1#A3.SS3"
+          }
+        ]
+      }
+    ],
+    "coverage": {
+      "level": "deep",
+      "scope": "primary-methods-experiments",
+      "source": "https://arxiv.org/html/2612.18449v1"
+    },
+    "tables": [
+      {
+        "title": "区域权重如何影响三项指标",
+        "columns": [
+          "前景权重",
+          "Plus %",
+          "双臂五项 %",
+          "FVD"
+        ],
+        "rows": [
+          [
+            "均匀损失",
+            "50.25",
+            "82.2",
+            "31.23"
+          ],
+          [
+            "0.25",
+            "55.69",
+            "84.2",
+            "29.77"
+          ],
+          [
+            "0.75",
+            "58.67",
+            "86.6",
+            "36.57"
+          ],
+          [
+            "1",
+            "59.34",
+            "82.2",
+            "244.05"
+          ]
+        ],
+        "locator": "Table 3",
+        "caption": "成功率越高越好，视频分布距离 FVD 越低越好。双臂列只覆盖五项随机化任务。"
+      }
+    ],
+    "figures": [],
+    "benchmarkReview": {
+      "status": "extracted",
+      "checkedAt": "2026-12-27",
+      "note": "录入论文默认区域权重 0.75 的 LIBERO 和 LIBERO-Plus，后者采用回合合并均值。RoboTwin 只测五项，权重扫描和两种变体均留在笔记。"
+    }
+  }
+}

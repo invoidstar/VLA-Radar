@@ -1,0 +1,291 @@
+{
+  "schemaVersion": 2,
+  "paper": {
+    "id": "p251",
+    "name": "NUDGE",
+    "title": "NUDGE: Efficient Structured Action Correction for Vision-Language-Action Models under Latency",
+    "team": "Youngjin Hong, Tian Xie, Mingen Li et al.",
+    "venue": "arXiv",
+    "publicationType": "preprint",
+    "publicationStatus": "arXiv v1 预印本",
+    "firstPublished": "2026-12-23",
+    "dateNote": "首次公开日期按 arXiv v1 记录。",
+    "collectionMonth": "2026-12",
+    "versionNote": "核对 arXiv 2612.38437v1 的方法、实验和结果边界。",
+    "topics": [
+      "efficiency",
+      "action"
+    ],
+    "tags": [
+      "延迟补偿",
+      "逐步反馈",
+      "动作变换",
+      "异步控制"
+    ],
+    "priority": "deep",
+    "contribution": "在大模型两次推理之间，用当前视觉和本体状态预测有界的动作变换，逐步调整旧动作块中正要发出的那条命令。",
+    "findings": "ALOHA2 实机约一秒延迟下，朴素异步、NUDGE 和 NUDGE+ 各三十次试验，完整成功分别为十六、二十一和二十三次。",
+    "limitations": "训练用不同监督与状态分布，升级版的收益不能全部归因于采样策略。高延迟仿真和真实关节指令的平滑性量纲也不同。",
+    "insight": "过时的动作仍可能指对大方向，适合在执行前按最新反馈小幅调整。动作块之间的连续性则是另一项可以独立优化的目标。",
+    "readingFocus": "对比式 8 和式 9 的标签，再看图 5 中加入 RTC 后，成功率和抖动为何朝不同方向变化。",
+    "evidence": "checked",
+    "evidenceNote": "原表数值来自作者报告，未独立复现。",
+    "hasCautionaryResult": true,
+    "sources": [
+      {
+        "label": "arXiv v1",
+        "url": "https://arxiv.org/abs/2612.38437v1"
+      },
+      {
+        "label": "论文原文",
+        "url": "https://arxiv.org/html/2612.38437v1"
+      }
+    ],
+    "paperUrl": "https://arxiv.org/abs/2612.38437v1",
+    "arxiv": "2612.38437",
+    "doi": ""
+  },
+  "publication": {
+    "firstArxivAt": "2026-12-23",
+    "firstArxivSource": "https://arxiv.org/abs/2612.38437v1",
+    "latestArxivVersion": "v1",
+    "latestArxivAt": "2026-12-23",
+    "status": "preprint",
+    "venue": "arXiv",
+    "doi": "",
+    "acceptedAt": null,
+    "publishedAt": null,
+    "lastCheckedAt": "2026-12-27",
+    "history": [
+      {
+        "kind": "arxiv_first",
+        "date": "2026-12-23",
+        "observedAt": "2026-12-27",
+        "venue": "arXiv",
+        "source": "https://arxiv.org/abs/2612.38437v1",
+        "note": "首版提交，未据此推断会议或期刊状态。"
+      }
+    ],
+    "alerts": []
+  },
+  "note": {
+    "status": "expanded",
+    "updatedAt": "2026-12-27",
+    "verifiedAt": "2026-12-27",
+    "version": "arXiv 2612.38437v1 · 方法与实验",
+    "sections": [
+      {
+        "id": "reading-1",
+        "title": "等模型想完，手已经动了",
+        "body": "大模型在相机拍照时开始预测含有五十步的动作块。预测完成后，控制器可以跳过已经错过的时刻，取出预计此刻应该执行的命令。但刚才那段等待里，手臂可能受到碰撞，目标也可能发生移动。命令在时间索引上对齐，仍然可能在位置上偏离。NUDGE 在最后发送指令前加一个小型纠偏网络，从最新反馈调整即将执行的那一步。大模型继续负责理解任务和生成动作序列，小网络可以在同一块动作被执行期间多次介入，不必等待另一次完整模型推理。",
+        "sources": [
+          {
+            "label": "arXiv 2612.38437v1 · S1",
+            "url": "https://arxiv.org/html/2612.38437v1#S1"
+          },
+          {
+            "label": "arXiv 2612.38437v1 · S3.SS1",
+            "url": "https://arxiv.org/html/2612.38437v1#S3.SS1"
+          }
+        ]
+      },
+      {
+        "id": "reading-2",
+        "title": "只用很小的图像，怎样知道该往哪边修正",
+        "body": "在 LIBERO 上，网络读取八维本体状态、当前准备发出的七维命令、相邻各五个前后差分和最近五次真正执行的动作。视觉部分只有缩小到 16×16 的当前彩色图与它和上一帧的差，另外输入当前处在动作块的什么位置、原推理晚了多少步。这样下一步的方向变化、已经执行的动作和最新画面变化都可以一起判断。它不读取指令或大模型隐藏特征，因此需要基础策略先把任务语义体现到命令里。只靠这组小输入很难自行决定改抓另一个对象。",
+        "sources": [
+          {
+            "label": "arXiv 2612.38437v1 · S3.E5",
+            "url": "https://arxiv.org/html/2612.38437v1#S3.E5"
+          },
+          {
+            "label": "arXiv 2612.38437v1 · S3.SS2",
+            "url": "https://arxiv.org/html/2612.38437v1#S3.SS2"
+          }
+        ]
+      },
+      {
+        "id": "reading-3",
+        "title": "为什么不直接再预测七个动作量",
+        "body": "三个隐藏层、每层宽度 256 的网络输出十五个系数。水平移动先按两个方向分别调整幅度，再做小角度旋转。竖直运动将上升和下降分开，例如靠近台面时可以更保守地下压，却不妨碍抓稳后抬起。姿态分量有各自的增益与偏移，夹爪命令单独加偏置。增益采用指数参数化保持正值，各类可调整幅度有界。末层全零初始化时，所有缩放恰好为一、旋转与偏置为零，接上网络最初等价于原策略。结构限制使输出变化容易追踪到具体动作维度。",
+        "sources": [
+          {
+            "label": "arXiv 2612.38437v1 · S3.E6",
+            "url": "https://arxiv.org/html/2612.38437v1#S3.E6"
+          },
+          {
+            "label": "arXiv 2612.38437v1 · S3.E7",
+            "url": "https://arxiv.org/html/2612.38437v1#S3.E7"
+          }
+        ]
+      },
+      {
+        "id": "reading-4",
+        "title": "第一种监督从原有演示里构造",
+        "body": "从示范第 t 帧运行冻结的大模型，设它晚 d 个控制周期才返回，再选一个块内执行偏移 u。到真正发出动作时，取出的是预测序列中编号 d 加 u 的命令。监督目标则使用示范里这个执行时刻的专家动作。这样在一条已有记录中就能模拟多种延迟。问题在于演示中的机械臂过去一直受专家控制，它所处的位置以及最近几个动作通常比真实延迟策略更加理想。一旦长时间执行已有偏差的命令，测试时反馈就可能离开训练时看过的分布。",
+        "sources": [
+          {
+            "label": "arXiv 2612.38437v1 · S3.E8",
+            "url": "https://arxiv.org/html/2612.38437v1#S3.E8"
+          },
+          {
+            "label": "arXiv 2612.38437v1 · S3.SS4",
+            "url": "https://arxiv.org/html/2612.38437v1#S3.SS4"
+          }
+        ]
+      },
+      {
+        "id": "reading-5",
+        "title": "第二种监督先让旧命令真的执行",
+        "body": "NUDGE+ 用固定的未纠偏策略产生延迟轨迹，保留过时命令、真实到达的状态和实际动作历史。随后离线用最新观测重新查询同一个 VLA，把新动作块的第一步作为修正目标。这种标注告诉小网络在偏离专家轨迹以后，基础策略此刻会选什么。连续多步偏离参考路径过远时才截断，避免单次异常就丢掉样本。升级版使用四、八、十二、十六步延迟采集，零延迟不属于它的训练设置。两种版本还改变了标签、权重和训练预算，无法只从总分判断哪一项变化最重要。",
+        "sources": [
+          {
+            "label": "arXiv 2612.38437v1 · S3.E9",
+            "url": "https://arxiv.org/html/2612.38437v1#S3.E9"
+          },
+          {
+            "label": "arXiv 2612.38437v1 · S3.SS5",
+            "url": "https://arxiv.org/html/2612.38437v1#S3.SS5"
+          },
+          {
+            "label": "arXiv 2612.38437v1 · S3.SS7",
+            "url": "https://arxiv.org/html/2612.38437v1#S3.SS7"
+          }
+        ]
+      },
+      {
+        "id": "reading-6",
+        "title": "在训练范围内，哪种方案表现最好",
+        "body": "π0.5 在四十项 LIBERO 任务上测试零至十六步延迟，20 Hz 的控制周期意味着最长为 0.8 秒。每项每档十个配对回合，表 I 只汇总十二和十六步两档，共八百次。朴素异步为 77.00%，A2C2 为 80.25%，NUDGE 为 80.63%，NUDGE+ 为 82.50%，通过已有动作前缀引导新块的 RTC 达到 84.75%。这组结果并不支持把逐步纠偏看成所有延迟下最优的方法。RTC 在这两个延迟上的指令三阶差分也更低，交接平顺可能同样重要。",
+        "sources": [
+          {
+            "label": "arXiv 2612.38437v1 · S4.SS1",
+            "url": "https://arxiv.org/html/2612.38437v1#S4.SS1"
+          },
+          {
+            "label": "arXiv 2612.38437v1 · S4.T1",
+            "url": "https://arxiv.org/html/2612.38437v1#S4.T1"
+          }
+        ]
+      },
+      {
+        "id": "reading-7",
+        "title": "遇到训练中没见过的一秒延迟",
+        "body": "固定原来在四套件训练的模型，单独在 Spatial 测二十、二十二、二十四步，对应一到一点二秒，共三百个回合。NUDGE+ 为 74.7%，RTC 为 69.7%。多重比较校正后，两者差距没有达到显著水平。先用 RTC 生成更连续的动作块，再逐步加 NUDGE+，观察到 76.7% 成功率，但抖动指标由 0.208 增至 0.229。若改加普通 NUDGE，抖动降至 0.176，成功率则为 67.7%。因此平滑与完成任务需要各自列出。",
+        "sources": [
+          {
+            "label": "arXiv 2612.38437v1 · S4.F5",
+            "url": "https://arxiv.org/html/2612.38437v1#S4.F5"
+          },
+          {
+            "label": "arXiv 2612.38437v1 · S4.SS5",
+            "url": "https://arxiv.org/html/2612.38437v1#S4.SS5"
+          },
+          {
+            "label": "arXiv 2612.38437v1 · S4.SS6",
+            "url": "https://arxiv.org/html/2612.38437v1#S4.SS6"
+          }
+        ]
+      },
+      {
+        "id": "reading-8",
+        "title": "从末端增量移到双臂关节目标",
+        "body": "实体 ALOHA2 上换成 SmolVLA，一条命令有两臂各六个关节位置与夹爪目标。试验用五个香蕉初始位置、三个朝向、各两次重复，共三十次，分别统计是否拿起以及是否完成入盒。自然时延下普通 NUDGE 拿起并完成二十四次，升级版完成二十二次。延迟增至二十五步时，两者为二十一和二十三次，朴素异步为十六次。两种时延下的领先者发生变化，三十次里一个回合就占约 3.3 个百分点，解释两个版本的差异还要检查置信区间与具体失败阶段。",
+        "sources": [
+          {
+            "label": "arXiv 2612.38437v1 · S4.T2",
+            "url": "https://arxiv.org/html/2612.38437v1#S4.T2"
+          },
+          {
+            "label": "arXiv 2612.38437v1 · S4.SS9",
+            "url": "https://arxiv.org/html/2612.38437v1#S4.SS9"
+          }
+        ]
+      },
+      {
+        "id": "reading-9",
+        "title": "小网络更快，整条控制链也会更快吗",
+        "body": "NUDGE 相比 A2C2 的单步修正时间减少约六成。自然时延下，实测控制频率分别为 26.7 和 22.8 Hz。可是从收到观测到开始执行动作块的时间，前者为 313 毫秒，后者为 301 毫秒。动作预测与调度仍占大头。实机抖动使用左臂的物理量，仿真则采用去归一化指令的三阶差分且省略固定时间因子，不能跨平台直接比数值。部署时应当同时记录生成等待、命令发出频率和对应位置误差，判断系统真正受限的环节。",
+        "sources": [
+          {
+            "label": "arXiv 2612.38437v1 · S4.F8",
+            "url": "https://arxiv.org/html/2612.38437v1#S4.F8"
+          },
+          {
+            "label": "arXiv 2612.38437v1 · S4.SS9",
+            "url": "https://arxiv.org/html/2612.38437v1#S4.SS9"
+          },
+          {
+            "label": "arXiv 2612.38437v1 · S4.SS3",
+            "url": "https://arxiv.org/html/2612.38437v1#S4.SS3"
+          }
+        ]
+      },
+      {
+        "id": "reading-10",
+        "title": "固定延迟和偶发延迟应该分开测试",
+        "body": "作者还在 Spatial 中让延迟每次从四、八、十二、十六步之间均匀抽取，或者在四步和十六步之间成段跳变。两种分布各一百个配对回合，升级版观察到的成功率最高，普通版抖动最低。对真实机械臂，这种偶发变化可能出现在共享计算设备切换负载时。图 7 在相同标称位置展示了夹爪已经回撤却没有带起香蕉的失败，提示复现时应单独统计闭合时刻的目标偏移，区分没有抓住与抓住后搬运失败。",
+        "sources": [
+          {
+            "label": "arXiv 2612.38437v1 · S4.SS7",
+            "url": "https://arxiv.org/html/2612.38437v1#S4.SS7"
+          },
+          {
+            "label": "arXiv 2612.38437v1 · S4.F7",
+            "url": "https://arxiv.org/html/2612.38437v1#S4.F7"
+          }
+        ]
+      }
+    ],
+    "coverage": {
+      "level": "deep",
+      "scope": "primary-methods-experiments",
+      "source": "https://arxiv.org/html/2612.38437v1"
+    },
+    "tables": [
+      {
+        "title": "香蕉入盒，完整任务成功率",
+        "columns": [
+          "延迟",
+          "朴素异步",
+          "RTC",
+          "A2C2",
+          "NUDGE",
+          "NUDGE+"
+        ],
+        "rows": [
+          [
+            "自然",
+            "70",
+            "73.3",
+            "66.7",
+            "80",
+            "73.3"
+          ],
+          [
+            "25 步",
+            "53.3",
+            "56.7",
+            "60",
+            "70",
+            "76.7"
+          ]
+        ],
+        "locator": "Table II",
+        "caption": "单位为百分比，每个方法每个条件三十次。"
+      }
+    ],
+    "figures": [
+      {
+        "title": "图 5 · 一秒以上延迟下的取舍",
+        "url": "https://arxiv.org/html/2612.38437v1#S4.F5",
+        "caption": "分别看成功率置信区间和动作三阶差分，组合两种控制机制时两者可能向相反方向移动。"
+      }
+    ],
+    "benchmarkReview": {
+      "status": "not-applicable",
+      "checkedAt": "2026-12-27",
+      "note": "表 I 汇总人为延迟十二步、十六步的 LIBERO 数据，每任务每档十次。其余为 Spatial 外推与实体 ALOHA2，均不属于标准四套件无额外延迟的主结果。"
+    }
+  }
+}

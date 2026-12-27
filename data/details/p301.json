@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 2,
+  "paper": {
+    "id": "p301",
+    "name": "Burn the Backbone, Program the Expert",
+    "title": "Burn the Backbone, Program the Expert: A Hybrid Mask-ROM / SRAM Accelerator Study for Vision-Language-Action Models",
+    "team": "Hongyi Mei",
+    "venue": "Research Square",
+    "publicationType": "preprint",
+    "publicationStatus": "Research Square 预印本",
+    "firstPublished": "2026-12-21",
+    "dateNote": "按预印本首次公开日期记录。",
+    "collectionMonth": "2026-12",
+    "versionNote": "按 DOI 登记的首版预印本核实正文与日期。",
+    "topics": [
+      "efficiency",
+      "action"
+    ],
+    "tags": [
+      "SmolVLA",
+      "低秩适配",
+      "片上存储",
+      "硬件模拟"
+    ],
+    "priority": "selective",
+    "contribution": "先在 SmolVLA 上测量跨机器人适配需要保留的可训练参数，再将冻结权重置于掩膜只读存储，把可变部分放在片上 SRAM。",
+    "findings": "混合适配更新 4.56% 参数，两套 LIBERO 合计成功 96/200，训练完整动作专家为 97/200。芯片的 0.52 瓦来自模拟，量化准确率尚未评测。",
+    "limitations": "单训练种子、仅两组仿真。没有完整模型微调对照，也没有流片或板级加速器实测。作者声明未来可能推动商业化。",
+    "insight": "硬件方案应同时给出哪些层需要可编程、同一精度下策略是否可用、模型估算与实测覆盖到哪一级。",
+    "readingFocus": "含封面的 PDF 第 5 至 11 页，表 1 至 4、图 2 至 6",
+    "evidence": "checked",
+    "evidenceNote": "原表数值来自作者报告，未独立复现。",
+    "hasCautionaryResult": true,
+    "sources": [
+      {
+        "label": "DOI",
+        "url": "https://doi.org/10.21203/rs.3.rs-12194881/v1"
+      },
+      {
+        "label": "Research Square",
+        "url": "https://assets-eu.researchsquare.com/files/rs-12194881/v1_covered_5f3885e7-fd1a-4506-a666-84909a8c87ea.pdf?c=1797866639"
+      }
+    ],
+    "paperUrl": "https://doi.org/10.21203/rs.3.rs-12194881/v1",
+    "arxiv": "",
+    "doi": "10.21203/rs.3.rs-12194881/v1"
+  },
+  "publication": {
+    "firstArxivAt": null,
+    "firstArxivSource": "",
+    "latestArxivVersion": null,
+    "latestArxivAt": null,
+    "status": "preprint",
+    "venue": "Research Square",
+    "doi": "10.21203/rs.3.rs-12194881/v1",
+    "acceptedAt": null,
+    "publishedAt": null,
+    "lastCheckedAt": "2026-12-27",
+    "history": [
+      {
+        "kind": "first_public_correction",
+        "date": "2026-12-21",
+        "source": "https://doi.org/10.21203/rs.3.rs-12194881/v1",
+        "venue": "Research Square",
+        "observedAt": "2026-12-27",
+        "note": "按预印本首次公布日期记录。"
+      }
+    ],
+    "alerts": []
+  },
+  "note": {
+    "status": "expanded",
+    "updatedAt": "2026-12-27",
+    "verifiedAt": "2026-12-27",
+    "version": "Research Square · 2026-12-21 · 方法与实验",
+    "sections": [
+      {
+        "id": "reading-1",
+        "title": "把一次模型适配问题变成存储选择",
+        "body": "作者设想把稳定的视觉、语言和部分动作权重固化在掩膜只读存储中，给不同机械臂留下可重新写入的片上权重。如果所有权重都可修改，存储面积和读写开销会上升。若全部固化，连机器人关节约定、输入输出尺度都难以调整。论文的第一步因此是找出影响控制表现的最小可变部分。",
+        "sources": [
+          {
+            "label": "Research Square · 2026-12-21 · page=2",
+            "url": "https://assets-eu.researchsquare.com/files/rs-12194881/v1_covered_5f3885e7-fd1a-4506-a666-84909a8c87ea.pdf?c=1797866639#page=2"
+          },
+          {
+            "label": "Research Square · 2026-12-21 · page=4",
+            "url": "https://assets-eu.researchsquare.com/files/rs-12194881/v1_covered_5f3885e7-fd1a-4506-a666-84909a8c87ea.pdf?c=1797866639#page=4"
+          }
+        ]
+      },
+      {
+        "id": "reading-2",
+        "title": "先看小预算筛选中的反例",
+        "body": "从约 4.5 亿参数的 SmolVLA 出发，预训练数据主要来自 SO-100，目标是 LIBERO 的 Franka。固定批量 32、种子 1000，在 RTX 4090 上微调。六千步筛选里，只放开最后两层需要约 3.09% 的可编程比例，空间组只成功四次。把更少的参数分散到专家所有线性层反而成功 51 次。原表注明最早 B 和 C 两行的文件丢失，取自现场日志。\n\n| 六千步配置 | 可编程占比 | 空间成功率 | 长程成功率 |\n|---|---|---|---|\n| 只改投影 | 0.36% | 0% | 未测 |\n| C2 全专家低秩32 | 1.56% | 51% | 20% |\n| 末两层 | 3.09% | 4% | 4% |\n| G 组合 | 4.56% | 39% | 25% |\n| C3 全专家低秩128 | 6.25% | 43% | 32% |\n| 末八层 | 11.28% | 32% | 9% |\n| 完整专家 | 22.19% | 38% | 16% |",
+        "sources": [
+          {
+            "label": "Research Square · 2026-12-21 · page=5",
+            "url": "https://assets-eu.researchsquare.com/files/rs-12194881/v1_covered_5f3885e7-fd1a-4506-a666-84909a8c87ea.pdf?c=1797866639#page=5"
+          },
+          {
+            "label": "Research Square · 2026-12-21 · page=6",
+            "url": "https://assets-eu.researchsquare.com/files/rs-12194881/v1_covered_5f3885e7-fd1a-4506-a666-84909a8c87ea.pdf?c=1797866639#page=6"
+          }
+        ]
+      },
+      {
+        "id": "reading-3",
+        "title": "所谓保留 99% 对应哪一个分母",
+        "body": "表 1 仅选三种方案重训到三万步。各套件十项任务，每项十次。G 在前十五层使用秩 64 适配，末层、归一化和机器人投影全部可训练。用两组成功次数相加再相除，96/97 约等于 99%。若按真实试验分母，G 合并成功率只有 48%。对照 E 只训练动作专家与投影，整模型的外部参考在空间任务达到 75%，缺少可匹配的长程成绩。\n\n| 三万步配置 | 可更新参数 | 空间及95%区间 | 长程及95%区间 | 合计成功 |\n|---|---|---|---|---|\n| E | 99880992 | 62%[52,71] | 35%[26,45] | 97/200 |\n| G | 20505632 | 56%[46,65] | 40%[31,50] | 96/200 |\n| C2 | 7027200 | 51%[41,61] | 36%[27,46] | 87/200 |",
+        "sources": [
+          {
+            "label": "Research Square · 2026-12-21 · page=5",
+            "url": "https://assets-eu.researchsquare.com/files/rs-12194881/v1_covered_5f3885e7-fd1a-4506-a666-84909a8c87ea.pdf?c=1797866639#page=5"
+          },
+          {
+            "label": "Research Square · 2026-12-21 · page=10",
+            "url": "https://assets-eu.researchsquare.com/files/rs-12194881/v1_covered_5f3885e7-fd1a-4506-a666-84909a8c87ea.pdf?c=1797866639#page=10"
+          }
+        ]
+      },
+      {
+        "id": "reading-4",
+        "title": "从模型追踪一次推理的负载",
+        "body": "三路 512×512 图像、48 个语言标记、十次去噪、每次预测 50 条动作。原始约 419.8 GMAC，跳过无用层并缓存前缀键值的投影后约为 414.2 GMAC。前缀承担了主要运算量，动作专家每次只处理 50 个动作标记，却要重复执行十次。小矩阵让大型阵列的填充与排空成本变得不可忽略。",
+        "sources": [
+          {
+            "label": "Research Square · 2026-12-21 · page=6",
+            "url": "https://assets-eu.researchsquare.com/files/rs-12194881/v1_covered_5f3885e7-fd1a-4506-a666-84909a8c87ea.pdf?c=1797866639#page=6"
+          }
+        ]
+      },
+      {
+        "id": "reading-5",
+        "title": "能耗下降主要来自减少外部访存",
+        "body": "四组 64×64 的 INT8 阵列按 500 MHz 建模。传统设计每个动作块需移动约 1.17 GB 权重，其中约 52 毫焦归因于外部存储。混合方案把这部分降下来后，激活暂存访问约 47 毫焦，超过乘加运算约 33 毫焦。表 3 的功率按每秒五次计算及漏电估计，代表芯片模型的预算。\n\n| 设计 | 原延迟毫秒 | 校准延迟 | 原能量毫焦 | 校准能量 | 5Hz估计瓦 | 估计面积平方毫米 |\n|---|---|---|---|---|---|---|\n| 外部DRAM | 74.7 | 61.1 | 142 | 140 | 0.79 | 13另加存储 |\n| ROM与SRAM | 74.7 | 53.9 | 89 | 87 | 0.52 | 110 |\n| 固定逻辑加SRAM | 13.6 | 10.1 | 182 | 153 | 8.85 | 8490 |\n| 全固定逻辑 | 11.1 | 8.7 | 162 | 141 | 9.00 | 8660 |",
+        "sources": [
+          {
+            "label": "Research Square · 2026-12-21 · page=7",
+            "url": "https://assets-eu.researchsquare.com/files/rs-12194881/v1_covered_5f3885e7-fd1a-4506-a666-84909a8c87ea.pdf?c=1797866639#page=7"
+          }
+        ]
+      },
+      {
+        "id": "reading-6",
+        "title": "寄存器传输级验证覆盖到哪里",
+        "body": "作者在 Verilator 检查代表性查询投影和前馈升维操作，包含有无低秩路径、不同阵列大小和两份机器人可变参数切换，共 14 个用例与软件参考逐位一致。它说明局部数据流可行。45 纳米工艺库的综合显示，固定系数单元每次运算能耗较低，但每个固化权重都要占用逻辑面积，大规模复制后面积代价很高。\n\n| 综合单元 | 单位运算能耗皮焦 |\n|---|---|\n| 通用 INT8 单元 | 2.36 |\n| 固定权重128×32 | 0.38 |\n| 固定权重64×16 | 0.44 |\n| 随机常数64×16 | 0.48 |\n| 组合切片低秩路径 | 1.49 |",
+        "sources": [
+          {
+            "label": "Research Square · 2026-12-21 · page=8",
+            "url": "https://assets-eu.researchsquare.com/files/rs-12194881/v1_covered_5f3885e7-fd1a-4506-a666-84909a8c87ea.pdf?c=1797866639#page=8"
+          },
+          {
+            "label": "Research Square · 2026-12-21 · page=9",
+            "url": "https://assets-eu.researchsquare.com/files/rs-12194881/v1_covered_5f3885e7-fd1a-4506-a666-84909a8c87ea.pdf?c=1797866639#page=9"
+          }
+        ]
+      },
+      {
+        "id": "reading-7",
+        "title": "为什么不能直接声称比桌面卡省电多少倍",
+        "body": "RTX 4090 的 141.9 毫秒和每块 14.5 焦耳是含空闲功耗的整板实测，使用混合浮点计算。Jetson 的文献值采用两次流匹配与二十步动作。拟议方案的延迟和能量来自整数数据流仿真。精度、动作长度、平台边界和测量方法各不相同，直接相除无法代表同等控制质量下的节能倍数。",
+        "sources": [
+          {
+            "label": "Research Square · 2026-12-21 · page=10",
+            "url": "https://assets-eu.researchsquare.com/files/rs-12194881/v1_covered_5f3885e7-fd1a-4506-a666-84909a8c87ea.pdf?c=1797866639#page=10"
+          },
+          {
+            "label": "Research Square · 2026-12-21 · page=11",
+            "url": "https://assets-eu.researchsquare.com/files/rs-12194881/v1_covered_5f3885e7-fd1a-4506-a666-84909a8c87ea.pdf?c=1797866639#page=11"
+          }
+        ]
+      },
+      {
+        "id": "reading-8",
+        "title": "决定是否固化主干前还需要的证据",
+        "body": "首先在实际 INT8 或 INT4 路径重复闭环评测，再换一台目标机器人，观察 4.56% 的可变容量能否支持新本体。其次把 SRAM、阵列和控制逻辑放入同一实现进行时序与能耗验证。作者说明脚本、仿真器与日志可以索取，当前尚缺独立复现。封面也声明未来可能推进这套硬件概念的商业化。",
+        "sources": [
+          {
+            "label": "Research Square · 2026-12-21 · page=1",
+            "url": "https://assets-eu.researchsquare.com/files/rs-12194881/v1_covered_5f3885e7-fd1a-4506-a666-84909a8c87ea.pdf?c=1797866639#page=1"
+          },
+          {
+            "label": "Research Square · 2026-12-21 · page=11",
+            "url": "https://assets-eu.researchsquare.com/files/rs-12194881/v1_covered_5f3885e7-fd1a-4506-a666-84909a8c87ea.pdf?c=1797866639#page=11"
+          }
+        ]
+      }
+    ],
+    "coverage": {
+      "level": "deep",
+      "scope": "primary-methods-experiments",
+      "source": "https://assets-eu.researchsquare.com/files/rs-12194881/v1_covered_5f3885e7-fd1a-4506-a666-84909a8c87ea.pdf?c=1797866639"
+    },
+    "tables": [],
+    "figures": [],
+    "benchmarkReview": {
+      "status": "not-applicable",
+      "checkedAt": "2026-12-27",
+      "note": "LIBERO 仅空间和长程两个套件，用于适配容量对照。保留比例不等于成功率，芯片测算也不作为机器人榜单结果。"
+    }
+  }
+}

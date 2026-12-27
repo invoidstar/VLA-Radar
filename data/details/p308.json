@@ -1,0 +1,326 @@
+{
+  "schemaVersion": 2,
+  "paper": {
+    "id": "p308",
+    "name": "HWM-0",
+    "title": "HWM-0 Technical Report: Scaling Robot Learning through Unified World Modeling",
+    "team": "Horizon Robotics World Model Team",
+    "venue": "arXiv",
+    "publicationType": "preprint",
+    "publicationStatus": "arXiv v1 预印本",
+    "firstPublished": "2026-12-15",
+    "dateNote": "首次公开日期按 arXiv v1 记录。",
+    "collectionMonth": "2026-12",
+    "versionNote": "核对 arXiv 2612.24933v1 的方法、实验和结果边界。",
+    "topics": [
+      "world",
+      "pretraining",
+      "action"
+    ],
+    "tags": [
+      "跨本体对齐",
+      "数据规模",
+      "分层规划"
+    ],
+    "priority": "deep",
+    "contribution": "将人手和机器人末端的位姿及开合统一到共享任务空间，以理解、视频和动作分支联合学习世界变化。",
+    "findings": "固定机器人数据并扩大人类视频规模时，RoboDojo 中期策略从 5.45% 增到 16.48%。专项后训练搭配内部规划器后五类平均 40.89%。",
+    "limitations": "规模实验按各混合集约一轮训练，计算量也在增长。开放任务、指令泛化和长序列完成率依然存在明显差距。",
+    "insight": "先确定表中策略有无规划器和专项训练，再区分终局成功率和过程分。",
+    "readingFocus": "PDF 第 14 至 16、19 至 20、45 至 50 页",
+    "evidence": "checked",
+    "evidenceNote": "原表数值来自作者报告，未独立复现。",
+    "hasCautionaryResult": true,
+    "sources": [
+      {
+        "label": "arXiv v1",
+        "url": "https://arxiv.org/abs/2612.24933v1"
+      },
+      {
+        "label": "论文原文",
+        "url": "https://arxiv.org/html/2612.24933v1"
+      },
+      {
+        "label": "项目发布说明",
+        "url": "https://github.com/HorizonRobotics/HWM"
+      }
+    ],
+    "paperUrl": "https://arxiv.org/abs/2612.24933v1",
+    "arxiv": "2612.24933",
+    "doi": ""
+  },
+  "publication": {
+    "firstArxivAt": "2026-12-15",
+    "firstArxivSource": "https://arxiv.org/abs/2612.24933v1",
+    "latestArxivVersion": "v1",
+    "latestArxivAt": "2026-12-15",
+    "status": "preprint",
+    "venue": "arXiv",
+    "doi": "",
+    "acceptedAt": null,
+    "publishedAt": null,
+    "lastCheckedAt": "2026-12-27",
+    "history": [
+      {
+        "kind": "arxiv_first",
+        "date": "2026-12-15",
+        "observedAt": "2026-12-27",
+        "venue": "arXiv",
+        "source": "https://arxiv.org/abs/2612.24933v1",
+        "note": "首版提交，未据此推断会议或期刊状态。"
+      }
+    ],
+    "alerts": []
+  },
+  "note": {
+    "status": "expanded",
+    "updatedAt": "2026-12-27",
+    "verifiedAt": "2026-12-27",
+    "version": "arXiv 2612.24933v1 · 方法与实验",
+    "sections": [
+      {
+        "id": "reading-1",
+        "title": "一段人类操作能监督哪些能力",
+        "body": "观看人把衣服挂到衣架上，可以识别当前抓住的是哪一角，观察布料下一刻怎样垂落，也能推断双手的运动方向。机器人的关节结构和人手不同，但这些信息可以分别约束任务理解、视频预测与动作生成。HWM-0 把三种监督组织到一套模型里。阅读这份报告首先要区分两种迁移。模型可以从人类视频学习通用动作与语义，也可以在下游平台学习特定关节接口，后者的训练预算影响最终成功率。",
+        "sources": [
+          {
+            "label": "arXiv 2612.24933v1 · S1",
+            "url": "https://arxiv.org/html/2612.24933v1#S1"
+          },
+          {
+            "label": "arXiv 2612.24933v1 · S3.T1",
+            "url": "https://arxiv.org/html/2612.24933v1#S3.T1"
+          }
+        ]
+      },
+      {
+        "id": "reading-2",
+        "title": "从视频小时数读到训练样本",
+        "body": "作者汇总了 108,155.40 小时交互，其中人类视频 98,904.64 小时，真机 7,029.42 小时，仿真 2,221.34 小时。三类来源的时长差异很大，不能直接用时长代表每个损失项的权重。真机约 57.83 万个片段衍生了约 3,468 万条问答，仿真约 37.19 万个片段又衍生了约 1,545 万条问答。理解任务和动作任务从同一片段获得的信息密度不同，评估数据效率时要分别记录原始片段与衍生监督。",
+        "sources": [
+          {
+            "label": "arXiv 2612.24933v1 · S3.T1",
+            "url": "https://arxiv.org/html/2612.24933v1#S3.T1"
+          },
+          {
+            "label": "arXiv 2612.24933v1 · S3.SS2",
+            "url": "https://arxiv.org/html/2612.24933v1#S3.SS2"
+          }
+        ]
+      },
+      {
+        "id": "reading-3",
+        "title": "统一末端原点如何避免开合混淆",
+        "body": "如果以指尖为坐标原点，手腕不动时一次握拳也会显著改变该点位置。模型很难判断变化来自整只手平移还是手指弯曲。作者把人类原点定在手腕附近，机器人的原点放在末端执行器基部，统一在当前主相机坐标系里描述未来位姿。每侧有三维位置、六维旋转表示和一个开合量，两侧共 20 维。不同平台仍可增加关节目标。图 15 上的坐标轴用于检查对齐，输入图像不包含这些叠加标记。",
+        "sources": [
+          {
+            "label": "arXiv 2612.24933v1 · page=45",
+            "url": "https://arxiv.org/pdf/2612.24933v1#page=45"
+          },
+          {
+            "label": "arXiv 2612.24933v1 · page=46",
+            "url": "https://arxiv.org/pdf/2612.24933v1#page=46"
+          }
+        ]
+      },
+      {
+        "id": "reading-4",
+        "title": "慢视频怎样指导快动作",
+        "body": "模型一次预测 1.6 秒。视频分支在这段时间预测八帧，动作分支要预测四十八步。两者共享物理时长，视频每向前推进一帧，大致对应六个控制步。视频分支整合打包的历史信息，传给动作分支的键和值中去掉了直接的历史词元。这样动作预测可以间接利用过去，同时避免重复读取整段历史。动作分支每第四个块还会只处理动作序列，使高频控制保留独立的时序建模路径。",
+        "sources": [
+          {
+            "label": "arXiv 2612.24933v1 · page=45",
+            "url": "https://arxiv.org/pdf/2612.24933v1#page=45"
+          },
+          {
+            "label": "arXiv 2612.24933v1 · S2.SS3",
+            "url": "https://arxiv.org/html/2612.24933v1#S2.SS3"
+          }
+        ]
+      },
+      {
+        "id": "reading-5",
+        "title": "七十多亿参数包含什么",
+        "body": "附录将理解分支列为 2.213B，视频与动作 Transformer 分别为 4.083B 和 0.952B，三者相加得到模型共享部分 7.248B。另有 0.705B 的视频自编码器，以及平台专属的输入投影和输出头。在 RoboTwin 上，除共享末端表示外还需预测每条机械臂的关节目标。用共享参数比较跨平台容量较方便，估算实际部署显存时还得加回编码器、规划模块、激活和缓存。",
+        "sources": [
+          {
+            "label": "arXiv 2612.24933v1 · page=45",
+            "url": "https://arxiv.org/pdf/2612.24933v1#page=45"
+          },
+          {
+            "label": "arXiv 2612.24933v1 · page=49",
+            "url": "https://arxiv.org/pdf/2612.24933v1#page=49"
+          }
+        ]
+      },
+      {
+        "id": "reading-6",
+        "title": "检验规模效应时固定了什么",
+        "body": "五次实验保持机器人数据集相同，加入约两千、五千、两万、五万和十万小时人类视频，各在自己的混合集训练约一轮，再取最终的指数移动平均权重。对于人手运动，所有规模都用相同的 29,127 个窗口、相同的归一化统计，并对 9,713 项任务等权平均。误差从 0.1173 降到 0.0988。规模增加的同时总训练样本和计算预算也变了，不能把曲线解读为同算力下人类视频相对真机示范的替代率。",
+        "sources": [
+          {
+            "label": "arXiv 2612.24933v1 · page=19",
+            "url": "https://arxiv.org/pdf/2612.24933v1#page=19"
+          },
+          {
+            "label": "arXiv 2612.24933v1 · page=20",
+            "url": "https://arxiv.org/pdf/2612.24933v1#page=20"
+          }
+        ]
+      },
+      {
+        "id": "reading-7",
+        "title": "开环误差能否转成闭环成功",
+        "body": "把中期策略移到陌生家庭和未见平台，三组数据合并的归一化误差从 0.0625 降到 0.0509，五万小时时已经达到 0.0511。域内 RoboDojo 闭环成功率则从 5.45% 增至 16.48%。零样本 InstructMove 在两万小时时达到 54%，五万小时时持平，十万小时为 53%。这三条曲线说明，增加同类视频能继续改善某些域内操作，但新指令组合仍可能受任务覆盖约束。",
+        "sources": [
+          {
+            "label": "arXiv 2612.24933v1 · page=20",
+            "url": "https://arxiv.org/pdf/2612.24933v1#page=20"
+          },
+          {
+            "label": "arXiv 2612.24933v1 · page=19",
+            "url": "https://arxiv.org/pdf/2612.24933v1#page=19"
+          }
+        ]
+      },
+      {
+        "id": "reading-8",
+        "title": "RoboDojo 需要哪一种规划",
+        "body": "HWM-E2E 将任务步骤与视觉观测交给内部规划器，再把当前子目标和语义特征交给世界动作策略。HWM-Agent 则允许外部代理分解任务、检查执行并修订计划。表 2 用前者，在机器人示范上联合后训练五万步。三个种子的五类终局成功率等权平均为 40.89%，过程分 48.20。记忆类别成功率最高，为 66.78%，开放类别只有 24.58%。不能把规模实验中 16.48% 到这里的差距全部归因于规划器，专项训练同样发生了变化。",
+        "sources": [
+          {
+            "label": "arXiv 2612.24933v1 · S3.F4",
+            "url": "https://arxiv.org/html/2612.24933v1#S3.F4"
+          },
+          {
+            "label": "arXiv 2612.24933v1 · page=14",
+            "url": "https://arxiv.org/pdf/2612.24933v1#page=14"
+          },
+          {
+            "label": "arXiv 2612.24933v1 · page=50",
+            "url": "https://arxiv.org/pdf/2612.24933v1#page=50"
+          }
+        ]
+      },
+      {
+        "id": "reading-9",
+        "title": "RoboTwin 只用干净训练示范",
+        "body": "表 6 的两列测试都来自同一套用干净示范后训练的策略，附录列出全局批量 2,048、训练一万步并做颜色扰动。干净测试 93.08%，随机测试 89.62%，平均 91.35%。训练时做颜色增强不等同于加入随机环境的新演示，因此这里按干净数据训练记录。RoboCasa365 的 64.1% 来自 18 个已见原子、16 个已见组合和 16 个未见组合任务，其任务构成也应与传统厨房原子任务区分。",
+        "sources": [
+          {
+            "label": "arXiv 2612.24933v1 · page=15",
+            "url": "https://arxiv.org/pdf/2612.24933v1#page=15"
+          },
+          {
+            "label": "arXiv 2612.24933v1 · page=16",
+            "url": "https://arxiv.org/pdf/2612.24933v1#page=16"
+          },
+          {
+            "label": "arXiv 2612.24933v1 · page=50",
+            "url": "https://arxiv.org/pdf/2612.24933v1#page=50"
+          }
+        ]
+      },
+      {
+        "id": "reading-10",
+        "title": "两种扰动平均值应怎样使用",
+        "body": "LIBERO-Plus 和 PRO 都直接复用第三阶段中期权重。表 8 列出七类结果，按论文原始汇总得到 94.2%，每类赋相同权重则为 94.5%。其中相机扰动只有 88.9%，机器人初态扰动达到 97.2%。若对照方法按回合统计，应核对前一列，若讨论每种变化是否同等容易，应看类别明细。表 7 的 PRO 只给出四类等权平均 66.56%，没有分别披露物体、位置、语义和任务结果，无法据此判断是哪一种变化主导失败。",
+        "sources": [
+          {
+            "label": "arXiv 2612.24933v1 · page=16",
+            "url": "https://arxiv.org/pdf/2612.24933v1#page=16"
+          },
+          {
+            "label": "arXiv 2612.24933v1 · page=50",
+            "url": "https://arxiv.org/pdf/2612.24933v1#page=50"
+          }
+        ]
+      },
+      {
+        "id": "reading-11",
+        "title": "真机目标的最后一步",
+        "body": "在 DROID 真机设置下，作者让不同策略面对相同的十种初始布局，每项任务计时，重试也消耗时间。八项等权平均的里程碑进展分为 75.75，最终成功 28 次，占 80 次试验的 35%。其中物体分类和放置后关闭两项，过程分分别有 72 和 73，却各自十次都没能完整完成。从找到正确物体、靠近、抓稳到把物体放在准确位置，前几步都完成仍可能错过最后的放置目标。对后续研究而言，分开看进展与完成有助于判断该优先补指令分解、接触控制还是失败恢复。",
+        "sources": [
+          {
+            "label": "arXiv 2612.24933v1 · page=26",
+            "url": "https://arxiv.org/pdf/2612.24933v1#page=26"
+          },
+          {
+            "label": "arXiv 2612.24933v1 · page=50",
+            "url": "https://arxiv.org/pdf/2612.24933v1#page=50"
+          },
+          {
+            "label": "arXiv 2612.24933v1 · page=51",
+            "url": "https://arxiv.org/pdf/2612.24933v1#page=51"
+          }
+        ]
+      },
+      {
+        "id": "reading-12",
+        "title": "指令粒度为何会影响对策略的判断",
+        "body": "表 15 专门比较 DROID 仿真里的分步与完整指令。刚性物体给出子任务时进展分为 46.5，只给总目标时降为 32.7。带转轴或关节的物体同样从 36.2 降至 25.9。相比之下，表 14 把生成器接到不同语义模型上，在修改过的指令中测得 60%、70% 和 86% 三档结果。这里的生成器检查点分别训练，因此不同语言条件的差距还包含适配因素。",
+        "sources": [
+          {
+            "label": "arXiv 2612.24933v1 · page=25",
+            "url": "https://arxiv.org/pdf/2612.24933v1#page=25"
+          }
+        ]
+      }
+    ],
+    "coverage": {
+      "level": "deep",
+      "scope": "primary-methods-experiments",
+      "source": "https://arxiv.org/html/2612.24933v1"
+    },
+    "tables": [
+      {
+        "title": "RoboDojo 终局成功率与过程分",
+        "columns": [
+          "能力",
+          "终局 SR %",
+          "过程分"
+        ],
+        "rows": [
+          [
+            "泛化",
+            "34.83",
+            "42.65"
+          ],
+          [
+            "精细",
+            "33.58",
+            "41.29"
+          ],
+          [
+            "长程",
+            "44.67",
+            "60.4"
+          ],
+          [
+            "记忆",
+            "66.78",
+            "67.08"
+          ],
+          [
+            "开放",
+            "24.58",
+            "29.56"
+          ],
+          [
+            "平均",
+            "40.89",
+            "48.2"
+          ]
+        ],
+        "locator": "Table 2",
+        "caption": "专项联合后训练的 HWM-E2E，三种子结果。两列分别观察是否完成以及完成了多少里程碑。"
+      }
+    ],
+    "figures": [],
+    "benchmarkReview": {
+      "status": "extracted",
+      "checkedAt": "2026-12-27",
+      "note": "录入 RoboTwin 干净训练、RoboDojo 五类 SR、Plus 原表汇总与 PRO 四类平均。RoboCasa365 覆盖 50 项，数据规模实验与专项后训练分开。"
+    }
+  }
+}

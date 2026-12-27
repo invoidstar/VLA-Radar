@@ -1,0 +1,245 @@
+{
+  "schemaVersion": 2,
+  "paper": {
+    "id": "p297",
+    "name": "StateVLA",
+    "title": "StateVLA: Persistent 3D State Learning for Geometry-Grounded Vision-Language-Action Models",
+    "team": "Wenhao Li, Changfeng Sun, Yuhao Wei et al.",
+    "venue": "arXiv",
+    "publicationType": "preprint",
+    "publicationStatus": "arXiv v1 预印本",
+    "firstPublished": "2026-12-21",
+    "dateNote": "首次公开日期按 arXiv v1 记录。",
+    "collectionMonth": "2026-12",
+    "versionNote": "核对 arXiv 2612.34336v1 的方法、实验和结果边界。",
+    "topics": [
+      "spatial",
+      "action"
+    ],
+    "tags": [
+      "多视角",
+      "点云",
+      "等变性",
+      "关键帧"
+    ],
+    "priority": "deep",
+    "contribution": "点云在策略推理全程保留带坐标的语义特征，分开处理应随坐标旋转的几何量与应对相机变化保持稳定的任务特征。",
+    "findings": "RLBench 18 项均值 89.3%。在四个真机任务上移动相机，平均成功率从 92.5% 降到 85.0%，BridgeVLA 从 83.8% 降到 61.3%。",
+    "limitations": "几何网络的等变约束以固定点集为条件。遮挡、深度噪声或相机标定漂移都会改变输入点集，真机新视角仍有退化。",
+    "insight": "挑选三维策略时，同时核查深度何时退出计算、位姿在哪个坐标系解码，以及换视角时有多少表面仍可观测。",
+    "readingFocus": "图 2、式 12、表 1、4、6、7、8",
+    "evidence": "checked",
+    "evidenceNote": "原表数值来自作者报告，未独立复现。",
+    "hasCautionaryResult": true,
+    "sources": [
+      {
+        "label": "arXiv v1",
+        "url": "https://arxiv.org/abs/2612.34336v1"
+      },
+      {
+        "label": "论文原文",
+        "url": "https://arxiv.org/html/2612.34336v1"
+      }
+    ],
+    "paperUrl": "https://arxiv.org/abs/2612.34336v1",
+    "arxiv": "2612.34336",
+    "doi": ""
+  },
+  "publication": {
+    "firstArxivAt": "2026-12-21",
+    "firstArxivSource": "https://arxiv.org/abs/2612.34336v1",
+    "latestArxivVersion": "v1",
+    "latestArxivAt": "2026-12-21",
+    "status": "preprint",
+    "venue": "arXiv",
+    "doi": "",
+    "acceptedAt": null,
+    "publishedAt": null,
+    "lastCheckedAt": "2026-12-27",
+    "history": [
+      {
+        "kind": "arxiv_first",
+        "date": "2026-12-21",
+        "observedAt": "2026-12-27",
+        "venue": "arXiv",
+        "source": "https://arxiv.org/abs/2612.34336v1",
+        "note": "首版提交，未据此推断会议或期刊状态。"
+      }
+    ],
+    "alerts": []
+  },
+  "note": {
+    "status": "expanded",
+    "updatedAt": "2026-12-27",
+    "verifiedAt": "2026-12-27",
+    "version": "arXiv 2612.34336v1 · 方法与实验",
+    "sections": [
+      {
+        "id": "reading-1",
+        "title": "三维信息能保留到哪一步",
+        "body": "先想象机械臂准备把杯子套在架子上。相机移动之后，杯把的像素位置和轮廓都变了，但世界坐标中的接触位置应当稳定。常见管线先把点云渲染成若干虚拟视图，随后在图像上选动作，最后才用几何信息恢复位置。中间的语言推理如果已经把杯把和架子混在一起，最后一次反投影很难补救。StateVLA 让视觉特征附着在度量坐标上，选目标和估计姿态时都能查询。这里的持久性指一次推理中的持续可用性，跨时间记忆属于另一个问题。",
+        "sources": [
+          {
+            "label": "arXiv 2612.34336v1 · Sx1.F1",
+            "url": "https://arxiv.org/html/2612.34336v1#Sx1.F1"
+          },
+          {
+            "label": "arXiv 2612.34336v1 · Sx2.F2",
+            "url": "https://arxiv.org/html/2612.34336v1#Sx2.F2"
+          }
+        ]
+      },
+      {
+        "id": "reading-2",
+        "title": "同一表面只占一份空间预算",
+        "body": "图 2 从外参和深度出发，把多视角语义投回公共坐标系。点云很密时，把所有点都送往语言模型的代价很高。表 6 给出两档体素分辨率，细粒度支持点用于接触细节，全局点负责物体之间的相对布局。5、10 和 20 厘米三个邻域覆盖从局部到上下文的尺度。一个重要的实现细节是邻居数还有上限。视角变多时，相邻像素投来的密集点不能无限挤占远处的上下文预算。\n\n| 结构 | 尺度 | 支持点上限 |\n|---|---|---|\n| 细粒度点云 | 0.75 厘米 | 24000 |\n| 全局点云 | 2 厘米 | 4096 |\n| 局部精调 | 半径 15 厘米 | 2048 |",
+        "sources": [
+          {
+            "label": "arXiv 2612.34336v1 · Sx3.SSx1",
+            "url": "https://arxiv.org/html/2612.34336v1#Sx3.SSx1"
+          },
+          {
+            "label": "arXiv 2612.34336v1 · A2.T6",
+            "url": "https://arxiv.org/html/2612.34336v1#A2.T6"
+          }
+        ]
+      },
+      {
+        "id": "reading-3",
+        "title": "把两种坐标变化分开",
+        "body": "只改变相机时，任务语义应当稳定。若把整个场景连同目标动作一起旋转，动作方向却须跟着旋转。策略先从指令与几何中提取任务标记，再由标量和向量组成的空间特征编码方向。式 12 给出一个可直接用于单元测试的条件。给定同一批支持点和刚体变换，平移预测应一起旋转再平移，旋转矩阵左乘新的旋转，开合和碰撞决策不变。真实换机位会让物体背面消失、露出新的边缘，理论条件只覆盖前一种构造出来的几何变换。",
+        "sources": [
+          {
+            "label": "arXiv 2612.34336v1 · Sx3.SSx2",
+            "url": "https://arxiv.org/html/2612.34336v1#Sx3.SSx2"
+          },
+          {
+            "label": "arXiv 2612.34336v1 · Sx3.E12",
+            "url": "https://arxiv.org/html/2612.34336v1#Sx3.E12"
+          }
+        ]
+      },
+      {
+        "id": "reading-4",
+        "title": "从候选位置走到关键帧",
+        "body": "粗定位在每边 16 格的候选网格上进行，格长约 6.25 厘米，适合先选对抽屉或正确的物体。选定中心后，只查询周围 15 厘米内的局部支持点，逐层整合 2 至 6 厘米的几何结构，细化末端姿态。离散朝向每轴有 72 个区间。部署时还带有一条容易漏掉的动作规则，若关键帧会重复当前夹具姿态，改取至少相距 12 厘米的最佳候选。重现实验时应记录触发次数，这条规则可能影响靠近目标后的停滞与回退。",
+        "sources": [
+          {
+            "label": "arXiv 2612.34336v1 · Sx3.SSx3",
+            "url": "https://arxiv.org/html/2612.34336v1#Sx3.SSx3"
+          },
+          {
+            "label": "arXiv 2612.34336v1 · Sx4.SSx1",
+            "url": "https://arxiv.org/html/2612.34336v1#Sx4.SSx1"
+          },
+          {
+            "label": "arXiv 2612.34336v1 · A2.T6",
+            "url": "https://arxiv.org/html/2612.34336v1#A2.T6"
+          }
+        ]
+      },
+      {
+        "id": "reading-5",
+        "title": "哪些能力来自初始化",
+        "body": "训练从 BridgeVLA 的 PaliGemma-3B 和热图头开始。冻结 SigLIP 及共享词嵌入，Gemma 和新模块分别用不同学习率更新。除了关键帧行为克隆，还有相机子集一致性、刚体变换一致性和遮挡几何预测。三个辅助项的系数都取 1。关键帧根据停止、开合变化和轨迹终点抽取，监督本身已经排除了大量移动中的相邻帧。比较连续控制策略时，需单独考虑动作频率与关键帧之间的执行器。",
+        "sources": [
+          {
+            "label": "arXiv 2612.34336v1 · Sx3.SSx4",
+            "url": "https://arxiv.org/html/2612.34336v1#Sx3.SSx4"
+          },
+          {
+            "label": "arXiv 2612.34336v1 · A2",
+            "url": "https://arxiv.org/html/2612.34336v1#A2"
+          },
+          {
+            "label": "arXiv 2612.34336v1 · A3.SSx1",
+            "url": "https://arxiv.org/html/2612.34336v1#A3.SSx1"
+          }
+        ]
+      },
+      {
+        "id": "reading-6",
+        "title": "均值领先仍可能错过插销",
+        "body": "每个任务各 100 条示范，四路相机分别位于前方、左右肩和手腕。表 1 中 StateVLA 的平均排名 1.78，均值比 TVVE 高 2.7 个百分点。挑几项需要精细几何的动作检查会发现差异很大。放入保险箱和叠杯的增益明显，插销却落后 26 个百分点。若目标应用是装配，优先逐帧查看插销对准阶段和失败姿态，更容易判断现有分辨率是否足够。\n\n| 方法 | 插销 | 放杯 | 放保险箱 | 叠杯 | 18 项均值 |\n|---|---|---|---|---|---|\n| TVVE | 98 | 54 | 78 | 64 | 86.6 |\n| StateVLA | 72 | 48 | 100 | 80 | 89.3 |",
+        "sources": [
+          {
+            "label": "arXiv 2612.34336v1 · Sx3.T1",
+            "url": "https://arxiv.org/html/2612.34336v1#Sx3.T1"
+          },
+          {
+            "label": "arXiv 2612.34336v1 · A3.SSx2",
+            "url": "https://arxiv.org/html/2612.34336v1#A3.SSx2"
+          }
+        ]
+      },
+      {
+        "id": "reading-7",
+        "title": "哪个部件改善了哪种迁移",
+        "body": "看表 4 时沿着同一列逐行相减。仅保留未分解的点状态，RLBench 提高 0.8 个百分点。分解对换视角的帮助更清楚，COLO-Cam 从 72.6 增至 74.2。接着加等变场，RLBench 增加 1.2 个百分点，绝对幅度大于换相机列。整套方法的收益与任务构成有关。由于各行沿固定次序逐步加模块，不能推出把等变场直接接到第一行也会得到同样的提升。\n\n| 结构 | RLBench | COLO-Cam | GemBench |\n|---|---|---|---|\n| 仅渲染 | 86.2 | 71.8 | 50.0 |\n| 保留三维状态 | 87.0 | 72.6 | 50.6 |\n| 再分解 | 87.6 | 74.2 | 51.0 |\n| 再加等变场 | 88.8 | 74.6 | 51.9 |\n| 完整模型 | 89.3 | 75.0 | 52.1 |",
+        "sources": [
+          {
+            "label": "arXiv 2612.34336v1 · Sx4.T4",
+            "url": "https://arxiv.org/html/2612.34336v1#Sx4.T4"
+          }
+        ]
+      },
+      {
+        "id": "reading-8",
+        "title": "组合泛化仍有明显断点",
+        "body": "GemBench 分层成功率从 L1 的 92.5% 下降到 L4 的 3.4%，平均 52.1% 掩盖了最后一层的困难。COLOSSEUM 则涉及另一种加权问题。280 个任务与扰动组合里只有 235 个有定义，每个有效组合跑 25 次。先在各扰动内平均，再平均 14 种扰动得到 71.0%。所有扰动一起施加时只有 42.6%。把没有定义的组合按失败填写，或按有效样本总数合并，都会改变原文的估计对象。",
+        "sources": [
+          {
+            "label": "arXiv 2612.34336v1 · Sx3.T2",
+            "url": "https://arxiv.org/html/2612.34336v1#Sx3.T2"
+          },
+          {
+            "label": "arXiv 2612.34336v1 · A3.T7",
+            "url": "https://arxiv.org/html/2612.34336v1#A3.T7"
+          },
+          {
+            "label": "arXiv 2612.34336v1 · A3.SSx3",
+            "url": "https://arxiv.org/html/2612.34336v1#A3.SSx3"
+          }
+        ]
+      },
+      {
+        "id": "reading-9",
+        "title": "真机上怎样检查视角稳定性",
+        "body": "UR5e 使用两台 D435i，每个任务每个视角各 20 次。图 6 对照初始相机和同时平移旋转后的画面，表 8 中抽屉任务下降 15 个百分点，相当于少完成三次。苹果、颜色和杯子三项各下降 5 个百分点。这个量级适合进一步做按遮挡比例分层的实验。若能同时保存输入点云、粗格中心、局部修正和最终接触点，就能区分是新机位改变了目标选择，还是最后几厘米的几何估计受损。\n\n| 策略和视角 | 苹果 | 颜色 | 杯子 | 抽屉 | 平均 |\n|---|---|---|---|---|---|\n| BridgeVLA 初始 | 95 | 85 | 80 | 75 | 83.8 |\n| BridgeVLA 新视角 | 75 | 65 | 55 | 50 | 61.3 |\n| StateVLA 初始 | 100 | 95 | 85 | 90 | 92.5 |\n| StateVLA 新视角 | 95 | 90 | 80 | 75 | 85.0 |",
+        "sources": [
+          {
+            "label": "arXiv 2612.34336v1 · A4.F6",
+            "url": "https://arxiv.org/html/2612.34336v1#A4.F6"
+          },
+          {
+            "label": "arXiv 2612.34336v1 · A4.T8",
+            "url": "https://arxiv.org/html/2612.34336v1#A4.T8"
+          }
+        ]
+      }
+    ],
+    "coverage": {
+      "level": "deep",
+      "scope": "primary-methods-experiments",
+      "source": "https://arxiv.org/html/2612.34336v1"
+    },
+    "tables": [],
+    "figures": [
+      {
+        "title": "图 2 · 指令与几何共享支持点",
+        "url": "https://arxiv.org/html/2612.34336v1#Sx2.F2",
+        "caption": "沿点坐标检查任务条件如何进入粗定位与局部姿态细化。"
+      },
+      {
+        "title": "图 6 · 机位迁移",
+        "url": "https://arxiv.org/html/2612.34336v1#A4.F6",
+        "caption": "先对照可见表面，再看表 8 各任务下降的幅度。"
+      }
+    ],
+    "benchmarkReview": {
+      "status": "extracted",
+      "checkedAt": "2026-12-27",
+      "note": "表 1 完整列出 RLBench 18 项和作者均值。COLOSSEUM、GemBench 与 UR5e 分别保留扰动、组合和换视角的实验口径。"
+    }
+  }
+}

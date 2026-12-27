@@ -1,0 +1,341 @@
+{
+  "schemaVersion": 2,
+  "paper": {
+    "id": "p315",
+    "name": "Live Imitation",
+    "title": "Live Imitation: Robot Learning in Minutes",
+    "team": "Aneesh Muppidi, Lars Ankile, John Hua Yao et al.",
+    "venue": "arXiv",
+    "publicationType": "preprint",
+    "publicationStatus": "arXiv v1 预印本",
+    "firstPublished": "2026-12-10",
+    "dateNote": "首次公开日期按 arXiv v1 记录。",
+    "collectionMonth": "2026-12",
+    "versionNote": "核对 arXiv 2612.16126v1 的方法、实验和结果边界。",
+    "topics": [
+      "action",
+      "efficiency",
+      "evaluation"
+    ],
+    "tags": [
+      "人工接管",
+      "在线模仿",
+      "残差强化学习"
+    ],
+    "priority": "deep",
+    "contribution": "从机器人上电起边收集接管片段边更新扩散策略，按最新策略继续采样，在人工难以细调时切换残差强化学习。",
+    "findings": "在指定双臂任务中，裁纸与倒酒分别在 20 和 22 分钟达到评测 16 次全成。穿针从同一检查点转残差学习达 63%，继续模仿为 13%。",
+    "limitations": "时间结果依赖实时操作者、同机并发训练和双 GPU，任务间并未共享一个通用控制策略。单轮评测仅十六次。",
+    "insight": "区分从上电起的时间、真正在线学习的时间、人类动作样本数及总交互量。",
+    "readingFocus": "图 3、4、6 至 8，表 1、2 和附录表 4",
+    "evidence": "checked",
+    "evidenceNote": "原表数值来自作者报告，未独立复现。",
+    "hasCautionaryResult": true,
+    "sources": [
+      {
+        "label": "arXiv v1",
+        "url": "https://arxiv.org/abs/2612.16126v1"
+      },
+      {
+        "label": "论文原文",
+        "url": "https://arxiv.org/html/2612.16126v1"
+      }
+    ],
+    "paperUrl": "https://arxiv.org/abs/2612.16126v1",
+    "arxiv": "2612.16126",
+    "doi": ""
+  },
+  "publication": {
+    "firstArxivAt": "2026-12-10",
+    "firstArxivSource": "https://arxiv.org/abs/2612.16126v1",
+    "latestArxivVersion": "v1",
+    "latestArxivAt": "2026-12-10",
+    "status": "preprint",
+    "venue": "arXiv",
+    "doi": "",
+    "acceptedAt": null,
+    "publishedAt": null,
+    "lastCheckedAt": "2026-12-27",
+    "history": [
+      {
+        "kind": "arxiv_first",
+        "date": "2026-12-10",
+        "observedAt": "2026-12-27",
+        "venue": "arXiv",
+        "source": "https://arxiv.org/abs/2612.16126v1",
+        "note": "首版提交，未据此推断会议或期刊状态。"
+      }
+    ],
+    "alerts": []
+  },
+  "note": {
+    "status": "expanded",
+    "updatedAt": "2026-12-27",
+    "verifiedAt": "2026-12-27",
+    "version": "arXiv 2612.16126v1 · 方法与实验",
+    "sections": [
+      {
+        "id": "reading-1",
+        "title": "训练一项新技能到底要等多久",
+        "body": "如果只从首次在线更新开始计时，实验室提前准备的示范和离线训练都相当于免费。作者在双臂裁纸上先记录常见流程的时间，三十条示范采集十五分钟，再训练四十五分钟，第一轮交互纠错开始时已经用掉一小时。Live Imitation 关注从上电到可以自主完成任务的总时间，因此允许操作者从随机初始化的策略开始接管，并在收集后续经验的同时更新模型。",
+        "sources": [
+          {
+            "label": "arXiv 2612.16126v1 · S1",
+            "url": "https://arxiv.org/html/2612.16126v1#S1"
+          },
+          {
+            "label": "arXiv 2612.16126v1 · S2.SS1",
+            "url": "https://arxiv.org/html/2612.16126v1#S2.SS1"
+          }
+        ]
+      },
+      {
+        "id": "reading-2",
+        "title": "为什么尽早部署更新很重要",
+        "body": "假设策略总在把纸往切割器下方送时偏向一侧。若先连续采集多轮、等整批完成后再训练，操作者在这段时间里可能反复修正同一种错误。尽快把已学到的修正用于下一轮，机器人更有机会进入之前没到达的状态，暴露新的问题。论文将是否离线预热和多久更新执行端拆开比较，分别观察总时间与相同样本量下的成功率。",
+        "sources": [
+          {
+            "label": "arXiv 2612.16126v1 · S2.SS1",
+            "url": "https://arxiv.org/html/2612.16126v1#S2.SS1"
+          },
+          {
+            "label": "arXiv 2612.16126v1 · S2.SS2",
+            "url": "https://arxiv.org/html/2612.16126v1#S2.SS2"
+          }
+        ]
+      },
+      {
+        "id": "reading-3",
+        "title": "一条接管记录何时变成监督",
+        "body": "执行进程读取相机和关节位置，策略预测一段未来关节目标，只执行前几步再查询。每个控制步都有标记说明动作来自操作者还是策略。操作者在需要时接管，回合结束后标注是否成功，完整轨迹进入回放缓冲。策略每次查询都用训练器当下的权重，所以同一回合内也能看到更新。但新一轮接管片段要到本回合结束才入库，这两个时间刻度需要区分。",
+        "sources": [
+          {
+            "label": "arXiv 2612.16126v1 · S3",
+            "url": "https://arxiv.org/html/2612.16126v1#S3"
+          }
+        ]
+      },
+      {
+        "id": "reading-4",
+        "title": "训练器为什么保留失败数据",
+        "body": "模仿部分使用扩散策略，只学习成功回合里操作者做出的动作。自动执行的动作和失败回合不会直接成为模仿目标。完整记录仍保留在缓冲里，因为后续若转入价值学习，失败轨迹可以说明哪些动作没有带来终局奖励。操作者已有的成功标记也能提供稀疏奖励，无需另外收集分类数据训练奖励模型。模仿与强化学习看到的是同一批记录中的不同信息。",
+        "sources": [
+          {
+            "label": "arXiv 2612.16126v1 · S3",
+            "url": "https://arxiv.org/html/2612.16126v1#S3"
+          },
+          {
+            "label": "arXiv 2612.16126v1 · A1",
+            "url": "https://arxiv.org/html/2612.16126v1#A1"
+          }
+        ]
+      },
+      {
+        "id": "reading-5",
+        "title": "测量推理时延还不够",
+        "body": "研究者在相同的两张加速卡上承担更新和响应查询两类工作，通过定制计算核提升吞吐。中位策略查询耗时为 11.8 毫秒，操作者接管时所用策略权重的中位滞后约 115 毫秒。前者衡量一个请求多快能返回动作，后者反映正在修正的策略是否已经过时。若复现时额外加一台独立服务机，拷贝权重的频率仍有可能使操作者面对迟了数轮的旧策略。",
+        "sources": [
+          {
+            "label": "arXiv 2612.16126v1 · S3",
+            "url": "https://arxiv.org/html/2612.16126v1#S3"
+          },
+          {
+            "label": "arXiv 2612.16126v1 · A2",
+            "url": "https://arxiv.org/html/2612.16126v1#A2"
+          }
+        ]
+      },
+      {
+        "id": "reading-6",
+        "title": "把在线学习和批量学习放到同样步数",
+        "body": "作者按相同交互量对比收完一批才部署与持续部署。在裁纸和倒酒两项，持续更新最后均达到 100%，批量更新分别为 69% 与 75%。另有离线模仿实验区分仅计算操作者动作，以及把机器人自主动作也计入的总样本量。完整的成本比较应把人类参与多少、机器人运动多少、等待训练多久分别列出，三者不一定一起改变。",
+        "sources": [
+          {
+            "label": "arXiv 2612.16126v1 · S2.F4",
+            "url": "https://arxiv.org/html/2612.16126v1#S2.F4"
+          },
+          {
+            "label": "arXiv 2612.16126v1 · S2.SS2",
+            "url": "https://arxiv.org/html/2612.16126v1#S2.SS2"
+          }
+        ]
+      },
+      {
+        "id": "reading-7",
+        "title": "两种计时起点如何改变结论",
+        "body": "裁纸直接在线模仿为二十分钟，倒酒二十二分钟。先准备示范和行为克隆的在线 HG-DAgger 从上电起分别用八十和九十二分钟，末次评测成功率为 88% 和 75%。拍照任务中，普通在线模仿五十分钟为 63%，加入候选选择达到 69%，对照经过 143 分钟为 50%。若扣除所有离线阶段，只匹配在线预算，论文比较的是每项任务表现最好的变体，不能把这些优势全部记给纯模仿。",
+        "sources": [
+          {
+            "label": "arXiv 2612.16126v1 · S4.T1",
+            "url": "https://arxiv.org/html/2612.16126v1#S4.T1"
+          },
+          {
+            "label": "arXiv 2612.16126v1 · S4.F6",
+            "url": "https://arxiv.org/html/2612.16126v1#S4.F6"
+          },
+          {
+            "label": "arXiv 2612.16126v1 · A3.T4",
+            "url": "https://arxiv.org/html/2612.16126v1#A3.T4"
+          }
+        ]
+      },
+      {
+        "id": "reading-8",
+        "title": "步数榜和时间榜会给出不同排序",
+        "body": "表 2 的步数包括操作者接管期动作。裁纸首次达到 75% 时，直接在线模仿需要约 2,800 步，在线 HG-DAgger 约 3,100 步。倒酒达到一半成功率，后者用约 7,300 步，前者约 8,000 步。若要求达到 75%，后者需要约 9,500 步，前者仍约 8,000 步。同一任务改一下阈值，名次也可能改变，这正是报告整条学习曲线的价值。",
+        "sources": [
+          {
+            "label": "arXiv 2612.16126v1 · S4.T2",
+            "url": "https://arxiv.org/html/2612.16126v1#S4.T2"
+          },
+          {
+            "label": "arXiv 2612.16126v1 · S4.SS2",
+            "url": "https://arxiv.org/html/2612.16126v1#S4.SS2"
+          }
+        ]
+      },
+      {
+        "id": "reading-9",
+        "title": "什么时候改用强化学习",
+        "body": "如果动作偏差容易观察，操作者能清楚演示怎样把纸放正，直接模仿就能快速推进。若穿针时只差很细微的末端角度，操作者可能反复接管也做不出一致修正。作者比较两条路径。IDQL 用价值估计在已有动作候选中选择。残差策略冻结当前模仿模型，在每个控制步按关节设置允许的修正幅度，学习如何微调基础动作。后者可以探索候选集合外的局部改动。",
+        "sources": [
+          {
+            "label": "arXiv 2612.16126v1 · S3",
+            "url": "https://arxiv.org/html/2612.16126v1#S3"
+          },
+          {
+            "label": "arXiv 2612.16126v1 · S4.SS5",
+            "url": "https://arxiv.org/html/2612.16126v1#S4.SS5"
+          }
+        ]
+      },
+      {
+        "id": "reading-10",
+        "title": "控制起点的穿针对照",
+        "body": "穿针训练半小时后成功率约 6%，研究者用同一个检查点开始后面的三十分钟。继续模仿达到 13%，IDQL 选择达到 19%，残差学习达到 63%。如果同时更新基础模仿策略与残差，成功率也只有 19%。冻结基础模型可释放算力给价值函数和残差策略，也让基础动作稳定下来。由于两项同时发生，尚不能单凭差值确定哪一种作用更大。",
+        "sources": [
+          {
+            "label": "arXiv 2612.16126v1 · S4.SS5",
+            "url": "https://arxiv.org/html/2612.16126v1#S4.SS5"
+          },
+          {
+            "label": "arXiv 2612.16126v1 · S4.F8",
+            "url": "https://arxiv.org/html/2612.16126v1#S4.F8"
+          }
+        ]
+      },
+      {
+        "id": "reading-11",
+        "title": "是否还值得另录五十条示范",
+        "body": "切换到强化学习后可以复用从上电开始的接管、自主尝试和成功标签。作者另外准备五十条离线示范，用独立缓冲以一比一比例混入在线经验，最终穿针成功率为 50%，低于只复用在线经验时的 63%。两组都继续接触真实环境。这种差异可能包含旧示范占用训练批量的影响，不能外推成所有额外示范都没有价值，尤其是早期策略根本得不到任何成功回合时。",
+        "sources": [
+          {
+            "label": "arXiv 2612.16126v1 · S4.SS5",
+            "url": "https://arxiv.org/html/2612.16126v1#S4.SS5"
+          },
+          {
+            "label": "arXiv 2612.16126v1 · S4.SS4",
+            "url": "https://arxiv.org/html/2612.16126v1#S4.SS4"
+          }
+        ]
+      },
+      {
+        "id": "reading-12",
+        "title": "如何把分钟数用于自己的实验设计",
+        "body": "同一任务不同方法使用相同机器人、两张加速卡和在线时间上限，每次评测十六轮，一次成败就改变 6.25 个百分点。文中多项任务用于展示学习过程，四项有详细方法对照。换新平台时应重新记录复位用时、操作者可介入的频率、成功回合何时首次出现和策略权重延迟。只有这些条件相近，才能判断缩短训练等待还是改善人工反馈更值得优先投入。",
+        "sources": [
+          {
+            "label": "arXiv 2612.16126v1 · S4.SS1",
+            "url": "https://arxiv.org/html/2612.16126v1#S4.SS1"
+          },
+          {
+            "label": "arXiv 2612.16126v1 · S4.SS2",
+            "url": "https://arxiv.org/html/2612.16126v1#S4.SS2"
+          },
+          {
+            "label": "arXiv 2612.16126v1 · S6",
+            "url": "https://arxiv.org/html/2612.16126v1#S6"
+          }
+        ]
+      },
+      {
+        "id": "reading-13",
+        "title": "如何解释终点的百分比",
+        "body": "附录列出同一在线预算结束时的成功率，表 2 则记录第一次越过门槛的样本数。一个方法可能短暂达到标准，此后又因新一轮更新而掉下来。如果目标是部署稳定可复用的技能，还需在训练结束后固定权重，换一批独立初态连续复测，并把触发人工接管的回合单独列出。单次最高点与连续稳定表现对应不同的工程决策。",
+        "sources": [
+          {
+            "label": "arXiv 2612.16126v1 · A3.T4",
+            "url": "https://arxiv.org/html/2612.16126v1#A3.T4"
+          },
+          {
+            "label": "arXiv 2612.16126v1 · S4.T2",
+            "url": "https://arxiv.org/html/2612.16126v1#S4.T2"
+          }
+        ]
+      },
+      {
+        "id": "reading-14",
+        "title": "从零开始的前提",
+        "body": "初始权重尚未学会执行时，人工实际承担了示范生成与纠错两个角色。如果人员无法及时接管，或者一次完整示范极难成功，训练缓冲早期可能根本没有能用于模仿的样本。估计另一项任务的启动成本时，应把获得首个可训练成功片段所需时间也单独记下。",
+        "sources": [
+          {
+            "label": "arXiv 2612.16126v1 · S2.SS1",
+            "url": "https://arxiv.org/html/2612.16126v1#S2.SS1"
+          },
+          {
+            "label": "arXiv 2612.16126v1 · S3",
+            "url": "https://arxiv.org/html/2612.16126v1#S3"
+          }
+        ]
+      }
+    ],
+    "coverage": {
+      "level": "deep",
+      "scope": "primary-methods-experiments",
+      "source": "https://arxiv.org/html/2612.16126v1"
+    },
+    "tables": [
+      {
+        "title": "从机器人上电起计时",
+        "columns": [
+          "任务",
+          "在线模仿 min",
+          "成功率 %",
+          "HG-DAgger min",
+          "成功率对照 %"
+        ],
+        "rows": [
+          [
+            "裁纸",
+            "20",
+            "100",
+            "80",
+            "88"
+          ],
+          [
+            "倒酒",
+            "22",
+            "100",
+            "92",
+            "75"
+          ],
+          [
+            "拍照",
+            "50",
+            "63",
+            "143",
+            "50"
+          ]
+        ],
+        "locator": "Table 4",
+        "caption": "仅取不带强化学习的在线模仿列和 Online HG-DAgger 列，各端点按 16 次测试统计。"
+      }
+    ],
+    "figures": [],
+    "benchmarkReview": {
+      "status": "not-applicable",
+      "checkedAt": "2026-12-27",
+      "note": "本文测双臂真机新任务的学习时间、在线步数和最终成功率。限时曲线与不同强化学习策略分组解释。"
+    }
+  }
+}

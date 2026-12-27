@@ -1,0 +1,217 @@
+{
+  "schemaVersion": 2,
+  "paper": {
+    "id": "p289",
+    "name": "Action Error Is Not Consequence",
+    "title": "Action Error Is Not Consequence: Closed-Loop Memory Allocation for Vision-Language-Action Policies",
+    "team": "Chongyi Wang, Jianing Liang, Jiacheng Qv et al.",
+    "venue": "arXiv",
+    "publicationType": "preprint",
+    "publicationStatus": "arXiv v1 预印本",
+    "firstPublished": "2026-12-21",
+    "dateNote": "首次公开日期按 arXiv v1 记录。",
+    "collectionMonth": "2026-12",
+    "versionNote": "核对 arXiv 2612.35054v1 的方法、实验和结果边界。",
+    "topics": [
+      "memory",
+      "evaluation",
+      "action"
+    ],
+    "tags": [
+      "示范压缩",
+      "闭环误差",
+      "物理容差"
+    ],
+    "priority": "deep",
+    "contribution": "把示范压缩误差依次换算成动作偏差、反馈后仍残留的位移，以及这段位移消耗的任务容差。",
+    "findings": "同一组指令在窄导轨和大定位销两种夹具上，最优四比特分配方向相反。视频码本在两夹具上也出现方向变化，但分夹具区间均包含零。",
+    "limitations": "仿真控制器与夹具几何已知，冻结视频读出产生的实际收益较弱，局部线性模型无法覆盖任意接触动力学。",
+    "insight": "压缩记忆前先找出反馈无法再纠正的时间点。最终完成数与平均动作误差都可能遗漏途中碰撞。",
+    "readingFocus": "式 2 至 4、图 3、表 I 至 III、附录 H",
+    "evidence": "checked",
+    "evidenceNote": "原表数值来自作者报告，未独立复现。",
+    "hasCautionaryResult": true,
+    "sources": [
+      {
+        "label": "arXiv v1",
+        "url": "https://arxiv.org/abs/2612.35054v1"
+      },
+      {
+        "label": "论文原文",
+        "url": "https://arxiv.org/html/2612.35054v1"
+      }
+    ],
+    "paperUrl": "https://arxiv.org/abs/2612.35054v1",
+    "arxiv": "2612.35054",
+    "doi": ""
+  },
+  "publication": {
+    "firstArxivAt": "2026-12-21",
+    "firstArxivSource": "https://arxiv.org/abs/2612.35054v1",
+    "latestArxivVersion": "v1",
+    "latestArxivAt": "2026-12-21",
+    "status": "preprint",
+    "venue": "arXiv",
+    "doi": "",
+    "acceptedAt": null,
+    "publishedAt": null,
+    "lastCheckedAt": "2026-12-27",
+    "history": [
+      {
+        "kind": "arxiv_first",
+        "date": "2026-12-21",
+        "observedAt": "2026-12-27",
+        "venue": "arXiv",
+        "source": "https://arxiv.org/abs/2612.35054v1",
+        "note": "首版提交，未据此推断会议或期刊状态。"
+      }
+    ],
+    "alerts": []
+  },
+  "note": {
+    "status": "expanded",
+    "updatedAt": "2026-12-27",
+    "verifiedAt": "2026-12-27",
+    "version": "arXiv 2612.35054v1 · 方法与实验",
+    "sections": [
+      {
+        "id": "reading-1",
+        "title": "平均动作误差怎样选错方案",
+        "body": "RouteStick 每段第一次查询决定去哪个目标、从哪一侧绕过立柱，后四次查询主要执行已经选择的路线。把 175 个示范槽重新编号后，平均误差 9.85 毫米，比只留 16 个原始槽的 7.84 毫米更大，却多完成 36 局。拆开后首步的排序恰好相反。末四步分解来自事后分析，适合作为设计新验证集的线索。\n\n| 示范记忆 | 全时段毫米 | 段首毫米 | 后四次毫米 | 完成数/128 |\n|---|---|---|---|---|\n| 完整 | 3.03 | 7.99 | 1.79 | 125 |\n| 原175 | 3.18 | 8.56 | 1.84 | 119 |\n| 原64 | 4.23 | 13.35 | 1.94 | 85 |\n| 原32 | 6.00 | 22.05 | 1.99 | 51 |\n| 原16 | 7.84 | 31.13 | 2.01 | 17 |\n| 重编号175 | 9.85 | 25.41 | 5.96 | 53 |",
+        "sources": [
+          {
+            "label": "arXiv 2612.35054v1 · S4.SS2",
+            "url": "https://arxiv.org/html/2612.35054v1#S4.SS2"
+          },
+          {
+            "label": "arXiv 2612.35054v1 · S7.T2",
+            "url": "https://arxiv.org/html/2612.35054v1#S7.T2"
+          }
+        ]
+      },
+      {
+        "id": "reading-2",
+        "title": "把动作空间换算到物理空间",
+        "body": "对相同状态下的一条线索施加小扰动，先用 J 衡量线索误差放大到动作命令的程度，再用 G 描述控制器反馈后，在临界时刻仍然剩下多少物理偏差。最后用可用容差 τ 做归一化。式 2 给平方动作误差乘上 (G/τ)²。同样一毫米偏差离障碍还有十毫米时只用去一成余量，离障碍只剩一毫米时已触及限制。",
+        "sources": [
+          {
+            "label": "arXiv 2612.35054v1 · S3.SS1",
+            "url": "https://arxiv.org/html/2612.35054v1#S3.SS1"
+          },
+          {
+            "label": "arXiv 2612.35054v1 · S3.E2",
+            "url": "https://arxiv.org/html/2612.35054v1#S3.E2"
+          }
+        ]
+      },
+      {
+        "id": "reading-3",
+        "title": "什么时候排序会翻转",
+        "body": "如果所有线索的闭环增益与容差之比都相同，后果分数只是原来动作误差乘上常数，排序完全不变。即使各项权重不同，两种编码之间也必须存在此消彼长的取舍。压缩预算固定时，作者让各活跃线索多分配一个比特所减少的加权代价趋于相等。依赖局部可分离近似，强耦合时需用闭环实验复核。",
+        "sources": [
+          {
+            "label": "arXiv 2612.35054v1 · S3.SS2",
+            "url": "https://arxiv.org/html/2612.35054v1#S3.SS2"
+          },
+          {
+            "label": "arXiv 2612.35054v1 · S3.SS3",
+            "url": "https://arxiv.org/html/2612.35054v1#S3.SS3"
+          }
+        ]
+      },
+      {
+        "id": "reading-4",
+        "title": "只移动碰撞面会怎样",
+        "body": "保持渲染出来的墙面不动，单独将物理碰撞面向外移二十毫米或关闭。相同图像仍可能对应不同的过路余量。表 I 报告削弱腕部线索与削弱路线线索之间的无接触放置差距缩小了多少。三种策略中，完全关掉碰撞的变化都大于外移，说明原来路线误差的后果部分来自真实可用空间。\n\n| 策略 | 外移样本数 | 差距缩小及区间 | 关闭样本数 | 差距缩小及区间 |\n|---|---|---|---|---|\n| 调制47 | 133 | 15.4 [9.5, 21.1] | 136 | 67.2 [60.5, 73.1] |\n| 调制211 | 136 | 21.3 [14.4, 28.7] | 135 | 64.4 [57.0, 71.9] |\n| 前缀47 | 103 | 19.1 [11.3, 27.3] | 100 | 59.2 [50.0, 68.1] |",
+        "sources": [
+          {
+            "label": "arXiv 2612.35054v1 · S5.T1",
+            "url": "https://arxiv.org/html/2612.35054v1#S5.T1"
+          },
+          {
+            "label": "arXiv 2612.35054v1 · S5.SS2",
+            "url": "https://arxiv.org/html/2612.35054v1#S5.SS2"
+          }
+        ]
+      },
+      {
+        "id": "reading-5",
+        "title": "相同初始偏差能否被反馈抹去",
+        "body": "将存储的过轨位置偏移正负 10.5 毫米，再控制相机是否能看到穿越目标标记。两种间距下，初始平均横向偏差均为 9.71 毫米，接触或穿越前的共同观察点却相差很大。全部 2,048 次都最终放好了瓶子。若只评价终点，这个实验完全看不出反馈怎样减少穿越时的偏差。\n\n| 可见条件 | 初始偏差毫米 | 接触前偏差毫米 |\n|---|---|---|\n| 遮住标记 | 9.71 | 10.51 |\n| 显示标记 | 9.71 | 1.12 |",
+        "sources": [
+          {
+            "label": "arXiv 2612.35054v1 · S4.F3",
+            "url": "https://arxiv.org/html/2612.35054v1#S4.F3"
+          },
+          {
+            "label": "arXiv 2612.35054v1 · S5.SS3",
+            "url": "https://arxiv.org/html/2612.35054v1#S5.SS3"
+          }
+        ]
+      },
+      {
+        "id": "reading-6",
+        "title": "把四比特给路线还是手腕",
+        "body": "先在八个布局上校准，锁定预测后再测试另外 24 个布局。第一位数字表示过轨位置获得的位数，第二位对应手腕角度。动作误差在两种夹具上都选 1+3，后果指标则在窄导轨选 3+1，在大定位销选 1+3。每列 192 个起点，最优方案相对均分分别多通过 40 和 13 次。\n\n| 编码 | 窄轨通过/192 | 大销通过/192 |\n|---|---|---|\n| 不量化 | 190 | 192 |\n| 3+1 | 156 | 164 |\n| 2+2 | 116 | 171 |\n| 1+3 | 56 | 184 |",
+        "sources": [
+          {
+            "label": "arXiv 2612.35054v1 · S6.SS2",
+            "url": "https://arxiv.org/html/2612.35054v1#S6.SS2"
+          },
+          {
+            "label": "arXiv 2612.35054v1 · S7.T3",
+            "url": "https://arxiv.org/html/2612.35054v1#S7.T3"
+          }
+        ]
+      },
+      {
+        "id": "reading-7",
+        "title": "换成视频读出后收益收窄",
+        "body": "从十二个布局的视频冻结特征中学习线索读出，再在新布局上用统一反馈控制。视频测试每种夹具各 384 个目标，每个目标需同时通过两个定位销位置的判定。按夹具选择码本得到 313/768，相比固定二十倍路线权重明显提升，但比等权只多 17 次。大销任务中等权本身高于 B 码本。\n\n| 编码 | 数值窄轨 | 数值大销 | 视频窄轨 | 视频大销 |\n|---|---|---|---|---|\n| 未量化 | 190 | 192 | 201 | 203 |\n| 码本A | 154 | 161 | 172 | 125 |\n| 码本B | 92 | 179 | 139 | 141 |\n| 动作等权 | 50 | 182 | 128 | 168 |\n| 路线权重20倍 | 112 | 169 | 142 | 64 |\n| 路线权重10倍 | – | – | 142 | 63 |",
+        "sources": [
+          {
+            "label": "arXiv 2612.35054v1 · S6.SS3",
+            "url": "https://arxiv.org/html/2612.35054v1#S6.SS3"
+          },
+          {
+            "label": "arXiv 2612.35054v1 · S7.T3",
+            "url": "https://arxiv.org/html/2612.35054v1#S7.T3"
+          }
+        ]
+      },
+      {
+        "id": "reading-8",
+        "title": "设计原则与统计把握分开",
+        "body": "表 III 下方按夹具给出配对比较，数值线索的方向翻转更明确，视频线索两项区间都横跨零。若应用到未知几何，首先需要估计容差，再验证这种估计是否比固定权重更可靠。下一轮实验应在测试前锁定线索、关键时刻与编码器，让平均误差最优和后果最优两条路径都完整跑完。\n\n| 首方案减次方案 | 窄轨百分点及区间 | 大销百分点及区间 |\n|---|---|---|\n| 3+1减1+3 | +52.08 [36.24, 67.93] | -10.42 [-17.32, -3.51] |\n| 数值A减B | +32.29 [21.74, 42.84] | -9.38 [-17.20, -1.55] |\n| 视频A减B | +8.59 [-2.77, 19.96] | -4.17 [-8.53, 0.20] |",
+        "sources": [
+          {
+            "label": "arXiv 2612.35054v1 · S7.T3",
+            "url": "https://arxiv.org/html/2612.35054v1#S7.T3"
+          },
+          {
+            "label": "arXiv 2612.35054v1 · S7",
+            "url": "https://arxiv.org/html/2612.35054v1#S7"
+          }
+        ]
+      }
+    ],
+    "coverage": {
+      "level": "deep",
+      "scope": "primary-methods-experiments",
+      "source": "https://arxiv.org/html/2612.35054v1"
+    },
+    "tables": [],
+    "figures": [
+      {
+        "title": "图 3 · 反馈之后的剩余偏差",
+        "url": "https://arxiv.org/html/2612.35054v1#S4.F3",
+        "caption": "观察穿越前一刻与最终放置结果的区别。"
+      }
+    ],
+    "benchmarkReview": {
+      "status": "not-applicable",
+      "checkedAt": "2026-12-27",
+      "note": "RouteStick 与自定义双夹具模拟针对示范压缩和无碰撞通过率，文中没有标准主榜全任务结果。"
+    }
+  }
+}

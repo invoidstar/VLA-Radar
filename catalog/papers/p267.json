@@ -1,0 +1,324 @@
+{
+  "schemaVersion": 2,
+  "paper": {
+    "id": "p267",
+    "name": "HingeTrace",
+    "title": "HingeTrace: Learning Transferable 3D Motion Guidance for Articulated Object Manipulation",
+    "team": "Yihang Zhang, Shuai Yang, Boyun Zhang et al.",
+    "venue": "arXiv",
+    "publicationType": "preprint",
+    "publicationStatus": "arXiv v1 预印本",
+    "firstPublished": "2026-12-22",
+    "dateNote": "首次公开日期按 arXiv v1 记录。",
+    "collectionMonth": "2026-12",
+    "versionNote": "核对 arXiv 2612.36514v1 的方法、实验和结果边界。",
+    "topics": [
+      "spatial",
+      "world",
+      "action"
+    ],
+    "tags": [
+      "关节物体",
+      "轨迹监督",
+      "合成数据"
+    ],
+    "priority": "deep",
+    "contribution": "先预测门板等可动部件的多点三维运动，再让动作分块策略依据当前画面与机器人状态决定如何实现这段运动。",
+    "findings": "375 个 RLBench 视角扰动回合中，纯 RGB 的 ACT 成功 108 次，预测三维轨迹引导成功 163 次，真实三维轨迹引导成功 176 次。",
+    "limitations": "照片背景中的运动标签来自合成资产。初始关键点定位误差会明显放大轨迹误差，机器人执行仍需要单独学习。",
+    "insight": "把三维监督、三维输入和三维策略条件分别通过表 1、2、4 核验。",
+    "readingFocus": "式 1 至 6、表 1 至 4、附录表 B1 与 C3",
+    "evidence": "checked",
+    "evidenceNote": "原表数值来自作者报告，未独立复现。",
+    "hasCautionaryResult": true,
+    "sources": [
+      {
+        "label": "arXiv v1",
+        "url": "https://arxiv.org/abs/2612.36514v1"
+      },
+      {
+        "label": "论文原文",
+        "url": "https://arxiv.org/html/2612.36514v1"
+      }
+    ],
+    "paperUrl": "https://arxiv.org/abs/2612.36514v1",
+    "arxiv": "2612.36514",
+    "doi": ""
+  },
+  "publication": {
+    "firstArxivAt": "2026-12-22",
+    "firstArxivSource": "https://arxiv.org/abs/2612.36514v1",
+    "latestArxivVersion": "v1",
+    "latestArxivAt": "2026-12-22",
+    "status": "preprint",
+    "venue": "arXiv",
+    "doi": "",
+    "acceptedAt": null,
+    "publishedAt": null,
+    "lastCheckedAt": "2026-12-27",
+    "history": [
+      {
+        "kind": "arxiv_first",
+        "date": "2026-12-22",
+        "observedAt": "2026-12-27",
+        "venue": "arXiv",
+        "source": "https://arxiv.org/abs/2612.36514v1",
+        "note": "首版提交，未据此推断会议或期刊状态。"
+      }
+    ],
+    "alerts": []
+  },
+  "note": {
+    "status": "expanded",
+    "updatedAt": "2026-12-27",
+    "verifiedAt": "2026-12-27",
+    "version": "arXiv 2612.36514v1 · 方法与实验",
+    "sections": [
+      {
+        "id": "reading-1",
+        "title": "为什么要先描述门怎样移动",
+        "body": "让机器人拉开柜门时，关节控制取决于机械臂的安装位置与抓握方式，门板的运动仍受转轴约束。把这种物体运动单独建模，可以利用没有机器人关节标签的数据。HingeTrace 从初始图像、文字任务、目标点云和一组初始关键点预测后续位置，另一个动作策略再使用这段轨迹。这样能分别研究物体是否按正确方向移动和机器人能否真正施加所需接触。",
+        "sources": [
+          {
+            "label": "arXiv 2612.36514v1 · S1",
+            "url": "https://arxiv.org/html/2612.36514v1#S1"
+          },
+          {
+            "label": "arXiv 2612.36514v1 · S4.SS1",
+            "url": "https://arxiv.org/html/2612.36514v1#S4.SS1"
+          }
+        ]
+      },
+      {
+        "id": "reading-2",
+        "title": "同一部件需要跟踪多个点",
+        "body": "如果只记录把手中心，单个位置可能对应许多不同方向的门板。跟踪部件上多个稳定关键点，能同时表达部件的位置与朝向。对于绕固定转轴转动的门，离轴越远的点沿圆弧移动得越明显。论文始终使用初始相机坐标系，并在每个运动步骤保持相同关键点顺序。这避免了把点的身份交换误认为一次真实的运动，解码器也可以在每一步联合考虑整块部件的形状。",
+        "sources": [
+          {
+            "label": "arXiv 2612.36514v1 · S4.SS1",
+            "url": "https://arxiv.org/html/2612.36514v1#S4.SS1"
+          },
+          {
+            "label": "arXiv 2612.36514v1 · S4.SS4",
+            "url": "https://arxiv.org/html/2612.36514v1#S4.SS4"
+          }
+        ]
+      },
+      {
+        "id": "reading-3",
+        "title": "如何把照片变成有三维运动标签的场景",
+        "body": "HingeForge 将自然场景照片与可控关节资产组合。研究者通过多视角图像和深度估计还原相机、支撑平面及场景几何，人工审核资产尺度、初始朝向、可动网格、转轴、支点和关节范围。摆放区域也会事先指定，避免把资产放到不合理的位置。这种途径能保留现实纹理和布局，同时用已知物体几何提供轨迹标签，数据准备仍包含人工审核工作。",
+        "sources": [
+          {
+            "label": "arXiv 2612.36514v1 · S3.SS1",
+            "url": "https://arxiv.org/html/2612.36514v1#S3.SS1"
+          },
+          {
+            "label": "arXiv 2612.36514v1 · S3.SS2",
+            "url": "https://arxiv.org/html/2612.36514v1#S3.SS2"
+          }
+        ]
+      },
+      {
+        "id": "reading-4",
+        "title": "修改图像外观时怎样保护运动标签",
+        "body": "先在物体自身坐标系定义关键点，根据关节运动变换到每个时刻的位置，再用相机位姿转换到观察坐标系。合成阶段按背景深度处理遮挡，并局部调整物体外观。作者以整段运动掩码的并集确定固定裁剪框，使用共享随机种子，尽量避免各帧局部修补产生互不一致的纹理。轨迹标签来自几何变换，因此照片背景测试并不等同于拿到真实物理交互的精确三维测量。",
+        "sources": [
+          {
+            "label": "arXiv 2612.36514v1 · S3.E1",
+            "url": "https://arxiv.org/html/2612.36514v1#S3.E1"
+          },
+          {
+            "label": "arXiv 2612.36514v1 · S3.SS3",
+            "url": "https://arxiv.org/html/2612.36514v1#S3.SS3"
+          }
+        ]
+      },
+      {
+        "id": "reading-5",
+        "title": "让几何信息进入对应的图像块",
+        "body": "视觉语言主干采用 Qwen3-VL-4B。点编码器把三维坐标映射到特征空间，结合相机几何让相应图像块获得目标区域的空间描述。式 3 保留原始图像块特征，只在有效位置增加融合后的修正项。这样，对图像中哪个部件需要移动的语义理解和具体该向哪一侧转动的几何推断可以共享上下文，同时避免把缺失的点云信息当作有效的零坐标。",
+        "sources": [
+          {
+            "label": "arXiv 2612.36514v1 · S4.SS2",
+            "url": "https://arxiv.org/html/2612.36514v1#S4.SS2"
+          },
+          {
+            "label": "arXiv 2612.36514v1 · S4.E3",
+            "url": "https://arxiv.org/html/2612.36514v1#S4.E3"
+          }
+        ]
+      },
+      {
+        "id": "reading-6",
+        "title": "为什么同时监督坐标和相邻位移",
+        "body": "模型把同一时刻整组关键点编码成运动词元，由语言主干结合图像和指令给出下一组位置，再把预测结果作为下一步输入。训练时用平滑绝对误差分别约束位置与相邻时刻的位移。假设预测门板一直比真实门板晚一小步，最终位置可能依然很接近。位移项可以进一步约束何时开始移动以及每一步移动多少，减少位置接近但方向和阶段不连贯的情况。",
+        "sources": [
+          {
+            "label": "arXiv 2612.36514v1 · S4.SS2",
+            "url": "https://arxiv.org/html/2612.36514v1#S4.SS2"
+          },
+          {
+            "label": "arXiv 2612.36514v1 · S4.E5",
+            "url": "https://arxiv.org/html/2612.36514v1#S4.E5"
+          }
+        ]
+      },
+      {
+        "id": "reading-7",
+        "title": "只换监督维度会发生什么",
+        "body": "训练集包含 8,100 条 RLBench 序列和 8,700 条照片场景合成序列，总计 16,800 条。先固定输入为 RGB，比较直接预测二维坐标与先预测三维再投影。仿真环境平均像素偏差从 24.20 降至 6.67，照片场景从 27.44 降至 6.25。这里还没有加入目标点云，提升主要对应监督空间和输出形式变化，不能全部归因于额外传感器输入。",
+        "sources": [
+          {
+            "label": "arXiv 2612.36514v1 · S5.SS1",
+            "url": "https://arxiv.org/html/2612.36514v1#S5.SS1"
+          },
+          {
+            "label": "arXiv 2612.36514v1 · S5.T1",
+            "url": "https://arxiv.org/html/2612.36514v1#S5.T1"
+          }
+        ]
+      },
+      {
+        "id": "reading-8",
+        "title": "再加入目标点云，收益在哪个环境更大",
+        "body": "固定三维预测目标，在仿真中平均轨迹误差从 1.534 厘米到 1.525 厘米，变化很小。照片场景则从 3.219 厘米到 2.784 厘米，终点误差从 5.883 厘米到 4.955 厘米。三厘米内的位置比例从 62.12% 到 67.12%。这两套结果表明，增加点云是否值得，取决于原有视觉特征已能提供多少几何线索。",
+        "sources": [
+          {
+            "label": "arXiv 2612.36514v1 · S5.T2",
+            "url": "https://arxiv.org/html/2612.36514v1#S5.T2"
+          },
+          {
+            "label": "arXiv 2612.36514v1 · S5.SS3",
+            "url": "https://arxiv.org/html/2612.36514v1#S5.SS3"
+          }
+        ]
+      },
+      {
+        "id": "reading-9",
+        "title": "陌生背景与新物体一起出现时",
+        "body": "只留出背景，平均三维误差为 3.556 厘米，末步误差 6.442 厘米，同时留出资产和背景后变成 3.939 与 7.233 厘米。三厘米内关键点比例从 56.74% 降至 52.02%。表中通用模型基线使用初始图像、语言和像素与空间对应关系，任务专用模型则有成组轨迹训练及目标几何输入。该比较反映完整方案的差距，需要同底座消融才能判断几何本身的贡献。",
+        "sources": [
+          {
+            "label": "arXiv 2612.36514v1 · S5.T3",
+            "url": "https://arxiv.org/html/2612.36514v1#S5.T3"
+          },
+          {
+            "label": "arXiv 2612.36514v1 · S5.SS4",
+            "url": "https://arxiv.org/html/2612.36514v1#S5.SS4"
+          }
+        ]
+      },
+      {
+        "id": "reading-10",
+        "title": "预测轨迹和实际动作之间怎样衔接",
+        "body": "包含初始点的整段物体运动被编码成策略条件。每个控制时刻，ACT 还能读取最新图像和机器人状态。一个物体运动步骤不要求机械臂正好只做一次动作。相同的 375 个回合里，纯 RGB 策略成功率为 28.80%，加入真实二维轨迹为 31.73%，换预测三维为 43.47%，换真实三维为 46.93%。两个真值对照都知道正确运动，因此二维和三维接口本身的信息量差异值得注意。",
+        "sources": [
+          {
+            "label": "arXiv 2612.36514v1 · S4.E6",
+            "url": "https://arxiv.org/html/2612.36514v1#S4.E6"
+          },
+          {
+            "label": "arXiv 2612.36514v1 · S5.T4",
+            "url": "https://arxiv.org/html/2612.36514v1#S5.T4"
+          }
+        ]
+      },
+      {
+        "id": "reading-11",
+        "title": "相机条件改变后的敏感性",
+        "body": "保持原相机时，ACT 为 36.53%，预测三维为 40.80%，差距只有 4.27 个百分点。论文主设置改变相机，基础策略掉到 28.80%，三维引导仍有 43.47%。更强相机变化下，预测与真实三维引导分别为 43.20% 和 43.73%。这比单一场景更有力地说明，几何表示的价值可能主要体现在减少相机视角变化带来的损失。",
+        "sources": [
+          {
+            "label": "arXiv 2612.36514v1 · A2.T1",
+            "url": "https://arxiv.org/html/2612.36514v1#A2.T1"
+          },
+          {
+            "label": "arXiv 2612.36514v1 · A2.SS1",
+            "url": "https://arxiv.org/html/2612.36514v1#A2.SS1"
+          }
+        ]
+      },
+      {
+        "id": "reading-12",
+        "title": "真实部署的关键瓶颈可能在第一帧",
+        "body": "照片场景中保持初始关键点为真值，把原始点云换为 MoGe-2 估计，平均误差由 2.784 变到 2.773 厘米。若固定原始点云，把关键点换成拟合得到的位置，误差升到 6.592 厘米。即使点云同样用估计结果，这个数字也接近 6.587 厘米。下一步更值得先检查关键点在可动部件上的位置与对应关系，再决定是否继续提高整幅场景的深度精度。",
+        "sources": [
+          {
+            "label": "arXiv 2612.36514v1 · A3.T3",
+            "url": "https://arxiv.org/html/2612.36514v1#A3.T3"
+          },
+          {
+            "label": "arXiv 2612.36514v1 · A3.SS5",
+            "url": "https://arxiv.org/html/2612.36514v1#A3.SS5"
+          }
+        ]
+      },
+      {
+        "id": "reading-13",
+        "title": "怎样理解论文中的百分之八十点九",
+        "body": "若给动作策略真实三维轨迹，相对纯 RGB 多成功六十八次。使用预测三维轨迹，多成功五十五次。两者相除得到约 80.9%，表示预测结果保留了真值轨迹所能增加的那部分成功次数。这是相对基线的增益保留比例。对应策略实际仍有二百一十二次没有完成，不能把这个比例读成任务成功率。",
+        "sources": [
+          {
+            "label": "arXiv 2612.36514v1 · S5.T4",
+            "url": "https://arxiv.org/html/2612.36514v1#S5.T4"
+          },
+          {
+            "label": "arXiv 2612.36514v1 · S5.SS5",
+            "url": "https://arxiv.org/html/2612.36514v1#S5.SS5"
+          }
+        ]
+      }
+    ],
+    "coverage": {
+      "level": "deep",
+      "scope": "primary-methods-experiments",
+      "source": "https://arxiv.org/html/2612.36514v1"
+    },
+    "tables": [
+      {
+        "title": "相同回合下动作策略的引导条件",
+        "columns": [
+          "输入",
+          "成功数",
+          "总数",
+          "成功率 %"
+        ],
+        "rows": [
+          [
+            "RGB",
+            "108",
+            "375",
+            "28.8"
+          ],
+          [
+            "真实二维",
+            "119",
+            "375",
+            "31.73"
+          ],
+          [
+            "预测三维",
+            "163",
+            "375",
+            "43.47"
+          ],
+          [
+            "真实三维",
+            "176",
+            "375",
+            "46.93"
+          ]
+        ],
+        "locator": "Table 4",
+        "caption": "相机视角扰动条件下的十五任务子集，控制策略另外使用机器人状态，四组共享评测初态。"
+      }
+    ],
+    "figures": [],
+    "benchmarkReview": {
+      "status": "not-applicable",
+      "checkedAt": "2026-12-27",
+      "note": "附录 B.1 列明十五项任务，每项五条示范、五个相机视角，共 375 回合。与十八项标准 RLBench 协议不同。"
+    }
+  }
+}
