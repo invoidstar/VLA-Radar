@@ -1,4 +1,4 @@
-import copy,sys
+import copy,json,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts/build'))
@@ -49,9 +49,27 @@ def test_settings_are_evaluation_protocols_not_training_buckets():
     extra = {r['trackId'] for r in results if r['paperId'] in priority}
     assert len(extra) == 138 and extra <= trackmap.keys()
     assert all((r['paperId'] in priority) == (r['trackId'] in extra) for r in results)
-    cohort_tracks, cohort_results, cohort_settings = tracks, results, settings
-    # The two Dec 27 cohorts have independent source inventories. Keep the
-    # pre-existing cap below and bound the distinct settings added by each.
+    # Weekly additions have their own source inventory. Reconcile each result
+    # with the editorial ledger, then test the frozen cohorts on the original
+    # tracks. Training-only variants may never create a new evaluation identity.
+    ledger = json.loads((ROOT/'maintenance/state/benchmark-review.json').read_text(encoding='utf8'))['papers']
+    weekly = {pid: record for pid, record in ledger.items() if int(pid[1:]) >= 317}
+    weekly_rows = [r for r in results if r['paperId'] in weekly]
+    weekly_tracks = {t for entry in weekly.values() for t in entry['trackIds']}
+    assert {r['trackId'] for r in weekly_rows} == weekly_tracks
+    assert {(r['paperId'], r['id']) for r in weekly_rows} == {
+        (pid, rid) for pid, entry in weekly.items() for rid in entry['resultIds']}
+    assert all((r['paperId'] in weekly) == (r['trackId'] in weekly_tracks) for r in results)
+    for row in weekly_rows:
+        assert row['trackId'] in weekly[row['paperId']]['trackIds']
+        assert row['source'] and row['locator'] and row['evidence'] == 'checked'
+    cohort_tracks = [t for t in tracks if t['id'] not in weekly_tracks]
+    cohort_results = [r for r in results if r['paperId'] not in weekly]
+    cohort_settings = build_settings(cohort_tracks, cohort_results)
+    prior_keys = {evaluation_key(t) for t in cohort_tracks}
+    added_keys = {evaluation_key(trackmap[t]) for t in weekly_tracks} - prior_keys
+    assert len(settings) - len(cohort_settings) == len(added_keys)
+    # Preserve the same independent growth limits for both earlier Dec 27 batches.
     for first, last, reports, sources, max_growth in (
         (227, 316, 69, 57, 5),
         (221, 226, 12, 8, 1),
@@ -125,6 +143,21 @@ def test_settings_are_evaluation_protocols_not_training_buckets():
         assert all(trackmap[resultmap[rid]['trackId']]['direction']==s['direction'] for rid in s['resultIds'])
         assert len(s['trainingByResult'])==len(s['resultIds'])
         assert sum(x['count'] for x in s['trainingOptions'])==len(s['resultIds'])
+
+def test_weekly_dec27_source_inventory_and_mixed_average():
+    tracks, results, _ = catalog()
+    papers = {f'p{i}' for i in range(317, 372)}
+    batch = [r for r in results if r['paperId'] in papers]
+    sources = {r['trackId'] for r in batch}
+    assert len(batch) == 32 and len(sources) == 28
+    before = {evaluation_key(t) for t in tracks if t['id'] not in sources}
+    assert len({evaluation_key(t) for t in tracks if t['id'] in sources} - before) <= 1
+    combined = next(t for t in tracks if t['id']=='paper-p369-robotwin')
+    assert combined['columns'] == ['Average']
+    assert protocol_profile(combined)['taskScope'] == '50-clean-random'
+    assert protocol_profile(dict(combined, split='Clean only'))['taskScope'] == '50-clean-only'
+    assert protocol_profile(dict(combined, tasks='12 tasks'))['taskScope'] != '50-clean-random'
+    assert all(set(r['values']) == {'Average'} for r in batch if r['trackId'] == combined['id'])
 
 def test_lajepa_archived_scopes():
     # The paper archive includes the 20-task subset and alternate instructions.
