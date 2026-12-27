@@ -248,6 +248,25 @@
             "url": "https://arxiv.org/html/2612.30630v1#S5"
           }
         ]
+      },
+      {
+        "id": "reading-11",
+        "title": "统一预测有没有额外增加动作头",
+        "body": "公开推理实现把动作与价值放进已有的潜变量位置，沿用同一套去噪网络。把 Wan 主网络、文本编码器与视频自编码器一并保留时，按上游结构约为 113.85 亿参数。若外部预先算好语言特征，部署端可以只保留约 57.04 亿。两种方案可以产生相同的动作，却有很不一样的本地存储需求。当前未取得同版任务权重，两个基准都按完整结构估算。",
+        "sources": [
+          {
+            "label": "原文依据",
+            "url": "https://arxiv.org/html/2612.30630v1#S4.SS1"
+          },
+          {
+            "label": "实现",
+            "url": "https://github.com/solis-robotics/Solis/blob/a013ebd1ae2345279ec815f326411a5f98cf8d58/model/df_unified_model.py#L290-L309"
+          },
+          {
+            "label": "权重与配置",
+            "url": "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B/blob/921dbaf3f1674a56f47e83fb80a34bac8a8f203e/diffusion_pytorch_model.safetensors.index.json"
+          }
+        ]
       }
     ],
     "coverage": {

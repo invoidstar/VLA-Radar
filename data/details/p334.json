@@ -214,6 +214,25 @@
             "url": "https://arxiv.org/html/2612.36421v1#S4.SS1"
           }
         ]
+      },
+      {
+        "id": "reading-11",
+        "title": "小型控制器的大头在哪里",
+        "body": "按公开的 CLIP 配置，词嵌入、位置嵌入、十二层残差块、归一化和末端投影合计约 6343 万个参数。若八层解码器采用四倍前馈宽度，它只占约 630 万。两个相机共享截短的视觉网络，计入图像投影与控制输出后，整套约 7200 万。视觉网络截断位置与任务头细节会影响最后几位，仍需作者完整权重确认。",
+        "sources": [
+          {
+            "label": "原文依据",
+            "url": "https://arxiv.org/html/2612.36421v1#S3.T1"
+          },
+          {
+            "label": "实现",
+            "url": "https://github.com/openai/CLIP/blob/main/clip/model.py"
+          },
+          {
+            "label": "权重与配置",
+            "url": "https://huggingface.co/openai/clip-vit-base-patch32/blob/main/config.json"
+          }
+        ]
       }
     ],
     "coverage": {

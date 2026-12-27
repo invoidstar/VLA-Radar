@@ -218,6 +218,33 @@
             "url": "https://arxiv.org/html/2612.20857v1#Sx5.SSx2"
           }
         ]
+      },
+      {
+        "id": "reading-11",
+        "title": "把复用量和模型大小分开",
+        "body": "三种策略各用原有的权重，改变的是动作令牌在求解中的重复计算。π0.5 按原生 OpenPI 结构约 33.53 亿。Fast-WAM 两套公开策略连同文本和视频模块均约 124.06 亿。ImageWAM 的 4B 版本最容易误计。409 个权重名里有 140 个指向已有存储，重复累加会多出 3,680,509,440 个参数。去重后加上文本编码与图像自编码器，两个基准均约 86.24 亿。论文未指明使用哪个容量版本，因此后一个数字仅在 4B 配置下成立。",
+        "sources": [
+          {
+            "label": "原文依据",
+            "url": "https://arxiv.org/html/2612.20857v1#Sx5.SSx1"
+          },
+          {
+            "label": "实现",
+            "url": "https://github.com/yuyangalin/ImageWAM/blob/1b369b03ab1bd8822ebec60b6537114be653c75e/src/imagewam/models/backbones/flux2_video_expert.py"
+          },
+          {
+            "label": "权重与配置",
+            "url": "https://huggingface.co/yuyangalin/ImageWAM-FLUX.2-4B-LIBERO/blob/5d1b7651b6a0e863fe0556ddc409213c38f6ee85/model.pt"
+          },
+          {
+            "label": "原生模型",
+            "url": "https://storage.googleapis.com/openpi-assets/checkpoints/pi05_base/params/array_metadatas/process_0"
+          },
+          {
+            "label": "Fast-WAM",
+            "url": "https://huggingface.co/yuanty/fastwam/blob/8eaceeb24c3cc92ff2a9c9a9d266a4941b836705/libero_uncond_2cam224.pt"
+          }
+        ]
       }
     ],
     "coverage": {

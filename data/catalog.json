@@ -64,6 +64,777 @@
   ],
   "papers": [
     {
+      "id": "p372",
+      "name": "Manicraft",
+      "title": "Manicraft: Agentic Manipulation of Articulated Objects",
+      "team": "Fernando Julio Cendra, Shangzhe Wu, Gül Varol",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-24",
+      "dateNote": "首次公开日期按 arXiv v1 记录。",
+      "collectionMonth": "2026-12",
+      "versionNote": "核对 arXiv 2612.41040v1 的方法、实验和结果边界。",
+      "topics": [
+        "pretraining",
+        "action",
+        "evaluation"
+      ],
+      "tags": [
+        "灵巧手",
+        "合成示范",
+        "关节物体"
+      ],
+      "priority": "deep",
+      "contribution": "从带关节的物体模型生成交互任务，智能体选择接触点和手型，编写分阶段动作，再依据物理仿真反馈修订，保留可回放的手物交互轨迹。",
+      "findings": "百题基准完成 83 项，无智能体的几何搜索完成 70 项。用合成轨迹预训练后，BimArt 在 ARCTIC 上超过一厘米穿透的帧占比从 1.77% 降至 1.06%。",
+      "limitations": "浮动手没有前臂约束，部分物理参数来自估计。过关轨迹偏向固定物体，双手配合只占 3.1%。下游比较含额外预训练计算，尚未验证实机策略收益。",
+      "insight": "给合成数据估价时，应把几何筛选、反复试验、智能体决策与下游迁移的贡献分开，还要检查失败样本被过滤后丢掉了哪些技能。",
+      "readingFocus": "图 2 看底座转动如何改变支撑手，表 2 与附表 A.7 对比仿真预算，最后读表 3 和附录 E 的评测器。",
+      "evidence": "checked",
+      "evidenceNote": "原表数值来自作者报告，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.41040v1"
+        },
+        {
+          "label": "论文原文",
+          "url": "https://arxiv.org/html/2612.41040v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.41040v1",
+      "arxiv": "2612.41040",
+      "doi": "",
+      "detailUrl": "data/details/p372.json?v=17e0a0f1ac860790",
+      "resultUrl": null,
+      "noteStatus": "expanded",
+      "resources": {
+        "project": "https://manicraft-agent.github.io/"
+      },
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p372.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-24",
+        "latestArxivVersion": "v1",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "p373",
+      "name": "The Harness",
+      "title": "The Harness: One Agent Harness for Anything that Acts",
+      "team": "Sihan Xu, Zilin Wang, Hui Shen et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-23",
+      "dateNote": "首次公开日期按 arXiv v1 记录。",
+      "collectionMonth": "2026-12",
+      "versionNote": "核对 arXiv 2612.39739v1 的方法、实验和结果边界。",
+      "topics": [
+        "action",
+        "evaluation"
+      ],
+      "tags": [
+        "双臂操作",
+        "代码智能体",
+        "分层控制"
+      ],
+      "priority": "deep",
+      "contribution": "将慢速的语言推理、可以调用策略的程序、事件响应和执行约束分层，让模型只在需要重新决策时介入。",
+      "findings": "完整 RoboDojo 上，给 Simate-beta 增加程序层后，五维平均成功率由 27.96% 提至 33.54%。提升最大的是记忆维度。",
+      "limitations": "仿真在请求模型时暂停。另一套编译方案 Max 只测了四个维度的单个种子。",
+      "insight": "把对事件的实时响应与重新规划分开计时，再检查相同控制预算下的终局成功。",
+      "readingFocus": "先看图 3 的两条计时线，再看表 14 的成功率下行和表 5 的任务范围。",
+      "evidence": "checked",
+      "evidenceNote": "原表数值来自作者报告，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.39739v1"
+        },
+        {
+          "label": "论文原文",
+          "url": "https://arxiv.org/html/2612.39739v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.39739v1",
+      "arxiv": "2612.39739",
+      "doi": "",
+      "detailUrl": "data/details/p373.json?v=dc23ad3c8f8f975f",
+      "resultUrl": "data/paper-results/p373.ceb41439a10ffb53.json",
+      "noteStatus": "expanded",
+      "resources": {
+        "code": "https://github.com/EvolvingLMMs-Lab/the-harness"
+      },
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p373.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-23",
+        "latestArxivVersion": "v1",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-27"
+      },
+      "codeStatus": "available"
+    },
+    {
+      "id": "p374",
+      "name": "Robo-Pi",
+      "title": "What Makes a Good Harness for Robot-Use Agents?",
+      "team": "Hengyi Liu, Jiawei Gu, Linjie Li et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-23",
+      "dateNote": "首次公开日期按 arXiv v1 记录。",
+      "collectionMonth": "2026-12",
+      "versionNote": "核对 arXiv 2612.38661v1 的方法、实验和结果边界。",
+      "topics": [
+        "evaluation",
+        "action",
+        "efficiency"
+      ],
+      "tags": [
+        "机器人智能体",
+        "工具消融",
+        "推理成本"
+      ],
+      "priority": "deep",
+      "contribution": "把执行回执、跨轮观测与可选工具放进同一运行环境，固定模型比较软件框架，再分别移除工具检查机器人在哪一步停下来。",
+      "findings": "高推理预算下，Sol 在 481 项标准核心任务中用 Robo-Pi 完成 160 项，Codex 完成 163 项，前者平均输入减少 48.8%。换成 Astra 的另一套实验后，输入减少仍伴随时间和费用上升。",
+      "limitations": "主实验混合标准与实时任务，部分费用比较来自公开历史记录。工具的收益随模型、接入通道和成功子集改变。",
+      "insight": "考察工具的价值时，应区分模型能否写出替代代码、能否及时执行第一次动作，以及最终是否完成任务。",
+      "readingFocus": "图 3 追踪同一观测，图 5 与表 5 分开读成本，图 8 检查未曾动作的回合。",
+      "evidence": "checked",
+      "evidenceNote": "原表数值来自作者报告，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.38661v1"
+        },
+        {
+          "label": "论文原文",
+          "url": "https://arxiv.org/html/2612.38661v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.38661v1",
+      "arxiv": "2612.38661",
+      "doi": "",
+      "detailUrl": "data/details/p374.json?v=b92ee206a7a7a5d4",
+      "resultUrl": null,
+      "noteStatus": "expanded",
+      "resources": {
+        "code": "https://github.com/henryliu0405/robo-pi",
+        "project": "https://henryliu0405.github.io/robo-pi/"
+      },
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p374.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-23",
+        "latestArxivVersion": "v1",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-27"
+      },
+      "codeStatus": "available"
+    },
+    {
+      "id": "p375",
+      "name": "RUA-Arena",
+      "title": "RUA-Arena: Benchmarking Recursive Self-Improvement for Robot-Use Agents",
+      "team": "Xingwu Zhang, Jingyi Zhang, Yuxi Wei et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v2 预印本",
+      "firstPublished": "2026-12-22",
+      "dateNote": "首次公开日期按 arXiv v1 记录。",
+      "collectionMonth": "2026-12",
+      "versionNote": "按 arXiv v2 核对场景划分、评分和表 2 的留出迁移。",
+      "topics": [
+        "evaluation",
+        "memory"
+      ],
+      "tags": [
+        "递归改进",
+        "冻结迁移",
+        "计时评测"
+      ],
+      "priority": "deep",
+      "contribution": "把智能体的练习阶段与留出测试隔开，固定练习机会、冻结累积的程序和记忆，考察六类变化下的单次迁移和时间成本。",
+      "findings": "在 Astra 上，EmbodiedEvo 的留出成功率为 68.9%，RPent 为 67.2%，计入完成时长后的十分钟分数分别为 42.3 和 46.5。更换基础模型后两者的相对表现也会变。",
+      "limitations": "模拟桌面任务只覆盖两组本体迁移。完整主实验与六个任务族上的预算消融不能直接相减，领先方法的小差距也有统计不确定性。",
+      "insight": "评估自我改进时，先对照同一系统零练习与有练习的表现，再隔离测试时写入、重试和额外感知带来的收益。",
+      "readingFocus": "图 2 对照练习和冻结边界，表 2 与图 5 对照两种排序，附表 D.1 检查权限与练习量。",
+      "evidence": "checked",
+      "evidenceNote": "原表数值来自作者报告，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.37516v1"
+        },
+        {
+          "label": "论文原文",
+          "url": "https://arxiv.org/html/2612.37516v2"
+        },
+        {
+          "label": "arXiv v2",
+          "url": "https://arxiv.org/abs/2612.37516v2"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.37516v2",
+      "arxiv": "2612.37516",
+      "doi": "",
+      "detailUrl": "data/details/p375.json?v=25fa7e4fa9b4caea",
+      "resultUrl": null,
+      "noteStatus": "expanded",
+      "resources": {
+        "code": "https://github.com/xwzhang221/RUA-Arena",
+        "project": "https://xwzhang221.github.io/RUA-Arena/"
+      },
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p375.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-22",
+        "latestArxivVersion": "v2",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-27"
+      },
+      "codeStatus": "available"
+    },
+    {
+      "id": "p376",
+      "name": "StreamingRUA",
+      "title": "StreamingRUA: Physical Choices Are All You Need for Streaming Robot-Use Agents",
+      "team": "Ruotong Wang",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-22",
+      "dateNote": "首次公开日期按 arXiv v1 记录。",
+      "collectionMonth": "2026-12",
+      "versionNote": "核对 arXiv 2612.37232v1 的方法、实验和结果边界。",
+      "topics": [
+        "action",
+        "evaluation",
+        "efficiency"
+      ],
+      "tags": [
+        "流式控制",
+        "可达性",
+        "动作余量"
+      ],
+      "priority": "deep",
+      "contribution": "在指令逐步揭示的过程中计算哪些候选目标仍能由同一段运动共同保留，利用执行器响应和误差界选择当前命令。",
+      "findings": "插接实验六种时钟下回答全部正确，及时采用时完成数从 0/64 到 64/64。接物实验同在八十毫秒得到改令，九十毫秒才转向多完成 316 个结果。",
+      "limitations": "成对可行性依赖各轴独立。接触与耦合可能使边界移动，实验以模拟机械臂和时序诊断为主。",
+      "insight": "把语言回复速度、动作仍可反向修正的剩余时间和实际转向时机分开测，才能判断改进模型延迟是否有用。",
+      "readingFocus": "先看表 1 固定正确答案，沿式 2、3 和图 2 理解边界，再从图 5 的逐布局记录核对碰撞效应。",
+      "evidence": "checked",
+      "evidenceNote": "按作者公开逐回合记录复算图 5 的配对差值，其余实验结果取自原文。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.37232v1"
+        },
+        {
+          "label": "论文原文",
+          "url": "https://arxiv.org/html/2612.37232v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.37232v1",
+      "arxiv": "2612.37232",
+      "doi": "",
+      "detailUrl": "data/details/p376.json?v=2a87b495371b5e25",
+      "resultUrl": null,
+      "noteStatus": "expanded",
+      "resources": {},
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p376.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-22",
+        "latestArxivVersion": "v1",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "p377",
+      "name": "LongRua-Mech",
+      "title": "LongRua-Mech: Agency Above, Accountability Below for Compositional Robot-Use Agents",
+      "team": "Dongping Liu, Wei Xiong, Chao Hua et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-22",
+      "dateNote": "首次公开日期按 arXiv v1 记录。",
+      "collectionMonth": "2026-12",
+      "versionNote": "核对 arXiv 2612.36158v1 的方法、实验和结果边界。",
+      "topics": [
+        "action",
+        "evaluation"
+      ],
+      "tags": [
+        "机器人智能体",
+        "执行监测",
+        "放置判据"
+      ],
+      "priority": "deep",
+      "contribution": "上层程序自由组合动作，下层独立维护观测有效期、持物记录和释放判据，把物理证据缺失与明确失败分开。",
+      "findings": "旧版四维成功率 88.27%，作者修订后提交为 86.52%。配对消融中放宽证据要求提高任务成功率，也增加未充分观察就打开夹爪的机会。",
+      "limitations": "两个版本均未评测开放任务，修订版仍是作者提交。仿真成功率不能直接说明真机操作的安全性。",
+      "insight": "同一动作可以完成任务，同时缺少足以证明释放条件的观测。评测需分别统计终局结果和执行证据。",
+      "readingFocus": "对照图 3 与表 2，再看提交更新中的四维、逐回合及逐任务账本三种平均。",
+      "evidence": "checked",
+      "evidenceNote": "原表数值来自作者报告，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.36158v1"
+        },
+        {
+          "label": "论文原文",
+          "url": "https://arxiv.org/html/2612.36158v1"
+        },
+        {
+          "label": "RoboDojo 官方榜单",
+          "url": "https://robodojo-benchmark.com/leaderboard"
+        },
+        {
+          "label": "作者修订记录",
+          "url": "https://github.com/XPolicyLab/XPolicyLab/pull/292#issuecomment-8039126844"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.36158v1",
+      "arxiv": "2612.36158",
+      "doi": "",
+      "detailUrl": "data/details/p377.json?v=526150b98abf7dc5",
+      "resultUrl": null,
+      "noteStatus": "expanded",
+      "resources": {
+        "code": "https://github.com/LongShine-AI-Research/LongRua-Mech"
+      },
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p377.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-22",
+        "latestArxivVersion": "v1",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-27"
+      },
+      "codeStatus": "available"
+    },
+    {
+      "id": "p378",
+      "name": "Embodied Studio",
+      "title": "Embodied Studio: Benchmarking Robot-Use Agents with Agent-Driven Task Generation",
+      "team": "Shuai Yang, Tianyu Wang, Jiuxiang Gu et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-20",
+      "dateNote": "首次公开日期按 arXiv v1 记录。",
+      "collectionMonth": "2026-12",
+      "versionNote": "核对 arXiv 2612.33569v1 的方法、实验和结果边界。",
+      "topics": [
+        "evaluation",
+        "action"
+      ],
+      "tags": [
+        "任务生成",
+        "可编辑仿真",
+        "机器人智能体"
+      ],
+      "priority": "deep",
+      "contribution": "把任务描述做成可执行的仿真场景、操控接口与评分程序，分别审查外观和物理机制，再通过四十项任务考察推理、动态操控、精度和协作。",
+      "findings": "GPT-6.3 Astra 在 RoboCha-40 完成 22 项，总体均分 69.6。增加 GPT-6.1 Sol 的推理预算到最高档后，平均分上升 6.8 分，完成数量持平。",
+      "limitations": "场景由同一家族模型编写和检查。通用智能体与专用策略的测试范围、工具接口和预训练覆盖不同，三个任务上的难度编辑也未经过多次独立采样。",
+      "insight": "把执行进度、达标与预算拆开统计，才看得到一个策略靠近目标后究竟卡在时序、相对位置还是多机配合。",
+      "readingFocus": "先用图 1 找到评分函数的来源，再结合表 2 的分母、表 3 的档位和表 4 的任务编辑判断收益。",
+      "evidence": "checked",
+      "evidenceNote": "原表数值来自作者报告，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.33569v1"
+        },
+        {
+          "label": "论文原文",
+          "url": "https://arxiv.org/html/2612.33569v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.33569v1",
+      "arxiv": "2612.33569",
+      "doi": "",
+      "detailUrl": "data/details/p378.json?v=8af7536f67d14d6b",
+      "resultUrl": null,
+      "noteStatus": "expanded",
+      "resources": {
+        "code": "https://github.com/YS-IMTech/EmbodiedStudio",
+        "project": "https://ys-imtech.github.io/projects/EmbodiedStudio/"
+      },
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p378.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-20",
+        "latestArxivVersion": "v1",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-27"
+      },
+      "codeStatus": "available"
+    },
+    {
+      "id": "p379",
+      "name": "InfiniRUA",
+      "title": "InfiniRUA: Asynchronous Context Compaction for Continuous Robot Use",
+      "team": "Yihan Xia, Lele Geng, Zibin Lin et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-20",
+      "dateNote": "首次公开日期按 arXiv v1 记录。",
+      "collectionMonth": "2026-12",
+      "versionNote": "核对 arXiv 2612.32891v1 的方法、实验和结果边界。",
+      "topics": [
+        "memory",
+        "efficiency"
+      ],
+      "tags": [
+        "跨任务记忆",
+        "异步摘要",
+        "连续运行"
+      ],
+      "priority": "deep",
+      "contribution": "冻结控制策略，给正在执行的任务和已结束的任务分配不同的历史格式，并按两种上下文的增长速度安排后台摘要。",
+      "findings": "同序八十个场景中分层方案成功 56 次，扁平方案成功 49 次。完整会话里 InfiniRUA 每小时成功 7.40 次，低于 Flat APEC 的 8.30 次。",
+      "limitations": "每种配置只有一轮长会话。仿真在推理时暂停，任务之间物理状态重置，文本成本也未折算成实际显存或能耗。",
+      "insight": "相同场景的成功比例、固定时间完成量和每次成功的上下文开销需要分别评估，放对物体还可能引用错误的旧指令。",
+      "readingFocus": "用表 1 的两组分母辨别准确率与吞吐，再从图 4 追溯放置任务引用了哪一条旧指令。",
+      "evidence": "checked",
+      "evidenceNote": "原表数值来自作者报告，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.32891v1"
+        },
+        {
+          "label": "论文原文",
+          "url": "https://arxiv.org/html/2612.32891v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.32891v1",
+      "arxiv": "2612.32891",
+      "doi": "",
+      "detailUrl": "data/details/p379.json?v=72dd036a30438096",
+      "resultUrl": null,
+      "noteStatus": "expanded",
+      "resources": {},
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p379.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-20",
+        "latestArxivVersion": "v1",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "p380",
+      "name": "Continual RUA",
+      "title": "From Episodic to Continual Robot-Use Agents for Long-Horizon Mobile Manipulation",
+      "team": "Chenxin Ma, Xin Liu, Hao Jing et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-18",
+      "dateNote": "首次公开日期按 arXiv v1 记录。",
+      "collectionMonth": "2026-12",
+      "versionNote": "核对 arXiv 2612.31068v1 的方法、实验和结果边界。",
+      "topics": [
+        "memory",
+        "spatial"
+      ],
+      "tags": [
+        "持续移动操作",
+        "事件通知",
+        "空间记忆"
+      ],
+      "priority": "deep",
+      "contribution": "让多轮操作共用在线空间地图和带位姿的观测记录，用新发生的抓放事件重新解释过去拍到的几何，并在运动途中主动报告搜索结果。",
+      "findings": "三处住宅仿真中，完整系统的顺序任务完成率为 99.2%，重启对话但保留外部记忆时为 95.0%。取消记忆而保留事件通知，模型回复减少，实际行走距离却变长。",
+      "limitations": "抓放在一米五范围内理想化执行，尚未覆盖接触失败。主要操作实验只有三处场景和一种推理模型。",
+      "insight": "若旧画面里有多个物体，移动其中一个并不应抹掉整张图。需要保留观测并指明后来的哪次操作改变了它的哪一部分。",
+      "readingFocus": "图 1 和图 2 辨别被动查询与主动通知，对照表 1 的新会话和表 2 的无记忆实验，再检查表 3 的不同推理基座。",
+      "evidence": "checked",
+      "evidenceNote": "原表数值来自作者报告，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.31068v1"
+        },
+        {
+          "label": "论文原文",
+          "url": "https://arxiv.org/html/2612.31068v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.31068v1",
+      "arxiv": "2612.31068",
+      "doi": "",
+      "detailUrl": "data/details/p380.json?v=5901c7431d23bfb9",
+      "resultUrl": null,
+      "noteStatus": "expanded",
+      "resources": {},
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p380.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-18",
+        "latestArxivVersion": "v1",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-27"
+      }
+    },
+    {
+      "id": "p381",
+      "name": "StreamRUA",
+      "title": "StreamRUA: Full-Duplex Streaming Robot-Use Agents",
+      "team": "Lin Yao",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v2 预印本",
+      "firstPublished": "2026-12-16",
+      "dateNote": "首次公开日期按 arXiv v1 记录。",
+      "collectionMonth": "2026-12",
+      "versionNote": "保留首版日期，笔记、图表和任务设置引用修订版 2612.26902v2。",
+      "topics": [
+        "efficiency",
+        "action"
+      ],
+      "tags": [
+        "流式执行",
+        "双臂操作",
+        "运行时检查"
+      ],
+      "priority": "deep",
+      "contribution": "视觉语言模型逐行发送动作，执行器在每行动作启动前重新检查环境，局部修正、清空队列或拒绝危险操作，并把处理记录交回规划器。",
+      "findings": "十项静态任务中关闭推理时，流式执行将平均用时从 15.65 秒缩到 9.42 秒，均成功七项。开启低强度推理后节时消失。RoboDojo 单布局五维宏平均成功率为 20.00%。",
+      "limitations": "单布局仿真与外部多布局结果的试验数不同。首行动作的派发时间从接收完该行起算，用户指令到机械臂启动还需要等待推理。",
+      "insight": "把能否撤回过时动作与是否提前发出首行动作拆开测，才能分辨响应改善来自流式输出还是独立监控。",
+      "readingFocus": "从图 1 的动作队列读到表 1 的中断条件，再按表 5、表 6 核对监控与流式执行各自改变了什么。",
+      "evidence": "checked",
+      "evidenceNote": "原表数值来自作者报告，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.26902v1"
+        },
+        {
+          "label": "arXiv v2 原文",
+          "url": "https://arxiv.org/html/2612.26902v2"
+        },
+        {
+          "label": "arXiv v2",
+          "url": "https://arxiv.org/abs/2612.26902v2"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.26902v2",
+      "arxiv": "2612.26902",
+      "doi": "",
+      "detailUrl": "data/details/p381.json?v=40f97995b2c0d006",
+      "resultUrl": "data/paper-results/p381.582cbbb5ccf99624.json",
+      "noteStatus": "expanded",
+      "resources": {
+        "code": "https://github.com/synsis/StreamRUA",
+        "project": "https://synsis.github.io/StreamRUA/"
+      },
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p381.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-16",
+        "latestArxivVersion": "v2",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-27"
+      },
+      "codeStatus": "available"
+    },
+    {
+      "id": "p382",
+      "name": "XR-Harness",
+      "title": "XR-Harness: Unified Embodiment Primitives for Physical Foundation Models",
+      "team": "Heiro Lin, Vincent Chen, Haolin Zhuang et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v2 预印本",
+      "firstPublished": "2026-12-16",
+      "dateNote": "首次公开日期按 arXiv v1 记录。",
+      "collectionMonth": "2026-12",
+      "versionNote": "保留首版日期，笔记、图表和任务设置引用修订版 2612.26417v2。",
+      "topics": [
+        "action",
+        "memory"
+      ],
+      "tags": [
+        "异步控制",
+        "结果核验",
+        "人机接管"
+      ],
+      "priority": "deep",
+      "contribution": "统一设备描述、实测状态与命令执行接口，让长期规划、连续控制、步骤判断和视频记录各自运行。计划修订在写入前核对执行上下文，防止旧决策干扰已完成的动作。",
+      "findings": "使用 GPT-6.3-Astra 时，RoboDojo 五维宏平均成功率为 90.8%。在独立实物录像判别实验中，视频摘要配合一次最新图像的准确率为 77.5%，只保留摘要为 65.0%。",
+      "limitations": "仿真任务、实物录像判断和人工接管使用不同样本。动作安全检查只在有限场景测试，后端版本也能显著改变结果。",
+      "insight": "动作返回成功、传感器读数更新和操作目标达成是三个事件。只有把它们分开记录，才有可能定位是哪一步误判引起下一步失误。",
+      "readingFocus": "从表 1、表 3 梳理哪些模块有权推进动作，结合图 7 理解晚到的修订，再分别看表 4 的宏平均和表 5 的错误样本分母。",
+      "evidence": "checked",
+      "evidenceNote": "原表数值来自作者报告，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.26417v1"
+        },
+        {
+          "label": "arXiv v2 原文",
+          "url": "https://arxiv.org/html/2612.26417v2"
+        },
+        {
+          "label": "arXiv v2",
+          "url": "https://arxiv.org/abs/2612.26417v2"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.26417v2",
+      "arxiv": "2612.26417",
+      "doi": "",
+      "detailUrl": "data/details/p382.json?v=5d5e344ac63946d5",
+      "resultUrl": "data/paper-results/p382.7f66f1ddfa39c6cb.json",
+      "noteStatus": "expanded",
+      "resources": {
+        "code": "https://github.com/X-Square-Robot/xr-harness",
+        "project": "https://x2robot.com/pages/xr-harness"
+      },
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p382.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-16",
+        "latestArxivVersion": "v2",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-27"
+      },
+      "codeStatus": "available"
+    },
+    {
+      "id": "p383",
+      "name": "ETT",
+      "title": "Embodied Task Topology: Discovering Task Relationships from Embodied Motion",
+      "team": "Zonghao Guo, Peng Yang, Yunkai Guo et al.",
+      "venue": "arXiv",
+      "publicationType": "preprint",
+      "publicationStatus": "arXiv v1 预印本",
+      "firstPublished": "2026-12-13",
+      "dateNote": "首次公开日期按 arXiv v1 记录。",
+      "collectionMonth": "2026-12",
+      "versionNote": "核对 arXiv 2612.20749v1 的方法、实验和结果边界。",
+      "topics": [
+        "evaluation",
+        "action"
+      ],
+      "tags": [
+        "任务关系",
+        "策略迁移",
+        "示范检索"
+      ],
+      "priority": "deep",
+      "contribution": "把机器人自身运动与腕部图像中的运动编码为共享状态，再按动作片段的转移次序和持续时间，为新任务检索源策略。",
+      "findings": "在 RoboTwin 六项任务中逐一留出目标，最近邻六次都选到了候选池内成功率最高的源策略。堆三只碗到两只碗为 90%，反向只有 17.5%。",
+      "limitations": "目标仍要有示范。能力分组和策略迁移使用不同的任务数，成对相似度没有方向，无法预测某方向究竟能成功多少次。",
+      "insight": "把数据源选择与控制器训练拆开评估。即使检索正确，最好的现成策略也可能只成功 5%。",
+      "readingFocus": "先读附录图 S1 的能力距离，再读表 2 的行列方向，最后对照附表 S11 单独检查最近邻与随机。",
+      "evidence": "checked",
+      "evidenceNote": "原表数值来自作者报告，未独立复现。",
+      "hasCautionaryResult": true,
+      "sources": [
+        {
+          "label": "arXiv v1",
+          "url": "https://arxiv.org/abs/2612.20749v1"
+        },
+        {
+          "label": "论文原文",
+          "url": "https://arxiv.org/html/2612.20749v1"
+        }
+      ],
+      "paperUrl": "https://arxiv.org/abs/2612.20749v1",
+      "arxiv": "2612.20749",
+      "doi": "",
+      "detailUrl": "data/details/p383.json?v=ad7f1be0434e89d5",
+      "resultUrl": null,
+      "noteStatus": "expanded",
+      "resources": {},
+      "relations": {
+        "previous": [],
+        "followups": [],
+        "series": []
+      },
+      "reproducibilityUrl": "data/reproducibility/p383.json",
+      "lifecycle": {
+        "firstArxivAt": "2026-12-13",
+        "latestArxivVersion": "v1",
+        "status": "preprint",
+        "lastCheckedAt": "2026-12-27"
+      }
+    },
+    {
       "id": "p317",
       "name": "MWMs",
       "title": "Motion World Models for Robot Control",
@@ -811,7 +1582,7 @@
       "paperUrl": "https://arxiv.org/abs/2612.38306v1",
       "arxiv": "2612.38306",
       "doi": "",
-      "detailUrl": "data/details/p328.json?v=e4d58c52ae828f3c",
+      "detailUrl": "data/details/p328.json?v=f113bfde2f2caae6",
       "resultUrl": "data/paper-results/p328.51c175636114a049.json",
       "noteStatus": "expanded",
       "resources": {
@@ -944,7 +1715,7 @@
       "paperUrl": "https://arxiv.org/abs/2612.37219v1",
       "arxiv": "2612.37219",
       "doi": "",
-      "detailUrl": "data/details/p330.json?v=786a8d67c30c7d09",
+      "detailUrl": "data/details/p330.json?v=b4324d302c215219",
       "resultUrl": "data/paper-results/p330.8e1e67c64fe6e979.json",
       "noteStatus": "expanded",
       "resources": {},
@@ -1200,7 +1971,7 @@
       "paperUrl": "https://arxiv.org/abs/2612.36421v1",
       "arxiv": "2612.36421",
       "doi": "",
-      "detailUrl": "data/details/p334.json?v=fe3e64f6f377908d",
+      "detailUrl": "data/details/p334.json?v=a4be87fb6a88bd3b",
       "resultUrl": "data/paper-results/p334.de487302a88b9b1c.json",
       "noteStatus": "expanded",
       "resources": {},
@@ -1262,7 +2033,7 @@
       "paperUrl": "https://arxiv.org/abs/2612.36281v1",
       "arxiv": "2612.36281",
       "doi": "",
-      "detailUrl": "data/details/p335.json?v=e6296a4027e02408",
+      "detailUrl": "data/details/p335.json?v=7280e55c915346cc",
       "resultUrl": "data/paper-results/p335.ff0ab55e1284f7b6.json",
       "noteStatus": "expanded",
       "resources": {
@@ -1326,7 +2097,7 @@
       "paperUrl": "https://arxiv.org/abs/2612.36088v1",
       "arxiv": "2612.36088",
       "doi": "",
-      "detailUrl": "data/details/p336.json?v=63717027b22191c0",
+      "detailUrl": "data/details/p336.json?v=d15b7b4951f75a61",
       "resultUrl": "data/paper-results/p336.35f7052c770846cc.json",
       "noteStatus": "expanded",
       "resources": {},
@@ -1517,7 +2288,7 @@
       "paperUrl": "https://arxiv.org/abs/2612.35204v1",
       "arxiv": "2612.35204",
       "doi": "",
-      "detailUrl": "data/details/p339.json?v=62af986d01597383",
+      "detailUrl": "data/details/p339.json?v=a05d5e3a9db2b7a2",
       "resultUrl": "data/paper-results/p339.27c2d83e98c61dc9.json",
       "noteStatus": "expanded",
       "resources": {
@@ -1834,7 +2605,7 @@
       "paperUrl": "https://arxiv.org/abs/2612.34092v1",
       "arxiv": "2612.34092",
       "doi": "",
-      "detailUrl": "data/details/p344.json?v=8877c6bb6f9ed5cb",
+      "detailUrl": "data/details/p344.json?v=5a67f61998487ec4",
       "resultUrl": "data/paper-results/p344.cc2ba37ee90c0c13.json",
       "noteStatus": "expanded",
       "resources": {
@@ -2087,7 +2858,7 @@
       "paperUrl": "https://arxiv.org/abs/2612.33052v1",
       "arxiv": "2612.33052",
       "doi": "",
-      "detailUrl": "data/details/p348.json?v=f551cd6c8f24953c",
+      "detailUrl": "data/details/p348.json?v=b04faad1b4cc2749",
       "resultUrl": "data/paper-results/p348.55885ef43638bca1.json",
       "noteStatus": "expanded",
       "resources": {
@@ -2346,7 +3117,7 @@
       "paperUrl": "https://arxiv.org/abs/2612.30630v1",
       "arxiv": "2612.30630",
       "doi": "",
-      "detailUrl": "data/details/p352.json?v=26b2c201bbec5e5f",
+      "detailUrl": "data/details/p352.json?v=ac0f40b12ee0cbfd",
       "resultUrl": "data/paper-results/p352.5729422ae75241ad.json",
       "noteStatus": "expanded",
       "resources": {
@@ -2474,10 +3245,12 @@
       "paperUrl": "https://arxiv.org/abs/2612.29099v1",
       "arxiv": "2612.29099",
       "doi": "",
-      "detailUrl": "data/details/p354.json?v=b2b807bd3812be3f",
+      "detailUrl": "data/details/p354.json?v=2a73957c99285e40",
       "resultUrl": "data/paper-results/p354.12a5782e56fef4ac.json",
       "noteStatus": "expanded",
-      "resources": {},
+      "resources": {
+        "code": "https://github.com/Noetix-Robotics/HERON-WorldRUA"
+      },
       "relations": {
         "previous": [],
         "followups": [],
@@ -2489,7 +3262,8 @@
         "latestArxivVersion": "v1",
         "status": "preprint",
         "lastCheckedAt": "2026-12-27"
-      }
+      },
+      "codeStatus": "available"
     },
     {
       "id": "p355",
@@ -3057,7 +3831,7 @@
       "paperUrl": "https://arxiv.org/abs/2612.22942v1",
       "arxiv": "2612.22942",
       "doi": "",
-      "detailUrl": "data/details/p363.json?v=94c4b247e5d0431f",
+      "detailUrl": "data/details/p363.json?v=e417d6bf8579d50c",
       "resultUrl": "data/paper-results/p363.152358b0641ff778.json",
       "noteStatus": "expanded",
       "resources": {
@@ -3317,7 +4091,7 @@
       "paperUrl": "https://arxiv.org/abs/2612.20995v1",
       "arxiv": "2612.20995",
       "doi": "",
-      "detailUrl": "data/details/p367.json?v=b78faa762784e720",
+      "detailUrl": "data/details/p367.json?v=3311e18b2d875b4b",
       "resultUrl": "data/paper-results/p367.38877f46192de9e3.json",
       "noteStatus": "expanded",
       "resources": {
@@ -3443,7 +4217,7 @@
       "paperUrl": "https://arxiv.org/abs/2612.20857v1",
       "arxiv": "2612.20857",
       "doi": "",
-      "detailUrl": "data/details/p369.json?v=ed07d00ca57eab71",
+      "detailUrl": "data/details/p369.json?v=8f1dbf57cf18cb9c",
       "resultUrl": "data/paper-results/p369.1b6fb833b97e3a48.json",
       "noteStatus": "expanded",
       "resources": {

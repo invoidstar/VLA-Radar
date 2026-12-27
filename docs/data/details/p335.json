@@ -236,6 +236,25 @@
             "url": "https://arxiv.org/html/2612.36281v1#S5"
           }
         ]
+      },
+      {
+        "id": "reading-11",
+        "title": "训练时缓存指令，评测时重新编码",
+        "body": "训练文件里的缓存容易让人低估部署规模。公开评测保留了在线文本编码设置，因而要加回约 56.81 亿参数的 umT5。第五千步的策略、渲染器、几何和图像特征网络、完整视频自编码器以及文本塔共 13,540,736,749 个参数。点图与彩色图像共用自编码器，计一次。若部署时只保留编码路径，总量约 129.86 亿。这两种口径对应不同的装载方式。",
+        "sources": [
+          {
+            "label": "原文依据",
+            "url": "https://arxiv.org/html/2612.36281v1#S3.SS4"
+          },
+          {
+            "label": "实现",
+            "url": "https://github.com/Haoming99/4DTac/blob/c4e11d5cb9d1ad512338d7e2af8dbb0867fd349e/flexpi/configs/sim_libero.yaml#L17"
+          },
+          {
+            "label": "权重与配置",
+            "url": "https://huggingface.co/Haoming99/4DTac/blob/9cf485cb0eedb75e341f2ec612efcd6af0fa62ab/libero_4dtac/checkpoints/weights/step_005000.pt"
+          }
+        ]
       }
     ],
     "coverage": {

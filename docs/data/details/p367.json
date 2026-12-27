@@ -229,6 +229,29 @@
             "url": "https://arxiv.org/html/2612.20995v1#S5a"
           }
         ]
+      },
+      {
+        "id": "reading-12",
+        "title": "训练要保留参照，执行只需一个策略",
+        "body": "原生 OpenPI 的 51 组逻辑数组合计 3,353,433,872 个参数。另一套公开转换权重还保存了动作专家的词表输出层，比前者多 263,323,648 个。按原生结构估计，部署单套策略约 33.53 亿。正则化用到的冻结参照只在训练时提供约束。作者没有给出可直接匹配本次任务的最终文件，不能由转换版的额外输出层推断模型变大。",
+        "sources": [
+          {
+            "label": "原文依据",
+            "url": "https://arxiv.org/html/2612.20995v1#S4.SS1"
+          },
+          {
+            "label": "实现",
+            "url": "https://github.com/Physical-Intelligence/openpi/blob/main/src/openpi/models/pi0.py"
+          },
+          {
+            "label": "权重与配置",
+            "url": "https://huggingface.co/lerobot/pi05_base/blob/22c30e5b34f9e7ab738b1b34fc2fc5ecfe2d28f0/model.safetensors"
+          },
+          {
+            "label": "原生模型",
+            "url": "https://storage.googleapis.com/openpi-assets/checkpoints/pi05_base/params/array_metadatas/process_0"
+          }
+        ]
       }
     ],
     "coverage": {
