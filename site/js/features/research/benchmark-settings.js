@@ -2,7 +2,7 @@
 'use strict';
 (function(g){
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const norm=s=>s.normalize('NFKC').toLowerCase().replace(/[\s_\-·]+/g,'');
+  const norm=s=>s.normalize('NFKC').toLowerCase().replace(/π/g,'pi').replace(/[\s_\-·]+/g,'');
   const filterRows=(rows,query)=>rows.filter(r=>norm(r.method).includes(norm(query))||!!r.team&&norm(r.team).includes(norm(query)));
   const sorted=rows=>[...rows].sort((a,b)=>b.values.SR-a.values.SR||a.method.localeCompare(b.method,'en'));
 
@@ -23,9 +23,9 @@
         <button data-figure="overview">排名</button><button data-figure="scatter">散点图</button>
         <button data-figure="pair">两两比较</button>
       </div>
-      <span id="bf-desc"></span><label id="bf-spread" hidden><input type="checkbox"> 分开重叠点</label>
-      <button id="bf-save" title="保存当前图表" aria-label="下载 SVG 矢量图">↓ SVG</button>
-      <button id="export-setting-csv" title="导出筛选结果" aria-label="下载 CSV 数据">↓ CSV</button>
+      <span id="bf-desc" role="status"></span><label id="bf-spread" hidden><input type="checkbox"> 分开重叠点</label>
+      <div class="bf-downloads"><button id="bf-save" title="保存当前图表" aria-label="下载 SVG 矢量图">↓ SVG</button>
+      <button id="export-setting-csv" title="导出筛选结果" aria-label="下载 CSV 数据">↓ CSV</button></div>
     </div>
     <div id="bf-pair" hidden></div>
     <div id="bf-range" hidden>
@@ -116,7 +116,7 @@
     };
     return group('官网参考提交 · 不参与排名',refs)+group('未报告此项',missing);
   }
-  async function render(host,{data,query,papers,loadSetting,loadJson,isCurrent}){
+  async function render(host,{data,restore,query,papers,loadSetting,loadJson,isCurrent}){
     const settings=data.settings,setting=selectBoard(settings,query);
     const {dataset}=setting;
     const retired=(query.has('track')&&!setting.trackIds.includes(query.get('track')))
@@ -140,40 +140,56 @@
     const families=Object.fromEntries(['VLA','WAM','VA','扩散策略','模仿学习','智能体','多模态模型','大语言模型'].filter(k=>used.has(k)).map(k=>[k,k]));
     const controls=sources?`<div class="sr-scopes"><div role="group" aria-label="榜单来源与分组">${Object.entries(sources).map(([key,title])=>
       `<button data-scope="${key}" aria-pressed="${key===mode}">${title}</button>`).join('')}</div>
-      <div class="sr-filters">${filters(mode,board,setting,query)}</div></div>`:'';
-    const ranking=(!sources?filters(mode,board,setting,query):'');
+      </div>`:'';
+    const ranking=filters(mode,board,setting,query);
     const sourceText=official?`<a href="${esc(board.boardUrl)}" target="_blank" rel="noopener noreferrer">官网 ↗</a> · ${esc(board.officialUpdatedAt)}`:esc(setting.scope);
     host.innerHTML=`<nav class="sr-tabs" aria-label="数据集">${settings.map(s=>`<button data-setting-dataset="${esc(s.dataset)}" aria-pressed="${s===setting}">${esc(s.dataset)}</button>`).join('')}</nav>
       ${retired?'<p class="sr-retired" role="status">原链接的独立榜单已下线，当前展示 '+esc(dataset)+' 成功率主榜。</p>':''}
       <section class="sr-board" data-dataset="${esc(dataset)}" data-source="${mode}">
-        <header><div><h2>${esc(dataset)}</h2><span>${sourceText}</span></div>
-          <div class="sr-search-group">
-            ${ranking}
-            ${select('lbType','方法类型',{all:'全部类型',...families},query)}
-            <input id="sr-search" type="search" placeholder="查找模型 / 团队" aria-label="查找模型或团队" autocomplete="off">
+        <header>
+          <div class="sr-title">
+            <h2>${esc(dataset)}</h2>
+            <select id="sr-dataset" aria-label="选择数据集">${settings.map(s=>`<option ${s===setting?'selected':''}>${esc(s.dataset)}</option>`).join('')}</select>
+            <span>${sourceText}</span>
           </div>
+          ${controls}
         </header>
-        ${controls}${chart}<div id="sr-extra"></div>
+        <div class="sr-filters">
+          <label class="atlas-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="M15 15l6 6" stroke-linecap="round"/></svg>
+            <input id="sr-search" type="search" placeholder="搜索模型或团队" aria-label="查找模型或团队" autocomplete="off" aria-controls="bf-plot">
+          </label>
+          <button id="sr-toggle" aria-expanded="${!!restore?.expanded}" aria-controls="sr-options" type="button">筛选与排序</button>
+          <div id="sr-options">
+          ${select('lbType','方法类型',{all:'全部类型',...families},query)}
+          ${ranking}
+          <button id="sr-reset" type="button" title="还原当前分组的筛选和排序">重置</button>
+          </div>
+          <span id="sr-current"></span>
+        </div>
+        ${chart}<div id="sr-extra"></div>
       </section>`;
     const el=sel=>host.querySelector(sel);
     const active=el('[data-setting-dataset][aria-pressed=true]');
-    if(active.offsetLeft+active.offsetWidth>active.parentElement.clientWidth)active.parentElement.scrollLeft=active.offsetLeft-12;
-    function navigate(dataset,lbSource,extra={}){
-      ui.observer?.disconnect();ui.tipEvents?.abort();
-      const url=new URLSearchParams({view:'leaderboards',dataset});
+    const search=el('#sr-search'),reset=el('#sr-reset'),picker=el('#sr-dataset');
+    if(restore?.search)search.value=restore.search;
+    const toggle=el('#sr-toggle');
+    toggle.onclick=()=>toggle.setAttribute('aria-expanded',String(toggle.getAttribute('aria-expanded')!=='true'));
+    function navigate(nextDataset,lbSource,extra={},focus='dataset'){
+      const url=new URLSearchParams({view:'leaderboards',dataset:nextDataset});
+      if(nextDataset===dataset&&el('[data-filter=lbType]').value!=='all')url.set('lbType',el('[data-filter=lbType]').value);
       if(lbSource)url.set('lbSource',lbSource);
       if(ui.mode==='scatter')url.set('lbChart','scatter');
       for(const [key,value] of Object.entries(extra))if(value)url.set(key,value);
       history.replaceState({},'','?'+url);
-      g.RadarResearch.renderBoards(host);
+      g.RadarResearch.renderBoards(host,{search:nextDataset===dataset?search.value:'',focus,expanded:nextDataset===dataset&&toggle.getAttribute('aria-expanded')==='true'});
     }
+    picker.onchange=()=>navigate(picker.value);
     host.querySelectorAll('[data-setting-dataset]').forEach(btn=>btn.onclick=()=>{
       if(btn!==active)navigate(btn.dataset.settingDataset);
     });
     host.querySelectorAll('[data-scope]').forEach(btn=>btn.onclick=()=>{
-      if(btn.dataset.scope!==mode)navigate(dataset,btn.dataset.scope);
+      if(btn.dataset.scope!==mode)navigate(dataset,btn.dataset.scope,{},'scope');
     });
-    const search=el('#sr-search');
     const dim=el('[data-filter=lbDim]');
     if(dim){
       dim.setAttribute('aria-label','降序排列');
@@ -190,6 +206,19 @@
       el('#bf-pair select')?.focus({preventScroll:true});
     };
     const inputs=[...host.querySelectorAll('[data-filter]')];
+    const defaults=inputs.map(input=>input.type==='checkbox'?false:input.options[0]?.value);
+    function resetFilters(){
+      search.value='';
+      inputs.forEach((input,i)=>{
+        if(input.type==='checkbox')input.checked=false;
+        else input.value=defaults[i];
+      });
+      ui.expanded=false;ui.range=null;
+      if(ui.mode==='pair')ui.mode='overview';
+      if(ui.mode==='scatter'&&score)score.value='sr';
+      draw();search.focus({preventScroll:true});
+    }
+    reset.onclick=resetFilters;
     const onMode=next=>{
       if(next==='scatter')params.set('lbChart',next);else params.delete('lbChart');
       history.replaceState({},'','?'+params);
@@ -244,6 +273,11 @@
       if(opts.lbData&&opts.lbData!=='all')view.setting={...view.setting,name:view.setting.name+' · '+opts.lbData};
       if(opts.lbType!=='all')view.setting={...view.setting,name:view.setting.name+' · '+opts.lbType};
       const rows=filterRows(all,search.value);
+      const activeFilters=inputs.filter((input,i)=>input.type==='checkbox'?input.checked:input.value!==defaults[i]&&!(input===score&&ui.mode==='scatter'));
+      reset.disabled=!search.value&&!activeFilters.length;
+      const summary=inputs.filter(input=>activeFilters.includes(input)||input===score||input.dataset.filter==='lbData')
+        .map(input=>input.type==='checkbox'?'隐藏标注项':input.selectedOptions[0]?.textContent);
+      el('#sr-current').textContent=summary.filter(Boolean).join(' · ');
       el('#sr-extra').innerHTML=disclosures(view,search.value);
       el('#bf-note').textContent=official?(mode==='twin'?'C · 仅用 Clean 示范':
         (view.setting.unit==='percent'?'SR 成功率':'Score 任务得分')+' · '+(mode==='task'?opts.lbTask:metric)):
@@ -251,7 +285,7 @@
       el('#export-setting-csv').disabled=!rows.length;
       el('#export-setting-csv').onclick=()=>g.RadarWorkspace.action('csv',{track:view.setting,rows});
       if(g.RadarFigures){
-        g.RadarFigures.bind(host,{setting:view.setting,rows,metric,compare,onMode,onMetric,switchToSR,total:all.length,paperName:r=>names.get(r.paperId)||r.paperId,query:search.value},ui);
+        g.RadarFigures.bind(host,{setting:view.setting,rows,all,metric,compare,onMode,onMetric,switchToSR,total:all.length,paperName:r=>names.get(r.paperId)||r.paperId,query:search.value},ui);
       }else{
         el('.bf-switch').hidden=true;el('#bf-save').hidden=true;
         el('#bf-plot').innerHTML=rows.map(r=>`<p>${r.rank}. <a href="${esc(r.source)}">${esc(r.method)}</a> <b>${esc(r.values[metric])}${view.setting.unit==='percent'?'%':''}</b></p>`).join('')||'<p>没有匹配的模型</p>';
@@ -260,12 +294,17 @@
     inputs.forEach(input=>input.onchange=()=>{
       if(mode==='twin'&&input.dataset.filter==='lbData'&&input.value==='C+R'){
         const dim=el('[data-filter=lbDim]').value;
-        return navigate(dataset,'paper',{lbData:'C+R',lbDim:dim==='Average'?'SR':dim,lbType:el('[data-filter=lbType]').value});
+        return navigate(dataset,'paper',{lbData:'C+R',lbDim:dim==='Average'?'SR':dim,lbType:el('[data-filter=lbType]').value},'train');
       }
       ui.expanded=false;if(ui.mode==='pair')ui.mode='overview';draw();
     });
     search.oninput=()=>{ui.expanded=false;if(ui.mode==='pair')ui.mode='overview';draw();};
     draw();
+    if(restore){
+      const focus=restore.focus==='scope'?el('[data-scope][aria-pressed=true]'):restore.focus==='train'?el('[data-filter=lbData]'):picker.offsetWidth?picker:active;
+      focus?.focus({preventScroll:true});
+    }
+    return ()=>{ui.observer?.disconnect();ui.tipEvents?.abort();};
   }
   g.RadarBenchmarkSettings={render,selectBoard,filterRows,sorted};
   if(typeof module!=='undefined')module.exports=g.RadarBenchmarkSettings;

@@ -69,12 +69,10 @@
   const papers=new Map(topics.map(topic=>[topic.id,lib.papers.filter(p=>p.topics.includes(topic.id))]));
   const readings=new Map((lib.closeReadings||[]).map(r=>[r.paperId,r.href]));
   const query=new URLSearchParams(location.search);
-  const current=topics.find(item=>item.id===query.get('topic'))||topics[0];
-  host.innerHTML=`<header class="map-head">
-    <h1>研究地图</h1>
-    <p>选择研究方向浏览论文，点击色块查看该方向下的评测来源。</p>
-   </header>
-   <section class="map-panel" aria-label="方向与评测">
+  let selected=topics.find(item=>item.id===query.get('topic'))||topics[0];
+  const chevron='<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/></svg>';
+  host.innerHTML=`<header class="atlas-hero atlas-map"><div><h1>研究地图</h1><p>${topics.length} 个研究方向 · ${lib.papers.length} 篇论文</p></div></header>
+   <section class="map-panel" aria-label="研究方向与数据集">
     <div class="map-controls">
      <div class="map-toggle" role="group" aria-label="评测范围">
       <button data-range="main" aria-pressed="true">常用基准</button>
@@ -85,23 +83,23 @@
       <option value="papers">来源论文数</option><option value="results">评测记录数</option>
      </select>
     </div>
-    <div id="coverage-matrix"></div>
+    <div id="coverage-matrix" role="group" aria-label="评测分布"><p role="status" class="map-empty">正在载入评测数据…</p></div>
     <div class="map-legend">
-     <span>论文可属于多个方向</span>
-     <div class="heat-legend">少 <i class="heat-1"></i><i class="heat-2"></i><i class="heat-3"></i><i class="heat-4"></i> 多</div>
+     <span>选择方向看论文，点数字看评测来源。方向可交叉。</span>
+     <div class="heat-legend" aria-hidden="true">1 <i class="heat-1"></i><i class="heat-2"></i><i class="heat-3"></i><i class="heat-4"></i><span></span></div>
     </div>
    </section>
-   <section id="coverage-papers" aria-live="polite"></section>`;
+   <section id="coverage-papers" aria-labelledby="map-title"></section>`;
   const matrix=host.querySelector('#coverage-matrix'),detail=host.querySelector('#coverage-papers');
   const find=host.querySelector('#map-find'),measure=host.querySelector('#coverage-measure');
-  let all=false,selected=current,dataset='',limit=6;
-  let data;
+  const motion=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth';
+  let all=false,dataset='',limit=6,code=false,data;
   try{
    const m=await manifest();
    data=await g.RadarRuntime.loadJson(m.coverageUrl);
   }catch(error){
    if(t!==token)return;
-   host.querySelector('.map-panel').innerHTML='<p>评测数据暂时无法加载。</p>'+topics.map(topic=>`<button class="btn" data-topic="${esc(topic.id)}">${esc(topic.name)} · ${papers.get(topic.id).length}</button>`).join(' ');
+   host.querySelector('.map-panel').innerHTML='<p>评测数据暂时无法加载，可先按方向浏览论文。</p>'+topics.map(topic=>`<button class="btn" data-topic="${esc(topic.id)}">${esc(topic.name)} · ${papers.get(topic.id).length}</button>`).join(' ');
    return;
   }
   if(t!==token)return;
@@ -109,29 +107,49 @@
   const primary=data.srDatasets||[];
   const activeCell=()=>cells.get(selected.id+'|'+dataset);
   const value=cell=>!cell?0:measure.value==='papers'?cell.paperIds.length:cell.resultCount;
-  const datasets=()=>all?data.datasets.filter(s=>s.toLowerCase().includes(find.value.trim().toLowerCase())):primary;
+  const norm=s=>s.normalize('NFKC').toLowerCase().replace(/[\s‐‑–_-]+/g,'');
+  const datasets=()=>all?data.datasets.filter(s=>norm(s).includes(norm(find.value))):primary;
+  const currentButton=()=>matrix.querySelector('[aria-pressed=true]');
   function showPapers(){
    const source=dataset?activeCell().paperIds.map(lookup):papers.get(selected.id);
-   const rows=[...source].sort((a,b)=>(b.firstPublished||'').localeCompare(a.firstPublished||''));
+   const shared=source.filter(api.hasCode);
+   const rows=[...(code?shared:source)].sort((a,b)=>(b.firstPublished||'').localeCompare(a.firstPublished||''));
    const count=rows.length;
    detail.innerHTML=`<div class="coverage-selection">
-     <div><h2><i class="topic-dot ${esc(selected.color)}"></i>${esc(selected.name)}${dataset?' · '+esc(dataset):''} <small>${count} 篇</small></h2>
-     <p>${esc(selected.description)}</p></div>
+     <div><h2 id="map-title" tabindex="-1">${esc(selected.name)}${dataset?' · '+esc(dataset):''}</h2>
+     <p>${dataset?source.length+' 篇来源论文 · '+activeCell().resultCount+' 条评测记录':esc(selected.description)}</p></div>
      <div class="map-links">
      ${primary.includes(dataset)?'<button class="btn" id="coverage-board">查看榜单 ↗</button>':''}
      <button class="btn" data-topic="${esc(selected.id)}">方向文献 ↗</button>
+     <button id="map-back" class="btn" aria-label="返回研究地图">回到地图 ↑</button>
      </div>
     </div>
-    <div class="map-results">${rows.slice(0,limit).map(p=>`<article class="coverage-paper">
-     <div><button data-paper="${esc(p.id)}" class="map-paper">${esc(p.name)}</button>
-      <time>${esc(p.firstPublished||'')}</time><p>${esc(p.title)}</p></div>
-     <div class="map-links">
-      ${readings.has(p.id)?`<a class="btn" href="${esc(readings.get(p.id))}">精读 ↗</a>`:''}
-      ${buttons(p.id)}
+    <div class="map-results">
+     <div class="map-summary">
+      <span role="status">${count} 篇文献</span>
+      <button id="map-code" aria-pressed="${code}">${code?'✓ ':''}只看开源代码 · ${shared.length}</button>
      </div>
-    </article>`).join('')}</div>
-    ${count>limit?`<button class="btn" id="map-more">再看 ${Math.min(12,count-limit)} 篇 ↓</button>`:''}`;
+     ${rows.slice(0,limit).map(p=>`<article class="coverage-paper">
+      <div><button data-paper="${esc(p.id)}" class="map-paper">${esc(p.name)}</button>
+       <time>${esc(p.firstPublished||'')}</time><p>${esc(p.title)}</p></div>
+      <div class="map-links">
+       ${readings.has(p.id)?`<a class="btn" href="${esc(readings.get(p.id))}">精读 ↗</a>`:''}
+       ${buttons(p.id)}
+      </div>
+     </article>`).join('')}
+     ${count?'':'<p class="map-empty">尚无公开代码。<button id="map-show-all">查看所有来源论文</button></p>'}
+     ${count>limit?`<button id="map-more">再看 ${Math.min(12,count-limit)} 篇 ↓</button>`:''}
+    </div>`;
    detail.querySelector('#coverage-board')?.addEventListener('click',()=>api.navigate('leaderboards',{dataset}));
+   detail.querySelector('#map-back').onclick=()=>{
+    currentButton()?.focus({preventScroll:true});
+    host.querySelector('.map-panel').scrollIntoView({block:'start',behavior:motion()});
+   };
+   detail.querySelector('#map-code').onclick=()=>{
+    code=!code;limit=6;showPapers();
+    detail.querySelector('#map-code').focus({preventScroll:true});
+   };
+   detail.querySelector('#map-show-all')?.addEventListener('click',()=>detail.querySelector('#map-code').click());
    detail.querySelector('#map-more')?.addEventListener('click',()=>{
     const previous=limit;limit+=12;showPapers();
     detail.querySelectorAll('.map-paper')[previous].focus({preventScroll:true});
@@ -139,18 +157,30 @@
    updatePicks();
   }
   function choose(topic,key=''){
-   selected=topic;dataset=key;limit=6;
-   for(const b of matrix.querySelectorAll('[aria-pressed]')){
-    const active=b.dataset.cell===selected.id+'|'+dataset||(!dataset&&b.dataset.direction===selected.id);
-    b.setAttribute('aria-pressed',String(active));
-   }
+   selected=topic;dataset=key;limit=6;code=false;
+   const prior=currentButton();
+   if(prior)prior.setAttribute('aria-pressed','false');
    showPapers();
   }
-  function draw(){
-   const names=datasets();
-   const max=Math.max(1,...data.cells.filter(c=>names.includes(c.dataset)).map(value));
+  function draw(preservePosition=false){
+   const names=datasets(),included=new Set(names);
+   const max=Math.max(1,...data.cells.filter(c=>included.has(c.dataset)).map(value));
    const unit=measure.value==='papers'?'篇来源论文':'条评测记录';
-   matrix.innerHTML=`<div class="heat-scroll" role="region" tabindex="0" aria-label="研究方向与评测来源表">
+   const legend=host.querySelector('.map-legend');
+   legend.hidden=!names.length;
+   legend.querySelector('.heat-legend span').textContent=max;
+   if(!names.length){
+    matrix.innerHTML='<p class="map-empty" role="status">没有匹配的数据集。<button id="map-clear">清空搜索</button></p>';
+    matrix.querySelector('#map-clear').onclick=()=>{find.value='';draw();find.focus();};
+    return;
+   }
+   const left=preservePosition?matrix.querySelector('.heat-scroll')?.scrollLeft||0:0;
+   matrix.innerHTML=`<div class="map-stepper" hidden>
+     <span>${names.length} 个数据集</span>
+     <button aria-label="向左查看更多数据集" id="map-prev">${chevron}</button>
+     <button aria-label="向右查看更多数据集" id="map-next">${chevron}</button>
+    </div>
+    <div class="heat-scroll" role="region" aria-label="研究方向与评测来源表">
     <table class="heatmap"><thead><tr><th scope="col">研究方向 <span>论文数</span></th>
     ${names.map(name=>`<th scope="col">${esc(name)}</th>`).join('')}</tr></thead>
     <tbody>${topics.map(topic=>`<tr>
@@ -162,17 +192,74 @@
       const label=esc(topic.name+' · '+name+' · '+n+unit);
       return `<td><button class="heat-cell heat-${level}" data-cell="${esc(key)}" title="${label}" aria-label="${label}" aria-pressed="${selected===topic&&dataset===name}" ${n?'':'disabled'}>${n||'—'}</button></td>`;
      }).join('')}</tr>`).join('')}</tbody></table></div>`;
-   if(!names.length)matrix.innerHTML='<p class="map-empty">没有匹配的数据集，请更换关键词。</p>';
+   const scroll=matrix.querySelector('.heat-scroll');
+   const prev=matrix.querySelector('#map-prev'),next=matrix.querySelector('#map-next');
+   // Fit complete dataset columns beside the pinned direction, including the inter-cell gaps.
+   const table=scroll.querySelector('table'),[label,first]=table.querySelectorAll('thead th');
+   let pageWidth=0;
+   scroll.fitColumns=()=>{
+    if(!scroll.clientWidth)return;
+    const gap=parseFloat(getComputedStyle(table).borderSpacing);
+    const pinned=parseFloat(getComputedStyle(label).minWidth);
+    const pitch=parseFloat(getComputedStyle(first).minWidth)+gap;
+    const room=scroll.clientWidth-pinned-2*gap;
+    const visible=Math.max(1,Math.min(names.length,Math.floor(room/pitch)));
+    const page=pageWidth?Math.round(scroll.scrollLeft/pageWidth):0;
+    pageWidth=room;
+    table.style.tableLayout='fixed';
+    label.style.width=pinned+'px';
+    table.style.width=(pinned+2*gap+room*names.length/visible)+'px';
+    scroll.scrollLeft=page*room;
+    update();
+   };
+   function update(){
+    const end=scroll.scrollWidth-scroll.clientWidth;
+    matrix.querySelector('.map-stepper').hidden=end<=1;
+    prev.disabled=scroll.scrollLeft<=1;next.disabled=scroll.scrollLeft>=end-1;
+   }
+   const step=direction=>scroll.scrollBy({left:direction*pageWidth,behavior:motion()});
+   prev.onclick=()=>step(-1);next.onclick=()=>step(1);
+   scroll.onscroll=update;
+   scroll.fitColumns();
+   scroll.scrollLeft=left;update();
   }
+  let lastWidth;
+  const observer=new ResizeObserver(([entry])=>{
+   if(lastWidth!==entry.contentRect.width){
+    lastWidth=entry.contentRect.width;
+    matrix.querySelector('.heat-scroll')?.fitColumns();
+   }
+  });
+  observer.observe(matrix);cleanup=()=>observer.disconnect();
   matrix.onclick=e=>{
    const b=e.target.closest('[data-cell],[data-direction]');
    if(!b||b.disabled)return;
    const [id,name]=(b.dataset.cell||b.dataset.direction).split('|');
    choose(topics.find(topic=>topic.id===id),name);
-   detail.scrollIntoView({block:'start',behavior:'smooth'});
+   b.setAttribute('aria-pressed','true');
+   detail.querySelector('#map-title').focus({preventScroll:true});
+   detail.scrollIntoView({block:'start',behavior:motion()});
+  };
+  matrix.onkeydown=e=>{
+   const b=e.target.closest('[data-cell],[data-direction]');
+   if(!b||!['ArrowDown','ArrowUp','ArrowLeft','ArrowRight'].includes(e.key))return;
+   const table=b.closest('table'),cell=b.parentElement;
+   let y=cell.parentElement.rowIndex,x=cell.cellIndex;
+   const dx=Number(e.key==='ArrowRight')-Number(e.key==='ArrowLeft');
+   const dy=Number(e.key==='ArrowDown')-Number(e.key==='ArrowUp');
+   e.preventDefault();
+   for(x+=dx,y+=dy;y>0&&table.rows[y]?.cells[x];x+=dx,y+=dy){
+    const target=table.rows[y].cells[x].querySelector('button');
+    if(!target.disabled){
+     target.focus({preventScroll:true});
+     target.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
+     break;
+    }
+   }
   };
   for(const b of host.querySelectorAll('[data-range]'))b.onclick=()=>{
-   all=b.dataset.range==='all';
+   if(all===(b.dataset.range==='all'))return;
+   all=!all;
    for(const item of host.querySelectorAll('[data-range]'))item.setAttribute('aria-pressed',String(item===b));
    find.hidden=!all;find.value='';
    if(dataset&&!datasets().includes(dataset))choose(selected);
@@ -180,7 +267,7 @@
    if(all)find.focus();
   };
   find.oninput=()=>{if(dataset&&!datasets().includes(dataset))choose(selected);draw();};
-  measure.onchange=draw;
+  measure.onchange=()=>draw(true);
   draw();showPapers();
  }
  function chart({track,rows,host,metric,chartType='bar',dateBasis='firstPublished',toggle=true,onChange}){

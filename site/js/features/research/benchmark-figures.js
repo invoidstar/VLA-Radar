@@ -16,7 +16,7 @@
   const dot=(x,y,c,r=5)=>`<circle cx="${x}" cy="${y}" r="${r}" stroke="#fff" stroke-width="1.4" fill="${c}"/>`;
   const svg=(w,h,label,body)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" role="group" aria-label="${esc(label)}"><title>${esc(label)}</title>${rect(0,0,w,h,'white')}${body}</svg>`;
   function palette(rate){
-    const a=[235,246,243],b=[9,112,102];
+    const a=[245,248,249],b=[153,220,205];
     return 'rgb('+a.map((x,i)=>Math.round(x+(b[i]-x)*rate)).join(',')+')';
   }
   function tickSpan([lo,hi]){
@@ -69,7 +69,7 @@
   }
   function overview(w,model){
     const {valid,setting,metric,unit}=model;
-    const rows=model.expanded?valid:valid.slice(0,10),small=w<610,step=small?61:57;
+    const rows=model.expanded?valid:valid.slice(0,10),small=w<610,step=small?78:62;
     const h=step*rows.length+45;
     const columns=setting.columns.filter(c=>c!==metric&&(c!=='Average no Open'||metric!=='Average')&&rows.some(r=>Number.isFinite(r.values[c])))
       .sort((a,b)=>rows.filter(r=>Number.isFinite(r.values[b])).length-rows.filter(r=>Number.isFinite(r.values[a])).length)
@@ -81,43 +81,50 @@
     const x0=xSize+53, width=x1-x0;
     const scores=extent(valid.map(r=>r.values[metric])), domain=tickSpan(scores);
     const labelX=small?51:74;
-    let body=text(4,23,'#','start',muted,12)+text(small?25:38,23,'模型 / 团队','start',muted,12)+
-      text(xType,23,'类型','middle',muted,12)+text(x2-6,23,fitLabel(short(metric)+' ↓',small?68:92,12,700),'end',mint,12,700);
+    let body=rect(0,1,w,36,'#f4f8f9',8)+text(7,23,'#','start',muted,12)+text(small?29:38,23,'模型 / 团队','start',muted,12)+
+      text(x2-6,23,fitLabel(short(metric)+' ↓',small?Math.min(w*.48,136):92,12,700),'end',mint,12,700);
     if(!small){
-      body+=text(xSize,23,'参数量','middle',muted,12);
+      body+=text(xType,23,'类型','middle',muted,12)+text(xSize,23,'参数量','middle',muted,12);
       if(width>95)body+=text(x0+width/2,23,unit==='percent'?'成功率':'得分','middle',muted,12);
     }
     columns.forEach((c,i)=>{
       body+=`<g data-sort="${esc(c)}" role="button" tabindex="0" aria-label="按 ${esc(c)} 降序"><title>按 ${esc(c)} 降序</title>`;
-      body+=rect(x2+cell*i,2,cell,34,'transparent')+text(x2+cell*(i+.5),23,fitLabel(short(c)+' ↓',cell,11,600),'middle',muted,11,600)+'</g>';
+      body+=rect(x2+cell*i,2,cell,34,'transparent')+text(x2+cell*(i+.5),23,fitLabel(short(c),cell,12,550),'middle',muted,12,550)+'</g>';
     });
     rows.forEach((r,i)=>{
       const y=38+(i+.5)*step,v=r.values[metric],type=family(r),[fg,bg]=colors[type];
       const tip=reportLabel(r,metric,unit);
       const detail=[teamName(r).replace('Open-HumanWAM Team (DAGroup, PKU)','PKU DAGroup'),small&&(r.paramsB||r.paramsScope)?parameters(r):'',modalities(r)].filter(Boolean);
-      const capacity=xType-labelX-36;
+      const capacity=small?w-labelX-70:xType-labelX-36;
       const suffix=detail.slice(1).join(' · ');
-      const infoSize=small?10:11.5;
+      const infoSize=12;
       const team=fitLabel(detail[0]||'',capacity-(suffix?6+suffix.length*infoSize:0),infoSize,450);
       body+=`<g data-report="${esc(r.id)}" role="button" tabindex="0" aria-label="${esc(tip)}"><title>${esc(tip)}</title>${rect(0,y-step/2,w,1,'#edf2f3')}<rect width="${w}" height="${step-1}" y="${y-step/2}" rx="6" class="bf-hit" fill="transparent"/>`;
-      body+=text(4,y+4,r.rank??i+1,'start',r.rank<=3?mint:muted,12,650);
-      body+=logo(r,small?34:51,y,small?20:27,fg,bg);
-      body+=text(labelX,y-3,fitLabel(r.method,capacity,small?12:14,650),'start',ink,small?12:14,650);
+      const rank=r.rank??i+1;
+      if(rank<=3)body+=rect(2,y-11,22,22,rank===1?mint:'#e2f3ef',11);
+      body+=text(13,y+4,rank,'middle',rank===1?'white':rank<=3?mint:muted,12,650);
+      body+=logo(r,small?36:51,y,small?21:27,fg,bg);
+      if(small){
+        body+=text(labelX,y-14,fitLabel(r.method,capacity,13.5,680),'start',ink,13.5,680);
+        body+=text(w-4,y-14,fmt(v,unit),'end',mint,13,720);
+        body+=text(labelX,y+5,fitLabel(detail[0]||'',w-labelX-6,12,450),'start',muted,12);
+        body+=text(labelX,y+24,fitLabel([type,suffix].filter(Boolean).join(' · '),w-labelX-6,11.5,550),'start',fg,11.5,550)+'</g>';
+        return;
+      }
+      body+=text(labelX,y-3,fitLabel(r.method,capacity,14,650),'start',ink,14,650);
       body+=text(labelX,y+15,fitLabel([team,suffix].filter(Boolean).join(' · '),capacity,infoSize,450),'start',muted,infoSize);
       body+=rect(xType-31,y-10,62,21,bg,6)+text(xType,y+4,type,'middle',fg,11,680);
-      if(!small){
-        body+=text(xSize,y+4,parameters(r),'middle',muted,12.5,550);
-        if(width>32){
-          const x=x0+scale(v,domain)*width;
-          body+=rect(x0,y-1,width,3,'#e7eff0',2)+rect(x0,y-1,x-x0,3,'#93cfc4',2)+dot(x,y,mint,5);
-        }
+      body+=text(xSize,y+4,fitLabel(parameters(r),86,12.5,550),'middle',muted,12.5,550);
+      if(width>32){
+        const x=x0+scale(v,domain)*width;
+        body+=rect(x0,y-1,width,3,'#e7eff0',2)+rect(x0,y-1,x-x0,3,'#93cfc4',2)+dot(x,y,mint,5);
       }
       body+=text(x2-6,y+4,fmt(v,unit),'end',mint,small?12:14,700);
       columns.forEach((c,j)=>{
         const m=meta(setting,c),v=r.values[c],filled=Number.isFinite(v);
         const rate=filled?(m.lower?1-scale(v,ranges[j]):scale(v,ranges[j])):0;
-        body+=rect(x2+cell*j+4,y-16,cell-8,32,filled?palette(rate*.86):'#f6f8f8',5);
-        body+=text(x2+cell*(j+.5),y+4,fmt(v,m.unit),'middle',rate>.71?'#fff':ink,11.5,550);
+        body+=rect(x2+cell*j+4,y-16,cell-8,32,filled?palette(rate*.9):'transparent',7);
+        body+=text(x2+cell*(j+.5),y+4,fmt(v,m.unit),'middle',filled?ink:'#81939e',12,550);
       });
       body+='</g>';
     });
@@ -284,10 +291,15 @@
     const pick=id=>host.querySelector('#bf-'+id);
     const controls=pick('range'),from=pick('from'),to=pick('to'),reset=pick('reset'),undo=pick('back');
     const brush=pick('brush'),msg=pick('message'),scaleChoice=pick('scale'),csv=host.querySelector('#export-setting-csv');
-    const dates=valid.map(stamp).filter(Number.isFinite);
-    const full={start:Math.min(...dates),end:Math.max(...dates)};
-    const history=[];
-    let box=full,geo,drag,swallow=false;
+    // Keep a user's zoom through searches. Discard it when the metric or scope changes.
+    const dates=(model.all||valid).map(stamp).filter(Number.isFinite);
+    const rangeKey=JSON.stringify([setting.name,metric,dates.length,Math.min(...dates),Math.max(...dates)]);
+    if(ui.range?.key!==rangeKey){
+      const full={start:Math.min(...dates),end:Math.max(...dates)};
+      ui.range={key:rangeKey,full,box:full,history:[]};
+    }
+    const {full,history}=ui.range;
+    let box=ui.range.box,geo,drag,swallow=false;
     const rowsInView=()=>ui.mode==='scatter'?valid.filter(r=>within(r,metric,box)):valid;
     function setBrush(active){
       brush.setAttribute('aria-pressed',String(active));
@@ -295,7 +307,7 @@
     }
     function changeRange(next,remember=true){
       if(remember)history.push(box);
-      box=next;msg.textContent='';paint();
+      box=ui.range.box=next;msg.textContent='';paint();
     }
     function setDates(){
       reset.disabled=false;
@@ -388,18 +400,18 @@
     const reports=rows.map(r=>`<option value="${esc(r.id)}">${esc(label(r))}</option>`).join('');
     const choose=(val,except)=>ids.has(val)&&val!==except?val:(valid.find(r=>r.id!==except)||rows.find(r=>r.id!==except))?.id;
     ui.a=choose(ui.a);ui.b=choose(ui.b,ui.a);
-    const caption=()=>ui.mode==='pair'?'向左 B 较优，向右 A 较优 · pp 为百分点':ui.mode==='scatter'?'拖动框选放大 · 圆越大，参数越多'+(ui.spread?' · 引线指向实际坐标':''):'选指标降序 · 点模型查看详情';
+    const caption=()=>ui.mode==='pair'?'向左 B 较优，向右 A 较优 · pp 为百分点':ui.mode==='scatter'?'拖动框选放大 · 圆越大，参数越多'+(ui.spread?' · 引线指向实际坐标':''):'点模型查看详情 · 各列底色按当前显示数值深浅排列';
     function draw(){
       if(!host.isConnected)return;
       cancel();geo=null;
-      const w=Math.max(268,Math.floor(mount.getBoundingClientRect().width));
+      const w=Math.max(240,Math.floor(mount.getBoundingClientRect().width));
       mount.dataset.figureMode=ui.mode;
       host.querySelector('#bf-hover').hidden=true;
       if(!valid.length&&ui.mode!=='pair'){
         mount.innerHTML='<p class="bf-empty">没有匹配的模型</p>';download.disabled=true;return;
       }
       if(ui.mode==='scatter'&&!rowsInView().length){
-        mount.innerHTML='<p class="bf-empty">时间范围内暂无结果</p>';download.disabled=true;return;
+        mount.innerHTML='<p class="bf-empty">当前范围没有匹配的模型</p>';download.disabled=true;return;
       }
       download.disabled=false;
       if(ui.mode==='pair')mount.innerHTML=pairPlot(w,data,ids.get(ui.a),ids.get(ui.b));
@@ -422,6 +434,11 @@
       host.querySelector('#bf-caption').textContent=caption();
       if(ui.mode==='pair'){
         pair.innerHTML=['a','b'].map(k=>`<label><b>${k.toUpperCase()}</b><select aria-label="选择报告 ${k.toUpperCase()}" data-side="${k}">${reports}</select></label>`).join('');
+        const swap=document.createElement('button');
+        swap.type='button';swap.id='bf-swap';swap.title='互换 A 和 B';swap.setAttribute('aria-label',swap.title);
+        swap.innerHTML='<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M2 6h15l-4-4m5 12H3l4 4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        swap.onclick=()=>{[ui.a,ui.b]=[ui.b,ui.a];paint();pick('swap').focus({preventScroll:true});};
+        pair.firstElementChild.after(swap);
         pair.querySelectorAll('select').forEach(s=>{
           const k=s.dataset.side,other=k==='a'?'b':'a';
           s.value=ui[k];
@@ -447,6 +464,22 @@
           ${modalities(r)?`<span>+ ${esc(modalities(r))}</span>`:''}
           ${r.date?`<span>${esc(dateLabel(r))}</span>`:''}
         </div>
+        ${r.pairs?'<h4>Score / SR</h4>':''}<div class="sr-numbers">${details.map(c=>`<span>${esc(c)} <b>${esc(r.pairs?fmt(r.pairs[c]?.score,'score')+' / '+fmt(r.pairs[c]?.sr,'percent'):fmt(r.values[c],unit))}</b></span>`).join('')}</div>
+        <div class="sr-actions">
+          ${r.paperId?`<button type="button" data-paper="${esc(r.paperId)}">${esc(paperName(r))} ${setting.official?'相关笔记':'笔记'}</button>`:''}
+          <a href="${esc(source)}" target="_blank" rel="noopener noreferrer">${setting.official?'官网':'原文'} ↗</a>
+          ${/^https:\/\//.test(r.entry?.resourceLink||r.entry?.report_url||'')?`<a href="${esc(r.entry.resourceLink||r.entry.report_url)}" target="_blank" rel="noopener noreferrer">提交资料 ↗</a>`:''}
+          <button type="button" data-pair-start ${model.total<2?"disabled":""}>加入对比</button>
+        </div>
+        <details class="bf-evidence">
+          <summary>训练与评测说明</summary>
+        <h4>${setting.official?'提交信息':'训练数据'}</h4><p>${esc(r.trainingData)}</p>
+        <h4>评测说明</h4><p>${esc(r.evaluationNotes)}</p>
+
+        <h4>结果出处</h4><p>${esc(r.sourceVersion)} · ${esc(r.locator)}</p>
+        </details>
+        <details class="bf-evidence">
+          <summary>参数量与团队来源</summary>
         ${r.teamNote?`<p>${esc(r.teamNote)}${/^https:\/\//.test(r.iconSource||'')?` <a href="${esc(r.iconSource)}" target="_blank" rel="noopener noreferrer">标识来源 ↗</a>`:''}</p>`:''}
         ${refs.length?`<h4>${!r.paramsB?'总参数量待核':r.paramsEstimated?'参数量估算':'参数统计范围'}${r.paramsScope?' · '+esc(r.paramsScope):''}</h4>`:''}
         ${r.paramsDetail?`<p class="bf-component">${esc(r.paramsDetail)}</p>`:''}
@@ -455,25 +488,17 @@
           const name=s.split('/')[2].replace(/^www\./,'');
           return `<a href="${esc(s)}" title="${esc(s)}" target="_blank" rel="noopener noreferrer">${i+1} · ${esc(name)} ↗</a>`;
         }).join('')}</div>`:''}
-        ${r.pairs?'<h4>Score / SR</h4>':''}<div class="sr-numbers">${details.map(c=>`<span>${esc(c)} <b>${esc(r.pairs?fmt(r.pairs[c]?.score,'score')+' / '+fmt(r.pairs[c]?.sr,'percent'):fmt(r.values[c],unit))}</b></span>`).join('')}</div>
-        <h4>${setting.official?'提交信息':'训练数据'}</h4><p>${esc(r.trainingData)}</p>
-        <h4>评测说明</h4><p>${esc(r.evaluationNotes)}</p>
-
-        <h4>结果出处</h4><p>${esc(r.sourceVersion)} · ${esc(r.locator)}</p>
-        <div class="sr-actions">
-          ${r.paperId?`<button type="button" data-paper="${esc(r.paperId)}">${esc(paperName(r))} ${setting.official?'相关笔记':'笔记'}</button>`:''}
-          <a href="${esc(source)}" target="_blank" rel="noopener noreferrer">${setting.official?'官网':'原文'} ↗</a>
-          ${/^https:\/\//.test(r.entry?.resourceLink||r.entry?.report_url||'')?`<a href="${esc(r.entry.resourceLink||r.entry.report_url)}" target="_blank" rel="noopener noreferrer">提交资料 ↗</a>`:''}
+          <div class="sr-actions">
           ${r.dateSource&&r.dateSource!==r.source?`<a href="${esc(r.dateSource)}" target="_blank" rel="noopener noreferrer">日期来源 ↗</a>`:''}
           ${r.inputSource&&r.inputSource!==r.source?`<a href="${esc(r.inputSource)}" target="_blank" rel="noopener noreferrer">输入来源 ↗</a>`:''}
           ${r.teamSource&&r.teamSource!==r.source&&(!r.paramsB||r.teamSource!==r.profileSource)?`<a href="${esc(r.teamSource)}" target="_blank" rel="noopener noreferrer">团队来源 ↗</a>`:''}
           ${r.profileSource&&r.profileSource!==r.source&&!refs.includes(r.profileSource)&&r.paramsB?`<a href="${esc(r.profileSource)}" target="_blank" rel="noopener noreferrer">参数来源 ↗</a>`:''}
-          <button type="button" data-pair-start ${model.total<2?"disabled":""}>加入对比</button>
-        </div>`;
+          </div>
+        </details>`;
       info.querySelector('[data-pair-start]').onclick=()=>model.compare(r.id);
       if(r.paperId)info.querySelector('[data-paper]').onclick=()=>info.close();
       info.querySelector('[data-info-close]').onclick=()=>info.close();
-      tip.hidden=true;info.showModal();
+      tip.hidden=true;info.showModal();info.scrollTop=0;
     }
     more.onclick=()=>{
       ui.expanded=!ui.expanded;paint();

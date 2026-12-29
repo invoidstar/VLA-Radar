@@ -12,7 +12,7 @@
   const named = {thesis:'核心论点',concept:'关键术语',evidence:'实证证据',concession:'让步/反驳',method:'方法论'};
   let doc = null;
   let inlineOriginal = new Map();
-  let q = '';
+  let q = '', beforeSearch;
   const allUnits = d => d.sections.reduce((n,s)=>n+s.units.length,0);
   const validUrl = u => {try{const x = new URL(u);return x.protocol==='https:'?x.href:'#'}catch{return '#'}};
   const htmlSource = () => doc ? validUrl(doc.pdfUrl.replace('/pdf/', '/html/').split('#')[0]) : '#';
@@ -249,6 +249,7 @@ const notes=$('#reading-units');
   function highlightHit(){
     $('#source-hits').textContent=find.value.trim()?(hits.length?(hit+1)+' / '+hits.length:'无匹配'):'';
     articleHost.querySelector('.hit-current')?.classList.remove('hit-current');
+    $('#source-next').disabled=$('#source-prev').disabled=hits.length<2;
     if(hits.length){
       const {el,range}=hits[hit];
       el.classList.add('hit-current');
@@ -281,7 +282,11 @@ const notes=$('#reading-units');
   function nextHit(delta){if(hits.length){hit=(hit+delta+hits.length)%hits.length;highlightHit();}}
   $('#source-next').onclick=()=>nextHit(1);
   $('#source-prev').onclick=()=>nextHit(-1);
-  find.onkeydown=e=>{if(e.key==='Enter')nextHit(e.shiftKey?-1:1);};
+  find.onkeydown=e=>{
+    if(e.isComposing)return;
+    if(e.key==='Enter'){e.preventDefault();nextHit(e.shiftKey?-1:1);}
+    if(e.key==='Escape'&&find.value){e.preventDefault();find.value='';searchText();goToSource();}
+  };
   async function loadArticle(){
     if(loading||sourceReady)return;
     if(pid==='p220')return reportGuide();
@@ -402,6 +407,8 @@ const showMeta=u=>[u.id,u.title,u.argumentRole,u.function,u.criticalNote,u.sourc
     $('#search-status').textContent=q?visible.length+' 条':'';
     if(!visible.length){
       clearTimeout(scrollTimer);
+      $('#jump-unit').disabled=true;
+      $('#progress-bar').style.width='0%';
       $('#position').textContent='0 / 0';$('#prev').disabled=$('#next').disabled=true;
     }
     notes.scrollTop=0;
@@ -409,6 +416,7 @@ const showMeta=u=>[u.id,u.title,u.argumentRole,u.function,u.criticalNote,u.sourc
   function renderOutline(){
     const d=doc;
     $('#paper-title').textContent=d.title;
+    $('#paper-title').title=d.title;
     document.title=d.title+' · VLA-Radar 精读';
     $('.source-import').hidden=d.origin.kind!=='user-provided-bilingual-annotation-HTML';
     $('#chapter-nav').innerHTML=d.sections.map((s,i)=>'<a href="#chapter-'+s.id+'"><span>'+String(i+1).padStart(2,'0')+'</span>'+esc(s.title)+'<small>'+s.units.length+'</small></a>').join('');
@@ -424,11 +432,10 @@ const showMeta=u=>[u.id,u.title,u.argumentRole,u.function,u.criticalNote,u.sourc
     clearTimeout(scrollTimer);
     document.body.classList.toggle('source-open',mode!=='notes');
     document.body.classList.toggle('original-only',mode==='source');
-    $('#source-toggle').setAttribute('aria-pressed',String(mode!=='notes'));
+    $('#source-toggle').setAttribute('aria-pressed',String(mode==='notes'));
+    $('#show-both').setAttribute('aria-pressed',String(mode==='both'));
     $('#source-toggle').setAttribute('aria-expanded',String(mode!=='notes'));
-    $('#source-toggle').textContent=mode==='notes'?'对照阅读':'只看批注';
     $('#full-source').setAttribute('aria-pressed',String(mode==='source'));
-    $('#full-source').textContent=mode==='source'?'返回对照':'原文全屏';
     if(!active)return;
     if(mode!=='notes')openSource(active);
     if(mode!=='source')reveal(active);
@@ -455,9 +462,15 @@ const showMeta=u=>[u.id,u.title,u.argumentRole,u.function,u.criticalNote,u.sourc
     const i=visible.indexOf(u);
     $('#prev').disabled=i<=0;$('#next').disabled=i>=visible.length-1;
     $('#position').textContent=(i+1)+' / '+visible.length;
+    $('#jump-unit').disabled=false;
+    $('#jump-unit').setAttribute('aria-label','跳转批注，当前第 '+(i+1)+' 条，共 '+visible.length+' 条');
     $('#progress-bar').style.width=100*(i+1)/visible.length+'%';
     $('#chapter-name').textContent=chapterOf.get(u).title;
-    for(const a of document.querySelectorAll('#chapter-nav a'))a.classList.toggle('current',a.hash==='#chapter-'+chapterOf.get(u).id);
+    for(const a of document.querySelectorAll('#contents nav a')){
+      const current=a.hash==='#chapter-'+chapterOf.get(u).id||a.hash==='#'+u.id;
+      a.classList.toggle('current',current);
+      if(current)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');
+    }
     if(sourceMode!=='notes')openSource(u,moveSource);
     if(moveNotes)reveal(u);
     if(hash)history.replaceState(null,'','#'+u.id);
@@ -465,7 +478,7 @@ const showMeta=u=>[u.id,u.title,u.argumentRole,u.function,u.criticalNote,u.sourc
   function clearQuery(){
     clearTimeout(searchTimer);
     if(!q&&!$('#unit-search').value)return;
-    q='';$('#unit-search').value='';renderUnits();
+    q='';beforeSearch=null;$('#unit-search').value='';renderUnits();
   }
   function navigate(hash){
     clearQuery();
@@ -484,9 +497,63 @@ const showMeta=u=>[u.id,u.title,u.argumentRole,u.function,u.criticalNote,u.sourc
       setTimeout(()=>btn.textContent='复制链接',1700);
     }catch{window.prompt('复制批注链接',url.href);}
   }
+  function resetSearch(){
+    const restore=beforeSearch||active;
+    clearQuery();choose(restore);
+    $('#unit-search').focus();
+  }
+  function applySearch(){
+    clearTimeout(searchTimer);
+    const text=$('#unit-search').value.slice(0,200).trim();
+    if(!text){resetSearch();return;}
+    if(!q)beforeSearch=active;
+    q=text;renderUnits();
+    choose(visible.includes(active)?active:visible[0]);
+  }
+  function prepareToolbar(){
+    const modes=$('.views');
+    modes.setAttribute('role','group');
+    modes.setAttribute('aria-label','阅读模式');
+    modes.insertAdjacentHTML('afterbegin','<button id="show-both" aria-pressed="true" aria-controls="original-panel notes">对照</button>');
+    $('#source-toggle').textContent='批注';
+    $('#source-toggle').setAttribute('aria-pressed','false');
+    $('#source-toggle').title='只看中文批注';
+    $('#source-toggle').setAttribute('aria-controls','original-panel notes');
+    $('#full-source').textContent='原文';
+    $('#full-source').title='原文全屏';
+    $('#show-both').onclick=()=>setMode('both');
+    const count=$('#position');
+    count.insertAdjacentHTML('beforebegin','<button id="jump-unit" aria-haspopup="dialog" title="按序号跳转"></button>');
+    $('#jump-unit').append(count);
+    document.body.insertAdjacentHTML('beforeend',`<dialog id="jump-dialog" aria-labelledby="jump-title">
+      <div class="dialog-head"><h2 id="jump-title">跳转批注</h2><button aria-label="关闭">×</button></div>
+      <form id="jump-form"><label id="jump-label" for="jump-number"></label>
+        <div><input id="jump-number" type="number" inputmode="numeric" required min="1" step="1">
+        <button type="submit">跳转</button></div></form></dialog>`);
+    $('#jump-unit').onclick=()=>{
+      const number=$('#jump-number');
+      number.max=String(visible.length);
+      number.value=String(visible.indexOf(active)+1);
+      $('#jump-label').textContent=(q?'检索结果中的序号':'批注序号')+'（1 – '+visible.length+'）';
+      $('#jump-dialog').showModal();
+      number.focus();number.select();
+    };
+    $('#jump-form').onsubmit=e=>{
+      e.preventDefault();
+      const target=visible[$('#jump-number').valueAsNumber-1];
+      if(!target)return;
+      $('#jump-dialog').close();choose(target);
+    };
+    $('#preferences > p').textContent='按 ← → 切换批注，点击进度数字可跳转。按 / 搜索，Enter 前往下一条，Shift + Enter 返回上一条，Esc 退出搜索或原文全屏。';
+    $('#unit-search').setAttribute('aria-keyshortcuts','/');
+    $('#unit-search').title='按 / 搜索批注，按 Esc 返回搜索前的位置';
+  }
   function attachControls(){
     for(const [id,dialog] of [['chapters','contents'],['overview','argument-map'],['settings','preferences']])
-      $('#'+id).onclick=()=>$('#'+dialog).showModal();
+      $('#'+id).onclick=()=>{
+        $('#'+dialog).showModal();
+        if(id==='chapters')$('#chapter-nav .current')?.scrollIntoView({block:'center'});
+      };
     for(const dlg of document.querySelectorAll('dialog')){
       dlg.querySelector('.dialog-head button').onclick=()=>dlg.close();
       dlg.addEventListener('click',e=>{if(e.target===dlg&&e.target.getBoundingClientRect){
@@ -501,12 +568,20 @@ const showMeta=u=>[u.id,u.title,u.argumentRole,u.function,u.criticalNote,u.sourc
     $('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
     $('#source-toggle').onclick=()=>setMode(sourceMode==='notes'?'both':'notes');
     $('#full-source').onclick=()=>setMode(sourceMode==='source'?'both':'source');
-    $('#unit-search').oninput=e=>{
+    const input=$('#unit-search');
+    input.oninput=e=>{
       clearTimeout(searchTimer);
-      searchTimer=setTimeout(()=>{
-        q=e.target.value.slice(0,200).trim();renderUnits();
-        choose(visible.includes(active)?active:visible[0]);
-      },140);
+      if(!e.isComposing)searchTimer=setTimeout(applySearch,140);
+    };
+    input.oncompositionend=()=>{clearTimeout(searchTimer);searchTimer=setTimeout(applySearch,140);};
+    input.onkeydown=e=>{
+      if(e.isComposing)return;
+      if(e.key==='Escape'&&(input.value||q)){e.preventDefault();resetSearch();}
+      if(e.key==='Enter'){
+        e.preventDefault();
+        if(input.value.slice(0,200).trim()!==q)applySearch();
+        else if(q&&visible.length)choose(visible[(visible.indexOf(active)+(e.shiftKey?-1:1)+visible.length)%visible.length]);
+      }
     };
     $('#language-mode').onchange=e=>document.body.classList.toggle('only-chinese',e.target.value==='zh');
     $('#notes-toggle').onchange=e=>document.body.classList.toggle('no-notes',!e.target.checked);
@@ -527,7 +602,7 @@ const showMeta=u=>[u.id,u.title,u.argumentRole,u.function,u.criticalNote,u.sourc
       clearQuery();renderUnits();setMode('both');choose(active);
     };
     notes.onclick=e=>{
-      if(e.target.closest('#reset')){clearQuery();choose(active);return;}
+      if(e.target.closest('#reset')){resetSearch();return;}
       if(e.target.closest('.excerpt')){handleSource(e);return;}
       const id=e.target.closest('[data-unit]')?.dataset.unit;
       if(!id||!window.getSelection().isCollapsed)return;
@@ -560,6 +635,10 @@ const showMeta=u=>[u.id,u.title,u.argumentRole,u.function,u.criticalNote,u.sourc
     },{passive:true});
     addEventListener('keydown',e=>{
       if(e.altKey||e.ctrlKey||e.metaKey||document.querySelector('dialog[open]')||e.target.matches('input,select,textarea'))return;
+      if(e.key==='/'&&!e.isComposing){
+        const target=sourceMode==='source'?find:input;
+        if(!target.disabled){e.preventDefault();target.focus();target.select();}
+      }
       if(e.key==='Escape'&&sourceMode==='source')setMode('both');
       if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
         if(e.target.closest('figure,table,.linked')?.scrollWidth>e.target.clientWidth)return;
@@ -583,7 +662,7 @@ const showMeta=u=>[u.id,u.title,u.argumentRole,u.function,u.criticalNote,u.sourc
       for(const sec of data.sections)for(const u of sec.units){
         indexed.set(u.id,u);chapterOf.set(u,sec);all.push(u);
       }
-      renderOutline();renderUnits();attachControls();
+      prepareToolbar();renderOutline();renderUnits();attachControls();
       if(location.hash)navigate(location.hash);
       if(!active)choose(all[0],{hash:false});
       window.RadarCloseReadingTest={paperId:pid,units:allUnits(doc),sections:doc.sections.length,visible:()=>visible.length};

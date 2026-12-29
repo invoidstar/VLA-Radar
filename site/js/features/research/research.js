@@ -214,15 +214,24 @@
         catch(err){resultsLoaded=false;target.innerHTML='<p class="research-warning">榜单暂未载入。重新点击此标签可重试。</p>';}});
     }catch(err){if(root._researchToken!==token)return;hint.className='research-warning';hint.textContent='详细笔记暂不可用，以下展示原有笔记。刷新后可重试。';console.warn('Paper detail:',err.message);}
   }
-  async function renderBoards(host){
-    const token=++boardToken;host.innerHTML='<p class="research-loading" role="status">正在载入经过核验的评测记录…</p>';
+  let releaseBoard;
+  function cancelBoards(){
+    ++boardToken;
+    releaseBoard?.();
+    releaseBoard=null;
+  }
+  async function renderBoards(host,restore){
+    cancelBoards();
+    const token=boardToken;host.innerHTML='<p class="research-loading" role="status">正在载入经过核验的评测记录…</p>';
     try{
       const data=await loadBoards();if(token!==boardToken)return;
-      await global.RadarBenchmarkSettings.render(host,{
-        data,query:new URLSearchParams(location.search),isCurrent:()=>token===boardToken,papers:boardPapers,loadSetting,loadJson:getJson
+      const cleanup=await global.RadarBenchmarkSettings.render(host,{
+        data,restore,query:new URLSearchParams(location.search),isCurrent:()=>token===boardToken,papers:boardPapers,loadSetting,loadJson:getJson
       });
+      if(token===boardToken)releaseBoard=cleanup;
+      else cleanup?.();
     }catch(err){if(token!==boardToken)return;host.innerHTML='<div class="research-empty"><h2>榜单暂未载入</h2><p>请刷新重试。</p><button id="retry-board" class="btn">重试</button></div>';host.querySelector('#retry-board').onclick=()=>renderBoards(host);console.warn('Leaderboard:',err.message);}
   }
-  global.RadarResearch={cancelBoards:()=>{boardToken++;},prefetchBoards:loadBoards,loadBoards,loadSetting,loadPaperResults,lifecycle,links,scopeNotice,configure,detail,enhance,renderBoards,sourceKey,boardGroups,protocolGroups,methodKey,methodGroups,familyMethodsHtml,pageWindow,rankRows,sortRows,boardRows,sortDirection,metricDirection,visibleResults,metricValue,benchmarkFamilies,richEvidence,datasetNames,formatScore,noteBlocks,richText:rich,richParagraphs:para};
+  global.RadarResearch={cancelBoards,prefetchBoards:loadBoards,loadBoards,loadSetting,loadPaperResults,lifecycle,links,scopeNotice,configure,detail,enhance,renderBoards,sourceKey,boardGroups,protocolGroups,methodKey,methodGroups,familyMethodsHtml,pageWindow,rankRows,sortRows,boardRows,sortDirection,metricDirection,visibleResults,metricValue,benchmarkFamilies,richEvidence,datasetNames,formatScore,noteBlocks,richText:rich,richParagraphs:para};
   if(typeof module!=='undefined')module.exports=global.RadarResearch;
 })(typeof window!=='undefined'?window:globalThis);
