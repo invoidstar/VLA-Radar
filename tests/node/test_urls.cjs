@@ -17,19 +17,32 @@ c=fixture('https://example.test/VLA-Radar/?view=reading&q=openvla&resource=code&
 assert.equal(c.makeUrl(false,true).search,'?q=openvla&topic=vla&resource=code');
 c=fixture('https://example.test/VLA-Radar/?resource=project');
 assert.equal(c.state.resource,'');assert(!c.makeUrl().searchParams.has('resource'));
-c=fixture('https://example.test/VLA-Radar/?year=2025&week=2026-W35');
-assert.equal(c.state.year,'2026');assert.equal(c.state.week,'2026-W35');
-assert.equal(c.makeUrl().searchParams.get('week'),'2026-W35');
-c=fixture('https://example.test/VLA-Radar/?week=2025-W53');assert.equal(c.state.week,'');
-c=fixture('https://example.test/VLA-Radar/?month=2026-08');assert.equal(c.state.month,'2026-08');assert.equal(c.makeUrl().searchParams.get('month'),'2026-08');
+for(const legacy of ['year=2025&week=2026-W35&priority=deep','year=2026&week=undated&priority=overview','year=%3Cscript%3E&week=bad']){
+ c=fixture('https://example.test/VLA-Radar/?month=2026-08&resource=code&sort=recommended&'+legacy);
+ assert.equal(c.state.month,'2026-08');assert.equal(c.state.sort,'newest');
+ for(const key of ['year','week','priority'])assert(!c.state[key]);
+ for(const publicOnly of [false,true]){
+  const params=c.makeUrl(false,publicOnly).searchParams;
+  assert.equal(params.get('month'),'2026-08');assert.equal(params.get('resource'),'code');
+  for(const key of ['year','week','priority'])assert(!params.has(key));
+  assert(!params.has('sort') || params.get('sort')==='newest');
+ }
+}
+c=fixture('https://example.test/VLA-Radar/?q=OpenVLA&week=2026-W04&sort=recommended');
+assert.equal(c.state.sort,'relevance');
+assert.equal(c.makeUrl(false,true).search,'?q=OpenVLA');
+c=fixture('https://example.test/VLA-Radar/?q=OpenVLA&sort=newest');
+assert.equal(c.makeUrl(false,true).searchParams.get('sort'),'newest');
+for(const sort of ['oldest','title']){
+ c=fixture('https://example.test/VLA-Radar/?sort='+sort+'&month=2026-08');
+ assert.equal(c.makeUrl(false,true).searchParams.get('sort'),sort);
+}
 for(const view of ['timeline','news','updates']){c=fixture('https://example.test/VLA-Radar/?view='+view);assert.equal(c.state.view,'papers');}
-c=fixture('https://example.test/VLA-Radar/?year=2026&week=undated');assert.equal(c.state.week,'undated');
 c=fixture('https://example.test/VLA-Radar/?view=reading&q=RT-1&week=2022-W50#paper=p052');c.state.status='read';
 assert.equal(c.makeUrl(true,true).searchParams.has('view'),false);assert.equal(c.makeUrl(true,true).searchParams.has('status'),false);
 assert.equal(c.makeUrl(true,true).hash,'#paper=p052');assert.equal(c.makeUrl(false,true).hash,'');
-c=fixture('https://example.test/VLA-Radar/?year=%3Cscript%3E&week=bad');assert.equal(c.state.year,'');assert.equal(c.state.week,'');
 c=fixture('https://example.test/VLA-Radar/?view=leaderboards&dataset=RoboCasa&track=robocasa24-cosmos-table');assert.equal(c.makeUrl().searchParams.get('dataset'),'RoboCasa');assert.equal(c.makeUrl().searchParams.get('track'),'robocasa24-cosmos-table');
-console.log('PASS: URL tests: legacy weeks/months, public sharing, invalid parameters and leaderboard tracks.');
+console.log('PASS: URL tests: month filters, retired parameters, sorting, public sharing and leaderboard tracks.');
 
 c=fixture('https://example.test/VLA-Radar/?view=leaderboards&dataset=LIBERO&track=t&lbMetric=Long&lbOrder=asc&lbChart=scatter&lbTime=firstPublished');
 for(const [key,value] of Object.entries({lbMetric:'Long',lbOrder:'asc',lbChart:'scatter',lbTime:'firstPublished'}))assert.equal(c.makeUrl(true,true).searchParams.get(key),value);

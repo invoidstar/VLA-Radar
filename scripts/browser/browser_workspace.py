@@ -5,7 +5,7 @@ _SCRIPT_ROOT=_Path(__file__).resolve().parents[1]
 for _name in ('build','validate','browser','maintenance','discovery','migrations'):
     _candidate=str(_SCRIPT_ROOT/_name)
     if _candidate not in _sys.path:_sys.path.insert(0,_candidate)
-import json,os,shutil,tempfile
+import csv,json,os,shutil,tempfile
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -41,6 +41,32 @@ def run(base,PUBLIC_ROOT):
   yes('startup has 12 cards',page.locator('.paper-card').count()==12)
   yes('optional modules remain lazy',not any('experience.js?' in u or '/data/experience/' in u for u in requests))
   page.screenshot(path=str(OUT/'library.png'))
+  papers=json.loads((PUBLIC_ROOT/'data/library.json').read_text(encoding='utf-8'))['papers']
+  yes('library defaults to latest publication',page.locator('#sort').input_value()=='newest')
+  yes('retired filters and badges removed',not page.locator('#filter-year,#filter-week,#filter-priority,#time-context,#results [data-week],#results .priority').count())
+  # Simulate a filter change before the keystroke debounce expires.
+  page.evaluate("""() => {
+    const input = document.querySelector('#search');
+    input.value = 'OpenVLA';
+    input.dispatchEvent(new Event('input', {bubbles:true}));
+    document.querySelector('#filter-code').click();
+  }""")
+  page.wait_for_selector('#active-filters [data-clear=q]')
+  yes('search survives immediate resource change',page.locator('#search').input_value()=='OpenVLA' and page.locator('#sort').input_value()=='relevance' and page.locator('.paper-card .paper-resource.code').count()==page.locator('.paper-card').count()>0)
+  page.locator('#search').press('Escape')
+  yes('Escape leaves resource filter active and restores dates',page.locator('#filter-code').get_attribute('aria-pressed')=='true' and not page.locator('#search').input_value() and page.locator('#sort').input_value()=='newest')
+  counts=page.locator('#filter-month option[value]:not([value=""])').all_text_contents()
+  yes('facet counts cover current result set',sum(int(label.rsplit('(',1)[-1].rstrip(')')) for label in counts)==int(page.locator('#result-count').inner_text().split()[0]))
+  latest=max(paper['firstPublished'][:7] for paper in papers if paper.get('firstPublished'))
+  expected=sorted((paper['firstPublished'] for paper in papers if (paper.get('firstPublished') or '')[:7]==latest),reverse=True)
+  page.goto(base+'?month='+latest+'&year=1999&week=1999-W01&priority=overview&sort=recommended',wait_until='networkidle')
+  page.wait_for_selector('.paper-card')
+  yes('legacy filters do not narrow a month link',page.locator('#filter-month').input_value()==latest and page.locator('#result-count').inner_text().split()[0]==str(len(expected)))
+  with page.expect_download() as dl:page.locator('#export-csv').click()
+  with dl.value.path().open(encoding='utf-8-sig',newline='') as file:
+   rows=list(csv.DictReader(file))
+  yes('filtered CSV preserves month and newest-first dates',[row['首次公开'] for row in rows]==expected and all(row['首发月份']==latest for row in rows))
+  yes('filtered CSV drops retired columns',not any(key.startswith(('首发周','首发年份','阅读建议')) for key in rows[0]))
   page.goto(base+'?view=reader&paper=p001',wait_until='networkidle');page.wait_for_selector('.reader-chapter')
   yes('reader direct route has full chapters',page.locator('.reader-chapter').count()>=9)
   page.locator('#reader-font').select_option('20');page.locator('#reader-line').select_option('2.15');page.locator('#reader-theme').select_option('night')
@@ -73,7 +99,6 @@ def run(base,PUBLIC_ROOT):
    yes('count matches shortcut '+jump,page.locator('#result-count').inner_text().split()[0]==stat.locator('.stat-number').inner_text())
    if jump=='code':
     yes('code shortcut activates the filter',page.locator('#filter-code').get_attribute('aria-pressed')=='true')
-  papers=json.loads((PUBLIC_ROOT/'data/library.json').read_text(encoding='utf-8'))['papers']
   available=[paper for paper in papers if paper.get('resources',{}).get('code') and paper['codeStatus']=='available']
   page.locator('#filter-code').click()
   yes('filter shows only released code',page.locator('#result-count').inner_text().split()[0]==str(len(available)) and 'resource=code' in page.url)
@@ -81,9 +106,38 @@ def run(base,PUBLIC_ROOT):
   yes('shared code filter restores marked cards',page.locator('#filter-code').get_attribute('aria-pressed')=='true' and page.locator('.paper-card.has-code .paper-resource.code').count()==min(len(available),12))
   page.locator('#layout-table').click()
   yes('compact rows preserve code links',page.locator('.papers-table .has-code .paper-resource.code').count()==min(len(available),12))
+  yes('compact rows omit recommendation and week','阅读建议' not in page.locator('.papers-table thead').inner_text() and not page.locator('.papers-table [data-week],.papers-table .priority').count())
   page.locator('[data-clear="resource"]').click()
   yes('clear code chip resets button and URL',page.locator('#filter-code').get_attribute('aria-pressed')=='false' and 'resource=' not in page.url)
   page.locator('#layout-cards').click()
+  page.locator('.detail-btn').first.click()
+  page.wait_for_selector('#paper-detail .note-section')
+  page.locator('.date-grid summary').click()
+  yes('publication details expand in place',page.locator('.date-grid .wide').first.is_visible())
+  page.locator('.date-grid summary').click()
+  for width in (1440,390):
+   page.set_viewport_size({'width':width,'height':844})
+   page.locator('#paper-detail .note-toc button').last.click()
+   page.wait_for_function("""() => {
+     const anchor = [...document.querySelectorAll('#paper-detail [data-note-anchor]')].at(-1);
+     const title = document.getElementById(anchor.dataset.noteAnchor).getBoundingClientRect();
+     const tabs = document.querySelector('#paper-detail .research-tabs').getBoundingClientRect();
+     return title.top>=tabs.bottom-1 && title.top<tabs.bottom+55;
+   }""",timeout=5000)
+   page.wait_for_timeout(400)
+   yes('last note heading stays below pinned tabs '+str(width),page.evaluate("""() => {
+     const dialog = document.querySelector('#paper-dialog');
+     const top = dialog.querySelector('.dialog-top').getBoundingClientRect();
+     const tabs = dialog.querySelector('.research-tabs').getBoundingClientRect();
+     const title = [...dialog.querySelectorAll('.note-section h3')].at(-1).getBoundingClientRect();
+     return tabs.top>=top.bottom-1 && title.top>=tabs.bottom && title.bottom<dialog.getBoundingClientRect().bottom;
+   }"""))
+   position=page.locator('#paper-dialog').evaluate('el=>el.scrollTop')
+   page.locator('#tab-life').click()
+   page.locator('#tab-notes').click()
+   yes('note tab restores scroll position '+str(width),abs(page.locator('#paper-dialog').evaluate('el=>el.scrollTop')-position)<2)
+  page.locator('#close-dialog').click()
+  page.set_viewport_size({'width':1440,'height':1000})
   page.locator('[data-jump="close-reading"]').click()
   page.wait_for_selector('.close-card')
   page.goto(base+'?view=topics',wait_until='networkidle');page.wait_for_selector('.heat-cell')
