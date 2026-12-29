@@ -340,3 +340,30 @@
   #analysis-body .la-series button{font-size:11px}
   .la-series{height:150px}
 }
+
+/* Shared reading, benchmark and map mastheads. The artwork is decorative. */
+:is(#close-reading-section,#leaderboards-section,#coverage-section){padding-top:22px;min-width:0}
+.page-section .atlas-hero{position:relative;isolation:isolate;overflow:hidden;padding:24px 28px;border-radius:16px;
+  background:linear-gradient(107deg,#10343e,#11494c 58%,#0b615c);margin:0 0 18px;color:#fff}
+.page-section .atlas-hero h1{margin:0;color:inherit;font-size:clamp(25px,2.1vw,32px);letter-spacing:.01em;line-height:1.35;font-weight:700}
+.page-section .atlas-hero p{margin:7px 0 0;color:#c7e3e0;line-height:1.6;font-size:14px;text-wrap:pretty}
+.page-section .atlas-hero::after{content:"";z-index:-1;position:absolute;inset:0 0 0 auto;width:min(53%,480px);
+  background:var(--illustration) 60% center / cover no-repeat,radial-gradient(ellipse at 65% 50%,#47f9ca1f,transparent 70%);
+  mask-image:linear-gradient(90deg,transparent,#000 35%,#000 76%,transparent);pointer-events:none}
+.atlas-reading{--illustration:url("data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 460 132%22 fill=%22none%22 stroke=%22%2395ffe4%22%3E%3Cpath d=%22M0 125Q116 40 225 119Q338 38 465 119M0 118Q116 31 225 114Q338 31 465 112M0 111Q116 22 225 109Q338 24 465 105M0 104Q116 13 225 104Q338 17 465 98M0 97Q116 4 225 99Q338 10 465 91M0 90Q116 -5 225 94Q338 3 465 84M0 83Q116 -14 225 89Q338 -4 465 77M0 76Q116 -23 225 84Q338 -11 465 70M0 69Q116 -32 225 79Q338 -18 465 63M0 62Q116 -41 225 74Q338 -25 465 56M0 55Q116 -50 225 69Q338 -32 465 49M0 48Q116 -59 225 64Q338 -39 465 42%22 opacity=%22.4%22/%3E%3Cpath d=%22M0 48Q116 -59 225 64Q338 -39 465 42%22 opacity=%22.86%22 stroke-width=%221.6%22/%3E%3Cpath d=%22M225 66v55%22 opacity=%22.68%22/%3E%3Ccircle cx=%22225%22 cy=%2264%22 r=%224%22 fill=%22%2395ffe4%22/%3E%3C/svg%3E")}
+.atlas-board{--illustration:url("data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 460 132%22 fill=%22none%22 stroke=%22%2395ffe4%22%3E%3Cpath d=%22M0 135V138M21 135V130M42 135V116M63 135V102M84 135V96M105 135V99M126 135V106M147 135V111M168 135V108M189 135V97M210 135V82M231 135V71M252 135V69M273 135V74M294 135V82M315 135V84M336 135V77M357 135V63M378 135V49M399 135V42M420 135V43M441 135V51M462 135V56%22 stroke-width=%2210%22 opacity=%22.13%22 stroke-linecap=%22round%22/%3E%3Cpath opacity=%22.76%22 stroke-width=%221.6%22 d=%22M-4 112L92 84 145 94 227 44 297 63 392 16 470 27%22/%3E%3Cg fill=%22%2395ffe4%22%3E%3Ccircle cx=%22145%22 cy=%2294%22 r=%223%22/%3E%3Ccircle cx=%22227%22 cy=%2244%22 r=%224%22/%3E%3Ccircle cx=%22297%22 cy=%2263%22 r=%224%22/%3E%3Ccircle cx=%22392%22 cy=%2216%22 r=%224%22/%3E%3Ccircle cx=%22227%22 cy=%2244%22 r=%2210%22 opacity=%22.22%22/%3E%3C/g%3E%3C/svg%3E")}
+.atlas-map{--illustration:url("data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 460 132%22 fill=%22none%22 stroke=%22%2395ffe4%22%3E%3Cg opacity=%22.4%22%3E%3Cellipse cx=%22236%22 cy=%2269%22 rx=%22170%22 ry=%2255%22 transform=%22rotate(-15 236 69)%22/%3E%3Cellipse cx=%22236%22 cy=%2269%22 rx=%22174%22 ry=%2243%22 transform=%22rotate(21 236 69)%22/%3E%3Cellipse cx=%22236%22 cy=%2269%22 rx=%22126%22 ry=%2245%22 transform=%22rotate(-41 236 69)%22/%3E%3Cpath d=%22M80 40L150 100 236 65 340 84 380 24 236 65 214 0 150 100 340 84 200 180M150 100L59 96M236 65L80 40%22/%3E%3C/g%3E%3Cg fill=%22%2395ffe4%22%3E%3Ccircle cx=%22236%22 cy=%2265%22 r=%225%22/%3E%3Ccircle cx=%22236%22 cy=%2265%22 r=%2214%22 opacity=%22.2%22/%3E%3Ccircle cx=%22150%22 cy=%22100%22 r=%224%22/%3E%3Ccircle cx=%22340%22 cy=%2284%22 r=%224%22/%3E%3Ccircle cx=%22380%22 cy=%2224%22 r=%224%22/%3E%3Ccircle cx=%2280%22 cy=%2240%22 r=%223%22/%3E%3C/g%3E%3C/svg%3E")}
+.atlas-search{position:relative;min-width:0;display:flex;align-items:center}
+.atlas-search>svg{width:17px;height:17px;position:absolute;left:13px;pointer-events:none;fill:none;stroke:#527480;stroke-width:1.7}
+.atlas-search input[type=search]{min-width:0;width:100%;font:inherit;font-size:14px;background:#f6f9fa;border:1px solid #d5e3e7;border-radius:10px;color:var(--ink);height:42px;padding:0 12px 0 39px}
+.atlas-search input[type=search]:focus{outline:2px solid #08726825;outline-offset:1px;border-color:#087268;background:white}
+.atlas-search input::placeholder{color:#5a7181}
+@media(max-width:1000px){.page-section .atlas-hero::after{opacity:.66;width:45%}}
+@media(max-width:760px){
+  :is(#close-reading-section,#leaderboards-section,#coverage-section){padding-top:14px}
+  .page-section .atlas-hero{padding:17px 16px;margin-bottom:12px;border-radius:14px}
+  .page-section .atlas-hero h1{font-size:clamp(20px,5vw,24px)}
+  .page-section .atlas-hero p{font-size:12px;margin-top:4px}
+  .page-section .atlas-hero::after{opacity:.44}
+}
+@media(pointer:coarse){.atlas-search input[type=search]{font-size:16px}}
