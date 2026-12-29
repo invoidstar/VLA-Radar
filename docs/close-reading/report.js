@@ -22,12 +22,26 @@ function rangeText(pages,[page,start,offset,end,limit]){
   return out.replace(/\s+/g,' ').replace(/\s+([,.;:)])/g,'$1').trim();
 }
 
-export async function articleFromReport(doc,host,signal,progress){
+export async function articleFromReport(doc,host,signal,progress,onBytes){
   if(doc.paperId!=='p220'||doc.pdfUrl!==report)throw Error('Unexpected report');
   const layout=doc.reportLayout;
   const response=await fetch(report,{signal,credentials:'omit',referrerPolicy:'no-referrer'});
   if(!response.ok||response.url!==report)throw Error('Report unavailable');
-  const bytes=await response.arrayBuffer();
+  // Keep the publisher's file in memory. Count bytes without cloning the response.
+  let download=response;
+  if(onBytes&&response.body?.pipeThrough&&typeof TransformStream==='function'){
+    const total=Number(response.headers.get('content-length'));
+    let received=0;
+    download=new Response(response.body.pipeThrough(new TransformStream({
+      transform(chunk,stream){
+        received+=chunk.byteLength;
+        onBytes(received,total);
+        stream.enqueue(chunk);
+      }
+    })));
+  }
+  const bytes=await download.arrayBuffer();
+  onBytes?.(bytes.byteLength,bytes.byteLength,true);
   const task=getDocument({data:new Uint8Array(bytes),isEvalSupported:false,useWasm:false});
   signal.addEventListener('abort',()=>task.destroy(),{once:true});
   const pdf=await task.promise;
