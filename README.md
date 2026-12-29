@@ -19,7 +19,7 @@
 | 研究问题 | 在站内怎样查看 |
 | --- | --- |
 | 哪些方法可以动手试？ | 在[文献库](https://invoidstar.github.io/VLA-Radar/?view=papers&resource=code)选「只看开源代码」。深绿色边框标出有公开实现的论文，复现卡分别给出代码、权重、训练与评测入口。 |
-| 哪些方向最近发文多？ | 在[文献统计](https://invoidstar.github.io/VLA-Radar/?analysis=1)中选择年份。月柱表示库内论文的首次公开月份，深色部分为已开源代码。点月份或方向可查看对应论文。 |
+| 每月有哪些新论文？ | 在[文献统计](https://invoidstar.github.io/VLA-Radar/?analysis=1)中选择年份。月柱按首次公开日期统计，深色部分为已开源代码。点击月份查看当月论文，点击研究方向查看全库该方向的论文。 |
 | 论文最关键的证据在哪里？ | 打开[精读](https://invoidstar.github.io/VLA-Radar/?view=close-reading)，对照原文和中文批注，逐段查看公式、图表、算法及对照实验。 |
 | 方法的优势集中在哪些任务？ | 在[排行榜](https://invoidstar.github.io/VLA-Radar/?view=leaderboards)按分项降序，选两个模型看差值。点击模型可查单位、参数量、额外输入和结果来源。 |
 | 一个方向常用哪些评测？ | 在[研究地图](https://invoidstar.github.io/VLA-Radar/?view=coverage)选择方向和数据集，查看相关论文，再加入[论文对比](https://invoidstar.github.io/VLA-Radar/?view=compare)。 |

@@ -1,5 +1,5 @@
 'use strict';
-importScripts('dates.js','search-core.js');
+importScripts('search-core.js');
 let loaded,pathLoaded;
 const saved=new Map();
 self.onmessage=async e=>{

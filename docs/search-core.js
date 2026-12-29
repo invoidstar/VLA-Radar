@@ -45,7 +45,7 @@
 
   function buildIndex(data){
     const topics=Object.fromEntries(data.topics.map(t=>[t.id,t]));
-    return data.papers.map(p=>({id:p.id,fields:[[p.name,9],[p.title,6],[p.team,4],[p.tags.join(' ')+' '+p.topics.map(t=>topics[t].name+' '+topics[t].en).join(' '),5],[p.contribution,2],[p.findings,2],[p.insight,2],[p.limitations,1],[p.venue+' '+p.publicationStatus+' '+p.arxiv,3],[p.firstPublished+' '+(global.RadarDates?.isoWeek(p.firstPublished)?.key||'日期未精确到日'),4]].map(([v,w])=>[norm(v),w]),words:norm(p.name+' '+p.title+' '+p.tags.join(' ')).match(/[a-z][a-z0-9+-]{2,}/g)||[]}));
+    return data.papers.map(p=>({id:p.id,fields:[[p.name,9],[p.title,6],[p.team,4],[p.tags.join(' ')+' '+p.topics.map(t=>topics[t].name+' '+topics[t].en).join(' '),5],[p.contribution,2],[p.findings,2],[p.insight,2],[p.limitations,1],[p.venue+' '+p.publicationStatus+' '+p.arxiv,3],[p.firstPublished||'',4]].map(([v,w])=>[norm(v),w]),words:norm(p.name+' '+p.title+' '+p.tags.join(' ')).match(/[a-z][a-z0-9+-]{2,}/g)||[]}));
   }
   function search(index,query){const tokens=norm(query).split(/\s+/).filter(Boolean).slice(0,12);return index.map(e=>[e.id,tokens.length?score(e,tokens):1]).filter(x=>x[1]>0);}
   global.RadarSearchCore={norm,score,buildIndex,search};

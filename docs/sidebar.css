@@ -20,7 +20,7 @@
 }
 .sidebar-resizer::after {
   content:""; position:relative; width:4px; height:44px;
-  border-radius:4px; background:#b7b1e3;
+  border-radius:4px; background:#a7c5c2;
 }
 .sidebar-resizer:hover::before,
 .sidebar-resizer:focus-visible::before,
@@ -176,4 +176,17 @@
 .sidebar .github-star-cta,.sidebar .github-star-cta:hover{background:#f5faf9;border-color:#d3e6e1;color:var(--accent)}
 .sidebar .github-star-copy small,.sidebar .github-star-arrow,.sidebar .github-star-mark{color:#47766c;font-size:11px}
 .sidebar .github-star-copy strong,.sidebar .privacy-card p{font-size:11px}
-.sidebar .side-foot{display:none}
+.sidebar .side-foot,.sidebar #compare-count:empty,.sidebar .topic-summary-count{display:none}
+.sidebar .side-topic-panel summary{font-size:12px;color:#516974}
+.sidebar .nav-group .nav-link:not(.active){color:#405769}
+.sidebar .nav-link:hover:not(.active),.sidebar .side-topic-panel summary:hover{background:#eff6f5;color:var(--accent)}
+.sidebar .nav-count{font-size:11px}
+.sidebar .nav-link.active .nav-count{background:#fff;color:#176156}
+.sidebar .nav-group + .nav-group{padding-top:12px;margin-top:12px;border-color:var(--line)}
+.sidebar .side-heading{font-weight:500}
+.sidebar .nav-group .nav-link{padding-block:9px}
+.sidebar .local-indicator{color:#657985;border-color:var(--line)}
+.sidebar .privacy-card{background:#f5f8f9;color:#506772}
+.sidebar .side-topic-panel[open]{background:#f7fafa;border-color:var(--line)}
+.sidebar .side-topic-panel .side-topic{font-size:12px}
+.sidebar .side-topic-panel .side-topic.active{background:#e0f3ee;color:#0b6258}
