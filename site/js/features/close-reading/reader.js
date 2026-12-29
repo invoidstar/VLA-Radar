@@ -95,13 +95,33 @@ const notes=$('#reading-units');
     articleHost.classList.add('report-content');
     articleHost.setAttribute('aria-label','π1 原文');
     const controller=new AbortController();
-    const timeout=setTimeout(()=>controller.abort(),65000);
-    const progress=msg=>{status.textContent=msg;$('#mobile-load').textContent=msg;};
+    // A report can take over a minute on a slow connection. Time out only if work stops.
+    let timeout,shown='';
+    const keepAlive=()=>{
+      clearTimeout(timeout);
+      timeout=setTimeout(()=>controller.abort(),65000);
+    };
+    const progress=msg=>{
+      keepAlive();
+      if(shown===msg)return;
+      shown=msg;status.textContent=msg;$('#mobile-load').textContent=msg;
+    };
+    const mb=n=>(n/1000000).toFixed(1);
+    const received=(size,total,done)=>{
+      if(done){
+        progress('正在重排正文与图表…');
+        articleHost.textContent='正在定位对应段落…';
+        return;
+      }
+      progress('读取原文 · '+mb(size)+(total>=size?' / '+mb(total):'')+' MB');
+    };
     progress('正在读取 Physical Intelligence 原文…');
-    articleHost.textContent='正在重排正文与图表…';
+    articleHost.textContent='原文载入期间，可先阅读中文批注。';
     try{
       const {articleFromReport}=await import(new URL('../report.js',document.baseURI).href);
-      await articleFromReport(doc,articleHost,controller.signal,(p,n)=>progress('正在定位原文 · '+p+' / '+n));
+      keepAlive();
+      await articleFromReport(doc,articleHost,controller.signal,
+        (p,n)=>progress('正在定位原文 · '+p+' / '+n),received);
       indexSource();sourceReady=true;$('#source-find').disabled=false;
       progress('');goToSource();
     }catch{
