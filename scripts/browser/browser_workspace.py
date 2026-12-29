@@ -133,8 +133,13 @@ def run(base,PUBLIC_ROOT):
      return tabs.top>=top.bottom-1 && title.top>=tabs.bottom && title.bottom<dialog.getBoundingClientRect().bottom;
    }"""))
    position=page.locator('#paper-dialog').evaluate('el=>el.scrollTop')
-   page.locator('#tab-life').click()
-   page.locator('#tab-notes').click()
+   # Click the visible, pinned controls directly. Locator.click() can recenter a
+   # sticky element before pointerdown and move the text we are measuring.
+   for tab in ('life','notes'):
+    button=page.locator('#tab-'+tab)
+    box=button.bounding_box()
+    page.mouse.click(box['x']+box['width']/2,box['y']+box['height']/2)
+    assert button.get_attribute('aria-selected')=='true' and page.locator('#panel-'+tab).is_visible()
    yes('note tab restores scroll position '+str(width),abs(page.locator('#paper-dialog').evaluate('el=>el.scrollTop')-position)<2)
   page.locator('#close-dialog').click()
   page.set_viewport_size({'width':1440,'height':1000})
